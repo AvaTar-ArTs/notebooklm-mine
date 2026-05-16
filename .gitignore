@@ -1,30 +1,109 @@
-# Large binary artifacts (regeneratable from NotebookLM)
+# === BINARY ARTIFACTS (regeneratable from NotebookLM) ===
 *.wav
 *.mp4
+*.mp3
 *.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.ttf
+*.woff
+*.woff2
 
-# PDF slide page exports (redundant with .pdf)
+# PDF exports (slide decks, generated reports)
+*.pdf
+
+# Slide page exports (redundant with .pdf)
 *_-_Slide_*
 
-# Archives
+# Archive tarballs
 *.tar.gz
+*.zip
+*.tar
+*.7z
 
-# System
-.DS_Store
-.Spotlight-V100/
-.fseventsd/
-
-# Browser cache from skill/
-skill/data/profiles/
-
-# Python cache
-__pycache__/
-*.pyc
-.venv/
-.ruff_cache/
-.mypy_cache/
-
-# Scans (auto-regenerated)
+# === AUTO-GENERATED SCANS & REPORTS ===
 all_scan.csv
 enriched-NotebookLM.csv
 docs-*.csv
+docs.txt
+
+# === GENERATED STATIC SITE ===
+site/
+
+# === SYSTEM & CONFIG DUST ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100/
+.fseventsd/
+.qwen/
+settings.json
+settings.json.orig
+git-config.txt
+MANIFEST.md
+
+# === PYTHON ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+.venv/
+venv/
+env/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.tox/
+.coverage
+coverage.xml
+htmlcov/
+
+# === NODE (if present) ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === IDE / EDITOR ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === ARCHIVES & DUPLICATE BACKUPS ===
+archive/
+takeout/
+notebooks-data/
+notebooklm-backup-*/
+
+# === BROWSER CACHE (skill/) ===
+skill/data/profiles/
+
+# === SENSITIVE & LOCAL ===
+.env
+.env.*
+*.token
+*credentials*
+*secret*
+oauth_creds*
+google_accounts*
+auth_info.json
+library.json
+
+# === LARGE EXPORT DUMPS ===
+notebooklm-mcpo.txt
+notebooklm_automation_manual_export.json
+notebooklm_export.json
+notebooklm_sources_complete.json
+notebooklm_sources_complete.md
+
+# === NOTEBOOKLM INTERNAL ===
+*.log
+conversation_logs/

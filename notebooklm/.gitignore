@@ -1,0 +1,49 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+*.venv # Skill Data (NEVER commit - contains auth and personal notebooks!)
+data/
+data/*
+data/**/* # Claude-specific.claude/
+*.claude # Python
+_pycache_/
+*.py[cod]
+*$py.class
+*.so.Python
+scripts/_pycache_/
+scripts/*.pyc # Environment.env
+*.env.env.* # Browser/Auth state (if accidentally placed outside data/)
+browser_state/
+auth/
+auth_info.json
+library.json
+notebooks.json
+state.json
+cookies.json # IDE.vscode/
+REFERENCE.idea/
+*.swp
+*.swo
+*~ # OS
+.DS_Store
+.DS_Store?._*
+Thumbs.db
+desktop.ini
+ehthumbs.db # Logs
+*.log
+logs/
+*.debug # Backups
+*.backup
+*.bak
+*.tmp
+*.temp # Test artifacts.coverage
+htmlcov/.pytest_cache/.tox/ # Package artifacts
+dist/
+build/
+*.egg-info/ # Notebook exports (may contain personal data)
+notebooklm_export.json
+notebooklm_*_export.json
+*_export.json # Test/temp files
+*-what-skills-do-i-have.txt
+gol-ia-newq/
+notebooklm-skill/
