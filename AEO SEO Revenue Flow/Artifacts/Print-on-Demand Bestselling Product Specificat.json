@@ -1,0 +1,283 @@
+{
+  "title": "Print-on-Demand Bestselling Product Specifications",
+  "type": "ARTIFACT_TYPE_TABLE",
+  "sources": [{
+    "sourceId": {
+      "id": "cc84f52d-478c-466a-9e87-7013511a4467"
+    }
+  }, {
+    "sourceId": {
+      "id": "9b6af445-2ac0-406f-9176-a83b2eaa1b1f"
+    }
+  }, {
+    "sourceId": {
+      "id": "a3f30594-26ee-49de-89d5-50ef46fd08a3"
+    }
+  }, {
+    "sourceId": {
+      "id": "9af8b9ea-51f0-4ac7-be0f-00c543af0d5b"
+    }
+  }, {
+    "sourceId": {
+      "id": "2c386c50-8637-4595-bcc4-615ba20dd411"
+    }
+  }, {
+    "sourceId": {
+      "id": "7bdf9e36-d7ad-4899-8749-9087384be857"
+    }
+  }, {
+    "sourceId": {
+      "id": "e0f7bfb0-a13c-4c63-8de1-1afbec02c9f6"
+    }
+  }, {
+    "sourceId": {
+      "id": "60fe9ecf-0507-4444-ad38-f2a6e097d53c"
+    }
+  }, {
+    "sourceId": {
+      "id": "bded478e-8e80-4b3b-953c-449b625cdb26"
+    }
+  }, {
+    "sourceId": {
+      "id": "f2d2d8b4-c728-4f01-9dc2-49bef3f7d823"
+    }
+  }, {
+    "sourceId": {
+      "id": "6dcc3af0-1371-4d71-b63b-93d3ac3ac3f3"
+    }
+  }, {
+    "sourceId": {
+      "id": "5a454e05-de56-419d-ad71-8bfc52e3b397"
+    }
+  }, {
+    "sourceId": {
+      "id": "cd2c0feb-bdd7-4227-a320-8a90321ce624"
+    }
+  }, {
+    "sourceId": {
+      "id": "ae729d73-502c-4b96-8cb1-feefdfccda56"
+    }
+  }, {
+    "sourceId": {
+      "id": "f8a0e1fa-eae7-4d41-807e-ca0104405306"
+    }
+  }, {
+    "sourceId": {
+      "id": "f45bbff0-307f-4325-8eeb-09c9ffa6d21a"
+    }
+  }, {
+    "sourceId": {
+      "id": "ddb10ea1-e388-44ae-a631-a14171f624cc"
+    }
+  }, {
+    "sourceId": {
+      "id": "3f770b99-7bcd-491f-91f0-d7a9d338416d"
+    }
+  }, {
+    "sourceId": {
+      "id": "063d8209-6761-4108-beae-ecc407cddc52"
+    }
+  }, {
+    "sourceId": {
+      "id": "b7b2b667-4f4f-4b3a-9a07-9a413e4085e7"
+    }
+  }, {
+    "sourceId": {
+      "id": "87f71b90-a84e-4749-a4a4-0aeddfe464d2"
+    }
+  }, {
+    "sourceId": {
+      "id": "2cf9f57e-1bea-4a42-8726-bf4d90ffacee"
+    }
+  }, {
+    "sourceId": {
+      "id": "7e0bcf8b-35cc-4ee4-a629-adcb453d5fea"
+    }
+  }, {
+    "sourceId": {
+      "id": "d226e0c6-f877-4650-b637-946e12356748"
+    }
+  }, {
+    "sourceId": {
+      "id": "d94cc977-c854-4ba3-880c-fd3b8b1d8d4a"
+    }
+  }, {
+    "sourceId": {
+      "id": "4af281ce-9d0b-4f80-90ad-33ffaabcec68"
+    }
+  }, {
+    "sourceId": {
+      "id": "724eff6c-5007-487d-84a1-5946820a005a"
+    }
+  }, {
+    "sourceId": {
+      "id": "4aa76487-bda0-4ea7-86db-f9c99bb91fb9"
+    }
+  }, {
+    "sourceId": {
+      "id": "2670d609-b80b-4ca2-aaab-6b8d5f1fdfd6"
+    }
+  }, {
+    "sourceId": {
+      "id": "59b21cbf-9e6d-458f-8d8c-9c5c8669e97b"
+    }
+  }, {
+    "sourceId": {
+      "id": "b552a245-f69e-434f-be3b-92f16db90b2e"
+    }
+  }, {
+    "sourceId": {
+      "id": "039f22dc-32f7-481a-b7c9-103a2051417a"
+    }
+  }, {
+    "sourceId": {
+      "id": "872bb6c3-44f1-4115-b843-ca7fc611fb7f"
+    }
+  }, {
+    "sourceId": {
+      "id": "aadcf922-5bd5-47e4-83da-0c2c3910683e"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe4faaa3-7d8e-4011-8e1c-673ad99cb5b9"
+    }
+  }, {
+    "sourceId": {
+      "id": "55b71fdd-eb1e-4889-9e78-f321b338dbb0"
+    }
+  }, {
+    "sourceId": {
+      "id": "f5af548a-e839-4948-bfb5-4c785181a235"
+    }
+  }, {
+    "sourceId": {
+      "id": "906940ca-85d0-47d9-9be5-06d353c7aa44"
+    }
+  }, {
+    "sourceId": {
+      "id": "88b462e1-7f2d-465e-8941-de0a3433688d"
+    }
+  }, {
+    "sourceId": {
+      "id": "77f8b40b-ac76-4211-875f-3c6eb17edee7"
+    }
+  }, {
+    "sourceId": {
+      "id": "76bd4c68-425c-462c-b636-2423a5ef6b9b"
+    }
+  }, {
+    "sourceId": {
+      "id": "94919196-b00c-4709-8ea0-27d4ba613166"
+    }
+  }, {
+    "sourceId": {
+      "id": "47eea5de-d40c-4388-93ac-b7eacf55368e"
+    }
+  }, {
+    "sourceId": {
+      "id": "f79dd410-f964-4779-9aa2-f90b66060811"
+    }
+  }, {
+    "sourceId": {
+      "id": "34fdb34c-635f-482f-88ef-005af9eccefb"
+    }
+  }, {
+    "sourceId": {
+      "id": "6fc061a7-7ee3-45a9-9903-886a2ce65682"
+    }
+  }, {
+    "sourceId": {
+      "id": "ddbf8c9b-202b-4f1f-9fce-4f0b602393e2"
+    }
+  }, {
+    "sourceId": {
+      "id": "32059b0b-3b7e-4dcb-9b0e-55a154b72d01"
+    }
+  }, {
+    "sourceId": {
+      "id": "ebf8d15b-870d-4686-86fe-05bd73518afa"
+    }
+  }, {
+    "sourceId": {
+      "id": "1708e21c-e6d4-4899-8051-73296eeb3ce0"
+    }
+  }, {
+    "sourceId": {
+      "id": "1d519326-8cf5-49a7-9e70-bd7c3748733a"
+    }
+  }, {
+    "sourceId": {
+      "id": "2fea8815-2f35-44b4-851a-5188eca7c90c"
+    }
+  }, {
+    "sourceId": {
+      "id": "9d7b02e9-bc2a-4d24-87e9-894feab9f7cd"
+    }
+  }, {
+    "sourceId": {
+      "id": "cfc57cab-6faa-4f7c-9aa4-6b399f710a60"
+    }
+  }, {
+    "sourceId": {
+      "id": "29f7d848-a089-41a5-a6ed-7f14a145f258"
+    }
+  }, {
+    "sourceId": {
+      "id": "5f836cce-5803-4c6b-9111-82773cd3cba6"
+    }
+  }, {
+    "sourceId": {
+      "id": "0b4d95ee-3c37-4893-90a8-94b0b975634a"
+    }
+  }, {
+    "sourceId": {
+      "id": "f02fb21b-ef94-4824-bb4e-04d894299373"
+    }
+  }, {
+    "sourceId": {
+      "id": "da4bc08e-f41d-448d-a41f-44780e37ca0b"
+    }
+  }, {
+    "sourceId": {
+      "id": "b6741f05-7082-4d06-8a79-80870640582c"
+    }
+  }, {
+    "sourceId": {
+      "id": "55d3a53c-1bf4-4c27-9c61-09a888aef8db"
+    }
+  }, {
+    "sourceId": {
+      "id": "22b90e3f-f48a-403c-9295-0e2dac8d4ddb"
+    }
+  }, {
+    "sourceId": {
+      "id": "87add639-f75b-476d-8a6c-34aa128d71cf"
+    }
+  }, {
+    "sourceId": {
+      "id": "2a4934d8-0572-4907-bd3c-05e135404730"
+    }
+  }, {
+    "sourceId": {
+      "id": "459fac52-b476-41e7-8e3a-ac10ab68d6c1"
+    }
+  }, {
+    "sourceId": {
+      "id": "7e00be41-8953-4d7a-8b6d-b3d8f6766ab2"
+    }
+  }, {
+    "sourceId": {
+      "id": "a89e862d-16f0-4f69-8333-e5bfcdc9840c"
+    }
+  }, {
+    "sourceId": {
+      "id": "65aa2eb0-947c-4574-9902-d8c85ee5c3c5"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "table": {
+    "generationOptions": {
+      "languageCode": "en"
+    }
+  }
+}

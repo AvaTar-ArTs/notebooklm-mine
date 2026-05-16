@@ -1,0 +1,202 @@
+<p><em>ENAC-IT4R Working version v2 2022-06</em></p>
+<h1 id="code-publishing-good-practice">Code Publishing Good Practice</h1>
+<h4 id="for-open-research-scripts-and-software-enac"><em>for Open Research Scripts and Software @ ENAC</em></h4>
+<p>This document provides guidelines for publishing research scripts and software openly, following software architecture and open science best practices, according to the FAIR principles to ensure reproducibility of codes.</p>
+<h3 id="publishing-open-source-code">Publishing Open Source Code</h3>
+<ol>
+<li>Share &amp; version the source code 2. Document the project 3. List dependencies 4. Document the code 5. Choose a license</li>
+</ol>
+<h3 id="scaling-open-software-best-practices">Scaling Open Software: best practices</h3>
+<ol start="6">
+<li>Git Workflow 7. Project layout 8. Coding conventions 9. Software tests 10. Packaging
+a. Create a Docker image which package your app b. Upload to public repositories</li>
+<li>Distribution a. User support b. Communication &amp; dissemination c. Why open science ?</li>
+<li>Resources
+<em>ENAC-IT4R Working version v2 2022-06</em></li>
+</ol>
+<h3 id="1-share-version-the-source-code">1.Share &amp; version the source code</h3>
+<h5 id="must-share-the-source-code">Must: Share the source code</h5>
+<p>Source code should be stored &amp; published on a version control system, such as Git. Most platforms offer other functionalities (collaborative tools, bugs tracking, wiki, CI/CD..).
+WHY? Allow collaboration in an async way at any time. Allow you to go back in time in your project.
+TOOLS:</p>
+<ul>
+<li>GitHub (recommended)</li>
+<li>GitLab (self-hosted version)</li>
+<li>c4science (deprecated platform of EPFL).
+<em>Interactive scripts in Jupyter notebooks may be shared via nbviewer (open to the world), Noto EPFL (for EPFL community).</em></li>
+</ul>
+<h3 id="2-document-the-project">2.Document the project</h3>
+<h5 id="must-document-the-project">Must: Document the project</h5>
+<p>README.md: The repository should always have one in the root folder:</p>
+<ul>
+<li>
+<h5 id="contain-info-on-how-to-install-run-deploy-the-code">Contain info on how to install, run, deploy the code</h5>
+</li>
+<li>
+<h5 id="credit-authors-and-share-license">Credit authors and share license</h5>
+</li>
+<li>
+<h5 id="describe-input-and-output-data">Describe input and output data</h5>
+</li>
+<li>
+<h5 id="link-to-open-data-if-relevant-include-sample-dummy-data-in-expected-formats-to">Link to open data if relevant - include sample/dummy data in expected formats to</h5>
+</li>
+</ul>
+<h5 id="test-running-the-code">test running the code.</h5>
+<h5 id="contributing-md">Contributing.md</h5>
+<ul>
+<li>
+<h5 id="add-a-contributing-md-at-root-to-help-contributors-onboarding">Add a CONTRIBUTING.md at root (to help contributors onboarding)</h5>
+</li>
+<li>
+<h5 id="more-infos-on-open-source-projects-guide-on-how-to-do-a-good-open-source">More infos on open source projects (guide on how to do a good open source</h5>
+</li>
+</ul>
+<h5 id="project">project)</h5>
+<ul>
+<li>
+<h5 id="examples-of-github-repository-having-a-good-contributing-file-atom-editor-or-vs">Examples of github repository having a good contributing file: Atom editor or VS</h5>
+</li>
+</ul>
+<h5 id="code">Code</h5>
+<p><em>ENAC-IT4R Working version v2 2022-06</em></p>
+<h3 id="3-list-dependencies">3.List dependencies</h3>
+<h5 id="must-list-dependencies">Must: List dependencies</h5>
+<h4 id="dependency-management">Dependency Management</h4>
+<p>Using a dependency management tool is crucial to ease project setup/installation. Typical tools:</p>
+<h5 id="a-python">a. Python</h5>
+<p>i. Pipenv: Pipfile ii. conda: environment.yml iii. pip: requirements.txt
+b. JavaScript/TypeScript i. npm: package.json
+An abstraction layer such as a Docker image ease the reproducibility (see below)</p>
+<h3 id="4-document-the-code">4.Document the code</h3>
+<h5 id="must-document-the-project-code">Must: Document the project/code</h5>
+<p>Code should also be documented: - Python</p>
+<ul>
+<li>Docstring - JavaScript/TypeScript</li>
+<li>JSDoc</li>
+</ul>
+<h4 id="documentation-generator">Documentation Generator</h4>
+<p>Once the code is documented, you can automate generating the documentation which come along with the application (usually in html format).</p>
+<ul>
+<li>Python: Sphinx, Read the Docs, Doxygen - Other languages: Doxygen, Others
+<em>ENAC-IT4R Working version v2 2022-06</em></li>
+</ul>
+<h3 id="5-choose-a-license">5.Choose a license</h3>
+<p>Licenses are a legal contract between authors and users of a creative work; the authors can grant different levels of permission and usability under specified conditions. The work is only open-source if it is subject to an open source license.
+At EPFL, EPFL owns the original data &amp; code, but the authors can use it for research and IP.</p>
+<ul>
+<li><a href="https://choosealicense.com/">https://choosealicense.com/</a></li>
+<li>Library RDM Guide on Licensing</li>
+<li><a href="https://tldrlegal.com/">https://tldrlegal.com/</a></li>
+<li><a href="https://www.epfl.ch/research/services/protect-intellectual-property/software-licenses/c">https://www.epfl.ch/research/services/protect-intellectual-property/software-licenses/c</a>
+hoose-the-right-license/
+A license file, containing the full license, can be placed in the root folder. For common licenses, a license notice (short version of the license) is enough.
+In addition, each script can include in header:</li>
+<li>License, authors, date, last update...</li>
+<li>You may streamline scripts headers with py-licenser.</li>
+</ul>
+<h3 id="6-git-workflow">6.Git Workflow</h3>
+<p>WHY? Be consistent to facilitate work between contributors
+A Git workflow will help you to structure how you use Git (branches, pull/merge requests, …), you can adapt it for your use case, the point is to be consistent between all contributors.
+TOOLS:  Git Workflows: Gitflow / Gitlab flow / Github flow
+Typical branch structure:
+➔ main: always points to the latest release / version ➔ develop: integration/working branch ➔ feature/*: work on separate feature branches and merge them to develop
+<em>ENAC-IT4R Working version v2 2022-06</em></p>
+<h3 id="7-project-layout">7.Project layout</h3>
+<p>Following the language and/or framework use a project initializer:</p>
+<ul>
+<li>JavaScript/TypeScript</li>
+<li>Vue CLI</li>
+<li>Angular CLI</li>
+<li>Python: there is no “official” project layout, but a general one would look like: my_app/ │ ├── my_app/ │   ├── <strong>init</strong>.py │   ├── core.py │   └── helpers.py │ ├── tests/ │   ├── test_basic.py ├── docs/ │   ├── conf.py │   ├── index.rst └── setup.py ├── .gitignore ├── LICENSE ├── README.md ├── requirements.txt</li>
+<li>More details</li>
+</ul>
+<h3 id="8-coding-conventions">8.Coding Conventions</h3>
+<p>Select a code style guide for each language and enforce them in the whole project:
+Language Style Guide Enforcement tool
+Python PEP 8 Flake8 + black
+JavaScript/TypeScript Prettier ESLint
+C++ Google C++ Style Guide Cpplint
+VueJs eslint vue eslint-plugin-vue
+<em>ENAC-IT4R Working version v2 2022-06</em></p>
+<h4 id="static-analysis-tool">Static Analysis Tool</h4>
+<p>Having consistent formatted code is good, but you can do better with a static code analysis tool: it can warn you about code duplications, security flaws, syntax errors, unreachable codes, ...</p>
+<ul>
+<li>Python</li>
+<li>Pylint</li>
+<li>JavaScript</li>
+<li>JSHint</li>
+<li>C++</li>
+<li>Cppcheck</li>
+<li>Multiple languages</li>
+<li>SonarQube</li>
+</ul>
+<h3 id="9-software-tests">9.Software tests</h3>
+<p>Testing is key at each release of the software, to avoid breaking the code. (Read more about tests in Python).
+There are many kinds of tests and the most commons are:</p>
+<ul>
+<li>Functional Tests: verify the output given some inputs</li>
+<li>Unit Tests: test individual methods</li>
+<li>Integration Tests: check behavior on a running application with other
+components (database, service, …)</li>
+<li>Non-Functional Tests: to determine breaking points</li>
+<li>Performance Tests: check that the application responds in the expected time
+Language Unit Tests Integration Tests
+Python unittest
+JavaScript/TypeScript Mocha JEST
+Cypress Nightwatch.js
+Vue3 vitest Cypress
+It is a good practice to at least create some unit tests during the development instead of testing manually your application.
+<em>ENAC-IT4R Working version v2 2022-06</em></li>
+</ul>
+<h4 id="ci-cd">CI/CD</h4>
+<p>Instead of running the tests, code analysis and/or generating the documentation manually, this can be done automatically by a continuous integration pipeline. Whenever you push some commits on the repository, a process can check if there is no regression in your application.
+Depending on the chosen CI, some tools are included
+Platform CI Static Code Analysis
+GitHub GitHub Actions Code Scanning
+GitLab GitLab CI Code Quality Code Security
+Any Platforms Jenkins Travis CI
+SonarCloud</p>
+<h4 id="security">Security</h4>
+<p>At each release, ensure compliance with secure coding practices (e.g. input validation, proper error handling, password use in code, etc.) and take into consideration common application security vulnerabilities (e.g., code injection, etc.).</p>
+<h3 id="10-packaging">10. Packaging</h3>
+<h4 id="packaging">Packaging</h4>
+<p>To distribute your application on a public package repository (such as PyPI) and make it easily installable by everyone, you will need to build and pack it in a distribution package.</p>
+<ul>
+<li>Python: Packaging Python Projects to PyPI</li>
+<li>JavaScript/TypeScript: Contributing packages to npm</li>
+</ul>
+<h4 id="docker">Docker</h4>
+<p>Containerization with Docker helps reproducibility of the project. A container is like a virtual machine, but lighter and faster: <a href="https://www.docker.com/resources/what-container">https://www.docker.com/resources/what-container</a> Once you define the image, it can be run on any machine in the same way.</p>
+<h5 id="docker-compose">Docker Compose</h5>
+<p>With Docker Compose, you can define how a set of Docker containers starts.
+<em>ENAC-IT4R Working version v2 2022-06</em></p>
+<h4 id="versioning">Versioning</h4>
+<p>Publishing your application also means creating some releases. This helps the user to know which version it uses and what are the existing ones. Each release should have a version number and it should follow the well known semantic versioning.</p>
+<h3 id="11-distribution">11. Distribution</h3>
+<h4 id="user-support">User Support</h4>
+<p>User support is very important to building a community of users around your software. Choose an outlet to keep track of user’s comments (and/or bug tracking), and point your users to it. General forums also work (StackOverflow…)</p>
+<ul>
+<li>Google groups</li>
+<li>GitHub Issues or Github discussions</li>
+<li>GitLab Issues</li>
+</ul>
+<h4 id="communication-dissemination">Communication &amp; dissemination</h4>
+<p>Dissemination time/effort is not to be underestimated to achieve best impact of open software</p>
+<ul>
+<li>Website</li>
+<li>Communication strategy (community of users, who’s the audience?)</li>
+<li>Publications: Open software journals such as JOSS.</li>
+</ul>
+<h4 id="why-open-software-open-science">Why Open Software (Open Science) ?</h4>
+<ul>
+<li>Societal impact : scientific vulgarisation, research valorisation</li>
+<li>Academic career recognition: peers usage, citations...</li>
+<li>Innovation/private sector : a start-up out of your research software!</li>
+</ul>
+<h3 id="12-resources">12. Resources</h3>
+<ul>
+<li>Guide for Reproducible Research</li>
+<li>Code &amp; Data mgt workshop, EPFL Library</li>
+<li>Funding opportunities for Open Scripts &amp; Software (internal ENAC)</li>
+</ul>

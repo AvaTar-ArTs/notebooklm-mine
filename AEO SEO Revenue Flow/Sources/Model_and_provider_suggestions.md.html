@@ -1,0 +1,2728 @@
+<h3 id="model-and-provider-suggestions">Model and provider suggestions</h3>
+<h6 id="you">You:</h6>
+<p>suggest</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>I see what you’re setting up — you’ve got two layers here:</p>
+<h5 id="1-model-settings-per-task-type"><strong>1. Model Settings (per task type)</strong></h5>
+<p>Each feature (Super Chat, Rewrite, Grammar, etc.) can be mapped to a specific model. From your screenshot, you’ve mixed  <strong>speed</strong>  models (like gpt-3.5-turbo, gpt-4o-mini) with  <strong>quality</strong>  models (gpt-4, gpt-4o, gpt-4-turbo). That’s a solid strategy. Suggestions:</p>
+<ul>
+<li><strong>Super Chat → gpt-4o (good choice)</strong> : fastest + balanced reasoning.</li>
+<li><strong>Grammar → gpt-4-turbo</strong>  instead of gpt-4 (cheaper, faster, same/better quality).</li>
+<li><strong>Utility (scripts, conversions) → gpt-4o-mini</strong>  (instead of gpt-3.5-turbo) for better accuracy with similar cost.</li>
+<li><strong>Rewrite / Snippets → gpt-4o-mini</strong>  if you want faster turnaround on short edits.
+Basically:  <strong>use 4o-mini for speed / edits, 4o or 4-turbo for depth, 3.5 only if you want max cost savings.</strong></li>
+</ul>
+<hr>
+<h5 id="2-ai-providers"><strong>2. AI Providers</strong></h5>
+<p>You’ve got access to multiple external providers (Claude, Gemini, Groq, Grok, DeepSeek, Perplexity, Together, etc.). That’s where you can optimize for  <strong>specialties</strong> :</p>
+<ul>
+<li><strong>Claude</strong>  → best for long-form, structured reasoning &amp; writing (Anthropic excels here).</li>
+<li><strong>Gemini</strong>  → strong for research + multimodal (if you need vision + text + search).</li>
+<li><strong>Groq</strong>  → blazing-fast inference, great for chat or retrieval tasks.</li>
+<li><strong>DeepSeek</strong>  → research + reasoning-heavy use cases.</li>
+<li><strong>Perplexity</strong>  → real-time retrieval &amp; web-search hybrid.</li>
+<li><strong>OpenRouter</strong>  → gives you flexibility to route requests to many hosted models (like Mistral, Mixtral, LLaMA 3).</li>
+<li><strong>Together AI</strong>  → fine-tuned open-source models, cost-effective.</li>
+</ul>
+<hr>
+<p>✅  <strong>My Recommendation:</strong></p>
+<ul>
+<li>Keep  <strong>OpenAI (gpt-4o &amp; 4o-mini)</strong>  as your  <strong>default backbone</strong> .</li>
+<li>Use  <strong>Claude</strong>  for  <strong>storytelling, structured outlines, and very long docs</strong> .</li>
+<li>Use  <strong>Perplexity</strong>  when you need  <strong>search + synthesis</strong>  in one go.</li>
+<li>Use  <strong>Groq</strong>  if you want  <strong>ultra-fast, lightweight responses</strong> .</li>
+<li>Experiment with  <strong>Gemini</strong>  for multimodal tasks (image + text).</li>
+</ul>
+<hr>
+<p>Do you want me to  <strong>design an optimized provider-to-task map</strong>  (e.g., “Rewrite → Claude, Grammar → gpt-4o-mini, Research → Perplexity”)? That way you’d have a best-in-class setup for  <strong>each workflow</strong>  instead of everything defaulting to OpenAI.</p>
+<h6 id="you-2">You:</h6>
+<p>list super cat — super command with model</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>Got it 👍 — here’s a clean  <strong>list of your</strong>  <strong>Model Settings</strong>  <strong>(Super Chat → Super Command) with the models you currently mapped</strong> :</p>
+<hr>
+<h5 id="model-settings-model">🔧  <strong>Model Settings → Model</strong></h5>
+<ul>
+<li><strong>Super Chat</strong>  → gpt-4o (OpenAI)</li>
+<li><strong>Indexing Model</strong>  → text-embedding-3-small (OpenAI)</li>
+<li><strong>Rewrite</strong>  → gpt-3.5-turbo (OpenAI)</li>
+<li><strong>Continue Writing</strong>  → gpt-4o (OpenAI)</li>
+<li><strong>Grammar</strong>  → gpt-4 (OpenAI)</li>
+<li><strong>Smart Write</strong>  → gpt-4-turbo (OpenAI)</li>
+<li><strong>Content</strong>  → gpt-4o (OpenAI)</li>
+<li><strong>Snippets</strong>  → gpt-4o-mini (OpenAI)</li>
+<li><strong>Utility</strong>  → gpt-3.5-turbo (OpenAI)</li>
+<li><strong>Translate</strong>  → gpt-4-turbo (OpenAI)</li>
+<li><strong>Super Command</strong>  → gpt-4o (OpenAI)</li>
+</ul>
+<hr>
+<p>⚡ Would you like me to  <strong>suggest an optimized remap</strong>  (speed vs quality vs cost), or just keep this as your baseline list?</p>
+<h6 id="you-3">You:</h6>
+<p>yes</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>Perfect ⚡ — here’s an  <strong>optimized remap of your Super Chat → Super Command models</strong>  with  <strong>speed, quality, and cost balance</strong>  in mind:</p>
+<hr>
+<h5 id="optimized-model-map">🔧  <strong>Optimized Model Map</strong></h5>
+<ul>
+<li><strong>Super Chat</strong>  → gpt-4o (OpenAI)
+✅ Best all-rounder (fast + smart).</li>
+<li><strong>Indexing Model</strong>  → text-embedding-3-small (OpenAI)
+✅ Cheap + fast, good default.
+🔄 Upgrade to text-embedding-3-large if you need deeper semantic search.</li>
+<li><strong>Rewrite</strong>  → gpt-4o-mini (OpenAI)
+✅ Faster + cheaper than 3.5, but sharper writing quality.</li>
+<li><strong>Continue Writing</strong>  → gpt-4o (OpenAI)
+✅ Keeps flow + coherence in longer docs.</li>
+<li><strong>Grammar</strong>  → gpt-4o-mini (OpenAI)
+✅ Super fast + accurate for edits, no need for full 4.</li>
+<li><strong>Smart Write</strong>  → Claude 3.5 Sonnet (Anthropic)
+✅ Strongest for  <strong>structured long-form</strong>  (blogs, essays, scripts).</li>
+<li><strong>Content</strong>  → gpt-4o (OpenAI)
+✅ Balance between quality + speed for creative generation.</li>
+<li><strong>Snippets</strong>  → gpt-4o-mini (OpenAI)
+✅ Lightning-fast for small text chunks.</li>
+<li><strong>Utility</strong>  → Groq LLaMA 3 70B (via Groq)
+⚡ Ultra-fast execution for structured/utility tasks.</li>
+<li><strong>Translate</strong>  → gpt-4-turbo (OpenAI)
+✅ Handles nuance + context well, cheaper than 4.</li>
+<li><strong>Super Command</strong>  → Perplexity (Latest)
+🌍 Combines  <strong>live search + LLM reasoning</strong>  for commands needing  <strong>real-time knowledge</strong> .</li>
+</ul>
+<hr>
+<p>👉 This way:</p>
+<ul>
+<li><strong>Mini models</strong>  handle quick tasks (speed + cost savings).</li>
+<li><strong>gpt-4o / Claude</strong>  handle  <strong>creative + long-form</strong> .</li>
+<li><strong>Perplexity / Groq</strong>  cover  <strong>real-time + lightning execution</strong> .</li>
+</ul>
+<hr>
+<p>Do you want me to  <strong>write this as a ready-to-paste JSON/YAML config</strong>  (like for .settings.json), so you can drop it straight into your setup?</p>
+<h6 id="you-4">You:</h6>
+<p>yes</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>Great ⚡ — here’s a  <strong>ready-to-paste JSON config</strong>  for your Model Settings (Super Chat → Super Command) with my optimized remap applied:</p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;modelSettings&#34;: {
+    &#34;Super Chat&#34;: &#34;gpt-4o (OpenAI)&#34;,
+    &#34;Indexing Model&#34;: &#34;text-embedding-3-small (OpenAI)&#34;,
+    &#34;Rewrite&#34;: &#34;gpt-4o-mini (OpenAI)&#34;,
+    &#34;Continue Writing&#34;: &#34;gpt-4o (OpenAI)&#34;,
+    &#34;Grammar&#34;: &#34;gpt-4o-mini (OpenAI)&#34;,
+    &#34;Smart Write&#34;: &#34;claude-3.5-sonnet (Anthropic)&#34;,
+    &#34;Content&#34;: &#34;gpt-4o (OpenAI)&#34;,
+    &#34;Snippets&#34;: &#34;gpt-4o-mini (OpenAI)&#34;,
+    &#34;Utility&#34;: &#34;llama-3-70b (Groq)&#34;,
+    &#34;Translate&#34;: &#34;gpt-4-turbo (OpenAI)&#34;,
+    &#34;Super Command&#34;: &#34;perplexity-latest&#34;
+  }
+}
+
+</code></pre>
+<hr>
+<p>🔑 Notes:</p>
+<ul>
+<li>gpt-4o-mini → faster + cheaper than 3.5 for short edits/snippets.</li>
+<li>Claude 3.5 Sonnet → best for  <strong>long-form structured writing</strong> .</li>
+<li>Groq LLaMA 3 70B → blazing-fast utility / structured tasks.</li>
+<li>Perplexity-latest → real-time search + reasoning.</li>
+</ul>
+<hr>
+<p>Would you also like me to  <strong>make a YAML version</strong>  (cleaner for editing) so you can switch models around quickly?</p>
+<h6 id="you-5">You:</h6>
+<p><a href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a></p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>Cool — Ollama is a tool/framework for running large language models locally or on your infrastructure. citeturn0view0
+Here are some key features and how it might fit into your model-mapping setup:</p>
+<hr>
+<h4 id="overview-of-ollama">🛠 Overview of Ollama</h4>
+<ul>
+<li>Open-source under MIT. citeturn0view0</li>
+<li>Lets you download &amp; run various models locally (Gemma 3, DeepSeek-R1, Llama variants, Phi, etc.). citeturn0view0</li>
+<li>Supports multimodal models (text + images) like LLaVA, etc. citeturn0view0</li>
+<li>You can import models via GGUF, Safetensors, etc. citeturn0view0</li>
+<li>Has a Modelfile format for configuring things like temperature, system prompts, etc. citeturn0view0</li>
+<li>Provides a REST API &amp; CLI so you can integrate into pipelines. citeturn0view0</li>
+</ul>
+<hr>
+<h4 id="how-ollama-could-be-incorporated-in-your-setup">⚙ How Ollama Could Be Incorporated in Your Setup</h4>
+<p>Given your model settings (Super Chat, Grammar, Snippets, etc.), here’s how you might use Ollama models to improve cost, latency, or privacy:
+| Task Type | Possible Ollama Model(s) | Benefits / Notes |
+| ------ | ------ | ------ |
+| <strong>Snippets / Rewrite / Grammar</strong> | <strong>Gemma 3 1B-4B</strong> ,  <strong>Phi 4 Mini</strong> | Lightweight, runs fast; good for smaller edits. |
+| <strong>Continue Writing / Content</strong> | <strong>Gemma 3 12B / 27B</strong> ,  <strong>Llama 3.2 / 3.3-Vision (if images involved)</strong> | Larger context, richer generation; trade-off memory / GPU needed. |
+| <strong>Utility / Translate</strong> | Models with multilingual capacity, e.g.  <strong>Gemma</strong> ,  <strong>Phi</strong> , or LLaMA variants, depending on language. | Local deployment helps with privacy, offline usage. |
+| <strong>Super Command</strong>  (real-time search + reasoning) | Probably still mix with external providers unless you host large enough models; but Ollama with strong model + index + RAG could do this. |  |</p>
+<hr>
+<p>If you like, I can  <strong>propose a revised JSON model map</strong>  using Ollama models (where appropriate) swapped into your earlier optimized mapping, so you can see what the trade-offs are. Do you want that?</p>
+<h6 id="you-6">You:</h6>
+<p>Yes</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>Awesome — here are two drop-in configs that weave  <strong>Ollama</strong>  into your setup.</p>
+<h3 id="1-hybrid-cloud-where-it-shines-ollama-where-it-s-perfect">1) Hybrid (cloud where it shines, Ollama where it’s perfect)</h3>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;modelSettings&#34;: {
+    &#34;Super Chat&#34;: &#34;gpt-4o (OpenAI)&#34;,
+    &#34;Indexing Model&#34;: &#34;nomic-embed-text (Ollama)&#34;,
+    &#34;Rewrite&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Continue Writing&#34;: &#34;llama3.1:8b-instruct (Ollama)&#34;,
+    &#34;Grammar&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Smart Write&#34;: &#34;claude-3.5-sonnet (Anthropic)&#34;,
+    &#34;Content&#34;: &#34;gpt-4o (OpenAI)&#34;,
+    &#34;Snippets&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Utility&#34;: &#34;mistral:7b-instruct (Ollama)&#34;,
+    &#34;Translate&#34;: &#34;qwen2.5:7b-instruct (Ollama)&#34;,
+    &#34;Super Command&#34;: &#34;perplexity-latest&#34;
+  }
+}
+
+</code></pre>
+<h3 id="2-all-local-ollama-only-great-for-privacy-offline">2) All-Local (Ollama-only; great for privacy/offline)</h3>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;modelSettings&#34;: {
+    &#34;Super Chat&#34;: &#34;llama3.1:8b-instruct (Ollama)&#34;,
+    &#34;Indexing Model&#34;: &#34;mxbai-embed-large (Ollama)&#34;,
+    &#34;Rewrite&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Continue Writing&#34;: &#34;llama3.1:8b-instruct (Ollama)&#34;,
+    &#34;Grammar&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Smart Write&#34;: &#34;llama3.1:8b-instruct (Ollama)&#34;,
+    &#34;Content&#34;: &#34;mistral:7b-instruct (Ollama)&#34;,
+    &#34;Snippets&#34;: &#34;phi3:mini (Ollama)&#34;,
+    &#34;Utility&#34;: &#34;mistral:7b-instruct (Ollama)&#34;,
+    &#34;Translate&#34;: &#34;qwen2.5:7b-instruct (Ollama)&#34;,
+    &#34;Super Command&#34;: &#34;deepseek-r1:7b (Ollama)&#34;
+  }
+}
+
+</code></pre>
+<h4 id="quick-notes-for-your-intel-macos-box">Quick notes for your Intel macOS box</h4>
+<ul>
+<li>Prefer  <strong>small/medium</strong>  models for speed (CPU-only): phi3:mini, mistral:7b-instruct, llama3.1:8b-instruct.</li>
+<li>If you want extra speed/RAM savings, use quantized tags (when available), e.g. llama3.1:8b-instruct-q4_0.</li>
+<li>Embeddings: nomic-embed-text (fast) or mxbai-embed-large (higher quality).</li>
+</ul>
+<h4 id="example-calls-local">Example calls (local)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Chat
+curl http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;llama3.1:8b-instruct&#34;,
+  &#34;prompt&#34;: &#34;Summarize this text in 3 bullets:&#34;
+}&#39;
+
+# Embeddings
+curl http://localhost:11434/api/embeddings -d &#39;{
+  &#34;model&#34;: &#34;nomic-embed-text&#34;,
+  &#34;prompt&#34;: &#34;Your text to index&#34;
+}&#39;
+
+</code></pre>
+<p>Want me to tailor this to the  <strong>exact RAM/cores</strong>  on your Mac and add  <strong>quantized variants</strong>  for each task?</p>
+<h6 id="you-7">You:</h6>
+<p>lets start by seting up a new miniconda3 conda-forge with all the needed installs ✅ Adjusted “Best Picks” for Your Mac
+Chat / Writing
+llama3.1:8b (sweet spot for speed + quality).
+qwen3:14b if you want extra capability, but expect slower response.
+Reasoning / Math
+deepseek-r1:8b → best balanced for your 16 GB.
+deepseek-r1:14b works, but slower.
+Coding
+qwen2.5-coder:7b (safe).
+qwen2.5-coder:14b (okay, but can lag).
+Vision
+llava:13b (fits).
+Skip qwen2.5vl:32b/72b — too big for your RAM.
+Embeddings (RAG)
+mxbai-embed-large (lightweight).
+nomic-embed-text (tiny + fast).
+Long Context
+mistral-nemo (128k context, ~12 GB footprint — okay but borderline).
+Skip llama3-gradient (1M context = unusable on 16 GB Intel).
+Ultra-Light
+gemma3n:e2b or phi3:mini → run blazingly fast for quick tasks. ✅ Adjusted “Best Picks” for Your Mac
+Chat / Writing
+llama3.1:8b (sweet spot for speed + quality).
+qwen3:14b if you want extra capability, but expect slower response.
+Reasoning / Math
+deepseek-r1:8b → best balanced for your 16 GB.
+deepseek-r1:14b works, but slower.
+Coding
+qwen2.5-coder:7b (safe).
+qwen2.5-coder:14b (okay, but can lag).
+Vision
+llava:13b (fits).
+Skip qwen2.5vl:32b/72b — too big for your RAM.
+Embeddings (RAG)
+mxbai-embed-large (lightweight).
+nomic-embed-text (tiny + fast).
+Long Context
+mistral-nemo (128k context, ~12 GB footprint — okay but borderline).
+Skip llama3-gradient (1M context = unusable on 16 GB Intel).
+Ultra-Light
+gemma3n:e2b or phi3:mini → run blazingly fast for quick tasks.</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>heck yeah, Steven — here’s a clean, Intel-macOS–friendly setup that:</p>
+<ul>
+<li>installs  <strong>Miniforge (conda-forge first)</strong></li>
+<li>creates a fresh  <strong>conda env</strong>  with the right Python tooling</li>
+<li>installs  <strong>Ollama</strong>  via Homebrew</li>
+<li>pulls the  <strong>exact “best picks” models</strong>  you listed (in sizes that play nice with 16 GB RAM)</li>
+<li>includes a quick  <strong>smoke test</strong>  for each model</li>
+</ul>
+<hr>
+<h3 id="0-install-miniforge-conda-forge-first">0) Install Miniforge (conda-forge first)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Intel macOS (x86_64)
+/bin/bash -c &#34;$(curl -fsSL https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-x86_64.sh)&#34;
+
+# Start a fresh shell after install, or source your rc:
+# source ~/.zshrc
+
+</code></pre>
+<hr>
+<h3 id="1-create-the-conda-env-conda-forge">1) Create the conda env (conda-forge)</h3>
+<h5 id="option-a-one-liner-recommended">Option A — one-liner (recommended)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">conda create -n ollama-lab -y -c conda-forge \
+  python=3.11 uvicorn httpx pydantic pandas numpy faiss-cpu \
+  jupyterlab ipykernel uv pip
+
+</code></pre>
+<h5 id="option-b-env-file-drop-in-yaml">Option B — env file (drop-in YAML)</h5>
+<p>Save as env-ollama-lab.yml:</p>
+<pre><code class="language-yaml lang-yaml no-auto-prettify">name: ollama-lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - uv
+  - pip
+  - httpx
+  - pydantic
+  - pandas
+  - numpy
+  - faiss-cpu
+  - jupyterlab
+  - ipykernel
+  - uvicorn
+  - pip:
+      - ollama  # official Python client
+
+</code></pre>
+<p>Create it:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">conda env create -f env-ollama-lab.yml
+
+</code></pre>
+<p>Activate:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">conda activate ollama-lab
+python -m ipykernel install --user --name=ollama-lab --display-name=&#34;Python (ollama-lab)&#34;
+
+</code></pre>
+<div class="g3mark-callout g3mark-callout-note">
+<span class="g3mark-callout__icon" aria-hidden="true"></span>
+<p><span class="g3mark-callout__keyword">Note:</span> we include the  <strong>ollama</strong>  <strong>Python client</strong>  via pip inside the env so your scripts can call the local server.</p>
+</div>
+<hr>
+<h3 id="2-install-ollama-helpers-homebrew">2) Install Ollama &amp; helpers (Homebrew)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># If you don’t have Homebrew yet:
+# /bin/bash -c &#34;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&#34;
+
+brew update
+brew install ollama jq ffmpeg
+
+# Start the Ollama service
+ollama serve &gt;/dev/null 2&gt;&amp;1 &amp; disown
+# or: brew services start ollama
+
+</code></pre>
+<p>(You can add to ~/.zshrc if you want the server to start automatically on login via brew services start ollama.)</p>
+<hr>
+<h3 id="3-pull-your-best-picks-models">3) Pull your “Best Picks” models</h3>
+<p>All choices below are friendly to  <strong>16 GB RAM on Intel</strong> . You can add a quantized tag like :q4_K_M where available for more headroom — but the base defaults are usually safe.</p>
+<h5 id="chat-writing">Chat / Writing</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull llama3.1:8b-instruct
+# optional extra capacity (slower):
+# ollama pull qwen2.5:14b-instruct
+
+</code></pre>
+<h5 id="reasoning-math">Reasoning / Math</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull deepseek-r1:8b
+# optional slower, bigger:
+ollama pull deepseek-r1:14b
+
+</code></pre>
+<h5 id="coding">Coding</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull qwen2.5-coder:7b
+# optional:
+ollama pull qwen2.5-coder:14b
+
+</code></pre>
+<h5 id="vision">Vision</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull llava:13b
+# (provide an image path via the API/cli when you test)
+
+</code></pre>
+<h5 id="embeddings-rag">Embeddings (RAG)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull mxbai-embed-large
+ollama pull nomic-embed-text
+
+</code></pre>
+<h5 id="long-context-borderline-but-doable-on-16-gb">Long Context (borderline but doable on 16 GB)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># If available in your Ollama catalog:
+# ollama pull mistral-nemo:12b-instruct
+# (If unavailable, fall back to mistral:7b-instruct for general use)
+
+</code></pre>
+<h5 id="ultra-light-blazing-fast">Ultra-Light (blazing fast)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull phi3:mini
+# (gemma ultra-tiny variants vary; phi3:mini is a safe bet)
+
+</code></pre>
+<hr>
+<h3 id="4-quick-smoke-tests">4) Quick smoke tests</h3>
+<h5 id="4-1-chat-writing-llama-3-1-8b">4.1 Chat / Writing (Llama 3.1 8B)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;llama3.1:8b-instruct&#34;,
+  &#34;prompt&#34;: &#34;Give me three bullet tips to organize my macOS dev environment.&#34;
+}&#39; | jq -r .response
+
+</code></pre>
+<h5 id="4-2-reasoning-math-deepseek-r1-8b">4.2 Reasoning / Math (DeepSeek R1 8B)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;deepseek-r1:8b&#34;,
+  &#34;prompt&#34;: &#34;Reason step-by-step: if a runner averages 4:30 per km for 10 km, what is the total time in minutes and seconds?&#34;
+}&#39; | jq -r .response
+
+</code></pre>
+<h5 id="4-3-coding-qwen2-5-coder-7b">4.3 Coding (Qwen2.5 Coder 7B)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;qwen2.5-coder:7b&#34;,
+  &#34;prompt&#34;: &#34;Write a Python function that slugifies a string: keep letters/numbers, convert spaces to dashes, lower-case, and strip leading/trailing dashes.&#34;
+}&#39; | jq -r .response
+
+</code></pre>
+<h5 id="4-4-vision-llava-13b">4.4 Vision (LLaVA 13B)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Replace /path/to/image.jpg with an actual file path
+curl -s http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;llava:13b&#34;,
+  &#34;prompt&#34;: &#34;Describe the scene and list 3 potential SEO keywords.&#34;,
+  &#34;images&#34;: [&#34;&#39;&#34;$(base64 -i /path/to/image.jpg)&#34;&#39;&#34;]
+}&#39; | jq -r .response
+
+</code></pre>
+<h5 id="4-5-embeddings">4.5 Embeddings</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://localhost:11434/api/embeddings -d &#39;{
+  &#34;model&#34;: &#34;nomic-embed-text&#34;,
+  &#34;prompt&#34;: &#34;TrashCats are neon-punk raccoons making indie-folk anthems.&#34;
+}&#39; | jq
+
+</code></pre>
+<hr>
+<h3 id="5-python-usage-inside-the-env">5) Python usage inside the env</h3>
+<p>Create quick_test.py:</p>
+<pre><code class="language-python lang-python no-auto-prettify">from ollama import Client
+c = Client()  # defaults to http://127.0.0.1:11434
+
+resp = c.generate(model=&#34;llama3.1:8b-instruct&#34;,
+                  prompt=&#34;Summarize HeartBreak Alley in 2 lines.&#34;)
+print(resp[&#34;response&#34;])
+
+</code></pre>
+<p>Run it:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">conda activate ollama-lab
+python quick_test.py
+
+</code></pre>
+<hr>
+<h4 id="tuning-for-16-gb-intel">Tuning for 16 GB Intel</h4>
+<p>Drop these into ~/.zshrc for a bit more stability on big models:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">export OLLAMA_NUM_PARALLEL=1
+export OLLAMA_KV_CACHE=1
+
+</code></pre>
+<p>Then source ~/.zshrc and restart ollama serve.
+If a model OOMs, try a smaller one (e.g., :7b or :8b-instruct) or add a quantized tag if available (e.g., :q4_K_M).</p>
+<hr>
+<h4 id="optional-one-shot-bootstrap-script">Optional: one-shot bootstrap script</h4>
+<p>Save as bootstrap_ollama_intel.sh and run bash bootstrap_ollama_intel.sh:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+set -euo pipefail
+
+# 1) Conda env
+conda create -n ollama-lab -y -c conda-forge \
+  python=3.11 uvicorn httpx pydantic pandas numpy faiss-cpu jupyterlab ipykernel uv pip
+conda run -n ollama-lab python -m ipykernel install --user --name=ollama-lab --display-name=&#34;Python (ollama-lab)&#34;
+conda run -n ollama-lab pip install ollama
+
+# 2) Brew tools + Ollama
+brew update
+brew install ollama jq ffmpeg
+brew services start ollama || (ollama serve &gt;/dev/null 2&gt;&amp;1 &amp; disown)
+
+# 3) Models
+ollama pull llama3.1:8b-instruct
+ollama pull deepseek-r1:8b
+ollama pull deepseek-r1:14b
+ollama pull qwen2.5-coder:7b
+ollama pull qwen2.5-coder:14b
+ollama pull llava:13b
+ollama pull mxbai-embed-large
+ollama pull nomic-embed-text
+ollama pull phi3:mini
+
+echo &#34;✅ Done! Activate with: conda activate ollama-lab&#34;
+
+</code></pre>
+<hr>
+<p>If you want, I can also drop a  <strong>FastAPI + RAG microservice</strong>  that uses mxbai-embed-large + FAISS inside this env and exposes /chat + /ingest endpoints — ready to run on localhost.</p>
+<h6 id="you-8">You:</h6>
+<p>/LEARN /REMEMBER MINIFORGE with MAMBA</p>
+<h6 id="chatgpt-12">ChatGPT:</h6>
+<p>Got it ✅ — I’ll always set up your conda environments with  <strong>Miniforge + Mamba</strong>  by default on Intel macOS.</p>
+<h6 id="you-9">You:</h6>
+<p>redo</p>
+<h6 id="chatgpt-13">ChatGPT:</h6>
+<p>Perfect — let’s redo the whole setup using  <strong>Miniforge + Mamba</strong>  (optimized for Intel macOS, 16 GB RAM).</p>
+<hr>
+<h3 id="0-install-miniforge-if-not-yet-installed">🚀 0) Install Miniforge (if not yet installed)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Intel macOS (x86_64)
+/bin/bash -c &#34;$(curl -fsSL https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-x86_64.sh)&#34;
+
+</code></pre>
+<p>Then restart your shell (source ~/.zshrc).</p>
+<hr>
+<h3 id="1-create-a-new-env-with-mamba">⚡ 1) Create a new env with Mamba</h3>
+<p>Instead of conda create, we’ll use  <strong>mamba</strong>  (faster, fully conda-forge).</p>
+<h5 id="one-liner">One-liner</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba create -n ollama-lab -y -c conda-forge \
+  python=3.11 uvicorn httpx pydantic pandas numpy faiss-cpu \
+  jupyterlab ipykernel uv pip
+
+</code></pre>
+<h5 id="or-yaml">Or YAML</h5>
+<p>Save as env-ollama-lab.yml:</p>
+<pre><code class="language-yaml lang-yaml no-auto-prettify">name: ollama-lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - uv
+  - pip
+  - httpx
+  - pydantic
+  - pandas
+  - numpy
+  - faiss-cpu
+  - jupyterlab
+  - ipykernel
+  - uvicorn
+  - pip:
+      - ollama  # Python client
+
+</code></pre>
+<p>Create with:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba env create -f env-ollama-lab.yml
+
+</code></pre>
+<p>Activate:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba activate ollama-lab
+python -m ipykernel install --user --name=ollama-lab --display-name=&#34;Python (ollama-lab)&#34;
+
+</code></pre>
+<hr>
+<h3 id="2-install-ollama-tools-homebrew">🛠 2) Install Ollama &amp; tools (Homebrew)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify">brew update
+brew install ollama jq ffmpeg
+
+# Start Ollama
+brew services start ollama
+# or: ollama serve &gt;/dev/null 2&gt;&amp;1 &amp; disown
+
+</code></pre>
+<hr>
+<h3 id="3-pull-your-best-pick-models">📥 3) Pull your “Best Pick” models</h3>
+<p>All tuned for  <strong>Intel macOS 16 GB RAM</strong> :</p>
+<h5 id="chat-writing-2">Chat / Writing</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull llama3.1:8b-instruct
+# optional bigger
+ollama pull qwen2.5:14b-instruct
+
+</code></pre>
+<h5 id="reasoning-math-2">Reasoning / Math</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull deepseek-r1:8b
+ollama pull deepseek-r1:14b
+
+</code></pre>
+<h5 id="coding-2">Coding</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull qwen2.5-coder:7b
+ollama pull qwen2.5-coder:14b
+
+</code></pre>
+<h5 id="vision-2">Vision</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull llava:13b
+
+</code></pre>
+<h5 id="embeddings-rag-2">Embeddings (RAG)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull mxbai-embed-large
+ollama pull nomic-embed-text
+
+</code></pre>
+<h5 id="long-context">Long Context</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># borderline but can fit ~12 GB
+ollama pull mistral-nemo:12b-instruct
+
+</code></pre>
+<h5 id="ultra-light">Ultra-Light</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama pull phi3:mini
+
+</code></pre>
+<hr>
+<h3 id="4-quick-test">✅ 4) Quick Test</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://localhost:11434/api/generate -d &#39;{
+  &#34;model&#34;: &#34;llama3.1:8b-instruct&#34;,
+  &#34;prompt&#34;: &#34;List 3 neon-punk band names for TrashCats.&#34;
+}&#39; | jq -r .response
+
+</code></pre>
+<hr>
+<p>⚡ Do you want me to also write a  <strong>bootstrap script (</strong>  <strong>setup_ollama_mamba.sh</strong>  <strong>)</strong>  so you can one-shot everything (env + models + Ollama service) in a single run?</p>
+<h6 id="you-10">You:</h6>
+<p>create a script to prompt for model</p>
+<h6 id="chatgpt-14">ChatGPT:</h6>
+<p>Got it ⚡ — here’s a  <strong>macOS-ready script</strong>  that uses  <strong>bash + Ollama</strong> .
+It will:</p>
+<ol>
+<li>Prompt you to choose a model (from your best-pick list).</li>
+<li>Prompt for a text prompt.</li>
+<li>Send it to the selected model via curl and show the response.
+Save this as ollama_prompt.sh:</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# ollama_prompt.sh — interactively choose a model + send a prompt
+# Works on Intel macOS with Ollama running locally.
+
+set -euo pipefail
+
+# List of best-pick models for your Mac
+MODELS=(
+  &#34;llama3.1:8b-instruct&#34;
+  &#34;qwen2.5:14b-instruct&#34;
+  &#34;deepseek-r1:8b&#34;
+  &#34;deepseek-r1:14b&#34;
+  &#34;qwen2.5-coder:7b&#34;
+  &#34;qwen2.5-coder:14b&#34;
+  &#34;llava:13b&#34;
+  &#34;mxbai-embed-large&#34;
+  &#34;nomic-embed-text&#34;
+  &#34;mistral-nemo:12b-instruct&#34;
+  &#34;phi3:mini&#34;
+)
+
+echo &#34;===============================&#34;
+echo &#34;   🦙 Ollama Prompt Runner&#34;
+echo &#34;===============================&#34;
+echo &#34;Select a model:&#34;
+
+# Show model menu
+for i in &#34;${!MODELS[@]}&#34;; do
+  printf &#34;%2d) %s\n&#34; $((i+1)) &#34;${MODELS[$i]}&#34;
+done
+
+# Read model choice
+read -rp &#34;Enter number [1-${#MODELS[@]}]: &#34; choice
+if ! [[ &#34;$choice&#34; =~ ^[0-9]+$ ]] || (( choice &lt; 1 || choice &gt; ${#MODELS[@]} )); then
+  echo &#34;❌ Invalid choice&#34;
+  exit 1
+fi
+
+MODEL=&#34;${MODELS[$((choice-1))]}&#34;
+
+# Read user prompt
+echo &#34;&#34;
+read -rp &#34;Enter your prompt: &#34; user_prompt
+echo &#34;&#34;
+
+# Send to Ollama API
+echo &#34;⚡ Running model: $MODEL&#34;
+echo &#34;===============================&#34;
+curl -s http://localhost:11434/api/generate -d &#34;{
+  \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+  \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+}&#34; | jq -r .response
+echo &#34;===============================&#34;
+
+</code></pre>
+<hr>
+<h4 id="setup">🔧 Setup</h4>
+<ol>
+<li>Save file:</li>
+<li>(paste script, CTRL+O, CTRL+X)</li>
+<li>Make executable:</li>
+<li>Run:</li>
+</ol>
+<hr>
+<p>👉 Do you want me to extend this so you can  <strong>also pass an image file path</strong>  when the chosen model supports vision (e.g., llava:13b)?</p>
+<h6 id="you-11">You:</h6>
+<p>labell 1) llama3.1:8b-instruct 2) qwen2.5:14b-instruct 3) deepseek-r1:8b 4) deepseek-r1:14b 5) qwen2.5-coder:7b 6) qwen2.5-coder:14b 7) llava:13b 8) mxbai-embed-large 9) nomic-embed-text 10) mistral-nemo:12b-instruct 11) phi3:mini</p>
+<h6 id="chatgpt-15">ChatGPT:</h6>
+<p>Perfect 👍 — here’s the  <strong>script updated with your exact numbered labels</strong>  (1–11).
+Save as ollama_prompt.sh:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# ollama_prompt.sh — choose a model by label and send a prompt
+# Intel macOS + Ollama
+
+set -euo pipefail
+
+# Best-pick models
+MODELS=(
+  &#34;llama3.1:8b-instruct&#34;       # 1
+  &#34;qwen2.5:14b-instruct&#34;       # 2
+  &#34;deepseek-r1:8b&#34;             # 3
+  &#34;deepseek-r1:14b&#34;            # 4
+  &#34;qwen2.5-coder:7b&#34;           # 5
+  &#34;qwen2.5-coder:14b&#34;          # 6
+  &#34;llava:13b&#34;                  # 7
+  &#34;mxbai-embed-large&#34;          # 8
+  &#34;nomic-embed-text&#34;           # 9
+  &#34;mistral-nemo:12b-instruct&#34;  # 10
+  &#34;phi3:mini&#34;                  # 11
+)
+
+echo &#34;===============================&#34;
+echo &#34;   🦙 Ollama Prompt Runner&#34;
+echo &#34;===============================&#34;
+echo &#34;Available models:&#34;
+
+for i in &#34;${!MODELS[@]}&#34;; do
+  printf &#34;%2d) %s\n&#34; $((i+1)) &#34;${MODELS[$i]}&#34;
+done
+
+echo &#34;&#34;
+read -rp &#34;Enter model number [1-${#MODELS[@]}]: &#34; choice
+
+if ! [[ &#34;$choice&#34; =~ ^[0-9]+$ ]] || (( choice &lt; 1 || choice &gt; ${#MODELS[@]} )); then
+  echo &#34;❌ Invalid choice&#34;
+  exit 1
+fi
+
+MODEL=&#34;${MODELS[$((choice-1))]}&#34;
+
+echo &#34;&#34;
+read -rp &#34;Enter your prompt: &#34; user_prompt
+echo &#34;&#34;
+
+echo &#34;⚡ Running model: $MODEL&#34;
+echo &#34;===============================&#34;
+
+curl -s http://localhost:11434/api/generate -d &#34;{
+  \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+  \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+}&#34; | jq -r .response
+
+echo &#34;===============================&#34;
+
+</code></pre>
+<hr>
+<h4 id="usage">🔧 Usage</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">chmod +x ollama_prompt.sh
+./ollama_prompt.sh
+
+</code></pre>
+<hr>
+<p>Would you like me to also add  <strong>special handling for embeddings models</strong>  (8 and 9) so that instead of generate, the script automatically switches to /api/embeddings?</p>
+<h6 id="you-12">You:</h6>
+<p>as in [coding] [general] etc</p>
+<h6 id="chatgpt-16">ChatGPT:</h6>
+<p>Got it ⚡ — you want the menu  <strong>grouped by category labels</strong>  like [chat], [reasoning], [coding], [vision], [embeddings], etc.
+Here’s the updated ollama_prompt.sh with  <strong>labeled categories</strong> :</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# ollama_prompt.sh — choose a model by category + number and send a prompt
+# Intel macOS + Ollama
+
+set -euo pipefail
+
+# Models grouped by category
+declare -A CATEGORIES
+CATEGORIES=(
+  [1]=&#34;[chat] llama3.1:8b-instruct&#34;
+  [2]=&#34;[chat] qwen2.5:14b-instruct&#34;
+  [3]=&#34;[reasoning] deepseek-r1:8b&#34;
+  [4]=&#34;[reasoning] deepseek-r1:14b&#34;
+  [5]=&#34;[coding] qwen2.5-coder:7b&#34;
+  [6]=&#34;[coding] qwen2.5-coder:14b&#34;
+  [7]=&#34;[vision] llava:13b&#34;
+  [8]=&#34;[embeddings] mxbai-embed-large&#34;
+  [9]=&#34;[embeddings] nomic-embed-text&#34;
+  [10]=&#34;[long-context] mistral-nemo:12b-instruct&#34;
+  [11]=&#34;[ultra-light] phi3:mini&#34;
+)
+
+echo &#34;===============================&#34;
+echo &#34;   🦙 Ollama Prompt Runner&#34;
+echo &#34;===============================&#34;
+echo &#34;Available models:&#34;
+
+for i in $(seq 1 ${#CATEGORIES[@]}); do
+  echo &#34; $i) ${CATEGORIES[$i]}&#34;
+done
+
+echo &#34;&#34;
+read -rp &#34;Enter model number [1-${#CATEGORIES[@]}]: &#34; choice
+
+if ! [[ &#34;$choice&#34; =~ ^[0-9]+$ ]] || (( choice &lt; 1 || choice &gt; ${#CATEGORIES[@]} )); then
+  echo &#34;❌ Invalid choice&#34;
+  exit 1
+fi
+
+# Extract actual model name (remove category tag)
+MODEL=$(echo &#34;${CATEGORIES[$choice]}&#34; | awk &#39;{print $2}&#39;)
+
+echo &#34;&#34;
+read -rp &#34;Enter your prompt: &#34; user_prompt
+echo &#34;&#34;
+
+# Detect embeddings vs generate
+if [[ &#34;$MODEL&#34; == &#34;mxbai-embed-large&#34; || &#34;$MODEL&#34; == &#34;nomic-embed-text&#34; ]]; then
+  echo &#34;⚡ Running embeddings model: $MODEL&#34;
+  echo &#34;===============================&#34;
+  curl -s http://localhost:11434/api/embeddings -d &#34;{
+    \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+    \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+  }&#34; | jq
+else
+  echo &#34;⚡ Running model: $MODEL&#34;
+  echo &#34;===============================&#34;
+  curl -s http://localhost:11434/api/generate -d &#34;{
+    \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+    \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+  }&#34; | jq -r .response
+fi
+
+echo &#34;===============================&#34;
+
+</code></pre>
+<hr>
+<h5 id="what-s-new">✅ What’s New</h5>
+<ul>
+<li>Categories labeled like [chat], [reasoning], [coding], etc.</li>
+<li>Embeddings models (8 &amp; 9) automatically routed to /api/embeddings instead of /api/generate.</li>
+<li>Still uses simple numeric choice for selection.</li>
+</ul>
+<hr>
+<p>Do you want me to  <strong>expand categories into sub-menus</strong>  (first pick category, then model inside it), or keep the flat numbered list with category tags?</p>
+<h6 id="you-13">You:</h6>
+<p>and an exit prompt like q or something</p>
+<h6 id="chatgpt-17">ChatGPT:</h6>
+<p>Perfect ⚡ — let’s add an  <strong>exit option (</strong>  <strong>q</strong>  <strong>or</strong>  <strong>Q</strong>  <strong>)</strong>  so you can bail out gracefully instead of being forced to pick a number.
+Here’s the improved  <strong>ollama_prompt.sh</strong> :</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# ollama_prompt.sh — choose a model by category + number and send a prompt
+# Intel macOS + Ollama
+
+set -euo pipefail
+
+# Models grouped by category
+declare -A CATEGORIES
+CATEGORIES=(
+  [1]=&#34;[chat] llama3.1:8b-instruct&#34;
+  [2]=&#34;[chat] qwen2.5:14b-instruct&#34;
+  [3]=&#34;[reasoning] deepseek-r1:8b&#34;
+  [4]=&#34;[reasoning] deepseek-r1:14b&#34;
+  [5]=&#34;[coding] qwen2.5-coder:7b&#34;
+  [6]=&#34;[coding] qwen2.5-coder:14b&#34;
+  [7]=&#34;[vision] llava:13b&#34;
+  [8]=&#34;[embeddings] mxbai-embed-large&#34;
+  [9]=&#34;[embeddings] nomic-embed-text&#34;
+  [10]=&#34;[long-context] mistral-nemo:12b-instruct&#34;
+  [11]=&#34;[ultra-light] phi3:mini&#34;
+)
+
+echo &#34;===============================&#34;
+echo &#34;   🦙 Ollama Prompt Runner&#34;
+echo &#34;===============================&#34;
+echo &#34;Available models:&#34;
+
+for i in $(seq 1 ${#CATEGORIES[@]}); do
+  echo &#34; $i) ${CATEGORIES[$i]}&#34;
+done
+echo &#34; q) Quit&#34;
+echo &#34;&#34;
+
+read -rp &#34;Enter model number [1-${#CATEGORIES[@]} or q]: &#34; choice
+
+# Handle quit option
+if [[ &#34;$choice&#34; =~ ^[qQ]$ ]]; then
+  echo &#34;👋 Exiting.&#34;
+  exit 0
+fi
+
+# Validate number input
+if ! [[ &#34;$choice&#34; =~ ^[0-9]+$ ]] || (( choice &lt; 1 || choice &gt; ${#CATEGORIES[@]} )); then
+  echo &#34;❌ Invalid choice&#34;
+  exit 1
+fi
+
+# Extract actual model name (remove category tag)
+MODEL=$(echo &#34;${CATEGORIES[$choice]}&#34; | awk &#39;{print $2}&#39;)
+
+echo &#34;&#34;
+read -rp &#34;Enter your prompt: &#34; user_prompt
+echo &#34;&#34;
+
+# Detect embeddings vs generate
+if [[ &#34;$MODEL&#34; == &#34;mxbai-embed-large&#34; || &#34;$MODEL&#34; == &#34;nomic-embed-text&#34; ]]; then
+  echo &#34;⚡ Running embeddings model: $MODEL&#34;
+  echo &#34;===============================&#34;
+  curl -s http://localhost:11434/api/embeddings -d &#34;{
+    \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+    \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+  }&#34; | jq
+else
+  echo &#34;⚡ Running model: $MODEL&#34;
+  echo &#34;===============================&#34;
+  curl -s http://localhost:11434/api/generate -d &#34;{
+    \&#34;model\&#34;: \&#34;$MODEL\&#34;,
+    \&#34;prompt\&#34;: \&#34;$user_prompt\&#34;
+  }&#34; | jq -r .response
+fi
+
+echo &#34;===============================&#34;
+
+</code></pre>
+<hr>
+<h5 id="improvements">✅ Improvements</h5>
+<ul>
+<li><strong>q</strong>  <strong>or</strong>  <strong>Q</strong>  <strong>exits cleanly</strong> .</li>
+<li>Still shows  <strong>categories</strong>  next to each model.</li>
+<li>Automatically detects and routes  <strong>embeddings models</strong> .</li>
+</ul>
+<hr>
+<p>👉 Do you want me to make this script  <strong>loop until you quit</strong>  (so you can run multiple prompts without restarting it), or keep it one-shot?</p>
+<h6 id="you-14">You:</h6>
+<p>also would a app script/qucikavtion platypus script be btter?</p>
+<h6 id="chatgpt-18">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-19">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-20">ChatGPT:</h6>
+<p>Short answer: yes—wrapping your script as a  <strong>native launcher</strong>  is great for speed and flow on Intel macOS. Here’s the quick take and three solid options:</p>
+<h4 id="tl-dr-which-is-better">TL;DR — Which is “better”?</h4>
+<ul>
+<li><strong>Raycast Script Command (my pick for you):</strong>  fastest UX, keyboard-first, zero extra apps, you already use Raycast.</li>
+<li><strong>Platypus app (.app bundle):</strong>  feels like a native app, double-clickable, can add icons, menubar, progress, and ship it.</li>
+<li><strong>Automator Quick Action:</strong>  dead simple, right-click from anywhere, no extra installs, but UI is basic.</li>
+</ul>
+<hr>
+<h4 id="1-raycast-script-command-best-everyday-ux">1) Raycast Script Command (best everyday UX)</h4>
+<p>Create a dropdown for models + a text field for the prompt; output shows inline in Raycast.
+<strong>File:</strong>  ~/.raycast/scripts/ollama-prompt.applescript</p>
+<pre><code class="language-applescript lang-applescript no-auto-prettify">#!/usr/bin/osascript
+-- Raycast Script Command
+-- @raycast.schemaVersion 1
+-- @raycast.title Ollama Prompt
+-- @raycast.mode fullOutput
+-- @raycast.packageName AI
+-- @raycast.argument1 { &#34;type&#34;: &#34;dropdown&#34;, &#34;placeholder&#34;: &#34;Model&#34;, &#34;data&#34;: [&#34;[chat] llama3.1:8b-instruct&#34;,&#34;[chat] qwen2.5:14b-instruct&#34;,&#34;[reasoning] deepseek-r1:8b&#34;,&#34;[reasoning] deepseek-r1:14b&#34;,&#34;[coding] qwen2.5-coder:7b&#34;,&#34;[coding] qwen2.5-coder:14b&#34;,&#34;[vision] llava:13b&#34;,&#34;[embeddings] mxbai-embed-large&#34;,&#34;[embeddings] nomic-embed-text&#34;,&#34;[long-context] mistral-nemo:12b-instruct&#34;,&#34;[ultra-light] phi3:mini&#34;] }
+-- @raycast.argument2 { &#34;type&#34;: &#34;text&#34;, &#34;placeholder&#34;: &#34;Your prompt...&#34; }
+-- @raycast.icon 🤖
+
+on run argv
+  set picked to item 1 of argv
+  set userPrompt to item 2 of argv
+
+  set AppleScript&#39;s text item delimiters to space
+  set model to word 2 of picked -- strips the [tag]
+  -- If model has more than one word (e.g., tag + model), rebuild:
+  set model to (item 2 of words of picked) &amp; &#34;&#34;
+  -- safer: everything after the first space
+  set AppleScript&#39;s text item delimiters to &#34;] &#34;
+  set model to text item 2 of picked
+
+  if model is &#34;mxbai-embed-large&#34; or model is &#34;nomic-embed-text&#34; then
+    set cmd to &#34;curl -s http://localhost:11434/api/embeddings -d &#39;{\&#34;model\&#34;:\&#34;&#34; &amp; model &amp; &#34;\&#34;,\&#34;prompt\&#34;:\&#34;&#34; &amp; userPrompt &amp; &#34;\&#34;}&#39; | jq&#34;
+  else
+    set cmd to &#34;curl -s http://localhost:11434/api/generate -d &#39;{\&#34;model\&#34;:\&#34;&#34; &amp; model &amp; &#34;\&#34;,\&#34;prompt\&#34;:\&#34;&#34; &amp; userPrompt &amp; &#34;\&#34;}&#39; | jq -r .response&#34;
+  end if
+
+  do shell script cmd
+end run
+
+</code></pre>
+<p><strong>Enable:</strong></p>
+<ol>
+<li>Save the file, then: chmod +x ~/.raycast/scripts/ollama-prompt.applescript</li>
+<li>In Raycast → Extensions → Script Commands → “Add Scripts Directory” (if needed).</li>
+<li>Trigger with a hotkey, type prompt, done.</li>
+</ol>
+<hr>
+<h4 id="2-platypus-app-app-you-can-double-click">2) Platypus App (.app you can double-click)</h4>
+<p>Gives you a native app wrapper around your bash script; great if you want an icon on Dock/Launchpad.
+<strong>Bash script (uses AppleScript pickers):</strong>  ~/bin/ollama_prompt_gui.sh</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+set -euo pipefail
+
+# Pick model
+MODEL_LINE=$(osascript -e &#39;choose from list {&#34;[chat] llama3.1:8b-instruct&#34;,&#34;[chat] qwen2.5:14b-instruct&#34;,&#34;[reasoning] deepseek-r1:8b&#34;,&#34;[reasoning] deepseek-r1:14b&#34;,&#34;[coding] qwen2.5-coder:7b&#34;,&#34;[coding] qwen2.5-coder:14b&#34;,&#34;[vision] llava:13b&#34;,&#34;[embeddings] mxbai-embed-large&#34;,&#34;[embeddings] nomic-embed-text&#34;,&#34;[long-context] mistral-nemo:12b-instruct&#34;,&#34;[ultra-light] phi3:mini&#34;} with title &#34;Ollama Model&#34; with prompt &#34;Pick a model:&#34;&#39; | sed &#39;s/,.*//&#39;)
+[[ &#34;$MODEL_LINE&#34; == &#34;false&#34; || -z &#34;$MODEL_LINE&#34; ]] &amp;&amp; exit 0
+
+MODEL=&#34;${MODEL_LINE#*] }&#34;  # strip &#34;[tag] &#34;
+
+# Prompt text
+PROMPT=$(osascript -e &#39;display dialog &#34;Enter your prompt:&#34; default answer &#34;&#34; with title &#34;Ollama Prompt&#34; buttons {&#34;Cancel&#34;,&#34;OK&#34;} default button &#34;OK&#34;&#39; -e &#39;text returned of result&#39;)
+[[ -z &#34;$PROMPT&#34; ]] &amp;&amp; exit 0
+
+if [[ &#34;$MODEL&#34; == &#34;mxbai-embed-large&#34; || &#34;$MODEL&#34; == &#34;nomic-embed-text&#34; ]]; then
+  RESP=$(curl -s http://localhost:11434/api/embeddings -d &#34;{\&#34;model\&#34;:\&#34;$MODEL\&#34;,\&#34;prompt\&#34;:\&#34;$PROMPT\&#34;}&#34; | jq)
+else
+  RESP=$(curl -s http://localhost:11434/api/generate -d &#34;{\&#34;model\&#34;:\&#34;$MODEL\&#34;,\&#34;prompt\&#34;:\&#34;$PROMPT\&#34;}&#34; | jq -r .response)
+fi
+
+osascript -e &#39;display dialog &#34;Model: &#39;&#34;$MODEL&#34;&#39;\n\nResult:\n\n&#39;&#34;$(printf &#34;%s&#34; &#34;$RESP&#34; | sed &#39;s/&#34;/\\&#34;/g&#39;)&#34;&#39;&#34; buttons {&#34;OK&#34;} default button &#34;OK&#34; giving up after 0&#39;
+
+</code></pre>
+<p><strong>Make executable:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mkdir -p ~/bin
+chmod +x ~/bin/ollama_prompt_gui.sh
+
+</code></pre>
+<p><strong>Build the app with Platypus (GUI or CLI):</strong></p>
+<ul>
+<li>Install Platypus (brew install --cask platypus)</li>
+<li>GUI: New App → Script: ollama_prompt_gui.sh → Interface: “Status Menu” or “Progress Bar” → Output: “Text Window” → Create App.</li>
+<li>CLI example:</li>
+</ul>
+<pre><code class="language-bash lang-bash no-auto-prettify">platypus --name &#34;Ollama Prompt&#34; \
+  --app-icon &#34;/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/ToolbarAdvanced.icns&#34; \
+  --interface &#34;Progress Bar&#34; \
+  --optimize-nib \
+  --quit-after-execution \
+  --droppable NO \
+  --text-output \
+  --background \
+  ~/Applications/Ollama\ Prompt.app ~/bin/ollama_prompt_gui.sh
+
+</code></pre>
+<p>Launch from Applications, Dock, or Spotlight.</p>
+<hr>
+<h4 id="3-automator-quick-action-right-click-anywhere">3) Automator Quick Action (right-click anywhere)</h4>
+<p>Super simple: select text → right-click →  <strong>Services</strong>  /  <strong>Quick Actions</strong>  → “Ollama Prompt”.
+Steps:</p>
+<ol>
+<li>Open  <strong>Automator</strong>  →  <strong>Quick Action</strong> .</li>
+<li>“Workflow receives:  <strong>text</strong>  in  <strong>any application</strong> ”.</li>
+<li>Add  <strong>Run Shell Script</strong>  (Pass input:  <strong>as arguments</strong> ).</li>
+<li>Paste:</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+set -euo pipefail
+
+# Model chooser (AppleScript)
+MODEL_LINE=$(osascript -e &#39;choose from list {&#34;[chat] llama3.1:8b-instruct&#34;,&#34;[chat] qwen2.5:14b-instruct&#34;,&#34;[reasoning] deepseek-r1:8b&#34;,&#34;[reasoning] deepseek-r1:14b&#34;,&#34;[coding] qwen2.5-coder:7b&#34;,&#34;[coding] qwen2.5-coder:14b&#34;,&#34;[vision] llava:13b&#34;,&#34;[embeddings] mxbai-embed-large&#34;,&#34;[embeddings] nomic-embed-text&#34;,&#34;[long-context] mistral-nemo:12b-instruct&#34;,&#34;[ultra-light] phi3:mini&#34;} with title &#34;Ollama Model&#34; with prompt &#34;Pick a model:&#34;&#39; | sed &#39;s/,.*//&#39;)
+[[ &#34;$MODEL_LINE&#34; == &#34;false&#34; || -z &#34;$MODEL_LINE&#34; ]] &amp;&amp; exit 0
+MODEL=&#34;${MODEL_LINE#*] }&#34;
+
+# Use selected text as prompt (fallback to dialog)
+PROMPT=&#34;$*&#34;
+if [[ -z &#34;${PROMPT// }&#34; ]]; then
+  PROMPT=$(osascript -e &#39;display dialog &#34;Enter your prompt:&#34; default answer &#34;&#34; with title &#34;Ollama Prompt&#34; buttons {&#34;Cancel&#34;,&#34;OK&#34;} default button &#34;OK&#34;&#39; -e &#39;text returned of result&#39;)
+fi
+
+if [[ &#34;$MODEL&#34; == &#34;mxbai-embed-large&#34; || &#34;$MODEL&#34; == &#34;nomic-embed-text&#34; ]]; then
+  RESP=$(curl -s http://localhost:11434/api/embeddings -d &#34;{\&#34;model\&#34;:\&#34;$MODEL\&#34;,\&#34;prompt\&#34;:\&#34;$PROMPT\&#34;}&#34; | jq)
+else
+  RESP=$(curl -s http://localhost:11434/api/generate -d &#34;{\&#34;model\&#34;:\&#34;$MODEL\&#34;,\&#34;prompt\&#34;:\&#34;$PROMPT\&#34;}&#34; | jq -r .response)
+fi
+
+osascript -e &#39;display dialog &#34;Model: &#39;&#34;$MODEL&#34;&#39;\n\nResult:\n\n&#39;&#34;$(printf &#34;%s&#34; &#34;$RESP&#34; | sed &#39;s/&#34;/\\&#34;/g&#39;)&#34;&#39;&#34; buttons {&#34;OK&#34;} default button &#34;OK&#34; giving up after 0&#39;
+
+</code></pre>
+<ol start="5">
+<li>Save as  <strong>“Ollama Prompt”</strong> .
+Now you can select any text → right-click → Quick Actions →  <strong>Ollama Prompt</strong>  → pick a model → get output in a dialog.</li>
+</ol>
+<hr>
+<h5 id="which-should-you-choose">Which should you choose?</h5>
+<ul>
+<li><strong>Everyday use:</strong>  Raycast Script Command.</li>
+<li><strong>Shareable / Dockable app:</strong>  Platypus.</li>
+<li><strong>Contextual right-click flows:</strong>  Automator Quick Action.
+If you want, I can bundle your  <strong>current bash menu script into both a Raycast command and a Platypus app spec</strong>  so you have all three ready to go.</li>
+</ul>
+<h6 id="you-15">You:</h6>
+<h6 id="chatgpt-21">ChatGPT:</h6>
+<p>I see your screenshot — that’s your  <strong>model picker dropdown</strong>  with everything from  <strong>OpenAI, Anthropic, Google, Perplexity, Groq, Together AI, Mistral, xAI</strong>  all in one list.
+Right now it’s a  <strong>flat directory of models</strong> . With so many choices (Gemini 2.0 → GPT-5 → Claude → DeepSeek → Grok, etc.), it can get messy.</p>
+<hr>
+<h5 id="suggestion-categorize-label-like-we-did-with-ollama">✅ Suggestion: Categorize &amp; Label (like we did with Ollama)</h5>
+<p>Here’s a clean category grouping you can apply:</p>
+<h6 id="chat-writing-3">📝  <strong>Chat / Writing</strong></h6>
+<ul>
+<li>GPT-4o mini, GPT-4o, GPT-4.1, GPT-5</li>
+<li>Claude 3.5 Haiku, Claude 4.1 Opus</li>
+<li>Gemini 2.0 Flash, Gemini 2.5 Pro</li>
+</ul>
+<h6 id="reasoning-math-3">🔍  <strong>Reasoning / Math</strong></h6>
+<ul>
+<li>GPT-5 Reasoning</li>
+<li>DeepSeek-V3, DeepSeek-R1</li>
+<li>Sonar Reasoning, Sonar Reasoning Pro</li>
+</ul>
+<h6 id="coding-3">💻  <strong>Coding</strong></h6>
+<ul>
+<li>Grok Code Fast 1</li>
+<li>Qwen3-32B, Qwen3-235B</li>
+<li>Codestarl (Mistral)</li>
+</ul>
+<h6 id="vision-multimodal">👁  <strong>Vision / Multimodal</strong></h6>
+<ul>
+<li>GPT-4.1 nano, GPT-4.1 mini</li>
+<li>Gemini 2.5 Flash Lite</li>
+<li>LLaVA (if connected separately)</li>
+</ul>
+<h6 id="long-context-2">🧠  <strong>Long Context</strong></h6>
+<ul>
+<li>Mistral Nemo, Mistral Large, Mistral Medium</li>
+<li>Llama 3.1 405B (Together AI)</li>
+</ul>
+<h6 id="ultra-light-speed">⚡  <strong>Ultra-Light / Speed</strong></h6>
+<ul>
+<li>GPT-3.5 nano, GPT-3.5 mini</li>
+<li>Ray-1, Ray-1 mini (Raycast local fast models)</li>
+<li>Grok-3 Mini Beta</li>
+</ul>
+<hr>
+<h5 id="how-you-could-improve-workflow">🔧 How you could improve workflow</h5>
+<ol>
+<li><strong>Add Category Tags</strong>  in your dropdown (like [chat] GPT-4o, [reasoning] DeepSeek-R1).</li>
+<li>Or build a  <strong>helper script</strong>  (Raycast Script Command, Platypus App, Quick Action) that  <strong>first asks category, then model inside it</strong>  — so you don’t scroll through 50+ models.</li>
+<li>Map  <strong>defaults per task</strong>  (e.g., Grammar → GPT-4o mini, Coding → Qwen 2.5-coder, Research → Perplexity Sonar).</li>
+</ol>
+<hr>
+<p>👉 Do you want me to  <strong>write a script that replicates your dropdown but grouped into category sub-menus</strong>  (like first pick [chat], then see only chat models)? That way you don’t have to scroll through everything at once.</p>
+<h6 id="you-16">You:</h6>
+<p>yes</p>
+<h6 id="chatgpt-22">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-23">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-24">ChatGPT:</h6>
+<p>heck yeah—let’s make a  <strong>submenu-driven launcher</strong>  so you pick a  <strong>category first</strong>  (chat / reasoning / coding / vision / embeddings / long-context / ultra-light), then a  <strong>model</strong> , then enter your prompt. It loops until you quit, supports embeddings automatically, and asks for an image path when you pick a vision model.</p>
+<hr>
+<h3 id="ollama_menu-sh-submenu-ux-macos-intel">🧰 ollama_menu.sh (submenu UX, macOS/Intel)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# ollama_menu.sh — Category → Model → Prompt (loops until you quit)
+# Works with Ollama running on localhost:11434
+# Requires: jq (brew install jq)
+
+set -euo pipefail
+
+API=&#34;http://localhost:11434&#34;
+
+# -------- CATEGORIES &amp; MODELS --------
+declare -A MODELS_CHAT=(
+  [1]=&#34;llama3.1:8b-instruct&#34;
+  [2]=&#34;qwen2.5:14b-instruct&#34;
+)
+declare -A MODELS_REASONING=(
+  [1]=&#34;deepseek-r1:8b&#34;
+  [2]=&#34;deepseek-r1:14b&#34;
+)
+declare -A MODELS_CODING=(
+  [1]=&#34;qwen2.5-coder:7b&#34;
+  [2]=&#34;qwen2.5-coder:14b&#34;
+)
+declare -A MODELS_VISION=(
+  [1]=&#34;llava:13b&#34;
+)
+declare -A MODELS_EMB=(
+  [1]=&#34;mxbai-embed-large&#34;
+  [2]=&#34;nomic-embed-text&#34;
+)
+declare -A MODELS_LONG=(
+  [1]=&#34;mistral-nemo:12b-instruct&#34;
+)
+declare -A MODELS_ULTRA=(
+  [1]=&#34;phi3:mini&#34;
+)
+
+# for nicer headers
+print_header() {
+  echo &#34;======================================&#34;
+  echo &#34;  🦙 Ollama Menu — $(date &#39;+%H:%M:%S&#39;)&#34;
+  echo &#34;======================================&#34;
+}
+
+prompt_choice() {
+  local prompt=&#34;$1&#34;
+  read -rp &#34;$prompt&#34; choice
+  echo &#34;$choice&#34;
+}
+
+choose_category() {
+  print_header
+  cat &lt;&lt;EOF
+Pick a category:
+  1) [chat]
+  2) [reasoning]
+  3) [coding]
+  4) [vision]
+  5) [embeddings]
+  6) [long-context]
+  7) [ultra-light]
+  q) Quit
+EOF
+  prompt_choice &#34;Choice: &#34;
+}
+
+choose_model_from_map() {
+  local -n MAP=$1
+  print_header
+  echo &#34;Models:&#34;
+  for i in $(printf &#34;%s\n&#34; &#34;${!MAP[@]}&#34; | sort -n); do
+    printf &#34;  %d) %s\n&#34; &#34;$i&#34; &#34;${MAP[$i]}&#34;
+  done
+  echo &#34;  b) Back   q) Quit&#34;
+  prompt_choice &#34;Choice: &#34;
+}
+
+run_generate() {
+  local model=&#34;$1&#34;
+  local prompt=&#34;$2&#34;
+  curl -s &#34;$API/api/generate&#34; -d &#34;{\&#34;model\&#34;:\&#34;$model\&#34;,\&#34;prompt\&#34;:\&#34;$prompt\&#34;}&#34; | jq -r .response
+}
+
+run_embeddings() {
+  local model=&#34;$1&#34;
+  local text=&#34;$2&#34;
+  curl -s &#34;$API/api/embeddings&#34; -d &#34;{\&#34;model\&#34;:\&#34;$model\&#34;,\&#34;prompt\&#34;:\&#34;$text\&#34;}&#34; | jq
+}
+
+run_vision() {
+  local model=&#34;$1&#34;
+  local prompt=&#34;$2&#34;
+  local image=&#34;$3&#34;
+  if [[ ! -f &#34;$image&#34; ]]; then
+    echo &#34;❌ Image not found: $image&#34;
+    return 1
+  fi
+  local b64
+  b64=$(base64 -i &#34;$image&#34;)
+  curl -s &#34;$API/api/generate&#34; -d &#34;{\&#34;model\&#34;:\&#34;$model\&#34;,\&#34;prompt\&#34;:\&#34;$prompt\&#34;,\&#34;images\&#34;:[\&#34;$b64\&#34;]}&#34; | jq -r .response
+}
+
+main_loop() {
+  while true; do
+    cat_choice=$(choose_category)
+    case &#34;$cat_choice&#34; in
+      [qQ]) echo &#34;👋 Bye!&#34;; exit 0 ;;
+      1) CATEGORY=&#34;chat&#34;; MAP=&#34;MODELS_CHAT&#34; ;;
+      2) CATEGORY=&#34;reasoning&#34;; MAP=&#34;MODELS_REASONING&#34; ;;
+      3) CATEGORY=&#34;coding&#34;; MAP=&#34;MODELS_CODING&#34; ;;
+      4) CATEGORY=&#34;vision&#34;; MAP=&#34;MODELS_VISION&#34; ;;
+      5) CATEGORY=&#34;embeddings&#34;; MAP=&#34;MODELS_EMB&#34; ;;
+      6) CATEGORY=&#34;long-context&#34;; MAP=&#34;MODELS_LONG&#34; ;;
+      7) CATEGORY=&#34;ultra-light&#34;; MAP=&#34;MODELS_ULTRA&#34; ;;
+      *) echo &#34;❌ Invalid category&#34;; continue ;;
+    esac
+
+    while true; do
+      mdl_choice=$(choose_model_from_map &#34;$MAP&#34;)
+      [[ &#34;$mdl_choice&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+      [[ &#34;$mdl_choice&#34; =~ ^[bB]$ ]] &amp;&amp; break
+
+      # Validate numeric index exists
+      declare -n CURMAP=&#34;$MAP&#34;
+      if [[ ! &#34;$mdl_choice&#34; =~ ^[0-9]+$ ]] || [[ -z &#34;${CURMAP[$mdl_choice]:-}&#34; ]]; then
+        echo &#34;❌ Invalid selection&#34;
+        continue
+      fi
+
+      MODEL=&#34;${CURMAP[$mdl_choice]}&#34;
+      echo &#34;&#34;
+      read -rp &#34;Enter your prompt: &#34; USER_PROMPT
+      echo &#34;&#34;
+
+      case &#34;$CATEGORY&#34; in
+        embeddings)
+          echo &#34;⚡ Embeddings → $MODEL&#34;
+          run_embeddings &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+          ;;
+        vision)
+          read -rp &#34;Image path (or leave blank to cancel): &#34; IMG
+          [[ -z &#34;${IMG// }&#34; ]] &amp;&amp; { echo &#34;↩ cancelled&#34;; continue; }
+          echo &#34;⚡ Vision → $MODEL&#34;
+          run_vision &#34;$MODEL&#34; &#34;$USER_PROMPT&#34; &#34;$IMG&#34;
+          ;;
+        *)
+          echo &#34;⚡ Generate → $MODEL&#34;
+          run_generate &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+          ;;
+      esac
+
+      echo
+      read -rp &#34;Press Enter to continue (q to quit): &#34; again
+      [[ &#34;$again&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+    done
+  done
+}
+
+main_loop
+
+</code></pre>
+<p><strong>Use it:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">nano ~/ollama_menu.sh    # paste, save
+chmod +x ~/ollama_menu.sh
+~/ollama_menu.sh
+
+</code></pre>
+<hr>
+<h4 id="bonus-make-it-a-quick-action-or-app-later">Bonus: make it a  <strong>Quick Action</strong>  or  <strong>App</strong>  later</h4>
+<ul>
+<li>Wrap this in  <strong>Platypus</strong>  for a dockable .app.</li>
+<li>Or make a  <strong>Raycast</strong>  Script Command that just runs ~/ollama_menu.sh in a terminal window.</li>
+<li>If you want a full Raycast UI with  <strong>dropdown → sub-dropdown</strong> , I can craft an AppleScript-driven Raycast command that opens native pickers for the two steps (category → model) and then calls the same API.
+Want me to also generate a  <strong>Platypus CLI command</strong>  so you can build the .app in one shot?</li>
+</ul>
+<h6 id="you-17">You:</h6>
+<p>create a way to show and choose ✅ Suggestion: Categorize &amp; Label (like we did with Ollama) Here’s a clean category grouping you can apply: 📝 Chat / Writing GPT-4o mini, GPT-4o, GPT-4.1, GPT-5 Claude 3.5 Haiku, Claude 4.1 Opus Gemini 2.0 Flash, Gemini 2.5 Pro 🔍 Reasoning / Math GPT-5 Reasoning DeepSeek-V3, DeepSeek-R1 Sonar Reasoning, Sonar Reasoning Pro 💻 Coding Grok Code Fast 1 Qwen3-32B, Qwen3-235B Codestarl (Mistral) 👁 Vision / Multimodal GPT-4.1 nano, GPT-4.1 mini Gemini 2.5 Flash Lite LLaVA (if connected separately) 🧠 Long Context Mistral Nemo, Mistral Large, Mistral Medium Llama 3.1 405B (Together AI) ⚡ Ultra-Light / Speed GPT-3.5 nano, GPT-3.5 mini Ray-1, Ray-1 mini (Raycast local fast models) Grok-3 Mini Beta</p>
+<h6 id="chatgpt-25">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-26">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-27">ChatGPT:</h6>
+<p>sweet — here are two clean ways to  <strong>show → choose → use</strong>  that category grouping across all your cloud providers:</p>
+<hr>
+<h3 id="1-terminal-picker-bash-macos">1) Terminal picker (Bash, macOS).</h3>
+<ul>
+<li>Pick  <strong>Category → Model</strong>  in sub-menus</li>
+<li>Copies  <strong></strong>  to clipboard (and prints it)</li>
+<li>Exit with b (back) or q (quit)
+Save as model_picker.sh:</li>
+</ul>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/usr/bin/env bash
+# model_picker.sh — Category → Model picker for multi-provider models
+# Copies &#34;&lt;provider&gt;:&lt;model_id&gt;&#34; to clipboard (pbcopy) and prints it.
+
+set -euo pipefail
+
+print_header() {
+  echo &#34;======================================&#34;
+  echo &#34;  🤖 Model Picker — $(date &#39;+%H:%M:%S&#39;)&#34;
+  echo &#34;======================================&#34;
+}
+
+# ---- CATEGORIES -&gt; MODELS (Display | Provider | ModelID) ----
+declare -A CHAT_MODELS=(
+  [1]=&#34;GPT-4o mini | openai | gpt-4o-mini&#34;
+  [2]=&#34;GPT-4o | openai | gpt-4o&#34;
+  [3]=&#34;GPT-4.1 | openai | gpt-4.1&#34;
+  [4]=&#34;GPT-5 | openai | gpt-5&#34;
+  [5]=&#34;Claude 3.5 Haiku | anthropic | claude-3.5-haiku&#34;
+  [6]=&#34;Claude 4.1 Opus | anthropic | claude-4.1-opus&#34;
+  [7]=&#34;Gemini 2.0 Flash | google | gemini-2.0-flash&#34;
+  [8]=&#34;Gemini 2.5 Pro | google | gemini-2.5-pro&#34;
+)
+
+declare -A REASON_MODELS=(
+  [1]=&#34;GPT-5 Reasoning | openai | gpt-5-reasoning&#34;
+  [2]=&#34;DeepSeek-V3 | together | deepseek-v3&#34;
+  [3]=&#34;DeepSeek-R1 | together | deepseek-r1&#34;
+  [4]=&#34;Sonar Reasoning | perplexity | sonar-reasoning&#34;
+  [5]=&#34;Sonar Reasoning Pro | perplexity | sonar-reasoning-pro&#34;
+)
+
+declare -A CODING_MODELS=(
+  [1]=&#34;Grok Code Fast 1 | xai | grok-code-fast-1&#34;
+  [2]=&#34;Qwen3-32B | groq | qwen3-32b&#34;
+  [3]=&#34;Qwen3-235B | together | qwen3-235b-a22b-instruct&#34;
+  [4]=&#34;Codestarl (Mistral) | mistral | codestral&#34;
+)
+
+declare -A VISION_MODELS=(
+  [1]=&#34;GPT-4.1 nano | openai | gpt-4.1-nano&#34;
+  [2]=&#34;GPT-4.1 mini | openai | gpt-4.1-mini&#34;
+  [3]=&#34;Gemini 2.5 Flash Lite | google | gemini-2.5-flash-lite&#34;
+  [4]=&#34;LLaVA | together | llava&#34;
+)
+
+declare -A LONGCTX_MODELS=(
+  [1]=&#34;Mistral Nemo | mistral | mistral-nemo&#34;
+  [2]=&#34;Mistral Large | mistral | mistral-large&#34;
+  [3]=&#34;Mistral Medium | mistral | mistral-medium&#34;
+  [4]=&#34;Llama 3.1 405B (Together) | together | llama-3.1-405b&#34;
+)
+
+declare -A SPEED_MODELS=(
+  [1]=&#34;GPT-3.5 nano | openai | gpt-3.5-nano&#34;
+  [2]=&#34;GPT-3.5 mini | openai | gpt-3.5-mini&#34;
+  [3]=&#34;Ray-1 | raycast | ray-1&#34;
+  [4]=&#34;Ray-1 mini | raycast | ray-1-mini&#34;
+  [5]=&#34;Grok-3 Mini Beta | xai | grok-3-mini-beta&#34;
+)
+
+menu_category() {
+  print_header
+  cat &lt;&lt;EOF
+Pick a category:
+  1) 📝 Chat / Writing
+  2) 🔍 Reasoning / Math
+  3) 💻 Coding
+  4) 👁  Vision / Multimodal
+  5) 🧠 Long Context
+  6) ⚡ Ultra-Light / Speed
+  q) Quit
+EOF
+  read -rp &#34;Choice: &#34; c
+  echo &#34;$c&#34;
+}
+
+menu_model() {
+  local -n MAP=$1
+  print_header
+  echo &#34;Models:&#34;
+  for i in $(printf &#34;%s\n&#34; &#34;${!MAP[@]}&#34; | sort -n); do
+    IFS=&#39;|&#39; read -r label provider mid &lt;&lt;&lt;&#34;${MAP[$i]}&#34;
+    printf &#34;  %d) %s  [%s/%s]\n&#34; &#34;$i&#34; &#34;$(echo &#34;$label&#34; | sed &#39;s/[[:space:]]*$//&#39;)&#34; &#34;$(echo &#34;$provider&#34; | xargs)&#34; &#34;$(echo &#34;$mid&#34; | xargs)&#34;
+  done
+  echo &#34;  b) Back   q) Quit&#34;
+  read -rp &#34;Choice: &#34; m
+  echo &#34;$m&#34;
+}
+
+handle_pick() {
+  local line=&#34;$1&#34;
+  IFS=&#39;|&#39; read -r label provider mid &lt;&lt;&lt;&#34;$line&#34;
+  provider=&#34;$(echo &#34;$provider&#34; | xargs)&#34;
+  mid=&#34;$(echo &#34;$mid&#34; | xargs)&#34;
+  final=&#34;${provider}:${mid}&#34;
+  printf &#34;%s&#34; &#34;$final&#34; | pbcopy
+  echo &#34;&#34;
+  echo &#34;✅ Selected: $label&#34;
+  echo &#34;🔗 ID: $final  (copied to clipboard)&#34;
+  echo &#34;&#34;
+}
+
+while true; do
+  cat_choice=$(menu_category)
+  case &#34;$cat_choice&#34; in
+    [qQ]) echo &#34;👋 Bye&#34;; exit 0 ;;
+    1) MAP=CHAT_MODELS ;;
+    2) MAP=REASON_MODELS ;;
+    3) MAP=CODING_MODELS ;;
+    4) MAP=VISION_MODELS ;;
+    5) MAP=LONGCTX_MODELS ;;
+    6) MAP=SPEED_MODELS ;;
+    *) echo &#34;❌ Invalid&#34;; continue ;;
+  esac
+
+  while true; do
+    m_choice=$(menu_model &#34;$MAP&#34;)
+    [[ &#34;$m_choice&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+    [[ &#34;$m_choice&#34; =~ ^[bB]$ ]] &amp;&amp; break
+    declare -n CUR=&#34;$MAP&#34;
+    if [[ ! &#34;$m_choice&#34; =~ ^[0-9]+$ ]] || [[ -z &#34;${CUR[$m_choice]:-}&#34; ]]; then
+      echo &#34;❌ Invalid&#34;; continue
+    fi
+    handle_pick &#34;${CUR[$m_choice]}&#34;
+    read -rp &#34;Press Enter to pick again (q to quit): &#34; again
+    [[ &#34;$again&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+  done
+done
+
+</code></pre>
+<p><strong>Use it</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">chmod +x model_picker.sh
+./model_picker.sh
+
+</code></pre>
+<p>Result example (and copied to clipboard):</p>
+<pre><code>openai:gpt-4o
+
+</code></pre>
+<p>You can now paste that ID straight into your tooling, env vars, or a request router.</p>
+<hr>
+<h3 id="2-raycast-script-command-two-dropdowns-clipboard-copy">2) Raycast Script Command (two dropdowns, clipboard copy)</h3>
+<p>Save as ~/.raycast/scripts/model-picker.applescript:</p>
+<pre><code class="language-applescript lang-applescript no-auto-prettify">#!/usr/bin/osascript
+-- @raycast.schemaVersion 1
+-- @raycast.title Model Picker
+-- @raycast.mode fullOutput
+-- @raycast.packageName AI
+-- @raycast.icon 🤖
+-- @raycast.argument1 { &#34;type&#34;: &#34;dropdown&#34;, &#34;placeholder&#34;: &#34;Category&#34;, &#34;data&#34;: [&#34;📝 Chat / Writing&#34;,&#34;🔍 Reasoning / Math&#34;,&#34;💻 Coding&#34;,&#34;👁 Vision / Multimodal&#34;,&#34;🧠 Long Context&#34;,&#34;⚡ Ultra-Light / Speed&#34;] }
+-- @raycast.argument2 { &#34;type&#34;: &#34;dropdown&#34;, &#34;placeholder&#34;: &#34;Model&#34;, &#34;data&#34;: [&#34;(choose category first)&#34;] }
+
+on run argv
+  set cat to item 1 of argv
+
+  if cat is &#34;📝 Chat / Writing&#34; then
+    set items to {&#34;GPT-4o mini | openai | gpt-4o-mini&#34;, &#34;GPT-4o | openai | gpt-4o&#34;, &#34;GPT-4.1 | openai | gpt-4.1&#34;, &#34;GPT-5 | openai | gpt-5&#34;, &#34;Claude 3.5 Haiku | anthropic | claude-3.5-haiku&#34;, &#34;Claude 4.1 Opus | anthropic | claude-4.1-opus&#34;, &#34;Gemini 2.0 Flash | google | gemini-2.0-flash&#34;, &#34;Gemini 2.5 Pro | google | gemini-2.5-pro&#34;}
+  else if cat is &#34;🔍 Reasoning / Math&#34; then
+    set items to {&#34;GPT-5 Reasoning | openai | gpt-5-reasoning&#34;, &#34;DeepSeek-V3 | together | deepseek-v3&#34;, &#34;DeepSeek-R1 | together | deepseek-r1&#34;, &#34;Sonar Reasoning | perplexity | sonar-reasoning&#34;, &#34;Sonar Reasoning Pro | perplexity | sonar-reasoning-pro&#34;}
+  else if cat is &#34;💻 Coding&#34; then
+    set items to {&#34;Grok Code Fast 1 | xai | grok-code-fast-1&#34;, &#34;Qwen3-32B | groq | qwen3-32b&#34;, &#34;Qwen3-235B | together | qwen3-235b-a22b-instruct&#34;, &#34;Codestarl (Mistral) | mistral | codestral&#34;}
+  else if cat is &#34;👁 Vision / Multimodal&#34; then
+    set items to {&#34;GPT-4.1 nano | openai | gpt-4.1-nano&#34;, &#34;GPT-4.1 mini | openai | gpt-4.1-mini&#34;, &#34;Gemini 2.5 Flash Lite | google | gemini-2.5-flash-lite&#34;, &#34;LLaVA | together | llava&#34;}
+  else if cat is &#34;🧠 Long Context&#34; then
+    set items to {&#34;Mistral Nemo | mistral | mistral-nemo&#34;, &#34;Mistral Large | mistral | mistral-large&#34;, &#34;Mistral Medium | mistral | mistral-medium&#34;, &#34;Llama 3.1 405B (Together) | together | llama-3.1-405b&#34;}
+  else if cat is &#34;⚡ Ultra-Light / Speed&#34; then
+    set items to {&#34;GPT-3.5 nano | openai | gpt-3.5-nano&#34;, &#34;GPT-3.5 mini | openai | gpt-3.5-mini&#34;, &#34;Ray-1 | raycast | ray-1&#34;, &#34;Ray-1 mini | raycast | ray-1-mini&#34;, &#34;Grok-3 Mini Beta | xai | grok-3-mini-beta&#34;}
+  else
+    set items to {&#34;(no models)&#34;}
+  end if
+
+  -- Ask for model with a simple chooser
+  set picked to choose from list items with title &#34;Pick Model&#34; with prompt &#34;Select a model&#34; default items (item 1 of items)
+  if picked is false then
+    return &#34;Cancelled.&#34;
+  end if
+
+  set line to item 1 of picked
+  set AppleScript&#39;s text item delimiters to &#34;|&#34;
+  set parts to every text item of line
+  set provider to (do shell script &#34;echo &#34; &amp; quoted form of (item 2 of parts) &amp; &#34; | xargs&#34;)
+  set mid to (do shell script &#34;echo &#34; &amp; quoted form of (item 3 of parts) &amp; &#34; | xargs&#34;)
+  set final to provider &amp; &#34;:&#34; &amp; mid
+
+  do shell script &#34;printf &#34; &amp; quoted form of final &amp; &#34; | pbcopy&#34;
+  return &#34;✅ &#34; &amp; final &amp; &#34;  (copied to clipboard)&#34;
+end run
+
+</code></pre>
+<p>Enable:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">chmod +x ~/.raycast/scripts/model-picker.applescript
+
+</code></pre>
+<p>Open Raycast → Extensions → Script Commands → add the scripts directory (if needed). Run it, pick  <strong>Category → Model</strong> , and paste the result where you need it.</p>
+<hr>
+<h5 id="want-this-to-also-fire-a-request-right-after-pick">Want this to also  <strong>fire a request</strong>  right after pick?</h5>
+<p>Say the word, and I’ll add provider-aware  <strong>curl templates</strong>  (OpenAI/Anthropic/Google/Perplexity/Groq/Together/xAI) so once you pick a model, it prompts for your text and sends a test call using your .env keys.</p>
+<h6 id="you-18">You:</h6>
+<p>./model_picker.sh                             02:36.12 Fri Sep 12 2025 &gt;&gt;&gt; ./model_picker.sh: line 14: declare: -A: invalid option declare: usage: declare [-afFirtx] [-p] [name[=value] ...] (base) &lt;&lt;&lt; &lt;&lt;&lt; steven@newCho~/Documents/script
+./model_picker.sh                             02:36.17 Fri Sep 12 2025 &gt;&gt;&gt; ./model_picker.sh: line 14: declare: -A: invalid option declare: usage: declare [-afFirtx] [-p] [name[=value] ...] (base) &lt;&lt;&lt; &lt;&lt;&lt; steven@newCho~/Documents/script ./model_picker.sh                             02:36.20 Fri Sep 12 2025 &gt;&gt;&gt; ./model_picker.sh: line 14: declare: -A: invalid option declare: usage: declare [-afFirtx] [-p] [name[=value] ...] (base) &lt;&lt;&lt;</p>
+<h6 id="chatgpt-28">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-29">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-30">ChatGPT:</h6>
+<p>You’re hitting this because macOS’s default  <strong>bash 3.2</strong>  doesn’t support associative arrays (declare -A). Fix: run it as  <strong>zsh</strong>  (or install newer bash). Here’s a  <strong>zsh-compatible</strong>  version that just works on macOS.</p>
+<h3 id="model_picker-sh-zsh-version">✅ model_picker.sh (zsh version)</h3>
+<pre><code class="language-zsh lang-zsh no-auto-prettify">#!/usr/bin/env zsh
+# model_picker.sh — Category → Model picker for multi-provider models (macOS / zsh)
+# Copies &#34;&lt;provider&gt;:&lt;model_id&gt;&#34; to clipboard via pbcopy.
+
+set -eu
+
+print_header() {
+  echo &#34;======================================&#34;
+  echo &#34;  🤖 Model Picker — $(date &#39;+%H:%M:%S&#39;)&#34;
+  echo &#34;======================================&#34;
+}
+
+# ---- CATEGORIES -&gt; MODELS (Display | Provider | ModelID) ----
+CHAT_MODELS=(
+  &#34;GPT-4o mini | openai | gpt-4o-mini&#34;
+  &#34;GPT-4o | openai | gpt-4o&#34;
+  &#34;GPT-4.1 | openai | gpt-4.1&#34;
+  &#34;GPT-5 | openai | gpt-5&#34;
+  &#34;Claude 3.5 Haiku | anthropic | claude-3.5-haiku&#34;
+  &#34;Claude 4.1 Opus | anthropic | claude-4.1-opus&#34;
+  &#34;Gemini 2.0 Flash | google | gemini-2.0-flash&#34;
+  &#34;Gemini 2.5 Pro | google | gemini-2.5-pro&#34;
+)
+
+REASON_MODELS=(
+  &#34;GPT-5 Reasoning | openai | gpt-5-reasoning&#34;
+  &#34;DeepSeek-V3 | together | deepseek-v3&#34;
+  &#34;DeepSeek-R1 | together | deepseek-r1&#34;
+  &#34;Sonar Reasoning | perplexity | sonar-reasoning&#34;
+  &#34;Sonar Reasoning Pro | perplexity | sonar-reasoning-pro&#34;
+)
+
+CODING_MODELS=(
+  &#34;Grok Code Fast 1 | xai | grok-code-fast-1&#34;
+  &#34;Qwen3-32B | groq | qwen3-32b&#34;
+  &#34;Qwen3-235B | together | qwen3-235b-a22b-instruct&#34;
+  &#34;Codestral (Mistral) | mistral | codestral&#34;
+)
+
+VISION_MODELS=(
+  &#34;GPT-4.1 nano | openai | gpt-4.1-nano&#34;
+  &#34;GPT-4.1 mini | openai | gpt-4.1-mini&#34;
+  &#34;Gemini 2.5 Flash Lite | google | gemini-2.5-flash-lite&#34;
+  &#34;LLaVA | together | llava&#34;
+)
+
+LONGCTX_MODELS=(
+  &#34;Mistral Nemo | mistral | mistral-nemo&#34;
+  &#34;Mistral Large | mistral | mistral-large&#34;
+  &#34;Mistral Medium | mistral | mistral-medium&#34;
+  &#34;Llama 3.1 405B (Together) | together | llama-3.1-405b&#34;
+)
+
+SPEED_MODELS=(
+  &#34;GPT-3.5 nano | openai | gpt-3.5-nano&#34;
+  &#34;GPT-3.5 mini | openai | gpt-3.5-mini&#34;
+  &#34;Ray-1 | raycast | ray-1&#34;
+  &#34;Ray-1 mini | raycast | ray-1-mini&#34;
+  &#34;Grok-3 Mini Beta | xai | grok-3-mini-beta&#34;
+)
+
+choose_category() {
+  print_header
+  cat &lt;&lt;EOF
+Pick a category:
+  1) 📝 Chat / Writing
+  2) 🔍 Reasoning / Math
+  3) 💻 Coding
+  4) 👁  Vision / Multimodal
+  5) 🧠 Long Context
+  6) ⚡ Ultra-Light / Speed
+  q) Quit
+EOF
+  printf &#34;Choice: &#34;
+  read -r c
+  echo &#34;$c&#34;
+}
+
+show_models() {
+  local -a arr=(&#34;${(@P)1}&#34;)  # expand array by name
+  print_header
+  echo &#34;Models:&#34;
+  local i=1
+  for line in &#34;${arr[@]}&#34;; do
+    echo &#34;  $i) $line&#34;
+    ((i++))
+  done
+  echo &#34;  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;
+}
+
+handle_pick() {
+  local line=&#34;$1&#34;
+  # split on &#34; | &#34;
+  local label provider mid
+  IFS=&#39;|&#39; read -r label provider mid &lt;&lt;&lt; &#34;$line&#34;
+  provider=&#34;${provider// /}&#34;
+  mid=&#34;${mid// /}&#34;
+  local final=&#34;${provider}:${mid}&#34;
+  printf &#34;%s&#34; &#34;$final&#34; | pbcopy
+  echo &#34;&#34;
+  echo &#34;✅ Selected: ${${label%% }## }&#34;
+  echo &#34;🔗 ID: $final  (copied to clipboard)&#34;
+  echo &#34;&#34;
+}
+
+while true; do
+  cat_choice=$(choose_category)
+  case &#34;$cat_choice&#34; in
+    q|Q) echo &#34;👋 Bye&#34;; exit 0 ;;
+    1) CAT=&#34;CHAT_MODELS&#34; ;;
+    2) CAT=&#34;REASON_MODELS&#34; ;;
+    3) CAT=&#34;CODING_MODELS&#34; ;;
+    4) CAT=&#34;VISION_MODELS&#34; ;;
+    5) CAT=&#34;LONGCTX_MODELS&#34; ;;
+    6) CAT=&#34;SPEED_MODELS&#34; ;;
+    *) echo &#34;❌ Invalid&#34;; continue ;;
+  esac
+
+  while true; do
+    show_models &#34;$CAT&#34;
+    read -r m
+    [[ &#34;$m&#34; == [qQ] ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+    [[ &#34;$m&#34; == [bB] ]] &amp;&amp; break
+
+    local -a arr=(&#34;${(@P)CAT}&#34;)
+    if ! [[ &#34;$m&#34; =~ &#39;^[0-9]+$&#39; ]] || (( m &lt; 1 || m &gt; ${#arr[@]} )); then
+      echo &#34;❌ Invalid&#34;
+      continue
+    fi
+    handle_pick &#34;${arr[$m]}&#34;
+    printf &#34;Press Enter to pick again (q to quit): &#34;
+    read -r again
+    [[ &#34;$again&#34; == [qQ] ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+  done
+done
+
+</code></pre>
+<p><strong>Make it executable &amp; run</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">chmod +x model_picker.sh
+./model_picker.sh
+
+</code></pre>
+<h5 id="alternative-if-you-prefer-bash">Alternative (if you prefer bash):</h5>
+<p>Install a modern bash and run the original script:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">brew install bash
+# Then set shebang to Homebrew bash at the top of your script:
+#   #!/usr/local/bin/bash
+
+</code></pre>
+<p>Want me to wire this picker so after you select a model it  <strong>fires a test request</strong>  using the right provider’s API key from your .env?</p>
+<h6 id="you-19">You:</h6>
+<p>yes</p>
+<h6 id="chatgpt-31">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-32">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-33">ChatGPT:</h6>
+<p>Absolutely—here’s a  <strong>single zsh script</strong>  that:</p>
+<ul>
+<li>lets you  <strong>pick Category → Model</strong></li>
+<li>copies the  <strong>provider:model_id</strong>  to your clipboard</li>
+<li><strong>reads your API keys from</strong>  <strong>~/.env</strong>  (OpenAI, Anthropic, Google/Gemini, Perplexity, Groq, Together, xAI, Mistral)</li>
+<li>prompts for your  <strong>text input</strong></li>
+<li><strong>fires a real test request</strong>  to the correct provider endpoint with the right headers/body</li>
+<li>prints the parsed response (using jq)
+Works on Intel macOS. Requires jq (brew install jq) and your keys in ~/.env.</li>
+</ul>
+<hr>
+<h5 id="model_picker_and_test-sh-zsh">model_picker_and_test.sh (zsh)</h5>
+<pre><code class="language-zsh lang-zsh no-auto-prettify">#!/usr/bin/env zsh
+# Category → Model → Prompt → Real API call
+# macOS (Intel) • zsh • requires: jq
+# Loads API keys from ~/.env
+
+set -eu
+
+# ---- Load API keys ----------------------------------------------------------
+if [[ -f &#34;$HOME/.env&#34; ]]; then
+  set -a
+  source &#34;$HOME/.env&#34;
+  set +a
+fi
+
+need() {
+  local var=&#34;$1&#34;
+  local name=&#34;$2&#34;
+  if [[ -z &#34;${(P)var:-}&#34; ]]; then
+    echo &#34;⚠️  Missing $name in ~/.env (expected ${var}=...)&#34; &gt;&amp;2
+  fi
+}
+
+# ---- Helpers ----------------------------------------------------------------
+print_header() {
+  echo &#34;======================================&#34;
+  echo &#34;  🤖 Model Picker — $(date &#39;+%H:%M:%S&#39;)&#34;
+  echo &#34;======================================&#34;
+}
+
+choose_category() {
+  print_header
+  cat &lt;&lt;EOF
+Pick a category:
+  1) 📝 Chat / Writing
+  2) 🔍 Reasoning / Math
+  3) 💻 Coding
+  4) 👁  Vision / Multimodal   (note: only OpenAI/Gemini here)
+  5) 🧠 Long Context
+  6) ⚡ Ultra-Light / Speed
+  q) Quit
+EOF
+  printf &#34;Choice: &#34;
+  read -r c
+  echo &#34;$c&#34;
+}
+
+# ---- Category → Models (Label | provider | model_id) ------------------------
+CHAT_MODELS=(
+  &#34;GPT-4o mini | openai | gpt-4o-mini&#34;
+  &#34;GPT-4o | openai | gpt-4o&#34;
+  &#34;GPT-4.1 | openai | gpt-4.1&#34;
+  &#34;GPT-5 | openai | gpt-5&#34;
+  &#34;Claude 3.5 Haiku | anthropic | claude-3.5-haiku&#34;
+  &#34;Claude 4.1 Opus | anthropic | claude-4.1-opus&#34;
+  &#34;Gemini 2.0 Flash | google | gemini-2.0-flash&#34;
+  &#34;Gemini 2.5 Pro | google | gemini-2.5-pro&#34;
+)
+
+REASON_MODELS=(
+  &#34;GPT-5 Reasoning | openai | gpt-5-reasoning&#34;
+  &#34;DeepSeek-V3 | together | deepseek-v3&#34;
+  &#34;DeepSeek-R1 | together | deepseek-r1&#34;
+  &#34;Sonar Reasoning | perplexity | sonar-reasoning&#34;
+  &#34;Sonar Reasoning Pro | perplexity | sonar-reasoning-pro&#34;
+)
+
+CODING_MODELS=(
+  &#34;Grok Code Fast 1 | xai | grok-code-fast-1&#34;
+  &#34;Qwen3-32B | groq | qwen-3-32b&#34;                      # Groq naming can vary; adjust if needed
+  &#34;Qwen3-235B | together | qwen3-235b-a22b-instruct&#34;
+  &#34;Codestral (Mistral) | mistral | codestral-latest&#34;
+)
+
+VISION_MODELS=(
+  &#34;GPT-4.1 mini | openai | gpt-4.1-mini&#34;
+  &#34;Gemini 2.5 Flash Lite | google | gemini-2.5-flash-lite&#34;
+)
+
+LONGCTX_MODELS=(
+  &#34;Mistral Nemo | mistral | mistral-nemo&#34;
+  &#34;Mistral Large | mistral | mistral-large-latest&#34;
+  &#34;Mistral Medium | mistral | mistral-medium-latest&#34;
+  &#34;Llama 3.1 405B (Together) | together | meta-llama/llama-3.1-405b-instruct&#34;
+)
+
+SPEED_MODELS=(
+  &#34;GPT-3.5 nano | openai | gpt-3.5-nano&#34;
+  &#34;GPT-3.5 mini | openai | gpt-3.5-mini&#34;
+  &#34;Ray-1 | raycast | ray-1&#34;               # placeholder; Raycast models have no public API
+  &#34;Ray-1 mini | raycast | ray-1-mini&#34;     # placeholder; will warn
+  &#34;Grok-3 Mini Beta | xai | grok-3-mini-beta&#34;
+)
+
+show_models() {
+  local -a arr=(&#34;${(@P)1}&#34;)
+  print_header
+  echo &#34;Models:&#34;
+  local i=1
+  for line in &#34;${arr[@]}&#34;; do
+    echo &#34;  $i) $line&#34;
+    ((i++))
+  done
+  echo &#34;  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;
+}
+
+# ---- Dispatch: provider-aware API call --------------------------------------
+send_request() {
+  local provider=&#34;$1&#34;
+  local model=&#34;$2&#34;
+  local prompt=&#34;$3&#34;
+
+  case &#34;$provider&#34; in
+    openai)
+      need OPENAI_API_KEY &#34;OpenAI API key&#34;
+      curl -s https://api.openai.com/v1/chat/completions \
+        -H &#34;Authorization: Bearer ${OPENAI_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}] }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    anthropic)
+      need ANTHROPIC_API_KEY &#34;Anthropic API key&#34;
+      curl -s https://api.anthropic.com/v1/messages \
+        -H &#34;x-api-key: ${ANTHROPIC_API_KEY:-}&#34; \
+        -H &#34;anthropic-version: 2023-06-01&#34; \
+        -H &#34;content-type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, max_tokens:1024, messages:[{role:&#34;user&#34;, content:$p}] }&#39;)&#34; \
+      | jq -r &#39;.content[0].text // .error.message&#39;
+      ;;
+
+    google)
+      need GEMINI_API_KEY &#34;Google (Gemini) API key&#34;
+      curl -s &#34;https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg p &#34;$prompt&#34; &#39;{contents:[{parts:[{text:$p}]}] }&#39;)&#34; \
+      | jq -r &#39;.candidates[0].content.parts[0].text // .error.message&#39;
+      ;;
+
+    perplexity)
+      need PPLX_API_KEY &#34;Perplexity API key&#34;
+      curl -s https://api.perplexity.ai/chat/completions \
+        -H &#34;Authorization: Bearer ${PPLX_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], temperature:0.2 }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    groq)
+      need GROQ_API_KEY &#34;Groq API key&#34;
+      curl -s https://api.groq.com/openai/v1/chat/completions \
+        -H &#34;Authorization: Bearer ${GROQ_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], temperature:0.2 }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    together)
+      need TOGETHER_API_KEY &#34;Together API key&#34;
+      curl -s https://api.together.xyz/v1/chat/completions \
+        -H &#34;Authorization: Bearer ${TOGETHER_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], temperature:0.2 }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    xai)
+      need XAI_API_KEY &#34;xAI (Grok) API key&#34;
+      curl -s https://api.x.ai/v1/chat/completions \
+        -H &#34;Authorization: Bearer ${XAI_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], temperature:0.2 }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    mistral)
+      need MISTRAL_API_KEY &#34;Mistral API key&#34;
+      curl -s https://api.mistral.ai/v1/chat/completions \
+        -H &#34;Authorization: Bearer ${MISTRAL_API_KEY:-}&#34; \
+        -H &#34;Content-Type: application/json&#34; \
+        -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], temperature:0.2 }&#39;)&#34; \
+      | jq -r &#39;.choices[0].message.content // .error.message&#39;
+      ;;
+
+    raycast)
+      echo &#34;⚠️  Raycast models do not have a public HTTP API; selection copied only.&#34;
+      echo &#34;   Pick a different provider if you need an API call.&#34;
+      ;;
+
+    *)
+      echo &#34;❌ Unsupported provider: $provider&#34;
+      ;;
+  esac
+}
+
+handle_pick() {
+  local line=&#34;$1&#34;
+  IFS=&#39;|&#39; read -r label provider mid &lt;&lt;&lt; &#34;$line&#34;
+  provider=&#34;${provider// /}&#34;
+  mid=&#34;${mid// /}&#34;
+  local final=&#34;${provider}:${mid}&#34;
+  printf &#34;%s&#34; &#34;$final&#34; | pbcopy
+  echo &#34;&#34;
+  echo &#34;✅ Selected: ${${label%% }## }&#34;
+  echo &#34;🔗 ID: $final  (copied to clipboard)&#34;
+  echo &#34;&#34;
+  printf &#34;Enter your prompt: &#34;
+  read -r user_prompt
+  echo &#34;&#34;
+  echo &#34;⚡ Requesting from $provider → $mid&#34;
+  echo &#34;--------------------------------------&#34;
+  send_request &#34;$provider&#34; &#34;$mid&#34; &#34;$user_prompt&#34; || true
+  echo
+}
+
+# ---- Main loop --------------------------------------------------------------
+while true; do
+  cat_choice=$(choose_category)
+  case &#34;$cat_choice&#34; in
+    q|Q) echo &#34;👋 Bye&#34;; exit 0 ;;
+    1) CAT=&#34;CHAT_MODELS&#34; ;;
+    2) CAT=&#34;REASON_MODELS&#34; ;;
+    3) CAT=&#34;CODING_MODELS&#34; ;;
+    4) CAT=&#34;VISION_MODELS&#34; ;;
+    5) CAT=&#34;LONGCTX_MODELS&#34; ;;
+    6) CAT=&#34;SPEED_MODELS&#34; ;;
+    *) echo &#34;❌ Invalid&#34;; continue ;;
+  esac
+
+  while true; do
+    # show models
+    local -a arr=(&#34;${(@P)CAT}&#34;)
+    print_header
+    echo &#34;Models:&#34;
+    local i=1
+    for line in &#34;${arr[@]}&#34;; do
+      echo &#34;  $i) $line&#34;
+      ((i++))
+    done
+    echo &#34;  b) Back   q) Quit&#34;
+    printf &#34;Choice: &#34;
+    read -r choice
+    [[ &#34;$choice&#34; == [qQ] ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+    [[ &#34;$choice&#34; == [bB] ]] &amp;&amp; break
+    if ! [[ &#34;$choice&#34; =~ &#39;^[0-9]+$&#39; ]] || (( choice &lt; 1 || choice &gt; ${#arr[@]} )); then
+      echo &#34;❌ Invalid&#34;
+      continue
+    fi
+    handle_pick &#34;${arr[$choice]}&#34;
+    printf &#34;Press Enter to continue (q to quit): &#34;
+    read -r again
+    [[ &#34;$again&#34; == [qQ] ]] &amp;&amp; echo &#34;👋 Bye&#34; &amp;&amp; exit 0
+  done
+done
+
+</code></pre>
+<hr>
+<h5 id="use-it">Use it</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">nano ~/model_picker_and_test.sh   # paste it
+chmod +x ~/model_picker_and_test.sh
+~/model_picker_and_test.sh
+
+</code></pre>
+<p>Put your keys in ~/.env (examples):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">OPENAI_API_KEY=sk-...
+ANTHROPIC_API_KEY=...
+GEMINI_API_KEY=...
+PPLX_API_KEY=...
+GROQ_API_KEY=...
+TOGETHER_API_KEY=...
+XAI_API_KEY=...
+MISTRAL_API_KEY=...
+
+</code></pre>
+<hr>
+<p>If you want, I can also add  <strong>vision uploads</strong>  (image path prompt) for the Vision models and wire it to OpenAI’s responses (with image content parts) and Gemini’s inlineData flow.</p>
+<h6 id="you-20">You:</h6>
+<p>Format / improve ollama_menu.sh #!/usr/bin/env zsh</p>
+<h3 id="ollama_menu-sh-category-model-prompt-loops-until-you-quit">ollama_menu.sh — Category → Model → Prompt (loops until you quit)</h3>
+<h3 id="works-with-ollama-running-on-localhost-11434">Works with Ollama running on localhost:11434</h3>
+<h3 id="requires-jq-brew-install-jq">Requires: jq (brew install jq)</h3>
+<p>set -eu
+API=&#34;<a href="http://localhost:11434">http://localhost:11434</a>&#34;</p>
+<h3 id="categories-models">-------- CATEGORIES &amp; MODELS --------</h3>
+<p>declare -A MODELS_CHAT=( [1]=&#34;llama3.1:8b-instruct&#34; [2]=&#34;qwen2.5:14b-instruct&#34; )
+declare -A MODELS_REASONING=( [1]=&#34;deepseek-r1:8b&#34; [2]=&#34;deepseek-r1:14b&#34; )
+declare -A MODELS_CODING=( [1]=&#34;qwen2.5-coder:7b&#34; [2]=&#34;qwen2.5-coder:14b&#34; )
+declare -A MODELS_VISION=( [1]=&#34;llava:13b&#34; )
+declare -A MODELS_EMB=( [1]=&#34;mxbai-embed-large&#34; [2]=&#34;nomic-embed-text&#34; )
+declare -A MODELS_LONG=( [1]=&#34;mistral-nemo:12b-instruct&#34; )
+declare -A MODELS_ULTRA=( [1]=&#34;phi3:mini&#34; )</p>
+<h3 id="helpers">-------- HELPERS --------</h3>
+<p>print_header() { echo &#34;======================================&#34; echo &#34;  🦙 Ollama Menu — $(date &#39;+%H:%M:%S&#39;)&#34; echo &#34;======================================&#34; }
+prompt_choice() { local prompt=&#34; $1&#34;$
+$read -rp &#34;$ prompt&#34; choice echo &#34;$choice&#34; }
+choose_category() { print_header cat &lt;&lt;EOF Pick a category:</p>
+<ol>
+<li>[chat]</li>
+<li>[reasoning]</li>
+<li>[coding]</li>
+<li>[vision]</li>
+<li>[embeddings]</li>
+<li>[long-context]</li>
+<li>[ultra-light] q) Quit EOF prompt_choice &#34;Choice: &#34; }
+choose_model_from_map() { local -n MAP=$1 print_header echo &#34;Models:&#34; for i in  $(printf &#34;%s\n&#34; &#34;$ {!MAP[@]}&#34; | sort -n); do printf &#34;  %d) %s\n&#34; &#34; $i&#34; &#34;$ {MAP[$i]}&#34; done echo &#34;  b) Back   q) Quit&#34; prompt_choice &#34;Choice: &#34; }</li>
+</ol>
+<h3 id="api-actions">-------- API ACTIONS --------</h3>
+<p>run_generate() { local model=&#34; $1&#34;$
+$local prompt=&#34;$ 2&#34; curl -s &#34; $API/api/generate&#34; $
+$-d &#34;{&#34;model&#34;:&#34;$ model&#34;,&#34;prompt&#34;:&#34;$prompt&#34;}&#34; | jq -r .response }
+run_embeddings() { local model=&#34; $1&#34;$
+$local text=&#34;$ 2&#34; curl -s &#34; $API/api/embeddings&#34; $
+$-d &#34;{&#34;model&#34;:&#34;$ model&#34;,&#34;prompt&#34;:&#34;$text&#34;}&#34; | jq }
+run_vision() { local model=&#34; $1&#34;$
+$local prompt=&#34;$ 2&#34; local image=&#34; $3&#34;$
+$if [[ ! -f &#34;$ image&#34; ]]; then echo &#34;❌ Image not found:  $image&#34;$
+$return 1$
+$fi$
+$local b64$
+$b64=$ (base64 -i &#34; $image&#34;)$
+$curl -s &#34;$ API/api/generate&#34;
+-d &#34;{&#34;model&#34;:&#34; $model&#34;,&#34;prompt&#34;:&#34;$ prompt&#34;,&#34;images&#34;:[&#34;$b64&#34;]}&#34; | jq -r .response }</p>
+<h3 id="main-loop">-------- MAIN LOOP --------</h3>
+<p>main_loop() { while true; do cat_choice= $(choose_category)$
+$case &#34;$ cat_choice&#34; in [qQ]) echo &#34;👋 Bye!&#34;; exit 0 ;; 1) CATEGORY=&#34;chat&#34;; MAP=&#34;MODELS_CHAT&#34; ;; 2) CATEGORY=&#34;reasoning&#34;; MAP=&#34;MODELS_REASONING&#34; ;; 3) CATEGORY=&#34;coding&#34;; MAP=&#34;MODELS_CODING&#34; ;; 4) CATEGORY=&#34;vision&#34;; MAP=&#34;MODELS_VISION&#34; ;; 5) CATEGORY=&#34;embeddings&#34;; MAP=&#34;MODELS_EMB&#34; ;; 6) CATEGORY=&#34;long-context&#34;; MAP=&#34;MODELS_LONG&#34; ;; 7) CATEGORY=&#34;ultra-light&#34;; MAP=&#34;MODELS_ULTRA&#34; ;; *) echo &#34;❌ Invalid category&#34;; continue ;; esac</p>
+<pre><code>while true; do
+  mdl_choice=$(choose_model_from_map &#34;$MAP&#34;)
+
+  [[ &#34;$mdl_choice&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+  [[ &#34;$mdl_choice&#34; =~ ^[bB]$ ]] &amp;&amp; break
+
+  declare -n CURMAP=&#34;$MAP&#34;
+  if [[ ! &#34;$mdl_choice&#34; =~ ^[0-9]+$ ]] || [[ -z &#34;${CURMAP[$mdl_choice]:-}&#34; ]]; then
+    echo &#34;❌ Invalid selection&#34;
+    continue
+  fi
+
+  MODEL=&#34;${CURMAP[$mdl_choice]}&#34;
+  echo &#34;&#34;
+  read -rp &#34;Enter your prompt: &#34; USER_PROMPT
+  echo &#34;&#34;
+
+  case &#34;$CATEGORY&#34; in
+    embeddings)
+      echo &#34;⚡ Embeddings → $MODEL&#34;
+      run_embeddings &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+      ;;
+    vision)
+      read -rp &#34;Image path (or leave blank to cancel): &#34; IMG
+      [[ -z &#34;${IMG// }&#34; ]] &amp;&amp; { echo &#34;↩ cancelled&#34;; continue; }
+      echo &#34;⚡ Vision → $MODEL&#34;
+      run_vision &#34;$MODEL&#34; &#34;$USER_PROMPT&#34; &#34;$IMG&#34;
+      ;;
+    *)
+      echo &#34;⚡ Generate → $MODEL&#34;
+      run_generate &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+      ;;
+  esac
+
+  echo
+  read -rp &#34;Press Enter to continue (q to quit): &#34; again
+  [[ &#34;$again&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+done
+
+</code></pre>
+<p>done }
+main_loop</p>
+<h6 id="chatgpt-34">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-35">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-36">ChatGPT:</h6>
+<p>Here’s a cleaned-up,  <strong>zsh-native</strong>  ollama_menu.sh with better UX + reliability:</p>
+<ul>
+<li>Uses  <strong>typeset -A</strong>  (zsh) instead of declare -A</li>
+<li>Works even on macOS default shells</li>
+<li>Checks that  <strong>Ollama is running</strong>  (helpful error if not)</li>
+<li><strong>Auto-pulls missing models</strong>  on first use</li>
+<li>Adds  <strong>&#34;stream&#34;: false</strong>  so jq works reliably</li>
+<li>Safer zsh nameref usage (${(P)name}) — no bash-only local -n</li>
+<li>Small quality-of-life tweaks (colors, Ctrl-C trap, blank-image guard)</li>
+</ul>
+<hr>
+<pre><code class="language-zsh lang-zsh no-auto-prettify">#!/usr/bin/env zsh
+# ollama_menu.sh — Category → Model → Prompt (loops until you quit)
+# Intel macOS • zsh • Requires: jq (brew install jq)
+# Ollama server: http://localhost:11434
+
+set -eu
+
+API=&#34;http://localhost:11434&#34;
+
+# -------- Colors --------
+if command -v tput &gt;/dev/null 2&gt;&amp;1; then
+  BOLD=&#34;$(tput bold)&#34;; DIM=&#34;$(tput dim)&#34;; RESET=&#34;$(tput sgr0)&#34;
+  GREEN=&#34;$(tput setaf 2)&#34;; RED=&#34;$(tput setaf 1)&#34;; CYAN=&#34;$(tput setaf 6)&#34;
+else
+  BOLD=&#34;&#34;; DIM=&#34;&#34;; RESET=&#34;&#34;; GREEN=&#34;&#34;; RED=&#34;&#34;; CYAN=&#34;&#34;
+fi
+
+# -------- Trap --------
+trap &#39;echo &#34;\n${DIM}↩ interrupted${RESET}&#34;; exit 1&#39; INT
+
+# -------- CATEGORIES &amp; MODELS (zsh assoc arrays) --------
+typeset -A MODELS_CHAT=(
+  1 &#34;llama3.1:8b-instruct&#34;
+  2 &#34;qwen2.5:14b-instruct&#34;
+)
+typeset -A MODELS_REASONING=(
+  1 &#34;deepseek-r1:8b&#34;
+  2 &#34;deepseek-r1:14b&#34;
+)
+typeset -A MODELS_CODING=(
+  1 &#34;qwen2.5-coder:7b&#34;
+  2 &#34;qwen2.5-coder:14b&#34;
+)
+typeset -A MODELS_VISION=(
+  1 &#34;llava:13b&#34;
+)
+typeset -A MODELS_EMB=(
+  1 &#34;mxbai-embed-large&#34;
+  2 &#34;nomic-embed-text&#34;
+)
+typeset -A MODELS_LONG=(
+  1 &#34;mistral-nemo:12b-instruct&#34;
+)
+typeset -A MODELS_ULTRA=(
+  1 &#34;phi3:mini&#34;
+)
+
+# -------- HELPERS --------
+print_header() {
+  echo &#34;${CYAN}======================================${RESET}&#34;
+  echo &#34;  🦙 ${BOLD}Ollama Menu${RESET} — $(date &#39;+%H:%M:%S&#39;)&#34;
+  echo &#34;${CYAN}======================================${RESET}&#34;
+}
+
+ensure_server() {
+  if ! curl -sS &#34;${API}/api/tags&#34; &gt;/dev/null 2&gt;&amp;1; then
+    echo &#34;${RED}❌ Ollama server not responding at ${API}${RESET}&#34;
+    echo &#34;${DIM}Try: brew services start ollama  # or: ollama serve &amp;${RESET}&#34;
+    exit 1
+  fi
+}
+
+prompt_choice() {
+  local prompt=&#34;$1&#34;
+  printf &#34;%s&#34; &#34;$prompt&#34;
+  read -r choice
+  echo &#34;$choice&#34;
+}
+
+choose_category() {
+  print_header
+  cat &lt;&lt;EOF
+Pick a category:
+  1) [chat]
+  2) [reasoning]
+  3) [coding]
+  4) [vision]
+  5) [embeddings]
+  6) [long-context]
+  7) [ultra-light]
+  q) Quit
+EOF
+  prompt_choice &#34;${BOLD}Choice:${RESET} &#34;
+}
+
+# zsh: pass the *name* of an assoc array; use ${(kP)name} for keys, ${(P)name[key]} for values
+choose_model_from_map() {
+  local mapname=&#34;$1&#34;
+  print_header
+  echo &#34;Models:&#34;
+  local -a keys
+  keys=(${(On)${(kP)mapname}})  # numeric sort
+  for i in &#34;${keys[@]}&#34;; do
+    local val=&#34;${(P)mapname[$i]}&#34;
+    printf &#34;  %d) %s\n&#34; &#34;$i&#34; &#34;$val&#34;
+  done
+  echo &#34;  b) Back   q) Quit&#34;
+  prompt_choice &#34;${BOLD}Choice:${RESET} &#34;
+}
+
+ensure_model() {
+  local model=&#34;$1&#34;
+  if ! ollama show &#34;$model&#34; &gt;/dev/null 2&gt;&amp;1; then
+    echo &#34;${DIM}… pulling model: ${model}${RESET}&#34;
+    ollama pull &#34;$model&#34; || {
+      echo &#34;${RED}Failed to pull ${model}${RESET}&#34;
+      return 1
+    }
+  fi
+}
+
+# -------- API ACTIONS --------
+run_generate() {
+  local model=&#34;$1&#34; prompt=&#34;$2&#34;
+  curl -s &#34;${API}/api/generate&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, prompt:$p, stream:false}&#39;)&#34; \
+  | jq -r &#39;.response // .error&#39;
+}
+
+run_embeddings() {
+  local model=&#34;$1&#34; text=&#34;$2&#34;
+  curl -s &#34;${API}/api/embeddings&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$text&#34; &#39;{model:$m, prompt:$p}&#39;)&#34; \
+  | jq
+}
+
+run_vision() {
+  local model=&#34;$1&#34; prompt=&#34;$2&#34; image=&#34;$3&#34;
+  if [[ -z &#34;${image// }&#34; || ! -f &#34;$image&#34; ]]; then
+    echo &#34;${RED}❌ Image not found:${RESET} $image&#34;
+    return 1
+  fi
+  local b64; b64=&#34;$(base64 -i &#34;$image&#34;)&#34;
+  curl -s &#34;${API}/api/generate&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; --arg img &#34;$b64&#34; \
+         &#39;{model:$m, prompt:$p, images:[$img], stream:false}&#39;)&#34; \
+  | jq -r &#39;.response // .error&#39;
+}
+
+# -------- MAIN LOOP --------
+main_loop() {
+  ensure_server
+
+  while true; do
+    local cat_choice mapname category
+    cat_choice=&#34;$(choose_category)&#34;
+    case &#34;$cat_choice&#34; in
+      [qQ]) echo &#34;👋 Bye!&#34;; exit 0 ;;
+      1) category=&#34;chat&#34;;         mapname=&#34;MODELS_CHAT&#34; ;;
+      2) category=&#34;reasoning&#34;;    mapname=&#34;MODELS_REASONING&#34; ;;
+      3) category=&#34;coding&#34;;       mapname=&#34;MODELS_CODING&#34; ;;
+      4) category=&#34;vision&#34;;       mapname=&#34;MODELS_VISION&#34; ;;
+      5) category=&#34;embeddings&#34;;   mapname=&#34;MODELS_EMB&#34; ;;
+      6) category=&#34;long-context&#34;; mapname=&#34;MODELS_LONG&#34; ;;
+      7) category=&#34;ultra-light&#34;;  mapname=&#34;MODELS_ULTRA&#34; ;;
+      *) echo &#34;${RED}❌ Invalid category${RESET}&#34;; continue ;;
+    esac
+
+    while true; do
+      local mdl_choice
+      mdl_choice=&#34;$(choose_model_from_map &#34;$mapname&#34;)&#34;
+      [[ &#34;$mdl_choice&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+      [[ &#34;$mdl_choice&#34; =~ ^[bB]$ ]] &amp;&amp; break
+
+      # Validate choice
+      if ! [[ &#34;$mdl_choice&#34; =~ &#39;^[0-9]+$&#39; ]]; then
+        echo &#34;${RED}❌ Invalid selection${RESET}&#34;
+        continue
+      fi
+      local val=&#34;${(P)mapname[$mdl_choice]:-}&#34;
+      if [[ -z &#34;$val&#34; ]]; then
+        echo &#34;${RED}❌ Invalid selection${RESET}&#34;
+        continue
+      fi
+
+      local MODEL=&#34;$val&#34;
+      ensure_model &#34;$MODEL&#34; || continue
+
+      echo &#34;&#34;
+      printf &#34;${BOLD}Enter your prompt:${RESET} &#34;
+      local USER_PROMPT
+      read -r USER_PROMPT
+      echo &#34;&#34;
+
+      case &#34;$category&#34; in
+        embeddings)
+          echo &#34;⚡ ${BOLD}Embeddings →${RESET} $MODEL&#34;
+          run_embeddings &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+          ;;
+        vision)
+          local IMG
+          printf &#34;${BOLD}Image path (blank to cancel):${RESET} &#34;
+          read -r IMG
+          [[ -z &#34;${IMG// }&#34; ]] &amp;&amp; { echo &#34;${DIM}↩ cancelled${RESET}&#34;; continue; }
+          echo &#34;⚡ ${BOLD}Vision →${RESET} $MODEL&#34;
+          run_vision &#34;$MODEL&#34; &#34;$USER_PROMPT&#34; &#34;$IMG&#34;
+          ;;
+        *)
+          echo &#34;⚡ ${BOLD}Generate →${RESET} $MODEL&#34;
+          run_generate &#34;$MODEL&#34; &#34;$USER_PROMPT&#34;
+          ;;
+      esac
+
+      echo
+      read -r &#34;?Press Enter to continue (${BOLD}q${RESET} to quit): &#34; again
+      [[ &#34;${again:-}&#34; =~ ^[qQ]$ ]] &amp;&amp; echo &#34;👋 Bye!&#34; &amp;&amp; exit 0
+    done
+  done
+}
+
+main_loop
+
+</code></pre>
+<hr>
+<h5 id="how-to-use">How to use</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">nano ~/ollama_menu.sh   # paste this script
+chmod +x ~/ollama_menu.sh
+~/ollama_menu.sh
+
+</code></pre>
+<p>If you want multi-line prompts (open $EDITOR to type), I can add an -e flag that drops you into nano and reads the file back, or a here-doc style input.</p>
+<h6 id="you-21">You:</h6>
+<p>Flux Kontext Gen Trellis 3D Gen Luma Dream Machine Nano Banana Image Flux Image Gen Kling Video Gen DeepSeek LLM Udio Music Gen wan2.2</p>
+<h6 id="chatgpt-37">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-38">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-39">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-40">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-41">ChatGPT:</h6>
+<p>Love it — let’s fold those into a  <strong>creative hub</strong>  you can run from Terminal. Pick  <strong>Category → Tool</strong> , enter a prompt, and it’ll either:</p>
+<ul>
+<li>call a real API (Luma Dream Machine video, FLUX image via Together, DeepSeek LLM), or</li>
+<li>open the right site if there’s  <strong>no public API</strong>  yet (Nano Banana, Udio, Trellis 3D, Kling, WAN 2.2, Flux Kontext).
+Put your keys in ~/.env: TOGETHER_API_KEY, LUMA_API_KEY, DEEPSEEK_API_KEY.</li>
+</ul>
+<h3 id="creative_hub-sh-zsh">creative_hub.sh (zsh)</h3>
+<pre><code class="language-zsh lang-zsh no-auto-prettify">#!/usr/bin/env zsh
+# Creative Hub — Category → Tool → Prompt
+# macOS (zsh). Requires: jq, curl. Reads API keys from ~/.env
+set -eu
+
+# ---- Load ~/.env if present ----
+[[ -f &#34;$HOME/.env&#34; ]] &amp;&amp; set -a &amp;&amp; source &#34;$HOME/.env&#34; &amp;&amp; set +a
+
+BOLD=$&#39;%{\e[1m%}&#39;; DIM=$&#39;%{\e[2m%}&#39;; RESET=$&#39;%{\e[0m%}&#39;
+ok()  { print -P &#34;✅ $*&#34;; }
+err() { print -P &#34;❌ $*&#34;; }
+
+menu_category() {
+  print -P &#34;${BOLD}Pick a category:${RESET}
+  1) 🖼  Image
+  2) 🎬 Video
+  3) 🧱  3D
+  4) 🎵 Music
+  5) 🧠 LLM
+  q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r c; echo &#34;$c&#34;
+}
+
+# ---------- Actions ----------
+open_url() { command -v open &gt;/dev/null &amp;&amp; open &#34;$1&#34; || echo &#34;Open: $1&#34;; }
+
+need() {
+  local var=&#34;$1&#34; label=&#34;$2&#34;
+  [[ -z &#34;${(P)var:-}&#34; ]] &amp;&amp; { err &#34;Missing $label in ~/.env (${var}=...)&#34;; return 1; } || return 0
+}
+
+# FLUX image via Together AI (returns URL)
+flux_image_together() {
+  need TOGETHER_API_KEY &#34;Together API key&#34; || return 1
+  local prompt width height model
+  model=&#34;${1:-black-forest-labs/FLUX.1-pro}&#34;
+  printf &#34;Prompt: &#34;; read -r prompt
+  printf &#34;Size (e.g. 1024x1024) [1024x1024]: &#34;; read -r sz
+  [[ -z &#34;${sz// }&#34; ]] &amp;&amp; sz=&#34;1024x1024&#34;
+  width=&#34;${sz%x*}&#34;; height=&#34;${sz#*x}&#34;
+  curl -s https://api.together.xyz/v1/images/generations \
+    -H &#34;Authorization: Bearer ${TOGETHER_API_KEY}&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; --argjson w &#34;$width&#34; --argjson h &#34;$height&#34; \
+        &#39;{model:$m,prompt:$p,width:$w,height:$h,n:1,response_format:&#34;url&#34;}&#39;)&#34; \
+  | jq -r &#39;.data[0].url // .error.message&#39;
+}
+
+# Luma Dream Machine — text→video (simple create + poll)
+luma_video() {
+  need LUMA_API_KEY &#34;Luma API key&#34; || return 1
+  local prompt; printf &#34;Prompt: &#34;; read -r prompt
+  local create; create=$(curl -s https://api.lumalabs.ai/dream-machine/v1/generations \
+    -H &#34;Authorization: Bearer ${LUMA_API_KEY}&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg p &#34;$prompt&#34; &#39;{prompt:$p, mode:&#34;video&#34;}&#39;)&#34;) || true
+  local id; id=$(jq -r &#39;.id // empty&#39; &lt;&lt;&lt;&#34;$create&#34;)
+  [[ -z &#34;$id&#34; ]] &amp;&amp; { err &#34;create failed&#34;; echo &#34;$create&#34; | jq -r &#39;.error // .&#39;; return 1; }
+  ok &#34;Requested. id=$id  (polling...)&#34;
+  # poll up to ~2 min
+  for _ in {1..24}; do
+    sleep 5
+    local st; st=$(curl -s &#34;https://api.lumalabs.ai/dream-machine/v1/generations/$id&#34; \
+      -H &#34;Authorization: Bearer ${LUMA_API_KEY}&#34;)
+    local status url
+    status=$(jq -r &#39;.status // &#34;unknown&#34;&#39; &lt;&lt;&lt;&#34;$st&#34;)
+    [[ &#34;$status&#34; == &#34;completed&#34; ]] &amp;&amp; { url=$(jq -r &#39;.assets.video // .assets[0].url // empty&#39; &lt;&lt;&lt;&#34;$st&#34;); ok &#34;Video: $url&#34;; return 0; }
+    [[ &#34;$status&#34; == &#34;failed&#34; ]] &amp;&amp; { err &#34;Generation failed&#34;; echo &#34;$st&#34; | jq; return 1; }
+    print -P &#34;${DIM}… $status${RESET}&#34;
+  done
+  err &#34;Timed out; check later with the same id.&#34;
+}
+
+# DeepSeek LLM (official API)
+deepseek_chat() {
+  need DEEPSEEK_API_KEY &#34;DeepSeek API key&#34; || return 1
+  local model=&#34;${1:-deepseek-chat}&#34; prompt
+  printf &#34;Prompt: &#34;; read -r prompt
+  curl -s https://api.deepseek.com/v1/chat/completions \
+    -H &#34;Authorization: Bearer ${DEEPSEEK_API_KEY}&#34; \
+    -H &#34;Content-Type: application/json&#34; \
+    -d &#34;$(jq -nc --arg m &#34;$model&#34; --arg p &#34;$prompt&#34; &#39;{model:$m, messages:[{role:&#34;user&#34;, content:$p}], stream:false}&#39;)&#34; \
+  | jq -r &#39;.choices[0].message.content // .error.message&#39;
+}
+
+# ---------- Menus ----------
+menu_image() {
+  print -P &#34;${BOLD}Image tools:${RESET}
+  1) Flux Kontext Gen  (opens site)
+  2) Flux Image Gen (Together • FLUX.1-pro API)
+  3) Nano Banana Image (opens Gemini/Krea)
+  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r m
+  case &#34;$m&#34; in
+    1) open_url &#34;https://bfl.ai/models/flux-kontext&#34; ;;  # docs/site
+    2) flux_image_together &#34;black-forest-labs/FLUX.1-pro&#34; ;;  # API call
+    3) open_url &#34;https://gemini.google/overview/image-generation/&#34; ;;  # Gemini image gen landing
+    q|Q) exit 0 ;;
+    b|B) return 0 ;;
+    *) err &#34;Invalid&#34; ;;
+  esac
+}
+
+menu_video() {
+  print -P &#34;${BOLD}Video tools:${RESET}
+  1) Luma Dream Machine (API)
+  2) Kling Video Gen (opens info/API page)
+  3) WAN 2.2 (opens site)
+  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r m
+  case &#34;$m&#34; in
+    1) luma_video ;;
+    2) open_url &#34;https://piapi.ai/kling-api&#34; ;;
+    3) open_url &#34;https://wan.video/&#34; ;;
+    q|Q) exit 0 ;;
+    b|B) return 0 ;;
+    *) err &#34;Invalid&#34; ;;
+  esac
+}
+
+menu_3d() {
+  print -P &#34;${BOLD}3D tools:${RESET}
+  1) Trellis 3D Gen (opens site)
+  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r m
+  case &#34;$m&#34; in
+    1) open_url &#34;https://trellis3d.github.io/&#34; ;;
+    q|Q) exit 0 ;;
+    b|B) return 0 ;;
+    *) err &#34;Invalid&#34; ;;
+  esac
+}
+
+menu_music() {
+  print -P &#34;${BOLD}Music tools:${RESET}
+  1) Udio Music Gen (opens site; no public API)
+  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r m
+  case &#34;$m&#34; in
+    1) open_url &#34;https://help.udio.com/en/articles/10756277-udio-public-api&#34; ;;
+    q|Q) exit 0 ;;
+    b|B) return 0 ;;
+    *) err &#34;Invalid&#34; ;;
+  esac
+}
+
+menu_llm() {
+  print -P &#34;${BOLD}LLMs:${RESET}
+  1) DeepSeek LLM (official API)
+  2) DeepSeek via Together (opens docs)
+  b) Back   q) Quit&#34;
+  printf &#34;Choice: &#34;; read -r m
+  case &#34;$m&#34; in
+    1) deepseek_chat &#34;deepseek-chat&#34; ;;
+    2) open_url &#34;https://api-docs.deepseek.com/&#34; ;;
+    q|Q) exit 0 ;;
+    b|B) return 0 ;;
+    *) err &#34;Invalid&#34; ;;
+  esac
+}
+
+# ---------- Main loop ----------
+while true; do
+  case &#34;$(menu_category)&#34; in
+    1) menu_image ;;
+    2) menu_video ;;
+    3) menu_3d ;;
+    4) menu_music ;;
+    5) menu_llm ;;
+    q|Q) print -P &#34;👋 Bye&#34;; exit 0 ;;
+    *) err &#34;Invalid choice&#34; ;;
+  esac
+  print -P &#34;${DIM}— done —${RESET}\n&#34;
+done
+
+</code></pre>
+<p><strong>Use it</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">nano ~/creative_hub.sh   # paste
+chmod +x ~/creative_hub.sh
+~/creative_hub.sh
+
+</code></pre>
+<h5 id="notes-sources">Notes &amp; sources</h5>
+<ul>
+<li><strong>FLUX image API (Together)</strong>  — POST /v1/images/generations with model: black-forest-labs/FLUX.1-pro. citeturn1search0</li>
+<li><strong>FLUX Kontext</strong>  overview &amp; model card. citeturn0search8turn0search0</li>
+<li><strong>Luma Dream Machine API</strong>  — create + poll flow. citeturn0search2turn0search10</li>
+<li><strong>Kling</strong>  public APIs via third-party aggregator (PiAPI). citeturn0search12</li>
+<li><strong>WAN 2.2</strong>  official page &amp; repo. citeturn0search7turn0search15</li>
+<li><strong>Nano Banana</strong>  (Gemini image generator overview). citeturn0search3</li>
+<li><strong>Trellis 3D</strong>  research page. citeturn0search17</li>
+<li><strong>Udio</strong>  — no public API currently. citeturn0search14</li>
+<li><strong>DeepSeek</strong>  official API docs/portal. citeturn0search5turn0search21
+If you want, I can also add  <strong>image generation via Replicate FLUX</strong>  (handy fallback) or wire  <strong>Gemini image gen</strong>  directly if you’re using their API.</li>
+</ul>
+<h6 id="you-22">You:</h6>
+<p>of all the open source version both listed here and not which would be the ‘best’ to analyze mp3s and import os import logging from dotenv import load_dotenv from openai import OpenAI</p>
+<h3 id="initialize-openai-client">Initialize OpenAI client</h3>
+<p>client = OpenAI(api_key=os.getenv(&#34;OPENAI_API_KEY&#34;))</p>
+<h3 id="load-environment-variables">Load environment variables</h3>
+<p>env_path = &#34;~/.env&#34; load_dotenv(dotenv_path=env_path)</p>
+<h3 id="prompt-for-base-directory">Prompt for base directory</h3>
+<p>base_dir_input = input(&#34;Enter base directory for media files (leave blank for current): &#34;).strip() MEDIA_DIR = base_dir_input or os.getcwd()</p>
+<h3 id="output-directories">Output directories</h3>
+<p>TRANSCRIPT_DIR = os.path.join(MEDIA_DIR, &#34;transcripts&#34;) ANALYSIS_DIR = os.path.join(MEDIA_DIR, &#34;analysis&#34;)</p>
+<h3 id="ensure-output-directories-exist">Ensure output directories exist</h3>
+<p>os.makedirs(TRANSCRIPT_DIR, exist_ok=True) os.makedirs(ANALYSIS_DIR, exist_ok=True)
+def transcribe_audio(file_path): &#34;&#34;&#34;Transcribe audio using OpenAI Whisper.&#34;&#34;&#34; with open(file_path, &#34;rb&#34;) as audio_file: transcript_data = client.audio.transcribe( model=&#34;whisper-1&#34;, file=audio_file, response_format=&#34;verbose_json&#34; ) return &#34;\n&#34;.join( f&#34;{format_timestamp(seg[&#39;start&#39;])} -- {format_timestamp(seg[&#39;end&#39;])}: {seg[&#39;text&#39;]}&#34; for seg in transcript_data.segments )
+def format_timestamp(seconds): &#34;&#34;&#34;Format seconds into MM:SS.&#34;&#34;&#34; minutes = int(seconds // 60) seconds = int(seconds % 60) return f&#34;{minutes:02d}:{seconds:02d}&#34;
+def analyze_text_for_section(text, section_name): &#34;&#34;&#34;Analyze transcribed text using OpenAI GPT.&#34;&#34;&#34; response = client.chat.completions.create( model=&#34;gpt-4o&#34;, messages=[ { &#34;role&#34;: &#34;system&#34;, &#34;content&#34;: ( &#34;You are an expert in multimedia analysis and storytelling. Your task is to provide a detailed and structured analysis &#34; &#34;of video and audio content, focusing on themes, emotional tone, narrative structure, artistic intent, and audience impact. &#34; &#34;Analyze how visual elements (e.g., imagery, colors, transitions) interact with audio elements (e.g., dialogue, music, sound effects) &#34; &#34;to convey meaning and evoke emotions. Highlight storytelling techniques and assess their effectiveness in engaging viewers.&#34; ), }, { &#34;role&#34;: &#34;user&#34;, &#34;content&#34;: ( f&#34;Analyze the following transcript and associated content for {text}. Provide a comprehensive analysis covering:\n\n&#34; &#34;1.  <strong>Central Themes and Messages</strong> : Identify the primary ideas or messages conveyed. How do they connect to the broader narrative?\n&#34; &#34;2.  <strong>Emotional Tone</strong> : What emotions are evoked, and how are they conveyed through the combination of audio and visuals?\n&#34; &#34;3.  <strong>Narrative Arc</strong> : Describe how this section contributes to the overall story or progression. Are there key turning points or developments?\n&#34; &#34;4.  <strong>Creator&#39;s Intent</strong> : What is the likely purpose or message the creator is trying to communicate? Is it to entertain, inform, inspire, or persuade?\n&#34; &#34;5.  <strong>Significant Metaphors, Symbols, and Imagery</strong> : Highlight notable metaphors, symbols, or visual/audio motifs that enhance the narrative or emotional impact.\n&#34; &#34;6.  <strong>Storytelling Techniques</strong> : Identify specific techniques used, such as pacing, transitions, visual effects, or sound design. How do they contribute to the overall experience?\n&#34; &#34;7.  <strong>Interplay Between Visuals and Audio</strong> : Analyze how visuals and audio work together to create meaning and impact. Are there any standout moments?\n&#34; &#34;8.  <strong>Audience Engagement and Impact</strong> : Evaluate how effectively the content captures and holds attention. How well does it resonate with its intended audience?\n&#34; &#34;9.  <strong>Overall Effectiveness</strong> : Summarize how these elements combine to create a cohesive, immersive, and impactful experience for the viewer.\n\n&#34; f&#34;Transcript:\n{text}&#34; ), }, ], max_tokens=1800, temperature=0.7, ) return response.choices[0].message.content.strip()
+def process_media_directory(media_dir): &#34;&#34;&#34;Process media files in the directory.&#34;&#34;&#34; for root, _, files in os.walk(media_dir): for filename in files: if filename.lower().endswith((&#34;.mp3&#34;, &#34;.mp4&#34;)): media_file = os.path.join(root, filename) filename_no_ext = os.path.splitext(filename)[0]</p>
+<pre><code>            # Transcribe the media file
+            transcript = transcribe_audio(media_file)
+            transcript_file_path = os.path.join(
+                TRANSCRIPT_DIR, f&#34;{filename_no_ext}_transcript.txt&#34;
+            )
+            with open(transcript_file_path, &#34;w&#34;) as f:
+                f.write(transcript)
+            print(f&#34;Transcription saved for {filename_no_ext} at {transcript_file_path}&#34;)
+
+            # Analyze the segment&#39;s transcript
+            analysis = analyze_text_for_section(transcript, filename_no_ext)
+            analysis_file_path = os.path.join(
+                ANALYSIS_DIR, f&#34;{filename_no_ext}_analysis.txt&#34;
+            )
+            with open(analysis_file_path, &#34;w&#34;) as f:
+                f.write(analysis)
+            print(f&#34;Analysis saved for {filename_no_ext} at {analysis_file_path}&#34;)
+
+</code></pre>
+<p>if  <strong>name</strong>  == &#34; <strong>main</strong> &#34;: process_media_directory(MEDIA_DIR)</p>
+<h6 id="chatgpt-42">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-43">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-44">ChatGPT:</h6>
+<p>Here’s the no-nonsense answer + a ready-to-run open-source pack for you.</p>
+<h3 id="best-open-source-stack-for-mp3-analysis-on-your-intel-macos-16-gb">Best open-source stack for MP3 analysis on your Intel macOS (16 GB)</h3>
+<ul>
+<li><strong>Transcription (ASR) — “best overall” on CPU:</strong>
+<strong>faster-whisper</strong>  (CTranslate2) using Whisper models. It’s MIT-licensed, fast on CPU, and very accurate.
+<em>Why not WhisperX?</em>  It’s great for word-level timestamps/diarization, but heavier (PyTorch). Start with faster-whisper; add WhisperX later only if you need speaker turns and alignment.</li>
+<li><strong>Local LLM analysis (no cloud):</strong>
+<strong>Ollama</strong>  with llama3.1:8b-instruct (balanced) or deepseek-r1:8b (reasoning). Both run on your 16 GB Intel machine.
+If you want extra speed for short notes: phi3:mini.</li>
+<li><strong>Optional audio features:</strong>
+<strong>librosa</strong>  (tempo, rough key center, duration) for a touch of signal-level analysis to enrich the LLM’s context.</li>
+<li><strong>Diarization (optional, heavier):</strong>
+<strong>pyannote.audio</strong>  or  <strong>WhisperX</strong>  add speaker attribution and tighter timestamps—use only if you really need it.</li>
+</ul>
+<hr>
+<h3 id="drop-in-local-replacement-for-your-script-no-openai-required">Drop-in local replacement for your script (no OpenAI required)</h3>
+<p>I built you an  <strong>open-source bundle</strong>  that:</p>
+<ul>
+<li>transcribes MP3/MP4 locally with  <strong>faster-whisper</strong></li>
+<li>analyzes the transcript with a  <strong>local LLM via Ollama</strong></li>
+<li>saves  <strong>.txt + .srt</strong>  transcripts and a structured  <strong>analysis.txt</strong></li>
+<li>optionally adds basic  <strong>audio features</strong>  (tempo, key-ish center, duration)
+<strong>Download:</strong>  oss_mp3_analysis.zip
+Inside you’ll find:</li>
+<li>analyze_mp3_open_source.py — main script</li>
+<li>requirements.txt — CPU-friendly deps</li>
+<li>.env.example — env template (optional)</li>
+<li>README.md — macOS (Miniforge + Mamba) setup steps</li>
+</ul>
+<h4 id="quick-start-intel-macos-miniforge-mamba">Quick start (Intel macOS, Miniforge + Mamba)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba create -n oss-audio -y -c conda-forge python=3.11 pip ffmpeg
+mamba activate oss-audio
+pip install -r requirements.txt
+
+# Run Ollama locally (if not already)
+brew install ollama
+brew services start ollama
+ollama pull llama3.1:8b-instruct   # or: ollama pull deepseek-r1:8b
+
+# Analyze a folder
+python analyze_mp3_open_source.py --dir &#34;/path/to/media&#34; \
+  --whisper medium --compute int8 --llm &#34;llama3.1:8b-instruct&#34;
+
+</code></pre>
+<p>Outputs land in transcripts/ and analysis/ inside your media folder.</p>
+<hr>
+<h4 id="why-this-is-the-best-for-your-constraints">Why this is the “best” for your constraints</h4>
+<ul>
+<li><strong>Accuracy vs. speed on CPU:</strong>  faster-whisper with --compute int8 hits the sweet spot for Intel laptops.</li>
+<li><strong>Local control &amp; cost:</strong>  Ollama + small/medium open models keep everything offline and free to iterate.</li>
+<li><strong>Extensible:</strong>  If you later need  <strong>speaker diarization</strong>  or  <strong>word timestamps</strong> , add  <strong>WhisperX</strong> ; if you want musical features (key detection, BPM), keep  <strong>librosa</strong>  on.</li>
+</ul>
+<hr>
+<h4 id="want-diarization-or-word-level-timestamps">Want diarization or word-level timestamps?</h4>
+<p>Add WhisperX later (heavier install):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba install -n oss-audio -c conda-forge pytorch torchvision torchaudio cpuonly
+pip install whisperx
+
+</code></pre>
+<p>Then you’d run WhisperX to produce aligned segments and swap the transcript step in the script.</p>
+<hr>
+<p>If you’d like, I can also wire this to:</p>
+<ul>
+<li>auto-detect  <strong>language</strong>  and pick the best Whisper model size,</li>
+<li>write  <strong>CSV</strong>  summaries (filename, duration, BPM, key, sentiment),</li>
+<li>or add a simple  <strong>RAG</strong>  step (embed transcript segments locally and do semantic Q&amp;A).</li>
+</ul>
+<h6 id="you-23">You:</h6>
+<p>step by step to install and setup the llama</p>
+<h6 id="chatgpt-45">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-46">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-47">ChatGPT:</h6>
+<p>Got you. Here’s a  <strong>clean, Intel-macOS step-by-step</strong>  to install and set up  <strong>Llama 3.1 (8B Instruct)</strong>  locally with Ollama, plus quick tests and a Python client.</p>
+<hr>
+<h4 id="1-install-prerequisites-homebrew">1) Install prerequisites (Homebrew)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># If you already have Homebrew, skip this.
+/bin/bash -c &#34;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&#34;
+
+# Ensure brew is on PATH (Intel macOS)
+/usr/local/bin/brew --version
+
+</code></pre>
+<hr>
+<h4 id="2-install-start-ollama">2) Install &amp; start Ollama</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">brew update
+brew install ollama
+
+# Start the local server (daemon); runs on http://127.0.0.1:11434
+brew services start ollama
+
+# (Alternatively) foreground mode:
+# ollama serve
+
+</code></pre>
+<p>Verify it’s up:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -s http://127.0.0.1:11434/api/tags | jq .
+
+</code></pre>
+<hr>
+<h4 id="3-pull-llama-3-1-8b-instruct">3) Pull Llama 3.1 (8B Instruct)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Downloads the model the first time
+ollama pull llama3.1:8b-instruct
+
+# Confirm it’s installed
+ollama list
+ollama show llama3.1:8b-instruct
+
+</code></pre>
+<p>Tip (16 GB RAM): if you hit memory pressure, try a  <strong>quantized</strong>  variant (when available), e.g. llama3.1:8b-instruct-q4_K_M.</p>
+<hr>
+<h4 id="4-quick-interactive-test">4) Quick interactive test</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># One-off prompt
+ollama run llama3.1:8b-instruct &#34;Give me 3 neon-punk band names.&#34;
+
+# Interactive REPL (type &#39;exit&#39; to quit)
+ollama run llama3.1:8b-instruct
+
+</code></pre>
+<hr>
+<h4 id="5-quick-api-test-curl">5) Quick API test (curl)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic JSON call (non-streaming so jq works nicely)
+curl -s http://127.0.0.1:11434/api/generate \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{
+    &#34;model&#34;: &#34;llama3.1:8b-instruct&#34;,
+    &#34;prompt&#34;: &#34;Summarize TrashCats in 2 lines.&#34;,
+    &#34;stream&#34;: false
+  }&#39; | jq -r &#39;.response&#39;
+
+</code></pre>
+<hr>
+<h4 id="6-optional-tune-for-intel-16-gb">6) (Optional) Tune for Intel/16 GB</h4>
+<p>Add to ~/.zshrc (then source ~/.zshrc):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">export OLLAMA_NUM_PARALLEL=1   # reduce concurrent evals
+export OLLAMA_KV_CACHE=1       # keep KV cache in memory for speed
+
+</code></pre>
+<p>If downloads are slow/retries, run:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">brew services restart ollama
+
+</code></pre>
+<hr>
+<h4 id="7-optional-python-client-with-miniforge-mamba">7) (Optional) Python client with Miniforge + Mamba</h4>
+<p>Create a small env to call Ollama from Python (your preferred workflow):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create env
+mamba create -n llama-local -y -c conda-forge python=3.11 pip
+mamba activate llama-local
+
+# Install official Python client
+pip install ollama
+
+</code></pre>
+<p>Test script (quick_llama.py):</p>
+<pre><code class="language-python lang-python no-auto-prettify">from ollama import Client
+c = Client(host=&#34;http://127.0.0.1:11434&#34;)
+resp = c.generate(model=&#34;llama3.1:8b-instruct&#34;,
+                  prompt=&#34;List three ways to optimize CPU-only LLM inference.&#34;)
+print(resp[&#34;response&#34;])
+
+</code></pre>
+<p>Run:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">python quick_llama.py
+
+</code></pre>
+<hr>
+<h4 id="8-optional-use-my-category-menu-launcher">8) (Optional) Use my category menu launcher</h4>
+<p>If you want the nice  <strong>Category → Model → Prompt</strong>  loop we built earlier:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">nano ~/ollama_menu.sh   # paste the latest zsh script I gave you
+chmod +x ~/ollama_menu.sh
+~/ollama_menu.sh
+
+</code></pre>
+<hr>
+<h4 id="9-troubleshooting">9) Troubleshooting</h4>
+<ul>
+<li><strong>“command not found: ollama”</strong>  → ensure /usr/local/bin is in your PATH:
+echo &#39;export PATH=&#34;/usr/local/bin:$PATH&#34;&#39; &gt;&gt; ~/.zshrc &amp;&amp; source ~/.zshrc</li>
+<li><strong>Server not responding (11434)</strong>  → brew services start ollama (or restart) and re-test /api/tags.</li>
+<li><strong>OOM / slow</strong>  → try a quantized tag (if available), close heavy apps, or set OLLAMA_NUM_PARALLEL=1.</li>
+<li><strong>Firewall prompts</strong>  → Allow incoming connections for “ollama”.</li>
+</ul>
+<hr>
+<p>If you want, I can add  <strong>LLaVA</strong>  (for image understanding) or wire Llama into your  <strong>open-source MP3 analysis</strong>  pipeline we just built so it runs end-to-end locally.</p>

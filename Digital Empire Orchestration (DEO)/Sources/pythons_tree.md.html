@@ -1,0 +1,4091 @@
+<h3 id="project-blueprint">Project Blueprint</h3>
+<ul>
+<li>Root: /Users/steven/pythons</li>
+<li>Generated: 2025-12-04 11:24:50</li>
+<li>Preset: fast</li>
+<li>LLM mode: off</li>
+<li>Estimated tokens (prompt): 0</li>
+</ul>
+<h4 id="directory-tree">Directory Tree</h4>
+<pre><code>/Users/steven/pythons
+|-- .agents
+|   `-- README.md
+|-- 2T-Xx-python
+|   |-- DATA_UTILITIES
+|   |   |-- dev_tools
+|   |   |   `-- editors
+|   |   |-- external_libraries
+|   |   |   `-- manual
+|   |   |       |-- ai-comic-factory-main
+|   |   |       |   `-- src
+|   |   |       |       `-- app
+|   |   |       |           `-- main.tsx
+|   |   |       |-- botty
+|   |   |       |   `-- Auto-YouTube-Shorts-Maker-master.zip
+|   |   |       |-- cross-stitch-pattern-maker
+|   |   |       |   `-- scripts
+|   |   |       |       |-- App.jsx
+|   |   |       |       |-- color-container.jsx
+|   |   |       |       |-- colorpicker.jsx
+|   |   |       |       |-- dmc-hex-resource.js
+|   |   |       |       |-- grid-square.jsx
+|   |   |       |       |-- grid.jsx
+|   |   |       |       |-- index.js
+|   |   |       |       |-- jquery-version.js
+|   |   |       |       `-- palette.jsx
+|   |   |       |-- instapy-quickstart
+|   |   |       |-- leonardo
+|   |   |       |-- quiz-talk
+|   |   |       |   |-- Otras
+|   |   |       |   |   |-- 1950 horror.xlsx
+|   |   |       |   |   |-- avatars.xlsx
+|   |   |       |   |   `-- turkey day fact.xlsx
+|   |   |       |   |-- quiz329
+|   |   |       |   `-- quizly
+|   |   |       |       |-- QuizALL.xlsx
+|   |   |       |       |-- Quizly(1).xlsx
+|   |   |       |       `-- QUIZSHOW.xlsx
+|   |   |       |-- reddit_video_maker
+|   |   |       |-- redditVideoGenerator
+|   |   |       |   `-- assets
+|   |   |       |       |-- logo_appear.mov
+|   |   |       |       |-- static_transition.mov
+|   |   |       |       `-- tetris_loop.wav
+|   |   |       |-- savify
+|   |   |       |   |-- Dockerfile
+|   |   |       |   |-- HISTORY.rst
+|   |   |       |   |-- Makefile
+|   |   |       |   |-- pytest.ini
+|   |   |       |   |-- requirements_dev.txt
+|   |   |       |   |-- setup.cfg
+|   |   |       |   `-- tox.ini
+|   |   |       |-- spicetify-themes
+|   |   |       `-- twitchtube
+|   |   |-- legacy_categories
+|   |   `-- organization_scripts
+|   |       |-- auto_cleanup.py
+|   |       |-- auto_organize_dry_run_from_seo-optimizer.py
+|   |       |-- check_vid_from_file-organizer.py
+|   |       |-- cleanup2_from_03_utilities.py
+|   |       |-- cleanup_duplicates.py
+|   |       |-- cleanup_from_03_utilities.py
+|   |       |-- cleanupd.py
+|   |       |-- cleanups.py
+|   |       |-- cleanups_1.py
+|   |       |-- Complete_Cleanup_Orchestrator.py
+|   |       |-- complete_final_cleanup.py
+|   |       |-- convert_text_from_file-organizer.py
+|   |       |-- convert_vid_from_file-organizer.py
+|   |       |-- dblsort_from_ai-text-generator.py
+|   |       |-- deep_structure_cleanup.py
+|   |       |-- directory_merger_organizer.py
+|   |       |-- download_file_from_file-organizer.py
+|   |       |-- download_json_from_file-organizer.py
+|   |       |-- download_vid_from_file-organizer.py
+|   |       |-- entrypoints_from_file-organizer.py
+|   |       |-- etsy_focused_cleanup.py
+|   |       |-- etsy_organizer.py
+|   |       |-- execute_comprehensive_cleanup.py
+|   |       |-- execute_context_fluid_reorganization.py
+|   |       |-- execute_deep_reorganization.py
+|   |       |-- execute_enhanced_reorganization.py
+|   |       |-- execute_improved_reorganization.py
+|   |       |-- execute_reorganization.py
+|   |       |-- execute_ultimate_reorganization.py
+|   |       |-- extract_vid_from_file-organizer.py
+|   |       |-- fetch_file_from_file-organizer.py
+|   |       |-- file-sort_merged.py
+|   |       |-- file_from_file-organizer.py
+|   |       |-- final_cleanup_summary_1.py
+|   |       |-- final_root_cleanup.py
+|   |       |-- final_use_case_structure.py
+|   |       |-- gen_text_from_file-organizer.py
+|   |       |-- get_instagram_from_file-organizer.py
+|   |       |-- get_text_from_file-organizer.py
+|   |       |-- get_vid_from_file-organizer.py
+|   |       |-- hash_subtitle_from_file-organizer.py
+|   |       |-- home_cleanup.py
+|   |       |-- intelligent_script_reorganizer.py
+|   |       |-- merge_and_cleanup.py
+|   |       |-- migrate_old_dirs.py
+|   |       |-- migrate_projects.py
+|   |       |-- migrate_remaining.py
+|   |       |-- migrate_remaining_fixed.py
+|   |       |-- organize (1).py
+|   |       |-- organize (1)_1.py
+|   |       |-- organize.py_02.py
+|   |       |-- organize_3.py
+|   |       |-- organize_4.py
+|   |       |-- organize_and_optimize.py
+|   |       |-- organize_by_category.py
+|   |       |-- organize_csv.py
+|   |       |-- organize_csv_from_03_utilities.py
+|   |       |-- organize_experiments.py
+|   |       |-- organize_files.py
+|   |       |-- organize_files_from_utilities.py
+|   |       |-- organize_from_utilities.py
+|   |       |-- organize_html_files.py
+|   |       |-- organize_media.py
+|   |       |-- organize_music_library 2.py
+|   |       |-- organize_music_library_merged.py
+|   |       |-- organize_project2025_subdirs.py
+|   |       |-- organizer_2.py
+|   |       |-- organizer_from_video-downloader.py
+|   |       |-- parse_vid_from_file-organizer.py
+|   |       |-- post_text_from_file-organizer.py
+|   |       |-- printify-organize.py
+|   |       |-- printify-organize_1.py
+|   |       |-- proc_vid_from_file-organizer.py
+|   |       |-- process_leonardo_from_file-organizer.py
+|   |       |-- pyorganize.py
+|   |       |-- pyorganizerr.py
+|   |       |-- pyrepo_doc_organizer_from_file-utilities.py
+|   |       |-- robust_sort_and_dedupe_merged.py
+|   |       |-- Run_General_Cleanup.py
+|   |       |-- Run_Python_Cleanup.py
+|   |       |-- safe_duplicate_cleanup.py
+|   |       |-- send_text_from_file-organizer.py
+|   |       |-- simple_organize.py
+|   |       |-- smart_cleanup.py
+|   |       |-- sort_2.py
+|   |       |-- sort_python_files.py
+|   |       |-- sort_python_files_merged.py
+|   |       |-- Targeted_Cleanup.py
+|   |       |-- tehSiTes_deep_cleanup_from_ai-image-generator.py
+|   |       |-- tehSiTes_targeted_cleanup_from_file-utilities.py
+|   |       |-- tehSiTes_ultimate_cleanup.py
+|   |       |-- test_argsort_1.py
+|   |       |-- test_instagram_from_file-organizer.py
+|   |       |-- test_setup_from_file-organizer.py
+|   |       |-- test_sort_values_2_1.py
+|   |       `-- vanceai-removebg_from_file-organizer.py
+|   |-- documentation
+|   |   |-- archives
+|   |   |   `-- zip
+|   |   |-- legacy_categories
+|   |   |   `-- documentation
+|   |   |-- project_docs
+|   |   |   |-- COMPLETE_TRANSFORMATION_SUMMARY.md
+|   |   |   |-- Docs.html
+|   |   |   |-- FINAL_TRANSFORMATION_SUMMARY.md
+|   |   |   `-- IMPROVEMENTS_SUMMARY.md
+|   |   |-- web_resources
+|   |   |   |-- a82243b1-85216441.html
+|   |   |   |-- api_env_setup.html
+|   |   |   |-- Aragon-Image Generation c3901f456cb5436faec1a0d03937c2a5 1.html
+|   |   |   |-- array_like_1.html
+|   |   |   |-- Astria bbd9637158b142248fe8054cbfc0e990 1.html
+|   |   |   |-- Audio Tools 15936221d8b28148935fdfb94f21599c.html
+|   |   |   |-- Audio Tools 15936221d8b281c2a282eb555683aa86.html
+|   |   |   |-- autofill_20250530225744.html
+|   |   |   |-- BlueWillow 282499eb67174509a365ddbac0df7c7a.html
+|   |   |   |-- Booth AI 12ce50861a424d6db0028ed20d6294e3.html
+|   |   |   |-- Brandmark 2369b0e993784c3aa3c30e7fc21557cf 1.html
+|   |   |   |-- Bright Eye ddcb96b5c08c41a5810f1be4dc8c5f9e.html
+|   |   |   |-- Canva Text to Image 88932118ad8c4b9bb639c05267196f58.html
+|   |   |   |-- cloud-ui 1.html
+|   |   |   |-- comprehensive_test_generator.html
+|   |   |   |-- config (1).html
+|   |   |   |-- config_20250329125101 1.html
+|   |   |   |-- config_20250430201601.html
+|   |   |   |-- consolidate_scripts.html
+|   |   |   |-- consolidate_scripts_1.html
+|   |   |   |-- consolidate_scripts_consolidate_scripts.html
+|   |   |   |-- Creative Reality Studio (D-ID) 5fac573b1f5845659a44d4055db06d98.html
+|   |   |   |-- Creative Tech Engineer and Digital Artist Overview.html
+|   |   |   |-- credentials.html
+|   |   |   |-- DB_FeaturedAITools 3bce05e1eb624c489f357292c69a240c.html
+|   |   |   |-- deepseek_python_20250608130223.html
+|   |   |   |-- deepseek_python_20250608130224 1.html
+|   |   |   |-- diag_20250530223526.html
+|   |   |   |-- Duino Code Generator a1a7b7066bc54dd4bec57c2f5816cd27.html
+|   |   |   |-- emport_prompts_20250530225118.html
+|   |   |   |-- expand_prompts_by_style_20250530223226.html
+|   |   |   |-- Fliki 7e0ee2ae57d8435793965d8c993286cf.html
+|   |   |   |-- Free-AI-Font-Generator-ec0f2624eb684ce4ae148f6f6d59bd2b.html
+|   |   |   |-- get-pip 1.html
+|   |   |   |-- get-pip_6_1.html
+|   |   |   |-- idnadata_1.html
+|   |   |   |-- Image 48402f7286294de6a4c77908da9af95f.html
+|   |   |   |-- Imgcreator 37c94c07f4394b0a910e7af8677502e8.html
+|   |   |   |-- landing_podcast_to_video_v2.html
+|   |   |   |-- leodown_20250102105144.html
+|   |   |   |-- load-api-key-from-env-788dc49e.html
+|   |   |   |-- MarbleFlows 0ef3deaaed314d0eb1ea97781b6bb652.html
+|   |   |   |-- NewUpload_20250607124910.html
+|   |   |   |-- Nijijourney e0353abd208146c0b15171b2a13d8477 1.html
+|   |   |   |-- optimizing-css-for-dna-crime-research-f24798be.html
+|   |   |   |-- Optimizing_CSS_for_DNA_Crime_R_2025-08-10_01_44_36 1.html
+|   |   |   |-- Opus 6226ad5368a747bcb3d04ea890c43c34.html
+|   |   |   |-- organize_music_library_merged.html
+|   |   |   |-- package_data.html
+|   |   |   |-- packaging_8_1.html
+|   |   |   |-- Pollinations 8089f69b4ad24247b295d38505c1071d 1.html
+|   |   |   |-- process_leonardo_20250102104737.html
+|   |   |   |-- Prompt 11 d596c4f2ea1841429641dcccace0f9e5.html
+|   |   |   |-- Prompt 17 732a3e6d266b44899b06866e99761018.html
+|   |   |   |-- Prompt 19 b7627aed93384cfc83b2f83850dfbf8d.html
+|   |   |   |-- Prompt 31 474abcddbce34eb08a0672a70e461fb0.html
+|   |   |   |-- Prompt 47 18a7635ad7064caeaf4dad1c61a2a850.html
+|   |   |   |-- Prompt 6 19accafe43114bf3afb03fccf71a8ba0.html
+|   |   |   |-- Prompt 6 60daad5a46194f17a64dd6c4f6e9689c.html
+|   |   |   |-- Prompt 7 7acc5850687e4eb1b0505882e4ec8b90.html
+|   |   |   |-- Prompt 9 31d8360133cd4f7389fa02d9dc2bd4bc.html
+|   |   |   |-- python-script-for-image-renaming-and-copying-6c58f096.html
+|   |   |   |-- quick-analyze.html
+|   |   |   |-- random_1.html
+|   |   |   |-- Removing_QuickLook_Plugins_and_Resetting_QuickLook 2.html
+|   |   |   |-- Roll Art Die c82e3395695c428fa41af84c9739c3d4.html
+|   |   |   |-- sania-saleh.html
+|   |   |   |-- setup_periodic_monitoring.html
+|   |   |   |-- split-2_merged.html
+|   |   |   |-- Stable Diffusion 2e61d0b64d2c44c1a5d694ede0002bbd 1.html
+|   |   |   |-- Startup 1af8b363fd194dc999decb9fd8590ef0 1.html
+|   |   |   |-- status_codes.html
+|   |   |   |-- Story Teller 4cf2eade5efa45a3b7f73d0155981503.html
+|   |   |   |-- Stylized e8e019b8a76949cd8db57110f238c118.html
+|   |   |   |-- Text Generator Plugin cc92518c6dcc44039e12ac467603de5d 1.html
+|   |   |   |-- Text to Speech 5de7f2db505e45ca973726229d4d8e38 1.html
+|   |   |   |-- the-diskutil-repairpermissions-command-has-been-deprecated-and-is-no-longer-available-on-macos-versions-from-el-capitan-10-11-onward-be-83f0ff23.html
+|   |   |   |-- tools.html
+|   |   |   |-- utility_functions.html
+|   |   |   |-- uts46data_1.html
+|   |   |   |-- version.html
+|   |   |   |-- Video db935c1350e941c6a187fc7947e4d36c.html
+|   |   |   |-- Video Generator 82efea7a941945388e52aca4125fe0b0.html
+|   |   |   |-- Wonder Dynamics f96a2524e74f437ea5a908f4cb048227.html
+|   |   |   |-- WowTo 944087bcfc3b4b43b863c04b55b4645f.html
+|   |   |   `-- Writing d2072c27a50b44838b9b831feb1c996b.html
+|   |   |-- 4_bit_LLM_Quantization_with_GPTQ.ipynb
+|   |   |-- README.md
+|   |   `-- README.md.seo_backup
+|   |-- MEDIA_PROCESSING
+|   |   `-- image_upscaling
+|   |       |-- core
+|   |       |   |-- __init__.py
+|   |       |   |-- cache.py
+|   |       |   |-- config.py
+|   |       |   |-- exceptions.py
+|   |       |   |-- image_utils.py
+|   |       |   `-- parallel.py
+|   |       |-- tests
+|   |       |   |-- __init__.py
+|   |       |   |-- test_config.py
+|   |       |   `-- test_image_utils.py
+|   |       |-- ADVANCED_CONTENT_ANALYSIS.md
+|   |       |-- ANALYSIS_INDEX.md
+|   |       |-- auto_upscale.py
+|   |       |-- batch_upscale.py
+|   |       |-- batch_upscaler.py
+|   |       |-- batch_upscaler_v2.py
+|   |       |-- COMPLETION_SUMMARY.md
+|   |       |-- CONSOLIDATION_PLAN.md
+|   |       |-- CONSOLIDATION_SUMMARY.md
+|   |       |-- convert_vid_from_upscaler.py
+|   |       |-- convertupscale--.py
+|   |       |-- create_enhanced_csv.py
+|   |       |-- DEPENDENCY_ANALYSIS.md
+|   |       |-- enhance_text.py
+|   |       |-- enhance_vid.py
+|   |       |-- enhanced_9mbs.py
+|   |       |-- enhanced_batch_gallery_generator.py
+|   |       |-- enhanced_gallery.py
+|   |       |-- fixed_batch_upscaler_1.py
+|   |       |-- imgupscale.py
+|   |       |-- imgupscale_merged.py
+|   |       |-- improved_batch_upscaler_2_1.py
+|   |       |-- loop-upscale.py
+|   |       |-- loop-upscale_1.py
+|   |       |-- processor_cli_from_upscaler.py
+|   |       |-- QUICK_REFERENCE.md
+|   |       |-- README.md
+|   |       |-- REFACTORING_ROADMAP.md
+|   |       |-- requirements.txt
+|   |       |-- SCRIPT_COMPARISON.md
+|   |       |-- simple_upscaler.py
+|   |       |-- simple_upscaler_v2.py
+|   |       |-- upscale--.py
+|   |       |-- upscale-dl.py
+|   |       |-- upscale-sub.py
+|   |       |-- upscale-sub_1.py
+|   |       |-- upscale.py
+|   |       |-- upscale2.py
+|   |       |-- upscale_file.py
+|   |       |-- upscale_file_from_ai-image-generator.py
+|   |       |-- upscale_file_from_csv-processor.py
+|   |       |-- upscale_system.py
+|   |       |-- upscale_text.py
+|   |       |-- upscale_vid.py
+|   |       |-- upscale_with_sips.py
+|   |       |-- upscale_yt.py
+|   |       |-- upscaled.py
+|   |       |-- upscaled_1.py
+|   |       |-- upscalerr.py
+|   |       |-- web-png-upscale.py
+|   |       |-- web-png-upscale_1.py
+|   |       |-- web-png-upscale_2.py
+|   |       `-- web_upscaler_v2.py
+|   |-- CODEBASE_ANALYSIS.md
+|   |-- comprehensive_file_list_2T-Xx-python.csv
+|   `-- INTELLIGENT_CODEBASE_ANALYSIS.md
+|-- _cloned_projects
+|   |-- ai-comic-factory-main
+|   |   |-- public
+|   |   |   |-- favicon
+|   |   |   |   |-- favicon-114-precomposed.png
+|   |   |   |   |-- favicon-120-precomposed.png
+|   |   |   |   |-- favicon-144-precomposed.png
+|   |   |   |   |-- favicon-152-precomposed.png
+|   |   |   |   |-- favicon-180-precomposed.png
+|   |   |   |   |-- favicon-192.png
+|   |   |   |   |-- favicon-32.png
+|   |   |   |   |-- favicon-36.png
+|   |   |   |   |-- favicon-48.png
+|   |   |   |   |-- favicon-57.png
+|   |   |   |   |-- favicon-60.png
+|   |   |   |   |-- favicon-72-precomposed.png
+|   |   |   |   |-- favicon-72.png
+|   |   |   |   |-- favicon-76.png
+|   |   |   |   |-- favicon-96.png
+|   |   |   |   |-- favicon.ico
+|   |   |   |   |-- index.html
+|   |   |   |   `-- manifest.json
+|   |   |   |-- layouts
+|   |   |   |   |-- layout0.jpg
+|   |   |   |   |-- layout0_hd.jpg
+|   |   |   |   |-- layout1.jpg
+|   |   |   |   |-- layout1_hd.jpg
+|   |   |   |   |-- layout2.jpg
+|   |   |   |   |-- layout2_hd.jpg
+|   |   |   |   |-- layout3 hd.jpg
+|   |   |   |   |-- layout3.jpg
+|   |   |   |   |-- layout4 hd.jpg
+|   |   |   |   `-- layout4.jpg
+|   |   |   |-- bubble.jpg
+|   |   |   |-- favicon.ico
+|   |   |   |-- icon.png
+|   |   |   |-- mask.png
+|   |   |   |-- next.svg
+|   |   |   |-- quick-and-dirty-emoji.png
+|   |   |   |-- sign-in-with-huggingface-xl.svg
+|   |   |   `-- vercel.svg
+|   |   |-- src
+|   |   |   |-- app
+|   |   |   |   |-- engine
+|   |   |   |   |   |-- caption.ts
+|   |   |   |   |   |-- censorship.ts
+|   |   |   |   |   |-- community.ts
+|   |   |   |   |   |-- forbidden.ts
+|   |   |   |   |   |-- presets.ts
+|   |   |   |   |   `-- render.ts
+|   |   |   |   |-- interface
+|   |   |   |   |   |-- panel
+|   |   |   |   |   |   `-- index.tsx
+|   |   |   |   |   `-- settings-dialog
+|   |   |   |   |       |-- defaultSettings.ts
+|   |   |   |   |       |-- field.tsx
+|   |   |   |   |       |-- getSettings.ts
+|   |   |   |   |       |-- index.tsx
+|   |   |   |   |       |-- label.tsx
+|   |   |   |   |       |-- localStorageKeys.ts
+|   |   |   |   |       `-- section-title.tsx
+|   |   |   |   |-- queries
+|   |   |   |   |   |-- getDynamicConfig.ts
+|   |   |   |   |   |-- getLLMEngineFunction.ts
+|   |   |   |   |   |-- getStoryContinuation.ts
+|   |   |   |   |   |-- getSystemPrompt.ts
+|   |   |   |   |   |-- getUserPrompt.ts
+|   |   |   |   |   |-- mockLLMResponse.ts
+|   |   |   |   |   |-- predict.ts
+|   |   |   |   |   |-- predictNextPanels.ts
+|   |   |   |   |   |-- predictWithAnthropic.ts
+|   |   |   |   |   |-- predictWithGroq.ts
+|   |   |   |   |   |-- predictWithHuggingFace.ts
+|   |   |   |   |   `-- predictWithOpenAI.ts
+|   |   |   |   |-- favicon.ico
+|   |   |   |   |-- globals.css
+|   |   |   |   |-- icon.png
+|   |   |   |   |-- layout.tsx
+|   |   |   |   |-- main.tsx
+|   |   |   |   `-- page.tsx
+|   |   |   |-- components
+|   |   |   |   `-- ui
+|   |   |   |       |-- accordion.tsx
+|   |   |   |       |-- alert.tsx
+|   |   |   |       |-- avatar.tsx
+|   |   |   |       |-- badge.tsx
+|   |   |   |       |-- button.tsx
+|   |   |   |       |-- card.tsx
+|   |   |   |       |-- checkbox.tsx
+|   |   |   |       |-- collapsible.tsx
+|   |   |   |       |-- command.tsx
+|   |   |   |       |-- dialog.tsx
+|   |   |   |       |-- dropdown-menu.tsx
+|   |   |   |       |-- input.tsx
+|   |   |   |       |-- label.tsx
+|   |   |   |       |-- menubar.tsx
+|   |   |   |       |-- popover.tsx
+|   |   |   |       |-- select.tsx
+|   |   |   |       |-- separator.tsx
+|   |   |   |       |-- slider.tsx
+|   |   |   |       |-- switch.tsx
+|   |   |   |       |-- table.tsx
+|   |   |   |       |-- textarea.tsx
+|   |   |   |       |-- toast.tsx
+|   |   |   |       |-- toaster.tsx
+|   |   |   |       |-- tooltip.tsx
+|   |   |   |       |-- use-toast.ts
+|   |   |   |       `-- vertical-slider.tsx
+|   |   |   |-- fonts
+|   |   |   |   |-- Action-Man
+|   |   |   |   |   |-- Action-Man-Bold-Italic.woff2
+|   |   |   |   |   |-- Action-Man-Bold.woff2
+|   |   |   |   |   |-- Action-Man-Italic.woff2
+|   |   |   |   |   |-- Action-Man.woff2
+|   |   |   |   |   |-- Action_Man_Extended-webfont.woff
+|   |   |   |   |   |-- Action_Man_Extended_Bold-webfont.woff2
+|   |   |   |   |   |-- Action_Man_Extended_Bold_Italic-webfont.woff
+|   |   |   |   |   |-- Action_Man_Extended_Italic-webfont.woff
+|   |   |   |   |   |-- Action_Man_Shaded-webfont.woff
+|   |   |   |   |   `-- Action_Man_Shaded_Italic-webfont.woff
+|   |   |   |   |-- DigitalStripBB
+|   |   |   |   |   |-- DigitalStripBB_BoldItal.woff2
+|   |   |   |   |   |-- DigitalStripBB_Ital.woff2
+|   |   |   |   |   `-- DigitalStripBB_Reg.woff2
+|   |   |   |   |-- Karantula
+|   |   |   |   |   |-- Karantula-Bold.woff2
+|   |   |   |   |   |-- Karantula-Italic-Bold.woff2
+|   |   |   |   |   |-- Karantula-Italic.woff2
+|   |   |   |   |   `-- Karantula.woff2
+|   |   |   |   |-- Komika-Display
+|   |   |   |   |   |-- Komika-Display.woff
+|   |   |   |   |   |-- Komika_display_bold-webfont.woff
+|   |   |   |   |   |-- Komika_display_kaps-webfont.woff
+|   |   |   |   |   `-- Komika_display_kaps_bold-webfont.woff
+|   |   |   |   |-- Komika-Hand
+|   |   |   |   |   |-- Komika-Hand-Bold-Italic.woff2
+|   |   |   |   |   |-- Komika-Hand-Bold.woff2
+|   |   |   |   |   |-- Komika-Hand-Italic.woff2
+|   |   |   |   |   |-- Komika-Hand.woff2
+|   |   |   |   |   `-- Komika_Parch.woff2
+|   |   |   |   |-- Komika-Text
+|   |   |   |   |   |-- KOMTXKBI-webfont.woff
+|   |   |   |   |   |-- KOMTXT__-webfont.woff
+|   |   |   |   |   |-- KOMTXTB_-webfont.woff
+|   |   |   |   |   |-- KOMTXTBI-webfont.woff
+|   |   |   |   |   |-- KOMTXTI_-webfont.woff
+|   |   |   |   |   |-- KOMTXTK_-webfont.woff
+|   |   |   |   |   |-- KOMTXTKB-webfont.woff
+|   |   |   |   |   |-- KOMTXTKI-webfont.woff
+|   |   |   |   |   |-- KOMTXTT_-webfont.woff
+|   |   |   |   |   `-- KOMTXTTI-webfont.woff
+|   |   |   |   |-- Paete-Round
+|   |   |   |   |   |-- Paete-Round-Bold-Italic.woff2
+|   |   |   |   |   |-- Paete-Round-Bold.woff2
+|   |   |   |   |   |-- Paete-Round-Italic.woff2
+|   |   |   |   |   `-- Paete-Round.woff2
+|   |   |   |   |-- SF-Arch-Rival
+|   |   |   |   |   |-- SF-Arch-Rival-Bold-Italic.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Bold.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Extended-Bold-Italic.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Extended-Bold.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Extended-Italic.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Extended.woff2
+|   |   |   |   |   |-- SF-Arch-Rival-Italic.woff2
+|   |   |   |   |   `-- SF-Arch-Rival.woff2
+|   |   |   |   |-- SF-Cartoonist-Hand
+|   |   |   |   |   |-- SF-Cartoonist-Hand-Bold-Italic.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-Bold.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-Italic.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-SC-Bold-Italic.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-SC-Bold.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-SC-Italic.woff2
+|   |   |   |   |   |-- SF-Cartoonist-Hand-SC.woff2
+|   |   |   |   |   `-- SF-Cartoonist-Hand.woff2
+|   |   |   |   `-- SF-Toontime
+|   |   |   |       |-- SF-Toontime-Blotch-Italic.woff2
+|   |   |   |       |-- SF-Toontime-Blotch.woff2
+|   |   |   |       |-- SF-Toontime-Bold-Italic.woff2
+|   |   |   |       |-- SF-Toontime-Bold.woff2
+|   |   |   |       |-- SF-Toontime-Italic.woff2
+|   |   |   |       `-- SF-Toontime.woff2
+|   |   |   |-- lib
+|   |   |   |   |-- base64ToFile.ts
+|   |   |   |   |-- cleanJson.ts
+|   |   |   |   |-- computePercentage.ts
+|   |   |   |   |-- computeSecretFingerprint.ts
+|   |   |   |   |-- computeSha256.ts
+|   |   |   |   |-- createLlamaPrompt.ts
+|   |   |   |   |-- createZephyrPrompt.ts
+|   |   |   |   |-- cropImage.ts
+|   |   |   |   |-- dirtyGeneratedPanelCleaner.ts
+|   |   |   |   |-- dirtyGeneratedPanelsParser.ts
+|   |   |   |   |-- dirtyLLMResponseCleaner.ts
+|   |   |   |   |-- fileToBase64.ts
+|   |   |   |   |-- fonts.ts
+|   |   |   |   |-- generateSeed.ts
+|   |   |   |   |-- getDefaultDynamicConfig.ts
+|   |   |   |   |-- getImageDimension.ts
+|   |   |   |   |-- getInitialRenderedScene.ts
+|   |   |   |   |-- getLocalStorageShowSpeeches.ts
+|   |   |   |   |-- getOAuthRedirectUrl.ts
+|   |   |   |   |-- getParam.ts
+|   |   |   |   |-- getValidBoolean.ts
+|   |   |   |   |-- getValidNumber.ts
+|   |   |   |   |-- getValidOAuth.ts
+|   |   |   |   |-- getValidString.ts
+|   |   |   |   |-- isValidNumber.ts
+|   |   |   |   |-- joinWords.ts
+|   |   |   |   |-- loadImage.ts
+|   |   |   |   |-- loadImageToCanvas.ts
+|   |   |   |   |-- parseBadJSON.ts
+|   |   |   |   |-- parseLayoutFromStoryboards.ts
+|   |   |   |   |-- parsePresetFromPrompts.ts
+|   |   |   |   |-- pick.ts
+|   |   |   |   |-- putTextInInput.ts
+|   |   |   |   |-- replaceNonWhiteWithTransparent.ts
+|   |   |   |   |-- replaceWhiteWithTransparent.ts
+|   |   |   |   |-- sleep.ts
+|   |   |   |   |-- triggerDownload.ts
+|   |   |   |   |-- uploadToHuggingFace.ts
+|   |   |   |   |-- useBetaEnabled.ts
+|   |   |   |   |-- useDynamicConfig.ts
+|   |   |   |   |-- useImageDimension.ts
+|   |   |   |   |-- useIsBusy.ts
+|   |   |   |   |-- useLLMVendorConfig.ts
+|   |   |   |   |-- useOAuth.ts
+|   |   |   |   |-- usePageOrientation.ts
+|   |   |   |   |-- usePersistedOAuth.ts
+|   |   |   |   |-- useShouldDisplayLoginWall.ts
+|   |   |   |   `-- utils.ts
+|   |   |   |-- favicon.ico
+|   |   |   |-- icon.png
+|   |   |   `-- types.ts
+|   |   |-- .eslintrc.json
+|   |   |-- .gitignore
+|   |   |-- .nvmrc
+|   |   |-- components.json
+|   |   |-- CONTRIBUTORS.md
+|   |   |-- Dockerfile
+|   |   |-- LICENCE.md
+|   |   |-- next.config.js
+|   |   |-- package-lock.json
+|   |   |-- package.json
+|   |   |-- postcss.config.js
+|   |   |-- README.md
+|   |   |-- tailwind.config.js
+|   |   `-- tsconfig.json
+|   |-- axolotl-main
+|   |   |-- .github
+|   |   |   |-- ISSUE_TEMPLATE
+|   |   |   |   |-- bug-report.yaml
+|   |   |   |   |-- config.yml
+|   |   |   |   |-- docs.yml
+|   |   |   |   `-- feature-request.yaml
+|   |   |   |-- workflows
+|   |   |   |   |-- base.yml
+|   |   |   |   |-- docs.yml
+|   |   |   |   |-- lint.yml
+|   |   |   |   |-- main.yml
+|   |   |   |   |-- multi-gpu-e2e.yml
+|   |   |   |   |-- nightlies.yml
+|   |   |   |   |-- precommit-autoupdate.yml
+|   |   |   |   |-- preview-docs.yml
+|   |   |   |   |-- pypi.yml
+|   |   |   |   |-- tests-nightly.yml
+|   |   |   |   `-- tests.yml
+|   |   |   |-- CODE_OF_CONDUCT.md
+|   |   |   |-- CONTRIBUTING.md
+|   |   |   |-- FUNDING.yml
+|   |   |   |-- PULL_REQUEST_TEMPLATE.md
+|   |   |   |-- release-drafter.yml
+|   |   |   |-- SECURITY.md
+|   |   |   `-- SUPPORT.md
+|   |   |-- .runpod
+|   |   |   |-- src
+|   |   |   |   |-- config
+|   |   |   |   |   `-- config.yaml
+|   |   |   |   `-- test_input.json
+|   |   |   |-- .gitignore
+|   |   |   |-- Dockerfile
+|   |   |   |-- hub.json
+|   |   |   |-- README.md
+|   |   |   |-- requirements.txt
+|   |   |   `-- test-input.json
+|   |   |-- .vscode
+|   |   |   |-- launch.json
+|   |   |   |-- README.md
+|   |   |   |-- settings.json
+|   |   |   `-- tasks.json
+|   |   |-- cicd
+|   |   |   |-- cicd.sh
+|   |   |   |-- Dockerfile.jinja
+|   |   |   `-- multigpu.sh
+|   |   |-- deepspeed_configs
+|   |   |   |-- zero1.json
+|   |   |   |-- zero1_torch_compile.json
+|   |   |   |-- zero2.json
+|   |   |   |-- zero3.json
+|   |   |   |-- zero3_bf16.json
+|   |   |   |-- zero3_bf16_cpuoffload_all.json
+|   |   |   `-- zero3_bf16_cpuoffload_params.json
+|   |   |-- docker
+|   |   |   |-- Dockerfile
+|   |   |   |-- Dockerfile-base
+|   |   |   |-- Dockerfile-base-next
+|   |   |   |-- Dockerfile-base-nightly
+|   |   |   |-- Dockerfile-cloud
+|   |   |   |-- Dockerfile-cloud-no-tmux
+|   |   |   `-- Dockerfile-tests
+|   |   |-- docs
+|   |   |   |-- dataset-formats
+|   |   |   |   |-- conversation.qmd
+|   |   |   |   |-- index.qmd
+|   |   |   |   |-- inst_tune.qmd
+|   |   |   |   |-- pretraining.qmd
+|   |   |   |   |-- stepwise_supervised.qmd
+|   |   |   |   |-- template_free.qmd
+|   |   |   |   `-- tokenized.qmd
+|   |   |   |-- .gitignore
+|   |   |   |-- amd_hpc.qmd
+|   |   |   |-- batch_vs_grad.qmd
+|   |   |   |-- cli.qmd
+|   |   |   |-- config.qmd
+|   |   |   |-- custom_integrations.qmd
+|   |   |   |-- dataset_loading.qmd
+|   |   |   |-- dataset_preprocessing.qmd
+|   |   |   |-- debugging.qmd
+|   |   |   |-- docker.qmd
+|   |   |   |-- faq.qmd
+|   |   |   |-- fsdp_qlora.qmd
+|   |   |   |-- getting-started.qmd
+|   |   |   |-- inference.qmd
+|   |   |   |-- input_output.qmd
+|   |   |   |-- installation.qmd
+|   |   |   |-- lora_optims.qmd
+|   |   |   |-- lr_groups.qmd
+|   |   |   |-- mac.qmd
+|   |   |   |-- multi-gpu.qmd
+|   |   |   |-- multi-node.qmd
+|   |   |   |-- multimodal.qmd
+|   |   |   |-- multipack.qmd
+|   |   |   |-- nccl.qmd
+|   |   |   |-- ray-integration.qmd
+|   |   |   |-- reward_modelling.qmd
+|   |   |   |-- rlhf.qmd
+|   |   |   |-- sequence_parallelism.qmd
+|   |   |   |-- torchao.qmd
+|   |   |   `-- unsloth.qmd
+|   |   |-- examples
+|   |   |   |-- code-llama
+|   |   |   |   `-- README.md
+|   |   |   |-- dbrx
+|   |   |   |   |-- 16bit-lora.yaml
+|   |   |   |   |-- 8bit-lora.yaml
+|   |   |   |   |-- fft-ds-zero3.yaml
+|   |   |   |   `-- README.md
+|   |   |   |-- falcon
+|   |   |   |   |-- config-7b-lora.yml
+|   |   |   |   |-- config-7b-qlora.yml
+|   |   |   |   `-- config-7b.yml
+|   |   |   |-- gemma3
+|   |   |   |   |-- gemma-3-1b-qlora.yml
+|   |   |   |   |-- gemma-3-4b-qlora.yml
+|   |   |   |   `-- gemma-3-4b-vision-qlora.yml
+|   |   |   |-- jamba
+|   |   |   |   |-- qlora.yaml
+|   |   |   |   |-- qlora_deepspeed.yaml
+|   |   |   |   |-- qlora_fsdp_large.yaml
+|   |   |   |   `-- README.md
+|   |   |   |-- llama-2
+|   |   |   |   |-- fft_optimized.yml
+|   |   |   |   |-- gptq-lora.yml
+|   |   |   |   |-- lisa.yml
+|   |   |   |   |-- loftq.yml
+|   |   |   |   |-- lora.yml
+|   |   |   |   |-- qlora-fsdp.yml
+|   |   |   |   |-- qlora.yml
+|   |   |   |   |-- README.md
+|   |   |   |   `-- relora.yml
+|   |   |   |-- llama-3
+|   |   |   |   |-- fft-8b-liger-fsdp.yaml
+|   |   |   |   |-- fft-8b.yaml
+|   |   |   |   |-- instruct-dpo-lora-8b.yml
+|   |   |   |   |-- instruct-lora-8b.yml
+|   |   |   |   |-- lora-1b-deduplicate-dpo.yml
+|   |   |   |   |-- lora-1b-deduplicate-sft.yml
+|   |   |   |   |-- lora-1b-kernels.yml
+|   |   |   |   |-- lora-1b-ray.yml
+|   |   |   |   |-- lora-1b-sample-packing-sequentially.yml
+|   |   |   |   |-- lora-1b.yml
+|   |   |   |   |-- lora-8b.yml
+|   |   |   |   |-- qlora-1b-kto.yaml
+|   |   |   |   |-- qlora-1b.yml
+|   |   |   |   |-- qlora-fsdp-405b.yaml
+|   |   |   |   |-- qlora-fsdp-70b.yaml
+|   |   |   |   |-- qlora.yml
+|   |   |   |   `-- README.md
+|   |   |   |-- llama-4
+|   |   |   |   |-- do-no-use-fa2
+|   |   |   |   |   |-- maverick-qlora-fsdp1.yaml
+|   |   |   |   |   |-- scout-qlora-fsdp1.yaml
+|   |   |   |   |   |-- scout-qlora-single-h100.yaml
+|   |   |   |   |   `-- scout-vision-qlora-fsdp.yaml
+|   |   |   |   |-- README.md
+|   |   |   |   |-- scout-qlora-flexattn-fsdp2.yaml
+|   |   |   |   |-- scout-qlora-single-h100-flex.yaml
+|   |   |   |   `-- scout-vision-qlora-fsdp2-flex.yaml
+|   |   |   |-- mistral
+|   |   |   |   |-- bigstral-ds-zero3.yaml
+|   |   |   |   |-- config.yml
+|   |   |   |   |-- lora-mps.yml
+|   |   |   |   |-- lora.yml
+|   |   |   |   |-- mistral-dpo-qlora.yml
+|   |   |   |   |-- mistral-qlora-fsdp.yml
+|   |   |   |   |-- mistral-qlora-orpo.yml
+|   |   |   |   |-- mistral-small-3.1-24B-lora.yml
+|   |   |   |   |-- mixtral-8x22b-qlora-fsdp.yml
+|   |   |   |   |-- mixtral-qlora-fsdp.yml
+|   |   |   |   |-- mixtral.yml
+|   |   |   |   |-- mixtral_22.yml
+|   |   |   |   |-- qlora.yml
+|   |   |   |   `-- README.md
+|   |   |   |-- openllama-3b
+|   |   |   |   |-- config.yml
+|   |   |   |   |-- lora.yml
+|   |   |   |   |-- qlora.yml
+|   |   |   |   `-- README.md
+|   |   |   |-- phi
+|   |   |   |   |-- lora-3.5.yaml
+|   |   |   |   |-- phi-ft.yml
+|   |   |   |   |-- phi-qlora.yml
+|   |   |   |   |-- phi2-ft.yml
+|   |   |   |   |-- phi3-ft-fsdp.yml
+|   |   |   |   |-- phi3-ft.yml
+|   |   |   |   `-- README.md
+|   |   |   |-- qwen
+|   |   |   |   |-- lora.yml
+|   |   |   |   |-- qlora.yml
+|   |   |   |   |-- qwen2-moe-lora.yaml
+|   |   |   |   |-- qwen2-moe-qlora.yaml
+|   |   |   |   `-- README.md
+|   |   |   |-- qwen2
+|   |   |   |   |-- dpo.yaml
+|   |   |   |   |-- prm.yaml
+|   |   |   |   |-- qlora-fsdp.yaml
+|   |   |   |   `-- reward-model.yaml
+|   |   |   |-- stablelm-2
+|   |   |   |   `-- README.md
+|   |   |   `-- tiny-llama
+|   |   |       |-- lora-mps.yml
+|   |   |       |-- lora.yml
+|   |   |       |-- pretrain.yml
+|   |   |       |-- qlora.yml
+|   |   |       `-- README.md
+|   |   |-- image
+|   |   |   |-- axolotl-badge-web-legacy.png
+|   |   |   |-- axolotl-badge-web.png
+|   |   |   |-- axolotl.png
+|   |   |   |-- axolotl_logo_digital_black.svg
+|   |   |   |-- axolotl_logo_digital_white.svg
+|   |   |   |-- axolotl_symbol_digital_black.svg
+|   |   |   |-- axolotl_symbol_digital_white.svg
+|   |   |   |-- axolotl_wordmark_digital_black.svg
+|   |   |   |-- axolotl_wordmark_digital_white.svg
+|   |   |   `-- sticker_fixed.png
+|   |   |-- scripts
+|   |   |   |-- cloud-entrypoint-term.sh
+|   |   |   |-- cloud-entrypoint.sh
+|   |   |   `-- motd
+|   |   |-- src
+|   |   |   `-- axolotl
+|   |   |       |-- cli
+|   |   |       |-- common
+|   |   |       |-- core
+|   |   |       |   `-- trainers
+|   |   |       |-- integrations
+|   |   |       |   |-- cut_cross_entropy
+|   |   |       |   |   |-- monkeypatch
+|   |   |       |   |   |-- ACKNOWLEDGEMENTS.md
+|   |   |       |   |   |-- LICENSE
+|   |   |       |   |   `-- README.md
+|   |   |       |   |-- grokfast
+|   |   |       |   |   |-- LICENSE
+|   |   |       |   |   `-- README.md
+|   |   |       |   |-- kd
+|   |   |       |   |   `-- README.md
+|   |   |       |   |-- liger
+|   |   |       |   |   |-- LICENSE
+|   |   |       |   |   `-- README.md
+|   |   |       |   |-- lm_eval
+|   |   |       |   |   `-- README.md
+|   |   |       |   |-- spectrum
+|   |   |       |   |   |-- model_snr_results
+|   |   |       |   |   |   |-- snr_results_google-gemma-2-2b.json
+|   |   |       |   |   |   |-- snr_results_meta-llama-Llama-3.2-1B-Instruct.json
+|   |   |       |   |   |   |-- snr_results_meta-llama-Llama-3.2-1B.json
+|   |   |       |   |   |   |-- snr_results_meta-llama-Llama-3.2-3B-Instruct.json
+|   |   |       |   |   |   |-- snr_results_meta-llama-Llama-3.2-3B.json
+|   |   |       |   |   |   |-- snr_results_Qwen-Qwen2.5-1.5B-Instruct.json
+|   |   |       |   |   |   |-- snr_results_Qwen-Qwen2.5-1.5B.json
+|   |   |       |   |   |   |-- snr_results_Qwen-Qwen2.5-3B-Instruct.json
+|   |   |       |   |   |   |-- snr_results_Qwen-Qwen2.5-3B.json
+|   |   |       |   |   |   |-- snr_results_Qwen-Qwen2.5-7B-Instruct.json
+|   |   |       |   |   |   `-- snr_results_Qwen-Qwen2.5-7B.json
+|   |   |       |   |   |-- LICENSE
+|   |   |       |   |   `-- README.md
+|   |   |       |   `-- LICENSE.md
+|   |   |       |-- kernels
+|   |   |       |-- monkeypatch
+|   |   |       |-- prompt_strategies
+|   |   |       |   |-- bradley_terry
+|   |   |       |   |   `-- README.md
+|   |   |       |   `-- dpo
+|   |   |       `-- utils
+|   |   |           |-- callbacks
+|   |   |           |-- data
+|   |   |           `-- schemas
+|   |   |-- tests
+|   |   |   |-- cli
+|   |   |   |-- core
+|   |   |   |   `-- chat
+|   |   |   |-- e2e
+|   |   |   |   |-- integrations
+|   |   |   |   |-- kernels
+|   |   |   |   |-- multigpu
+|   |   |   |   |-- patched
+|   |   |   |   |-- solo
+|   |   |   |   `-- .gitignore
+|   |   |   |-- fixtures
+|   |   |   |   |-- conversation.json
+|   |   |   |   |-- conversation.missingturns.json
+|   |   |   |   |-- conversation.tokenized.json
+|   |   |   |   `-- conversation.tokenized_llama2chat.json
+|   |   |   `-- prompt_strategies
+|   |   |-- .bandit
+|   |   |-- .coveragerc
+|   |   |-- .editorconfig
+|   |   |-- .flake8
+|   |   |-- .gitattributes
+|   |   |-- .gitignore
+|   |   |-- .isort.cfg
+|   |   |-- .mypy.ini
+|   |   |-- .pre-commit-config.yaml
+|   |   |-- .pylintrc
+|   |   |-- _quarto.yml
+|   |   |-- CNAME
+|   |   |-- codecov.yml
+|   |   |-- docker-compose.yaml
+|   |   |-- FAQS.md
+|   |   |-- favicon.jpg
+|   |   |-- index.qmd
+|   |   |-- LICENSE
+|   |   |-- MANIFEST.in
+|   |   |-- pyproject.toml
+|   |   |-- README.md
+|   |   |-- requirements-dev.txt
+|   |   |-- requirements-tests.txt
+|   |   |-- requirements.txt
+|   |   |-- styles.css
+|   |   `-- TODO.md
+|   |-- botty
+|   |   |-- Mockup-Automation-Script-main 2
+|   |   |   |-- .gitignore
+|   |   |   |-- auto_mockup.jsx
+|   |   |   |-- LICENSE
+|   |   |   `-- Mockup-Automation-Script-main.zip
+|   |   |-- PRINTIFY-API
+|   |   |   |-- input.csv
+|   |   |   |-- product_information.csv
+|   |   |   `-- updated_product_information.csv
+|   |   |-- PRINTIFY_API_MUG
+|   |   |   |-- input.csv
+|   |   |   `-- requirements.txt
+|   |   |-- youtube-bulk-upload-main
+|   |   |   |-- .github
+|   |   |   |   `-- workflows
+|   |   |   |       `-- publish.yml
+|   |   |   |-- images
+|   |   |   |   |-- logo-nopadding.png
+|   |   |   |   |-- YouTubeBulkUpload-v0.3.4-Mac-GUI-Example.png
+|   |   |   |   `-- YouTubeBulkUpload-v0.3.4-Mac-GUI-Installer.png
+|   |   |   |-- .gitignore
+|   |   |   `-- LICENSE
+|   |   `-- youtube-uploader-main
+|   |       `-- .gitignore
+|   |-- Python-and-OpenAI-main
+|   |   `-- LICENSE
+|   |-- remove-bg-cli
+|   |   |-- .circleci
+|   |   |   `-- config.yml
+|   |   |-- .gitignore
+|   |   |-- .tool-versions
+|   |   |-- cli.js
+|   |   |-- LICENSE
+|   |   |-- package.json
+|   |   `-- README.md
+|   |-- spicetify-themes
+|   |   |-- .github
+|   |   |   `-- ISSUE_TEMPLATE
+|   |   |       `-- bug_report.md
+|   |   |-- Blossom
+|   |   |   |-- color.ini
+|   |   |   |-- LICENSE
+|   |   |   `-- README.md
+|   |   |-- Dribbblish
+|   |   |   |-- install.ps1
+|   |   |   |-- README.md
+|   |   |   |-- theme.js
+|   |   |   `-- uninstall.ps1
+|   |   |-- SharkBlue
+|   |   |   |-- color.ini
+|   |   |   |-- README.md
+|   |   |   `-- user.css
+|   |   |-- StarryNight
+|   |   |   |-- color.ini
+|   |   |   |-- README.md
+|   |   |   |-- theme.js
+|   |   |   `-- user.css
+|   |   |-- text
+|   |   |   `-- screenshots
+|   |   |       |-- RosePineDawn.png
+|   |   |       |-- RosePineMoon.png
+|   |   |       |-- TokyoNight.png
+|   |   |       `-- withoutimg.png
+|   |   |-- Turntable
+|   |   |   |-- color.ini
+|   |   |   |-- LICENSE
+|   |   |   |-- README.md
+|   |   |   `-- user.css
+|   |   |-- .gitignore
+|   |   |-- CONTRIBUTING.md
+|   |   |-- LICENSE
+|   |   |-- manifest.json
+|   |   `-- README.md
+|   |-- suno-scraper-typescript
+|   |   |-- storage
+|   |   |   `-- datasets
+|   |   |       `-- default
+|   |   |           |-- 000000001.json
+|   |   |           |-- 000000002.json
+|   |   |           |-- 000000003.json
+|   |   |           |-- 000000004.json
+|   |   |           |-- 000000005.json
+|   |   |           |-- 000000006.json
+|   |   |           |-- 000000007.json
+|   |   |           |-- 000000008.json
+|   |   |           |-- 000000009.json
+|   |   |           |-- 000000010.json
+|   |   |           |-- 000000011.json
+|   |   |           |-- 000000012.json
+|   |   |           |-- 000000013.json
+|   |   |           |-- 000000014.json
+|   |   |           |-- 000000015.json
+|   |   |           |-- 000000016.json
+|   |   |           |-- 000000017.json
+|   |   |           |-- 000000018.json
+|   |   |           |-- 000000019.json
+|   |   |           |-- 000000020.json
+|   |   |           |-- 000000021.json
+|   |   |           |-- 000000022.json
+|   |   |           |-- 000000023.json
+|   |   |           |-- 000000024.json
+|   |   |           |-- 000000025.json
+|   |   |           |-- 000000026.json
+|   |   |           |-- 000000027.json
+|   |   |           |-- 000000028.json
+|   |   |           |-- 000000029.json
+|   |   |           |-- 000000030.json
+|   |   |           |-- 000000031.json
+|   |   |           |-- 000000032.json
+|   |   |           |-- 000000033.json
+|   |   |           |-- 000000034.json
+|   |   |           `-- INPUT.json
+|   |   |-- .dockerignore
+|   |   |-- .editorconfig
+|   |   |-- .eslintrc
+|   |   |-- .gitignore
+|   |   |-- package-lock.json
+|   |   |-- package.json
+|   |   |-- README.md
+|   |   `-- tsconfig.json
+|   |-- TG-MegaBot
+|   |   |-- helper_funcs
+|   |   |   `-- Test
+|   |   |-- plugins
+|   |   |   `-- HEROKU
+|   |   |-- .gitignore
+|   |   |-- LICENSE
+|   |   `-- README.md
+|   `-- Twitch-Streamer-GPT-main
+|       |-- modules
+|       |   |-- botFunctions.js
+|       |   |-- constants.js
+|       |   |-- openaiLib.js
+|       |   `-- voiceHandler.js
+|       |-- prompts
+|       |   |-- base.txt
+|       |   |-- correct_words.json
+|       |   |-- custom_instructions.txt
+|       |   `-- prompts.json
+|       |-- wait_mp3
+|       |   |-- 1.mp3
+|       |   |-- 2.mp3
+|       |   `-- 3.mp3
+|       |-- .gitignore
+|       |-- audioPlayer.js
+|       |-- install.bat
+|       |-- install_node_vad.bat
+|       |-- package.json
+|       |-- README.md
+|       |-- README_FR.md
+|       |-- start_all.bat
+|       |-- start_microphone_recorder.bat
+|       |-- start_twitch_bot.bat
+|       |-- twitchBot.js
+|       |-- update.bat
+|       |-- update.js
+|       `-- voiceRecorder.js
+|-- AI_CONTENT
+|   |-- ai_tools
+|   |   |-- analyze_collection.py
+|   |   |-- analyze_csv.py
+|   |   |-- analyze_documents_duplicates.py
+|   |   |-- analyze_python_backups.py
+|   |   |-- auto_archive.py
+|   |   |-- bindings_1.py
+|   |   |-- cb_rules_1.py
+|   |   |-- check_bounding_boxes_test.py
+|   |   |-- code_reviewer.py
+|   |   |-- collect_1.py
+|   |   |-- compress_yt_1.py
+|   |   |-- compression_utils.py
+|   |   |-- conda_optimizer.py
+|   |   |-- create_professional_portfolio.py
+|   |   |-- crop_vid.py
+|   |   |-- data_scientist.py
+|   |   |-- dataframe_protocol_1.py
+|   |   |-- datetimelike_accumulations_1.py
+|   |   |-- delete_sagemaker_endpoint.py
+|   |   |-- distro_1.py
+|   |   |-- Documents_Analyzer.py
+|   |   |-- draft06.py
+|   |   |-- encode_vid.py
+|   |   |-- encode_yt.py
+|   |   |-- etsy-csv-sort_1.py
+|   |   |-- events.py
+|   |   |-- exceptions_5.py
+|   |   |-- extract_vid.py
+|   |   |-- files_io.py
+|   |   |-- gen_yt_from_archive-utility.py
+|   |   |-- generics.py
+|   |   |-- matlib_1.py
+|   |   |-- memory_1.py
+|   |   |-- message_vid_1.py
+|   |   |-- methods_1.py
+|   |   |-- objects_1.py
+|   |   |-- profiledir.py
+|   |   |-- protocols.py
+|   |   |-- redbubble_optimization_strategy.py
+|   |   |-- reshaping_1.py
+|   |   |-- retry_1_1.py
+|   |   |-- rules_1.py
+|   |   |-- simpleerr.py
+|   |   |-- sora_json_sitegen.py
+|   |   |-- strings_1.py
+|   |   |-- suno-conversation-exporter.py
+|   |   |-- tags_1.py
+|   |   |-- tclass.py
+|   |   |-- test_display.py
+|   |   |-- test_formatter.py
+|   |   |-- test_tag.py
+|   |   |-- test_types.py
+|   |   |-- to_process.py
+|   |   |-- web_scraper_advanced_web_scraper.py
+|   |   |-- web_server.py
+|   |   |-- web_ws.py
+|   |   `-- yahoo_finance_server.py
+|   |-- claude_tools
+|   |   |-- advanced_directory_consolidation.py
+|   |   |-- bash.py
+|   |   |-- check_bounding_boxes.py
+|   |   |-- claude_and_codex_sessions-analyze_chat_history.py
+|   |   |-- get_stats.py
+|   |   |-- groups.py
+|   |   |-- loop.py
+|   |   |-- search-claude-conversations.py
+|   |   |-- search_conversations.py
+|   |   |-- streamlit_test.py
+|   |   `-- update_claude_config.py
+|   |-- content_creation
+|   |-- gemini_tools
+|   |   |-- ai-config-simple.py
+|   |   |-- conda_env_analyzer.py
+|   |   |-- fetch_vid.py
+|   |   |-- gemini_grabber.py
+|   |   |-- organize-ai-outputs.py
+|   |   |-- suno_to_sheet.py
+|   |   |-- test_fuzz.py
+|   |   |-- upload_script.py
+|   |   `-- youtube_analytics.py
+|   |-- image_generation
+|   |   |-- batch_img_seo_pipeline.py
+|   |   |-- enhanced_image_pipeline.py
+|   |   |-- extract_paste_history.py
+|   |   `-- proc_csv.py
+|   |-- openai_tools
+|   |   |-- api_key_manager.py
+|   |   |-- batch_titles.py
+|   |   |-- claude-chief.py
+|   |   |-- conversation-exporter.py
+|   |   |-- deep_analyze_split.py
+|   |   |-- sora_json_sectioner.py
+|   |   `-- universal-conversation-exporter.py
+|   |-- text_generation
+|   |   |-- prompt_engineering
+|   |   |   |-- narrative_prompt_generator.py
+|   |   |   `-- prompt_templates.py
+|   |   |-- advanced_content_analyzer.py
+|   |   |-- auto_match.py
+|   |   |-- builtin_trap.py
+|   |   |-- cfuncs_1.py
+|   |   |-- check_text_1.py
+|   |   |-- comparison_analyzer.py
+|   |   |-- comprehensive_experiments_promotion.py
+|   |   |-- conda_consolidator.py
+|   |   |-- config_validator.py
+|   |   |-- content_aware_file_analyzer.py
+|   |   |-- content_based_migration.py
+|   |   |-- convert_text.py
+|   |   |-- deflate_decoder_gzip_decoder_state.py
+|   |   |-- detailed_comparison_report.py
+|   |   |-- dispatch.py
+|   |   |-- dispatch_text.py
+|   |   |-- dom.py
+|   |   |-- enhanced_next_gen_content_analyzer.py
+|   |   |-- extensions_1.py
+|   |   |-- file_from_archive-utility.py
+|   |   |-- generate_legacy_storage_files_1.py
+|   |   |-- hash_text.py
+|   |   |-- medium_research_analyzer.py
+|   |   |-- narrative-analysis.py
+|   |   |-- parse_text.py
+|   |   |-- post_text.py
+|   |   |-- pytest_plugin.py
+|   |   |-- python_1.py
+|   |   |-- seo_optimized_medium_article.py
+|   |   |-- set_github_vars.py
+|   |   |-- sign_yt.py
+|   |   |-- star_args.py
+|   |   |-- storyboard_cli.py
+|   |   |-- structures_1.py
+|   |   |-- sys_path.py
+|   |   |-- tehSiTes_deep_content_aware.py
+|   |   |-- test_element.py
+|   |   |-- test_html5lib.py
+|   |   |-- test_htmlparser.py
+|   |   |-- test_interactivshell.py
+|   |   |-- unistring_1.py
+|   |   |-- web_runner.py
+|   |   `-- wheel_legacy_1.py
+|   |-- voice_synthesis
+|   |   |-- tts_engines
+|   |   `-- business-manager.py
+|   `-- ollama_models_filtered_for_16gb_cpu.csv
+|-- audio_generation
+|   |-- spotify
+|   |   `-- savify
+|   |       |-- .github
+|   |       |   |-- ISSUE_TEMPLATE
+|   |       |   |   |-- bug-report.md
+|   |       |   |   |-- bug_report.md
+|   |       |   |   |-- feature-request.md
+|   |       |   |   `-- feature_request.md
+|   |       |   `-- FUNDING.yml
+|   |       |-- docs
+|   |       |   |-- authors.rst
+|   |       |   |-- contributing.rst
+|   |       |   |-- history.rst
+|   |       |   |-- index.rst
+|   |       |   |-- readme.rst
+|   |       |   `-- usage.rst
+|   |       |-- savify
+|   |       |   `-- savify.py
+|   |       |-- .editorconfig
+|   |       |-- .gitignore
+|   |       |-- .pyup.yml
+|   |       |-- .travis.yml
+|   |       |-- AUTHORS.rst
+|   |       |-- CODE_OF_CONDUCT.md
+|   |       |-- LICENSE
+|   |       `-- requirements.txt
+|   |-- suno
+|   |   |-- suno-analytics-jupyter
+|   |   |   |-- requirements.txt
+|   |   |   |-- setup.sh
+|   |   |   `-- start_analytics.sh
+|   |   `-- suno-to-google-sheets
+|   |       |-- config.json
+|   |       |-- README.md
+|   |       |-- requirements.txt
+|   |       |-- suno-476514-b1e1300ee54e.json
+|   |       `-- suno_to_google_sheets.zip
+|   |-- tts
+|   |   `-- tts_engines
+|   |       |-- enhanced_content_aware_tts.py
+|   |       |-- enhanced_tts_generator.py
+|   |       `-- scripty_tts_unified.py
+|   |-- analyze_external_audio.py
+|   |-- analyze_mp3_open_source.py
+|   |-- audio-normalize.py
+|   |-- audio-thinketh.py
+|   |-- audiobook-producer.py
+|   |-- aws-polly-tts.py
+|   |-- connect_music_to_seo.py
+|   |-- convert-aiff-to-mp3.py
+|   |-- CREATE_AUDIO_SEARCH_CSV.py
+|   |-- deep-music-directory-analyzer.py
+|   |-- download_missing_mp3s.py
+|   |-- extract-to-audio.py
+|   |-- FIND_MISSING_AUDIO.py
+|   |-- gemini-storybook-audio.py
+|   |-- generate-emotional-audio.py
+|   |-- merge_new_mp3s_into_albums.py
+|   |-- mp3-4-transcribe.py
+|   |-- mp3-process.py
+|   |-- multi_api_tts_generator.py
+|   |-- music-catalog.py
+|   |-- music_library_organizer.py
+|   |-- nocturne-album-organizer.py
+|   |-- openai-text-to-speech.py
+|   |-- organize-album-companions.py
+|   |-- reddit-tts-video-maker.py
+|   |-- SEARCH_AND_ORGANIZE_MP3S.py
+|   |-- SEARCH_VOLUMES_FOR_AUDIO.py
+|   |-- services-s3bucket.py
+|   |-- suno-album-file-organizer.py
+|   |-- suno-albums-folder-organizer.py
+|   |-- suno-merge-suno-csv.py
+|   |-- suno-music-catalog.py
+|   |-- suno-scrape-suno-api.py
+|   |-- TextToSpeech.py
+|   |-- thinketh-tts-adaptive.py
+|   |-- thinketh-tts-asmr.py
+|   |-- thinketh-tts-universal.py
+|   |-- tts.py
+|   |-- tts_chapter_scripts.py
+|   |-- unified_music_manager.py
+|   |-- youtube-generateAudio.py
+|   |-- ytdl-audiodownload.py
+|   `-- ytdl-audiometadata.py
+|-- audio_transcription
+|   |-- AutoTranscribe
+|   |-- transcribe
+|   |   |-- .gitignore
+|   |   |-- analyze-scattered-code.py
+|   |   |-- analyze-transcribe-missing-audio.py
+|   |   |-- analyze-transcript.py
+|   |   |-- audio_transcriber.py
+|   |   |-- batch-transcript-finder.py
+|   |   |-- batch_processor.py
+|   |   |-- comprehensive-transcript-search.py
+|   |   |-- content_analysis.log
+|   |   |-- fix-transcript-names.py
+|   |   |-- media_processing.log
+|   |   |-- README.md
+|   |   |-- requirements.txt
+|   |   |-- transcribe-analyze-local.py
+|   |   |-- transcribe.py
+|   |   |-- transcript_analyzer.py
+|   |   |-- transcription_analysis_errors.log
+|   |   |-- USAGE_GUIDE.md
+|   |   `-- whisper-transcriber.py
+|   |-- analyze-mp3-transcript-prompts.py
+|   |-- assemblyai-audio-transcriber.py
+|   |-- audio-transcription-pipeline.py
+|   |-- batch_transcribe_missing.py
+|   |-- convert_and_transcribe.py
+|   |-- final_whisper_to_csv.py
+|   |-- song-process.py
+|   |-- test_openai_transcribe.py
+|   |-- transcribe_analyze_mp3.py
+|   |-- transcribe_with_openai.py
+|   |-- transcription.py
+|   |-- whisper-transcript.py
+|   `-- whisper_json_to_csv.py
+|-- audio_video_conversion
+|   |-- analysis
+|   |   `-- zip_archive_analyzer_from_backup-tool.py
+|   |-- analyzers
+|   |   |-- batch_process.py
+|   |   |-- fix_file_analysis.py
+|   |   `-- synthesize_text.py
+|   |-- api_clients
+|   |   |-- downloader.py
+|   |   |-- emotional_quiz_generator.py
+|   |   |-- googleapi-upload.py
+|   |   |-- leonardo_motion_cli.py
+|   |   |-- synthesize_vid.py
+|   |   `-- utils_03.py
+|   |-- audio_converters
+|   |   |-- audio_inventory.py
+|   |   |-- audio_video_editors_twitch.py
+|   |   |-- demo_mp3_generator.py
+|   |   `-- mp3tomp4ximg_2.py
+|   |-- audio_editing
+|   |   |-- advanced_demo_generator.py
+|   |   |-- demo_emotional_generator.py
+|   |   |-- duplicate_quiz-time.py
+|   |   `-- segments.py
+|   |-- audio_tools
+|   |   |-- audio_chunker.py
+|   |   |-- combine_audiobook.py
+|   |   |-- create_simple_audiobook.py
+|   |   |-- generate_mp3s.py
+|   |   `-- split_audio.py
+|   |-- automation
+|   |   `-- setup_social_media_automation_1.py
+|   |-- chatgpt
+|   |-- cleaners
+|   |   `-- vidgenUI.py
+|   |-- complex_tools
+|   |   |-- autodownloaderUI.py
+|   |   |-- backup_system_1.py
+|   |   |-- bulk_upload.py
+|   |   |-- comprehensive_doc_generator_1.py
+|   |   |-- github_repo_manager.py
+|   |   |-- project_manager_1.py
+|   |   `-- unified_generation.py
+|   |-- config_tools
+|   |   `-- final_duplicate_merge.py
+|   |-- csv_excel
+|   |-- csv_tools
+|   |   |-- analyze_yt.py
+|   |   |-- htmlouts.py
+|   |   `-- mydesign-csv-download.py
+|   |-- data_tools
+|   |-- downloaders
+|   |   |-- complete_flatten.py
+|   |   |-- content_aware_flatten.py
+|   |   |-- docks.py
+|   |   |-- flatten_all.py
+|   |   |-- flatten_directory.py
+|   |   |-- oshelper.py
+|   |   |-- processor_generator.py
+|   |   `-- server.py
+|   |-- examples_tests
+|   |-- generators
+|   |   |-- index_repo.py
+|   |   |-- lazy.py
+|   |   |-- polly.py
+|   |   |-- proc_text_1.py
+|   |   |-- settings_02.py
+|   |   |-- simple_backup_1.py
+|   |   `-- simple_demo.py
+|   |-- image_processing
+|   |-- monitors
+|   |-- scraping
+|   |   |-- create_code_browser.py
+|   |   `-- ultra_specific_categorizer.py
+|   |-- small_tools
+|   |   |-- polly_main.py
+|   |   `-- voices.py
+|   |-- tiktok
+|   |   `-- tiktok.py
+|   |-- transcoders
+|   |-- transcription
+|   |   `-- pipeline.py
+|   |-- tts
+|   |   `-- emotional_tts_generator.py
+|   |-- uncategorized
+|   |   |-- cli.py
+|   |   `-- main_5_1.py
+|   |-- uploaders
+|   |   `-- displaypub.py
+|   |-- video_converters
+|   |-- video_editing
+|   |   |-- ClipCompilationCreator.py
+|   |   |-- ClipHandler.py
+|   |   |-- merged_7_files.py
+|   |   |-- MetadataHandler.py
+|   |   `-- update_github_repo.py
+|   |-- video_tools
+|   |   `-- mp4-mp4_2.py
+|   |-- web_apps
+|   |   `-- auto_update_github_1.py
+|   |-- web_automation
+|   |   `-- twitchClips.py
+|   |-- youtube
+|   |   `-- clean_user_python.py
+|   |-- 169-11.py
+|   |-- adaptive_content_analyzer.py
+|   |-- adaptive_recategorizer.py
+|   |-- ANALYSIS_SUMMARY.md
+|   |-- audio_splitter.py
+|   |-- audio_splitters.py
+|   |-- batch_upload.py
+|   |-- comprehensive_deep_analyzer.py
+|   |-- consolidate_scripts_1.py
+|   |-- csv-download.py
+|   |-- deep_analysis_merge.py
+|   |-- DEEP_DIVE_ANALYSIS.md
+|   |-- deep_zip_analyzer.py
+|   |-- demo.py
+|   |-- find_script.py
+|   |-- functional_category_analyzer.py
+|   |-- intelligent_analyzer_merger.py
+|   |-- macos_tts_generator.py
+|   |-- mp3_processor_2.py
+|   |-- ocr_gpt_renamer.py
+|   |-- pandocfilters.py
+|   |-- png-jpg.py
+|   |-- python_repo_analyzer.py
+|   |-- script_cataloger.py
+|   |-- setup_professional_repos_1.py
+|   |-- specific_functional_categorizer.py
+|   |-- test_pylabtools.py
+|   |-- test_setup.py
+|   |-- ULTIMATE_FILE_MANAGER.py
+|   `-- zip_archive_analyzer.py
+|-- AUTOMATION_BOTS
+|   |-- bot_tools
+|   |   |-- comprehensive_directory_analyzer.py
+|   |   |-- eliminate_archives.py
+|   |   |-- groupby_2_1.py
+|   |   |-- hash_text_2.py
+|   |   |-- integrate_business_ecosystems_1.py
+|   |   |-- intelligent_file_analysis.py
+|   |   |-- intelligent_file_renamer.py
+|   |   |-- intelligent_medium_automation.py
+|   |   |-- main_6_1.py
+|   |   |-- NewUpload.py
+|   |   |-- poolmanager_1.py
+|   |   |-- promote_archived_projects.py
+|   |   |-- run_02.py
+|   |   |-- setup_sphinx_docs_uv.py
+|   |   `-- song_analysis_generator.py
+|   |-- experimental
+|   |-- reddit_bots
+|   |   |-- reddit-text-extract
+|   |   |   `-- app
+|   |   |       `-- readability.py
+|   |   |-- reddit_video_maker
+|   |   |   |-- src
+|   |   |   |   |-- list.txt
+|   |   |   |   |-- RedditScrape.py
+|   |   |   |   |-- run.py
+|   |   |   |   `-- VideoEdit.py
+|   |   |   |-- .gitignore
+|   |   |   `-- requirements.txt
+|   |   |-- redditSentiment
+|   |   |   |-- README.md
+|   |   |   `-- sb.txt
+|   |   |-- redditVideoGenerator
+|   |   `-- RedditVideoMakerBot-master
+|   |       |-- RedditVideoMakerBot-master
+|   |       |   |-- .github
+|   |       |   |   |-- ISSUE_TEMPLATE
+|   |       |   |   |   |-- bug_report.yml
+|   |       |   |   |   |-- config.yml
+|   |       |   |   |   `-- feature_request.yml
+|   |       |   |   |-- workflows
+|   |       |   |   |   |-- autoblack.yml
+|   |       |   |   |   |-- codeql-analysis.yml
+|   |       |   |   |   |-- lint.yml
+|   |       |   |   |   `-- stale.yml
+|   |       |   |   |-- dependabot.yml
+|   |       |   |   `-- PULL_REQUEST_TEMPLATE.md
+|   |       |   |-- video_creation
+|   |       |   |   `-- data
+|   |       |   |       |-- cookie-dark-mode.json
+|   |       |   |       |-- cookie-light-mode.json
+|   |       |   |       `-- videos.json
+|   |       |   |-- .dockerignore
+|   |       |   |-- .gitattributes
+|   |       |   |-- .gitignore
+|   |       |   |-- build.sh
+|   |       |   `-- CODE_OF_CONDUCT.md
+|   |       `-- run.sh
+|   |-- social_media_automation
+|   |   |-- Instagram-Bot
+|   |   |   |-- 007spam-BOT
+|   |   |   |   |-- proxy.txt
+|   |   |   |   `-- users.txt
+|   |   |   |-- Automated Reddit to Youtube Bot
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- FUNDING.yml
+|   |   |   |   |-- .dockerignore
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- docker-compose.yml
+|   |   |   |   |-- policy.xml
+|   |   |   |   `-- thumbnail.py
+|   |   |   |-- automated-yt-channel
+|   |   |   |   |-- procedures
+|   |   |   |   |-- README.md
+|   |   |   |   `-- requirements.txt
+|   |   |   |-- backlink_checker
+|   |   |   |   `-- README.md
+|   |   |   |-- igbot
+|   |   |   |   |-- .github
+|   |   |   |   |   |-- ISSUE_TEMPLATE
+|   |   |   |   |   |   |-- bug_report.md
+|   |   |   |   |   |   |-- feature_request.md
+|   |   |   |   |   |   `-- question-others.md
+|   |   |   |   |   |-- DONATE_BITCOIN.md
+|   |   |   |   |   |-- FUNDING.yml
+|   |   |   |   |   |-- issue-close-app.yml
+|   |   |   |   |   |-- PULL_REQUEST_TEMPLATE.md
+|   |   |   |   |   `-- stale.yml
+|   |   |   |   |-- examples
+|   |   |   |   |   |-- config
+|   |   |   |   |   |   |-- blacklist.txt
+|   |   |   |   |   |   |-- comments.txt
+|   |   |   |   |   |   |-- followed.txt
+|   |   |   |   |   |   |-- friends.txt
+|   |   |   |   |   |   |-- hashtag_database.txt
+|   |   |   |   |   |   |-- setting_multiscript.txt
+|   |   |   |   |   |   |-- skipped.txt
+|   |   |   |   |   |   |-- unfollowed.txt
+|   |   |   |   |   |   |-- username_database.txt
+|   |   |   |   |   |   `-- whitelist.txt
+|   |   |   |   |   |-- ultimate
+|   |   |   |   |   |   |-- follow_followers.txt
+|   |   |   |   |   |   |-- like_hashtags.txt
+|   |   |   |   |   |   `-- like_users.txt
+|   |   |   |   |   |-- ultimate_schedule
+|   |   |   |   |   |   |-- config
+|   |   |   |   |   |   |   |-- blacklist.txt
+|   |   |   |   |   |   |   |-- comments.txt
+|   |   |   |   |   |   |   |-- followed.txt
+|   |   |   |   |   |   |   |-- friends.txt
+|   |   |   |   |   |   |   |-- hashtag_database.txt
+|   |   |   |   |   |   |   |-- photo_captions.txt
+|   |   |   |   |   |   |   |-- pics.txt
+|   |   |   |   |   |   |   |-- skipped.txt
+|   |   |   |   |   |   |   |-- unfollowed.txt
+|   |   |   |   |   |   |   |-- username_database.txt
+|   |   |   |   |   |   |   `-- whitelist.txt
+|   |   |   |   |   |   `-- readme.md
+|   |   |   |   |   `-- messages.csv
+|   |   |   |   |-- tests
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- .gitmodules
+|   |   |   |   |-- .pre-commit-config.yaml
+|   |   |   |   |-- .travis.yml
+|   |   |   |   |-- CODE_OF_CONDUCT.md
+|   |   |   |   |-- codecov.yml
+|   |   |   |   |-- setup.cfg
+|   |   |   |   `-- tox_install_command.sh
+|   |   |   |-- instagram-bot
+|   |   |   |   `-- .gitignore
+|   |   |   |-- InstagramReportBot
+|   |   |   |   |-- InstaReport
+|   |   |   |   |   |-- InstaReport
+|   |   |   |   |   |   |-- InstaReport
+|   |   |   |   |   |   |   |-- .gitignore
+|   |   |   |   |   |   |   `-- LICENSE
+|   |   |   |   |   |   `-- .gitignore
+|   |   |   |   |   `-- .gitignore
+|   |   |   |   `-- .gitignore
+|   |   |   |-- Nice-seemingly-macOS-backup-utility-based-on-rsync-called-grsyncx
+|   |   |   |   |-- grsyncx
+|   |   |   |   |   |-- Controllers
+|   |   |   |   |   |   `-- Window
+|   |   |   |   |   |       |-- WindowActionsResponder.h
+|   |   |   |   |   |       |-- WindowController.h
+|   |   |   |   |   |       `-- WindowController.m
+|   |   |   |   |   |-- Helpers
+|   |   |   |   |   |   |-- Foundation.h
+|   |   |   |   |   |   |-- Foundation.m
+|   |   |   |   |   |   |-- Notifications.h
+|   |   |   |   |   |   |-- Settings.h
+|   |   |   |   |   |   |-- Settings.m
+|   |   |   |   |   |   |-- UNXParsable.h
+|   |   |   |   |   |   `-- UNXParsable.m
+|   |   |   |   |   |-- AppDelegate.h
+|   |   |   |   |   |-- AppDelegate.m
+|   |   |   |   |   |-- grsyncx.entitlements
+|   |   |   |   |   |-- Info.plist
+|   |   |   |   |   `-- main.m
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- PRIVACY_POLICY.md
+|   |   |   |   `-- README.md
+|   |   |   |-- PrNdOwN
+|   |   |   |   |-- PrNdOwN
+|   |   |   |   |   `-- ascii
+|   |   |   |   |       |-- buggy.txt
+|   |   |   |   |       |-- cat1.txt
+|   |   |   |   |       |-- cat2.txt
+|   |   |   |   |       |-- cat3.txt
+|   |   |   |   |       |-- cat4.txt
+|   |   |   |   |       |-- cat5.txt
+|   |   |   |   |       `-- cat6.txt
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- requirements.txt
+|   |   |   |   `-- setup.py
+|   |   |   |-- Reddit-Tiktok-Video-Bot
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- package-lock.json
+|   |   |   |   |-- package.json
+|   |   |   |   `-- playwright.config.ts
+|   |   |   |-- rsnapshot
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- ISSUE_TEMPLATE
+|   |   |   |   |       |-- 1_report_bug.yml
+|   |   |   |   |       |-- 2_feature_request.yml
+|   |   |   |   |       `-- config.yml
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- .travis.yml
+|   |   |   |   |-- AUTHORS
+|   |   |   |   |-- autoclean.sh
+|   |   |   |   |-- autogen.sh
+|   |   |   |   |-- CONTRIBUTING.md
+|   |   |   |   |-- INSTALL.md
+|   |   |   |   |-- README.md
+|   |   |   |   |-- rsnapshot-diff
+|   |   |   |   |-- rsnapshot-diff.1
+|   |   |   |   |-- rsnapshot-diff.pl
+|   |   |   |   `-- rsnapshot.conf.default
+|   |   |   |-- rsync-downloader
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   `-- README.md
+|   |   |   |-- rsync-macos-utility
+|   |   |   |   |-- .swiftpm
+|   |   |   |   |   `-- xcode
+|   |   |   |   |       `-- package.xcworkspace
+|   |   |   |   |           |-- xcshareddata
+|   |   |   |   |           |   `-- IDEWorkspaceChecks.plist
+|   |   |   |   |           `-- contents.xcworkspacedata
+|   |   |   |   |-- Sources
+|   |   |   |   |   `-- Rsync
+|   |   |   |   |       |-- Scripts
+|   |   |   |   |       |   |-- check-connection.sh
+|   |   |   |   |       |   |-- download.sh
+|   |   |   |   |       |   |-- last-owner.sh
+|   |   |   |   |       |   `-- upload.sh
+|   |   |   |   |       |-- BashExecuter.swift
+|   |   |   |   |       `-- RsyncManager.swift
+|   |   |   |   |-- Tests
+|   |   |   |   |   `-- LinuxMain.swift
+|   |   |   |   |-- .gitignore
+|   |   |   |   `-- README.md
+|   |   |   |-- spidy
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- ISSUE_TEMPLATE
+|   |   |   |   |       |-- bug_report.md
+|   |   |   |   |       |-- custom.md
+|   |   |   |   |       `-- feature_request.md
+|   |   |   |   |-- cmd
+|   |   |   |   |   `-- spidy
+|   |   |   |   |       `-- main.go
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   `-- README.md
+|   |   |   |-- tiktok-comment-liker
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- requirements.txt
+|   |   |   |   `-- urls.txt
+|   |   |   |-- TikTok-Compilation-Video-Generator
+|   |   |   |   |-- TikTok Client
+|   |   |   |   |   `-- config.ini
+|   |   |   |   |-- TikTok Server
+|   |   |   |   |   |-- config.ini
+|   |   |   |   |   `-- filtercreator.py
+|   |   |   |   |-- TikTok Video Generator
+|   |   |   |   |   |-- config.ini
+|   |   |   |   |   `-- vidGen.py
+|   |   |   |   `-- LICENSE
+|   |   |   |-- tiktok-generator
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- index.js
+|   |   |   |   |-- package.json
+|   |   |   |   |-- README.md
+|   |   |   |   `-- reddit.js
+|   |   |   |-- Tiktok-Trending-Data-Scraper
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- workflows
+|   |   |   |   |       `-- npm-publish.yml
+|   |   |   |   |-- main.js
+|   |   |   |   |-- package-lock.json
+|   |   |   |   |-- package.json
+|   |   |   |   |-- README.md
+|   |   |   |   `-- renovate.json
+|   |   |   |-- Untitled
+|   |   |   |   |-- src
+|   |   |   |   `-- .gitignore
+|   |   |   |-- YouTube-Bot
+|   |   |   |   |-- data
+|   |   |   |   |   |-- comments.txt
+|   |   |   |   |   |-- keywords.txt
+|   |   |   |   |   `-- links.txt
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- README.md
+|   |   |   |   `-- yt.py
+|   |   |   |-- YouTube-Viewer
+|   |   |   |   |-- .github
+|   |   |   |   |   |-- ISSUE_TEMPLATE
+|   |   |   |   |   |   |-- config.yml
+|   |   |   |   |   |   `-- issue_form.yml
+|   |   |   |   |   `-- FUNDING.yml
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- killdrive.bat
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- search.txt
+|   |   |   |   `-- urls.txt
+|   |   |   |-- bot.py
+|   |   |   |-- bot_filter.py
+|   |   |   |-- bot_follow.py
+|   |   |   |-- ReportBot.py
+|   |   |   |-- requirements.txt
+|   |   |   `-- ultimate.py
+|   |   |-- redbubble_1.group
+|   |   |   |-- Redbubble.ns
+|   |   |   |   `-- cover-band-image.png
+|   |   |   `-- shelfItemsIndex.nsindex
+|   |   |-- social_media_part1
+|   |   |   |-- ai-deep-analyzer.py
+|   |   |   |-- all.py
+|   |   |   |-- application-query-expanison.py
+|   |   |   |-- AskReddit.py
+|   |   |   |-- classify.py
+|   |   |   |-- computer.py
+|   |   |   |-- cover.py
+|   |   |   |-- dalle-prompt.py
+|   |   |   |-- deepgram-test.py
+|   |   |   |-- elevenlabs.py
+|   |   |   |-- fancyname.py
+|   |   |   |-- generatetexts-1.py
+|   |   |   |-- get-threads.py
+|   |   |   |-- ident.py
+|   |   |   |-- identify-leonardo-user-scripts.py
+|   |   |   |-- instagram-bot-comment.py
+|   |   |   |-- instagram-bot-module.py
+|   |   |   |-- instagram-dom-tree.py
+|   |   |   |-- instagram-download.py
+|   |   |   |-- instagram-ecosystem-insights.py
+|   |   |   |-- instagram-eliminate.py
+|   |   |   |-- instagram-openai-download.py
+|   |   |   |-- instagram-reportbot.py
+|   |   |   |-- instagram-requirements.py
+|   |   |   `-- instagram-root-scripts.py
+|   |   `-- social_media_part2
+|   |       |-- instagram-scan-leonardo-comprehensive.py
+|   |       |-- leonardo-api.py
+|   |       |-- leonardo-convert-json-writer.py
+|   |       |-- leonardo-cyberpunk-hacker-generator.py
+|   |       |-- leonardo-instagram-build.py
+|   |       |-- leonardo-loop-upscale.py
+|   |       |-- named.py
+|   |       |-- openai-csv-metadata-filler.py
+|   |       |-- openai-song-lyrics-analyzer.py
+|   |       |-- openai-text-generator.py
+|   |       |-- parse-api.py
+|   |       |-- printify-blueprint-downloader.py
+|   |       |-- process-remix.py
+|   |       |-- pydescribe.py
+|   |       |-- reddit-to-html-formatter.py
+|   |       |-- remove-background.py
+|   |       |-- resize.py
+|   |       |-- riddle.py
+|   |       |-- scanpythons.py
+|   |       |-- social-platforms-instagram-bot-error.py
+|   |       |-- subreddit.py
+|   |       |-- subredditsentiment-apps.py
+|   |       |-- upload-api.py
+|   |       |-- uploader.py
+|   |       |-- validate-json-reader.py
+|   |       `-- verify.py
+|   |-- twitch_bots
+|   |   |-- Twitch-Best-Of
+|   |   |   |-- modules
+|   |   |   |   `-- configHandler.py
+|   |   |   |-- .gitignore
+|   |   |   |-- README.md
+|   |   |   `-- requirements.txt
+|   |   |-- Twitch-TikTok-Youtube-Viewbot
+|   |   |   |-- .vs
+|   |   |   |   `-- Youtube-Viewers
+|   |   |   |       |-- v17
+|   |   |   |       |   `-- .suo
+|   |   |   |       `-- project-colors.json
+|   |   |   |-- App.config
+|   |   |   |-- data.txt
+|   |   |   `-- README.md
+|   |   |-- TwitchCompilationCreator
+|   |   |   |-- assets
+|   |   |   |-- .gitignore
+|   |   |   |-- .pre-commit-config.yaml
+|   |   |   |-- blocklist.json
+|   |   |   `-- LICENSE
+|   |   `-- twitchtube
+|   |       |-- .github
+|   |       |   `-- FUNDING.yml
+|   |       |-- .gitignore
+|   |       |-- LICENSE
+|   |       |-- move.sh
+|   |       `-- requirements.txt
+|   |-- web_scrapers
+|   |   |-- fiverr-scraping-api
+|   |   |   |-- .gitignore
+|   |   |   |-- arequirements.txt
+|   |   |   `-- requirements.txt
+|   |   |-- scrapers
+|   |   |   |-- scraper_cli.py
+|   |   |   |-- suno_scraper.py
+|   |   |   `-- upwork_multi_feed_scraper.py
+|   |   |-- web_scraping
+|   |   |   |-- automation-playwright-screenshot.py
+|   |   |   |-- automation-selenium-content.py
+|   |   |   |-- crawl.py
+|   |   |   `-- scraping-download-intelligent.py
+|   |   |-- scrape_file.py
+|   |   |-- scraper.py
+|   |   `-- selenium-cookie-login.py
+|   |-- youtube_bots
+|   |   |-- Auto-YouTube
+|   |   |   |-- .gitignore
+|   |   |   `-- LICENSE
+|   |   |-- AutomatedYoutubeShorts
+|   |   |   |-- LICENSE.md
+|   |   |   |-- README.md
+|   |   |   |-- requirements.txt
+|   |   |   |-- scrape-text.csv
+|   |   |   `-- sub.py
+|   |   |-- youtube_part1
+|   |   |   |-- ygpt-utils-textgenerator.py
+|   |   |   |-- youtube-background.py
+|   |   |   |-- youtube-bot-1.py
+|   |   |   |-- youtube-browser.py
+|   |   |   |-- youtube-create-thumbnail.py
+|   |   |   |-- youtube-downloadr-api.py
+|   |   |   |-- youtube-downloadupload.py
+|   |   |   |-- youtube-generate.py
+|   |   |   |-- youtube-get-creation.py
+|   |   |   `-- youtube-VIEWBOT.py
+|   |   |-- youtube_part2
+|   |   |   |-- youtube-remove.py
+|   |   |   |-- youtube-scraping-download.py
+|   |   |   |-- youtube-title-case.py
+|   |   |   |-- youtube-upload-file.py
+|   |   |   |-- youtube-upload.py
+|   |   |   |-- youtube-upload_api.py
+|   |   |   |-- youtube-web-scraping-download-main.py
+|   |   |   `-- youtube-ytubedlthumbs.py
+|   |   |-- youtube_reddit_content
+|   |   |-- YT-Comment-Bot-master
+|   |   |   |-- .gitignore
+|   |   |   |-- keywords.txt
+|   |   |   |-- requirements.txt
+|   |   |   `-- Run-Bot.bat
+|   |   |-- ytdl
+|   |   |   |-- ytdl
+|   |   |   |-- .gitignore
+|   |   |   `-- LICENSE
+|   |   |-- YTube
+|   |   |   |-- ygpt
+|   |   |   |   |-- youtube-gpt
+|   |   |   |   |   |-- .vscode
+|   |   |   |   |   |   `-- settings.json
+|   |   |   |   |   |-- .gitignore
+|   |   |   |   |   |-- LICENSE
+|   |   |   |   |   |-- packages.txt
+|   |   |   |   |   |-- README.md
+|   |   |   |   |   `-- requirements.txt
+|   |   |   |   |-- prompts.txt
+|   |   |   |   |-- README.md
+|   |   |   |   `-- requirements.txt
+|   |   |   |-- Youtube
+|   |   |   |   |-- client_secret.json
+|   |   |   |   |-- clientsecret.json
+|   |   |   |   |-- pdf.csv
+|   |   |   |   |-- requirements.txt
+|   |   |   |   |-- Yt-AutoUpload - Auto.csv
+|   |   |   |   `-- yt-upload.csv
+|   |   |   |-- youtube-bulk-upload-main
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- workflows
+|   |   |   |   |       `-- publish.yml
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- pyproject.toml
+|   |   |   |   `-- README.md
+|   |   |   |-- Youtube-Gmail-Account-Generator
+|   |   |   |   |-- README.md
+|   |   |   |   `-- requirements.txt
+|   |   |   |-- youtube-gpt-content-maker
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- prompts.txt
+|   |   |   |   |-- README.md
+|   |   |   |   `-- requirements.txt
+|   |   |   |-- YouTube-playlists-to-csv-
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- README.md
+|   |   |   |   |-- sample01.csv
+|   |   |   |   `-- sample01.html
+|   |   |   |-- YouTube-shorts-generator
+|   |   |   |   |-- client_secrets.json
+|   |   |   |   |-- README.md
+|   |   |   |   |-- reddit_login_info.txt
+|   |   |   |   `-- requirements.txt
+|   |   |   |-- YouTUBE-SUBSCRIBE-GENERATOR-MADE-BY-M3
+|   |   |   |   |-- .lh
+|   |   |   |   |   `-- .lhignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- README.md
+|   |   |   |   `-- XovLauncher.rar
+|   |   |   |-- YouTube-Subscriber-Generator-by-VenomX
+|   |   |   |   |-- VenoxLauncher
+|   |   |   |   |   |-- .rsrc
+|   |   |   |   |   |   |-- MANIFEST
+|   |   |   |   |   |   |   `-- 1
+|   |   |   |   |   |   `-- version.txt
+|   |   |   |   |   `-- .reloc
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- README.md
+|   |   |   |   `-- VenoxLauncher.rar
+|   |   |   |-- youtube-upload
+|   |   |   |   |-- .github
+|   |   |   |   |   `-- ISSUE_TEMPLATE
+|   |   |   |   |       `-- bug_report.md
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- client_secret.json
+|   |   |   |   |-- Dockerfile
+|   |   |   |   |-- README.md
+|   |   |   |   `-- videos.csv
+|   |   |   |-- YouTube-Upload-Bot
+|   |   |   |   |-- src
+|   |   |   |   |   |-- index.js
+|   |   |   |   |   `-- uploader.js
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- .prettierrc
+|   |   |   |   |-- package.json
+|   |   |   |   `-- README.md
+|   |   |   |-- YouTube-Viewer
+|   |   |   |   |-- .github
+|   |   |   |   |   |-- ISSUE_TEMPLATE
+|   |   |   |   |   |   |-- config.yml
+|   |   |   |   |   |   `-- issue_form.yml
+|   |   |   |   |   `-- FUNDING.yml
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- killdrive.bat
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- requirements.txt
+|   |   |   |   |-- search.txt
+|   |   |   |   `-- urls.txt
+|   |   |   |-- youtube_id
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- .travis.yml
+|   |   |   |   |-- Gemfile
+|   |   |   |   |-- LICENSE
+|   |   |   |   |-- Rakefile
+|   |   |   |   |-- README.md
+|   |   |   |   `-- youtube_id.gemspec
+|   |   |   |-- youtubegen
+|   |   |   |   |-- client_secrets.json
+|   |   |   |   |-- GenerateTexts.py-oauth2.json
+|   |   |   |   `-- README.md
+|   |   |   |-- YT-AnalyticsDashboard
+|   |   |   |   |-- public
+|   |   |   |   |   |-- content-dashboard.html
+|   |   |   |   |   |-- content-dashboard.js
+|   |   |   |   |   |-- index.js
+|   |   |   |   |   |-- user-dashboard.html
+|   |   |   |   |   `-- user-dashboard.js
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- package.json
+|   |   |   |   |-- README.md
+|   |   |   |   `-- tailwind.config.js
+|   |   |   |-- YT-detail-info-Story
+|   |   |   |   |-- process_music.sh
+|   |   |   |   `-- process_music2.sh
+|   |   |   |-- ytdl
+|   |   |   |   |-- .gitignore
+|   |   |   |   |-- LICENSE
+|   |   |   |   `-- README.md
+|   |   |   `-- ytcsv.py
+|   |   |-- organize-youtube-root.py
+|   |   `-- youtube_seo_optimizer.py
+|   |-- bot_block.py
+|   |-- bot_checkpoint.py
+|   |-- instagram-sort.py
+|   `-- YT-Comment-Bot-master.zip
+|-- code_analysis
+|   |-- ai-stability-code.py
+|   |-- analyze_home_fast.py
+|   |-- automated-fixer.py
+|   |-- check-python.py
+|   |-- consolidate-python-ecosystem.py
+|   |-- consolidate_master.py
+|   |-- context7_codebase_indexer.py
+|   |-- create_enhanced_master_catalog.py
+|   |-- create_master_catalog.py
+|   |-- cross-directory-merger.py
+|   |-- deep-code.py
+|   |-- ffmpeg-installer.py
+|   |-- fix-bare-except-statements.py
+|   |-- gdrive.py
+|   |-- instagram-ecosystem-master.py
+|   |-- instagram-processor.py
+|   |-- intelligent-code-orchestrator.py
+|   |-- master_metadata_applier.py
+|   |-- podcast-studio.py
+|   |-- python-complexity-analyzer.py
+|   |-- python-lint-complexity.py
+|   |-- rebuild_master_catalog.py
+|   |-- review_true_duplicates.py
+|   `-- summarize_review_files_by_category.py
+|-- content_creation
+|   |-- ai_llm
+|   |   |-- category.py
+|   |   |-- config_generator_1.py
+|   |   |-- docgen.py
+|   |   |-- model_select.py
+|   |   |-- narrative_gen.py
+|   |   |-- song-info22.py
+|   |   `-- unified_transcription.py
+|   |-- ai_tools
+|   |   |-- ai-cli-toolkit.py
+|   |   |-- categorygpt.py
+|   |   |-- chatgpt_agent.py
+|   |   |-- claude-cli.py
+|   |   |-- custom_llm_eval.py
+|   |   `-- xai-cli.py
+|   |-- analyzers
+|   |   |-- check_4.py
+|   |   `-- magic_arguments.py
+|   |-- api_clients
+|   |   |-- best.py
+|   |   |-- instaclient.py
+|   |   |-- proxies.py
+|   |   `-- proxy_check.py
+|   |-- articles
+|   |   `-- intelligent_articles
+|   |       |-- intelligent_analysis.json
+|   |       |-- intelligent_article.html
+|   |       `-- intelligent_summary.csv
+|   |-- audio_tools
+|   |   `-- suno_advanced_musicgen.py
+|   |-- automation
+|   |   |-- analyze_workflows.py
+|   |   |-- bot_support.py
+|   |   `-- help_uploadbot.py
+|   |-- blog_automation
+|   |   |-- autoblog
+|   |   |   |-- chatgptassistantautoblogger-main.zip
+|   |   |   |-- products.txt
+|   |   |   `-- sitemap_products_20.xml
+|   |   `-- autoblog using the ChatGPT
+|   |-- chatgpt
+|   |   |-- processor_config_1.py
+|   |   `-- quiz-talk.py
+|   |-- claude
+|   |   `-- agent.py
+|   |-- cleaners
+|   |   |-- history_util.py
+|   |   |-- listen.py
+|   |   `-- remove_timestamps.py
+|   |-- complex_tools
+|   |   |-- accessors_1_1.py
+|   |   |-- algorithms_1.py
+|   |   |-- apply_1.py
+|   |   |-- array_manager_1.py
+|   |   |-- base_parser_1.py
+|   |   |-- categorical_1_1.py
+|   |   |-- collector_1.py
+|   |   |-- compress_vid.py
+|   |   |-- concat_2_1.py
+|   |   |-- construction_1_1.py
+|   |   |-- datetimelike_1_1.py
+|   |   |-- datetimes_2_1.py
+|   |   |-- descriptor.py
+|   |   |-- dispatch_vid.py
+|   |   |-- dispatch_yt.py
+|   |   |-- document.py
+|   |   |-- excel_1.py
+|   |   |-- execute_optimization.py
+|   |   |-- gen_vid_1.py
+|   |   |-- gen_yt_5.py
+|   |   |-- generator_config.py
+|   |   |-- grouper_1.py
+|   |   |-- hash_vid_3.py
+|   |   |-- hist_1.py
+|   |   |-- improvement_implementer_1.py
+|   |   |-- interval_1_1.py
+|   |   |-- layout_1.py
+|   |   |-- masked_1.py
+|   |   |-- melt_1.py
+|   |   |-- miniforge-reset.py
+|   |   |-- period_1_1.py
+|   |   |-- pivot_1.py
+|   |   |-- polyutils_1.py
+|   |   |-- proc_vid_2.py
+|   |   |-- pyopenssl_1.py
+|   |   |-- python_parser_1.py
+|   |   |-- resample_1.py
+|   |   |-- resolver_1.py
+|   |   |-- rrule_1.py
+|   |   |-- securetransport_1.py
+|   |   |-- sessions_1.py
+|   |   |-- sign_vid.py
+|   |   |-- Smart_Duplicate_Cleaner.py
+|   |   |-- style_render_1.py
+|   |   |-- syntax_1.py
+|   |   |-- take_1.py
+|   |   |-- tools_1.py
+|   |   |-- traceback_1.py
+|   |   |-- unix_1.py
+|   |   |-- user_agents_2.py
+|   |   |-- utilities.py
+|   |   |-- validate.py
+|   |   |-- validate_vid_2.py
+|   |   |-- validate_yt_2.py
+|   |   |-- wheel_builder_1.py
+|   |   |-- win_1.py
+|   |   `-- windows_1.py
+|   |-- config_tools
+|   |   |-- base_protocol.py
+|   |   |-- initialise_test_1.py
+|   |   `-- setup_agent.py
+|   |-- converters
+|   |   |-- converter_1.py
+|   |   |-- engines_1.py
+|   |   |-- fill_pdf_form_with_annotations.py
+|   |   `-- transform_vid.py
+|   |-- csv_tools
+|   |   |-- demo_improvements.py
+|   |   |-- simple_discography_processor.py
+|   |   `-- vance.py
+|   |-- data_formats
+|   |-- demos
+|   |-- downloaders_instagram
+|   |   `-- build_tracker.py
+|   |-- downloaders_web
+|   |   |-- android_1.py
+|   |   |-- cache_4.py
+|   |   |-- extract_file.py
+|   |   |-- get_db_1.py
+|   |   |-- markers.py
+|   |   |-- merge_duplicates.py
+|   |   |-- mypy_plugin_1.py
+|   |   |-- search_9_1.py
+|   |   |-- search_scope.py
+|   |   |-- song-process-remix.py
+|   |   |-- svg.py
+|   |   |-- user_abc.py
+|   |   |-- util.py
+|   |   `-- worker.py
+|   |-- downloaders_youtube
+|   |   |-- auto_save_system.py
+|   |   |-- charsetprober.py
+|   |   |-- file_merge_dedup.py
+|   |   |-- helpers_4.py
+|   |   |-- merge_experiments_to_root.py
+|   |   |-- self_outdated_check.py
+|   |   `-- split_paste_history.py
+|   |-- examples
+|   |   `-- compress_yt.py
+|   |-- generators
+|   |   |-- auto_archive.py
+|   |   |-- autoscaling_sagemaker_endpoint.py
+|   |   |-- fix_generic_names.py
+|   |   |-- generate_move_log.py
+|   |   |-- generate_sphinx_docs.py
+|   |   |-- out_of_place_files_analysis.py
+|   |   |-- parsing_1.py
+|   |   |-- pm.py
+|   |   |-- sagemaker.py
+|   |   |-- setup_and_generate.py
+|   |   |-- shake.py
+|   |   `-- zip_extractor.py
+|   |-- image_processing
+|   |   |-- frame_composer.py
+|   |   |-- gif_builder.py
+|   |   |-- inventory.py
+|   |   |-- move_1.py
+|   |   `-- validators.py
+|   |-- image_tools
+|   |-- instagram
+|   |-- monitors
+|   |   `-- log_file.py
+|   |-- organizers
+|   |   |-- ai_methods.py
+|   |   |-- print_coercion_tables_1.py
+|   |   `-- rearrange.py
+|   |-- quiz
+|   |   `-- quiz-talk
+|   |       |-- Otras
+|   |       |   |-- gtriva-Emoji.csv
+|   |       |   |-- Obscure horror facts.xlsx
+|   |       |   |-- Obscure horror facts.xlsx alias
+|   |       |   |-- spooky riddles.csv
+|   |       |   `-- Trekkie.csv
+|   |       |-- quiz329
+|   |       |   |-- Quiz-3-29-Quiz54.csv
+|   |       |   `-- requirements.txt
+|   |       `-- requirements.txt
+|   |-- reddit
+|   |-- scraping
+|   |   `-- css.py
+|   |-- small_scripts
+|   |-- social_media
+|   |   |-- check_instagram.py
+|   |   |-- convert_instagram.py
+|   |   |-- get_instagram.py
+|   |   `-- hash_instagram.py
+|   |-- tests_batch_1
+|   |-- tests_batch_2
+|   |-- tests_batch_3
+|   |-- tests_batch_4
+|   |-- tests_i_to_p
+|   |-- text_tools
+|   |   |-- compress_text.py
+|   |   |-- content_automation_system.py
+|   |   |-- content_aware_file_processor.py
+|   |   |-- content_generator_advanced_content_generator.py
+|   |   |-- extract_text.py
+|   |   |-- gen_text_3.py
+|   |   |-- get_text_5.py
+|   |   |-- parse_text_1.py
+|   |   |-- speak_text.py
+|   |   |-- track_text.py
+|   |   `-- validate_text_3.py
+|   |-- transcription
+|   |   `-- merged_3_files.py
+|   |-- uncategorized
+|   |   |-- masked_accumulations_1.py
+|   |   |-- merged_6_files.py
+|   |   |-- pickle_compat_1.py
+|   |   |-- pods2.py
+|   |   |-- try_compression_formats.py
+|   |   |-- unpacking.py
+|   |   `-- whereis.py
+|   |-- uploaders
+|   |   |-- preset.py
+|   |   `-- send_vid.py
+|   |-- video_ops
+|   |-- video_tools
+|   |   |-- bot_video.py
+|   |   `-- youtube_livestream_botter.py
+|   |-- web_apps
+|   |-- web_automation
+|   |-- web_tools
+|   |   |-- api-key-setup.py
+|   |   |-- api-selector.py
+|   |   |-- capi_maps_1.py
+|   |   |-- config_api.py
+|   |   |-- generator_scraper.py
+|   |   |-- launch_website.py
+|   |   |-- media_analysis_pipeline_-_multi-api.py
+|   |   |-- priority-api-setup.py
+|   |   |-- scrape_2.py
+|   |   |-- simple-api-setup.py
+|   |   |-- web_routedef.py
+|   |   `-- website.py
+|   |-- youtube
+|   |   |-- check_yt_2.py
+|   |   |-- gen_yt_from_archive-utility.py
+|   |   |-- Python_Duplicate_Cleaner.py
+|   |   `-- target_python.py
+|   |-- batched_file_analyzer.py
+|   |-- category_flake8_1.py
+|   |-- csv-html-gen.py
+|   |-- Documents_Analyzer_Robust.py
+|   |-- file_from_archive-utility.py
+|   |-- github_repo_analyzer.py
+|   `-- unified_organization.py
+|-- data_processing
+|   |-- ANALYZE_CSV_DATA.py
+|   |-- analyze_csvs.py
+|   |-- compare_csv_json.py
+|   |-- compare_csv_to_everything.py
+|   |-- compare_csv_to_existing.py
+|   |-- content-orchestrator.py
+|   |-- convert-markdown-to-pdf.py
+|   |-- csv-prompt-analyzer.py
+|   |-- database-clients-extract.py
+|   |-- DEEP_ANALYZE_CSV.py
+|   |-- DEEP_CSV_SCAN.py
+|   |-- DEEPDIVE_CSVS.py
+|   |-- development-process-proc.py
+|   |-- development-utils-jsonutil.py
+|   |-- enrich_and_display_duplicates.py
+|   |-- extract-python-structure.py
+|   |-- firebase-api-processor.py
+|   |-- generate_comprehensive_csv.py
+|   |-- GENERATE_CSV_EXPLORER.py
+|   |-- hot_trending_content_engine.py
+|   |-- list_directories_to_csv.py
+|   |-- MERGE_ALL_DATA.py
+|   |-- multi-llm-orchestrator.py
+|   |-- openai-wikipedia-data-downloader.py
+|   |-- page.py
+|   |-- personal-ai-assistant.py
+|   |-- process_notion_data.py
+|   |-- scan-all-suno-data.py
+|   |-- semantic_similarity_analysis.py
+|   |-- standardize_metadata.py
+|   |-- suno-data-processor.py
+|   |-- suno-merge-csv.py
+|   |-- update_csv_filenames.py
+|   |-- upload_csv_simple.py
+|   `-- upload_csv_to_sheets.py
+|-- DATA_UTILITIES
+|   |-- data
+|   |   |-- advanced_content_analysis.json
+|   |   |-- advanced_file_analysis.csv
+|   |   |-- advanced_recommendations.csv
+|   |   |-- analyzed_images.csv
+|   |   |-- client_secret.json
+|   |   |-- code_intelligence_analysis.json
+|   |   |-- complete_script_map.json
+|   |   |-- comprehensive_analysis_20251026_032817.json
+|   |   |-- conda_env_report.json
+|   |   |-- content_analysis_report.json
+|   |   |-- content_based_migration_report.json
+|   |   |-- content_based_reorganization_plan.json
+|   |   |-- context_fluid_analysis.json
+|   |   |-- deep_code_analysis.json
+|   |   |-- deep_content_analysis.json
+|   |   |-- docs-09-09-23:29_1.csv
+|   |   |-- dual_domain_strategy_report.json
+|   |   |-- duplicates.csv
+|   |   |-- implementation_roadmap.json
+|   |   |-- improved_analysis.json
+|   |   |-- intelligent_file_analysis.json
+|   |   |-- intelligent_rename_suggestions.json
+|   |   |-- migration_log.json
+|   |   |-- moved_files.csv
+|   |   |-- narrative_prompt_generator_report.json
+|   |   |-- organization_recommendations.csv
+|   |   |-- out_of_place_files_report.csv
+|   |   |-- priority_files.csv
+|   |   |-- python.csv
+|   |   |-- Python_backup_dryrun.csv
+|   |   |-- python_directory_detailed_metadata.csv
+|   |   |-- python_directory_metadata.csv
+|   |   |-- Python_dryrun.csv
+|   |   |-- redbubble_optimization_report.json
+|   |   |-- reorganization_log.csv
+|   |   |-- requirements_analysis.json
+|   |   |-- scan_results.csv
+|   |   |-- script_classifications.csv
+|   |   |-- script_classifications_openai.csv
+|   |   |-- script_classifications_with_auto_categories.csv
+|   |   |-- smart_organization_plan.csv
+|   |   |-- trending_designs.csv
+|   |   |-- tsconfig.json
+|   |   |-- ultra_advanced_analysis.json
+|   |   |-- ultra_specific_analysis_20251026_031040.json
+|   |   |-- username_strategies.csv
+|   |   `-- zip_contents_inventory.csv
+|   |-- data-analyzer
+|   |   |-- analyzer_prompt-trans
+|   |   |   |-- README_FIX.md
+|   |   |   |-- run_all_in_dir.sh
+|   |   |   `-- run_one_file.sh
+|   |   |-- comparison_analysis
+|   |   |   |-- comparison_analysis.json
+|   |   |   |-- comparison_summary.csv
+|   |   |   `-- detailed_comparison_report.html
+|   |   |-- functional_analysis
+|   |   |   |-- functional_analysis.json
+|   |   |   |-- functional_files.csv
+|   |   |   `-- functional_summary.csv
+|   |   |-- Code.html
+|   |   |-- index.html
+|   |   |-- README.md
+|   |   |-- README_from_data_management.md
+|   |   `-- requirements.txt
+|   |-- data_analyzers
+|   |   |-- analysis_artifacts
+|   |   |   |-- context_fluid_analysis_20251026_040815.json
+|   |   |   |-- context_fluid_map_20251026_041243.csv
+|   |   |   |-- deep_reorganization_plan_20251026_033602.json
+|   |   |   |-- enhanced_reorganization_plan_20251026_034934.json
+|   |   |   `-- reorganization_map_20251026_035729.csv
+|   |   |-- analyze-all-scripts.py
+|   |   |-- analyze_directories.py
+|   |   |-- comprehensive-file-analyzer.py
+|   |   |-- comprehensive_analysis.py
+|   |   |-- DEEP-CONTENT-ANALYSIS.py
+|   |   |-- deep-content.py
+|   |   |-- deep-level.py
+|   |   `-- scan-2t-xx-batched.py
+|   |-- dev_tools
+|   |-- doc-generator
+|   |   |-- .lh
+|   |   |   |-- requirements.txt.json
+|   |   |   |-- run.sh.json
+|   |   |   `-- urls.txt.json
+|   |   |-- content
+|   |   |   |-- conversation-add-table-of-contents-and-search-to-blog.md
+|   |   |   |-- conversation-advanced-image-processing-script-refactor.md
+|   |   |   |-- conversation-ai-automation-and-monetization-strategy-plan.md
+|   |   |   |-- conversation-ai-content-creation-blueprint.md
+|   |   |   |-- conversation-ai-driven-expense-dashboard-with-gpt-4o-integration.md
+|   |   |   |-- conversation-ai-for-dna-crime-linkage-research.md
+|   |   |   |-- conversation-ai-generated-music-video-inspiration-guide.md
+|   |   |   |-- conversation-ai-maskman-youtube-channel-analysis-review.md
+|   |   |   |-- conversation-ai-model-selection-and-workflow-optimization-plan.md
+|   |   |   |-- conversation-ai-model-selection-for-content-tasks.md
+|   |   |   |-- conversation-ai-model-selection-for-rewriting-tasks.md
+|   |   |   |-- conversation-ai-music-seo-strategies-for-enhanced-visibility.md
+|   |   |   |-- conversation-ai-powered-powerpoint-generator-code.md
+|   |   |   |-- conversation-alternative-online-storage-methods-beyond-github.md
+|   |   |   |-- conversation-analysis-of-dr-joseph-rosado-s-medical-practice.md
+|   |   |   |-- conversation-analysis-of-elite-vault-youtube-channel.md
+|   |   |   |-- conversation-analysis-of-i-ve-had-it-podcast-channel.md
+|   |   |   |-- conversation-analysis-of-suno-ai-generated-music-track.md
+|   |   |   |-- conversation-analysis-of-surname-chaplinski-s-history-and-modern-context.md
+|   |   |   |-- conversation-analysis-of-syncbricks-lms-features.md
+|   |   |   |-- conversation-analysis-of-youtube-channel-zombots.md
+|   |   |   |-- conversation-analyze-and-continue-http-qua.md
+|   |   |   |-- conversation-analyze-and-format-http-avatar.md
+|   |   |   |-- conversation-analyze-and-help-me-setup-an-aut.md
+|   |   |   |-- conversation-analyze-and-sort-adobe-style-library.md
+|   |   |   |-- conversation-analyze-https-avatararts-org-v.md
+|   |   |   |-- conversation-analyze-https-suno-com-blackpa.md
+|   |   |   |-- conversation-analyze-n8n-and-python-for-renaming.md
+|   |   |   |-- conversation-analyzing-and-optimizing-image-data-csv.md
+|   |   |   |-- conversation-analyzing-custom-gpt-for-optimization-tips.md
+|   |   |   |-- conversation-analyzing-david-p-max-s-linkedin-strategy.md
+|   |   |   |-- conversation-analyzing-github-repository-for-python-content.md
+|   |   |   |-- conversation-analyzing-space-news-and-sensationalism-trends.md
+|   |   |   |-- conversation-analyzing-the-wow-signal-s-numerical-properties.md
+|   |   |   |-- conversation-analyzing-tiktok-shop-and-etsy-seo-trends.md
+|   |   |   |-- conversation-analyzing-youtube-video-for-antonio-prigo-details.md
+|   |   |   |-- conversation-analze-and-then-coniune-absolute.md
+|   |   |   |-- conversation-animaniacs-sing-along-video-analysis.md
+|   |   |   |-- conversation-assisting-with-data-analysis-and-sorting.md
+|   |   |   |-- conversation-automate-file-renaming-from-csv-data.md
+|   |   |   |-- conversation-automate-sudo-execution-and-logging.md
+|   |   |   |-- conversation-automated-python-script-classification-system.md
+|   |   |   |-- conversation-automated-valentine-s-day-product-strategy.md
+|   |   |   |-- conversation-automating-file-management-with-hazel-and-tag.md
+|   |   |   |-- conversation-avatararts-bio-info-money.md
+|   |   |   |-- conversation-ayahuasca-spiritual-awakening-and-global-mission.md
+|   |   |   |-- conversation-bash-script-for-csv-based-image-downloads.md
+|   |   |   |-- conversation-best-iphone-document-and-markdown-apps.md
+|   |   |   |-- conversation-best-open-source-wifi-analyzer-for-macos.md
+|   |   |   |-- conversation-best-prompt-camera-skurry.md
+|   |   |   |-- conversation-best-ways-to-export-deepseek-chat-data.md
+|   |   |   |-- conversation-blake-lively-ryan-reynolds-drama-2025.md
+|   |   |   |-- conversation-brand-strategy-and-seo-optimization-guide.md
+|   |   |   |-- conversation-career-pathways-with-aa-in-gainesville.md
+|   |   |   |-- conversation-cleaning-json-data-for-design-requests.md
+|   |   |   |-- conversation-conda-package-installation-and-version-management.md
+|   |   |   |-- conversation-cosmic-balance-tale-visualized-with-sora.md
+|   |   |   |-- conversation-create-python-script-for-youtube-uploads.md
+|   |   |   |-- conversation-create-youtube-playlists-with-ai-tools.md
+|   |   |   |-- conversation-creating-dark-themed-avatar-arts-gallery.md
+|   |   |   |-- conversation-creating-detailed-prompts-for-image-descriptions.md
+|   |   |   |-- conversation-creative-design-themes-and-requests-analysis.md
+|   |   |   |-- conversation-css-styles-for-photography-website-design.md
+|   |   |   |-- conversation-customizing-ai-conversational-styles-for-enhanced-use.md
+|   |   |   |-- conversation-cyberpunk-dystopia-visual-storytelling-concepts.md
+|   |   |   |-- conversation-deepseek-conversation-exporter-script-update.md
+|   |   |   |-- conversation-developing-ios-version-of-whispertranscribe.md
+|   |   |   |-- conversation-digital-privacy-and-corporate-surveillance-analysis.md
+|   |   |   |-- conversation-disable-macos-gatekeeper-verification-guide.md
+|   |   |   |-- conversation-dna-crime-ai-optimization-and-python-implementation.md
+|   |   |   |-- conversation-dominion-villains.md
+|   |   |   |-- conversation-dr-lawrence-adu-psychiatrist-with-global-impact.md
+|   |   |   |-- conversation-eco-friendly-tote-bag-design-trends.md
+|   |   |   |-- conversation-enhance-clipboard-manager-actions-page-recommendations.md
+|   |   |   |-- conversation-enhanced-file-merge-and-compare-code.md
+|   |   |   |-- conversation-enhanced-music-analytics-and-insights-integration.md
+|   |   |   |-- conversation-enhancing-seamless-pattern-background-functionality.md
+|   |   |   |-- conversation-etsy-and-tiktok-store-naming-suggestions.md
+|   |   |   |-- conversation-etsy-bestseller-research.md
+|   |   |   |-- conversation-evolving-ai-automation-scripts-for-productivity.md
+|   |   |   |-- conversation-exploring-legendary-devil-fruits-in-one-piece.md
+|   |   |   |-- conversation-father-s-day-product-analysis-and-recommendations.md
+|   |   |   |-- conversation-feather-fang-song-analysis-assistance.md
+|   |   |   |-- conversation-file-path-error-and-api-issue-fix.md
+|   |   |   |-- conversation-fixing-python-script-errors-with-black.md
+|   |   |   |-- conversation-forrest-fenn-s-treasure-myth-and-adventure.md
+|   |   |   |-- conversation-getting-started-with-ollama-guide.md
+|   |   |   |-- conversation-github-bio-and-repository-setup-guide.md
+|   |   |   |-- conversation-guide-to-creating-and-optimizing-gifs.md
+|   |   |   |-- conversation-guide-to-fan-control-rules-for-macbook-pro.md
+|   |   |   |-- conversation-guide-to-scraping-ideogram-data-responsibly.md
+|   |   |   |-- conversation-guide-to-using-ideogram-api-securely.md
+|   |   |   |-- conversation-heartbreak-hope-and-memory-design-concept.md
+|   |   |   |-- conversation-html-template-for-song-discography-data.md
+|   |   |   |-- conversation-html-template-for-song-discography-design.md
+|   |   |   |-- conversation-https-suno-com-s-bg0optctgr9li.md
+|   |   |   |-- conversation-ibonacci-toroidal-biosyntax-chaos-to-creation.md
+|   |   |   |-- conversation-image-data-csv-optimization-and-design-strategies.md
+|   |   |   |-- conversation-image-metadata-and-categorization-analysis.md
+|   |   |   |-- conversation-image-processing-script-review-and-improvements.md
+|   |   |   |-- conversation-improving-opus-clone-creation-guide-structure.md
+|   |   |   |-- conversation-infinite-canvas-cosmic-ai-and-creative-exploration.md
+|   |   |   |-- conversation-installing-llama-3-1-on-macos-guide.md
+|   |   |   |-- conversation-invideo-ai-text-to-video-creation-explained.md
+|   |   |   |-- conversation-itchy-isle-unravels-under-frey-s-shadow.md
+|   |   |   |-- conversation-leaked-epstein-emails-reveal-deep-connections.md
+|   |   |   |-- conversation-lets-research-and-learn-after.md
+|   |   |   |-- conversation-linkedin-seo-and-brand-optimization-strategy.md
+|   |   |   |-- conversation-linkedin-seo-and-handle-optimization-guide.md
+|   |   |   |-- conversation-linkedin-seo-username-rankings-guide.md
+|   |   |   |-- conversation-lyrics-bound-visual-narrative-framework-guide.md
+|   |   |   |-- conversation-make-com-grid-feature-analysis-report.md
+|   |   |   |-- conversation-media-analysis-pipeline-output-format-fix.md
+|   |   |   |-- conversation-miniconda-environment-for-media-tools-scripts.md
+|   |   |   |-- conversation-multimedia-analysis-framework-with-python-script.md
+|   |   |   |-- conversation-narrative-driven-design-and-seo-optimization.md
+|   |   |   |-- conversation-neuroforge-labs-branding-and-strategy.md
+|   |   |   |-- conversation-now-analyze-and-research-the-fil.md
+|   |   |   |-- conversation-optimizing-css-for-dna-crime-research.md
+|   |   |   |-- conversation-optimizing-redbubble-submission-for-tesla-sticker.md
+|   |   |   |-- conversation-organize-and-sort-image-data-files.md
+|   |   |   |-- conversation-plantagenet-dynasty-english-rule-and-legacy.md
+|   |   |   |-- conversation-property-analysis-6904-sw-80th-dr-gainesville.md
+|   |   |   |-- conversation-python-audio-file-organizer-code-improvement.md
+|   |   |   |-- conversation-python-for-ai-automation-in-creative-work.md
+|   |   |   |-- conversation-python-script-for-chat-conversation-separation.md
+|   |   |   |-- conversation-python-script-for-image-prompt-generation.md
+|   |   |   |-- conversation-python-script-for-image-renaming-and-copying.md
+|   |   |   |-- conversation-python-suto-name-sort.md
+|   |   |   |-- conversation-quantumforgelabs-org-development-blueprint.md
+|   |   |   |-- conversation-quantumforgelabs-seo-performance-report.md
+|   |   |   |-- conversation-read.md
+|   |   |   |-- conversation-redbubble-keyword-analysis-for-profitable-niches.md
+|   |   |   |-- conversation-research-report-on-944-n-mckinley-ave.md
+|   |   |   |-- conversation-santrel-media-affiliate-marketing-channel-analysis.md
+|   |   |   |-- conversation-scarletiriscreation-product-sales-analysis-report.md
+|   |   |   |-- conversation-scrape-dynamic-images-with-selenium-python.md
+|   |   |   |-- conversation-seo-optimized-username-rankings-strategy-guide.md
+|   |   |   |-- conversation-setting-up-just-black-color-profile.md
+|   |   |   |-- conversation-setting-up-miniconda3-with-conda-forge.md
+|   |   |   |-- conversation-suno-ai-music-platform-analysis-overview.md
+|   |   |   |-- conversation-suno-ai-playlist-scraping-script-guide.md
+|   |   |   |-- conversation-suno-ai-scraper-dataset-analysis-summary.md
+|   |   |   |-- conversation-suno-renames.md
+|   |   |   |-- conversation-sync-google-sheets-with-ai-pipeline.md
+|   |   |   |-- conversation-tesla-musk-downfall-visual-narrative-series.md
+|   |   |   |-- conversation-tesla-trump-trending-topics-2025.md
+|   |   |   |-- conversation-this-is-one-of-the-csvbs.md
+|   |   |   |-- conversation-this-output-is-nice.md
+|   |   |   |-- conversation-thought-shapes-character-and-destiny.md
+|   |   |   |-- conversation-tiktok-shop-and-chatgpt-integration-guide.md
+|   |   |   |-- conversation-tiktok-store-branding-and-etsy-analysis.md
+|   |   |   |-- conversation-tiktok-store-name-suggestions-and-recommendations.md
+|   |   |   |-- conversation-traptalk-s-hip-hop-celebrity-scandal-strategy.md
+|   |   |   |-- conversation-trashcat-brandprompt.md
+|   |   |   |-- conversation-trashcats-branding-and-music-project-plan.md
+|   |   |   |-- conversation-twitter-profile-scraping-and-ai-analysis-guide.md
+|   |   |   |-- conversation-urban-landscaping-data-automation-wizard-role.md
+|   |   |   |-- conversation-userscript-name-deeps.md
+|   |   |   |-- conversation-valentine-s-day-e-commerce-html-analysis.md
+|   |   |   |-- conversation-valentine-s-day-printify-automation-guide.md
+|   |   |   |-- conversation-vidiq-csv-santrel-media-csv.md
+|   |   |   |-- conversation-view-zip-file-contents-without-extracting.md
+|   |   |   |-- conversation-viral-reel-scraper-and-content-calendar-tool.md
+|   |   |   |-- conversation-voyager-1-2025-resilience-and-interstellar-discovery.md
+|   |   |   |-- conversation-whispertext-automate.md
+|   |   |   |-- conversation-youtube-channel-analysis-for-ichoake-growth.md
+|   |   |   |-- conversation-youtube-seo-channel-analysis-insights.md
+|   |   |   |-- conversation-youtube-video-translation-request-in-korean.md
+|   |   |   |-- example.md
+|   |   |   `-- user-profile.md
+|   |   |-- templates
+|   |   |   |-- 404.html
+|   |   |   |-- archive.html
+|   |   |   |-- base.html
+|   |   |   |-- index.html
+|   |   |   |-- robots.txt
+|   |   |   |-- rss.xml
+|   |   |   |-- search.html
+|   |   |   |-- sitemap.xml
+|   |   |   `-- tag.html
+|   |   |-- config.yml
+|   |   |-- gemini_share.pdf
+|   |   |-- README.md
+|   |   |-- README_from_gemini_storybook_downloader.md
+|   |   |-- requirements.txt
+|   |   |-- requirements_from_gemini_storybook_downloader.txt
+|   |   |-- run.sh
+|   |   `-- urls.txt
+|   |-- external_libraries
+|   |   `-- manual
+|   |       |-- botty
+|   |       |   `-- PRINTIFY-API
+|   |       |       |-- input.csv
+|   |       |       |-- product_information.csv
+|   |       |       `-- updated_product_information.csv
+|   |       |-- photoshop-mockup-automation
+|   |       |   `-- README.md
+|   |       |-- reddit-text-extract
+|   |       |   |-- config
+|   |       |   |   |-- config.cfg
+|   |       |   |   |-- config.cfg.sample
+|   |       |   |   `-- subreddit.txt
+|   |       |   |-- .gitignore
+|   |       |   |-- README.md
+|   |       |   `-- requirements.txt
+|   |       |-- sora-video-generator
+|   |       |   |-- background.js
+|   |       |   |-- manifest.json
+|   |       |   `-- popup.js
+|   |       `-- twitchtube
+|   |           |-- .github
+|   |           |   `-- FUNDING.yml
+|   |           |-- .gitignore
+|   |           |-- LICENSE
+|   |           |-- move.sh
+|   |           `-- requirements.txt
+|   |-- file_organizers
+|   |   |-- file_organization
+|   |   |-- clean-flatten-names.py
+|   |   |-- cleanup-external-volumes.py
+|   |   |-- cleanup_and_merge.py
+|   |   |-- cleanup_scripts.py
+|   |   |-- compare_analyze_dedupe.py
+|   |   |-- compare_and_cleanup_dr_adu.py
+|   |   |-- duplicate-cleaner.py
+|   |   |-- execute-deduplication.py
+|   |   |-- find_icloud_duplicates.py
+|   |   |-- finder.py
+|   |   |-- folder-by-folder-cleanup.py
+|   |   |-- import-clean-conversations.py
+|   |   `-- safe_duplicate_deletion.py
+|   |-- json_tools
+|   |-- legacy_categories
+|   |   |-- alfred_workflow
+|   |   |   |-- Claude Conversations.alfredworkflow
+|   |   |   |-- Claude Conversations_20251026_042053.alfredworkflow
+|   |   |   |-- icon.png
+|   |   |   |-- icon@2x.png
+|   |   |   |-- info.plist
+|   |   |   |-- README.md
+|   |   |   `-- WORKFLOW_README.md
+|   |   |-- archived
+|   |   |   |-- 08_archived
+|   |   |   |   |-- backups
+|   |   |   |   |   `-- fancy
+|   |   |   |   |       |-- image_data.txt
+|   |   |   |   |       |-- pyvenv.cfg
+|   |   |   |   |       `-- requirements.txt
+|   |   |   |   `-- README.md
+|   |   |   |-- organization_report.json
+|   |   |   `-- README.md
+|   |   |-- general-scripts
+|   |   |   |-- ascii
+|   |   |   |   |-- buggy.txt
+|   |   |   |   |-- cat1.txt
+|   |   |   |   |-- cat2.txt
+|   |   |   |   |-- cat3.txt
+|   |   |   |   |-- cat4.txt
+|   |   |   |   |-- cat5.txt
+|   |   |   |   `-- cat6.txt
+|   |   |   |-- bin
+|   |   |   |   |-- distro
+|   |   |   |   |-- httpx
+|   |   |   |   |-- ipython3
+|   |   |   |   |-- jsonschema
+|   |   |   |   |-- jupyter
+|   |   |   |   |-- jupyter-dejavu
+|   |   |   |   |-- jupyter-execute
+|   |   |   |   |-- jupyter-kernel
+|   |   |   |   |-- jupyter-kernelspec
+|   |   |   |   |-- jupyter-migrate
+|   |   |   |   |-- jupyter-nbconvert
+|   |   |   |   |-- jupyter-run
+|   |   |   |   |-- jupyter-troubleshoot
+|   |   |   |   |-- jupyter-trust
+|   |   |   |   |-- normalizer
+|   |   |   |   |-- openai
+|   |   |   |   |-- pip3.11
+|   |   |   |   |-- pipreqs
+|   |   |   |   |-- pygmentize
+|   |   |   |   `-- tqdm
+|   |   |   |-- lib
+|   |   |   |   `-- python3.11
+|   |   |   |       `-- site-packages
+|   |   |   |           |-- aiosignal-1.3.1.dist-info
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- annotated_types-0.6.0.dist-info
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- appnope-0.1.4.dist-info
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- asttokens-2.4.1.dist-info
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- attr
+|   |   |   |           |   |-- _cmp.pyi
+|   |   |   |           |   |-- _typing_compat.pyi
+|   |   |   |           |   |-- _version_info.pyi
+|   |   |   |           |   |-- converters.pyi
+|   |   |   |           |   |-- exceptions.pyi
+|   |   |   |           |   |-- filters.pyi
+|   |   |   |           |   |-- setters.pyi
+|   |   |   |           |   `-- validators.pyi
+|   |   |   |           |-- backcall-0.2.0.dist-info
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- bleach
+|   |   |   |           |   `-- _vendor
+|   |   |   |           |       |-- html5lib-1.1.dist-info
+|   |   |   |           |       |   |-- AUTHORS.rst
+|   |   |   |           |       |   |-- LICENSE
+|   |   |   |           |       |   |-- RECORD
+|   |   |   |           |       |   `-- top_level.txt
+|   |   |   |           |       |-- parse.py.SHA256SUM
+|   |   |   |           |       |-- README.rst
+|   |   |   |           |       |-- vendor.txt
+|   |   |   |           |       `-- vendor_install.sh
+|   |   |   |           |-- bleach-6.1.0.dist-info
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- certifi-2024.2.2.dist-info
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- charset_normalizer-3.3.2.dist-info
+|   |   |   |           |   |-- entry_points.txt
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- decorator-5.1.1.dist-info
+|   |   |   |           |   |-- LICENSE.txt
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- pbr.json
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- defusedxml-0.7.1.dist-info
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- distro-1.9.0.dist-info
+|   |   |   |           |   |-- entry_points.txt
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- docopt-0.6.2.dist-info
+|   |   |   |           |   |-- LICENSE-MIT
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- fastjsonschema-2.19.1.dist-info
+|   |   |   |           |   |-- AUTHORS
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- frozenlist-1.4.1.dist-info
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- IPython
+|   |   |   |           |   `-- testing
+|   |   |   |           |       `-- plugin
+|   |   |   |           |           |-- README.txt
+|   |   |   |           |           |-- test_combo.txt
+|   |   |   |           |           |-- test_example.txt
+|   |   |   |           |           `-- test_exampleip.txt
+|   |   |   |           |-- ipython-8.12.3.dist-info
+|   |   |   |           |   |-- entry_points.txt
+|   |   |   |           |   |-- LICENSE
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- jedi-0.19.1.dist-info
+|   |   |   |           |   |-- AUTHORS.txt
+|   |   |   |           |   |-- LICENSE.txt
+|   |   |   |           |   |-- top_level.txt
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           |-- Jinja2-3.1.3.dist-info
+|   |   |   |           |   |-- entry_points.txt
+|   |   |   |           |   |-- LICENSE.rst
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- top_level.txt
+|   |   |   |           |-- MarkupSafe-2.1.5.dist-info
+|   |   |   |           |   |-- METADATA
+|   |   |   |           |   |-- RECORD
+|   |   |   |           |   `-- WHEEL
+|   |   |   |           `-- distutils-precedence.pth
+|   |   |   |-- .gitignore
+|   |   |   |-- audio-10-10-04:41.csv
+|   |   |   |-- docs.py-bak
+|   |   |   |-- LICENSE
+|   |   |   |-- pyvenv.cfg
+|   |   |   |-- README.md
+|   |   |   |-- README.md.seo_backup
+|   |   |   |-- README.md_from_quickstart_templates.seo_backup
+|   |   |   |-- requirements.txt
+|   |   |   `-- requirements_from_PrNdOwN.txt
+|   |   `-- storyboarder_adaptive_setup
+|   |       |-- .lh
+|   |       |   `-- Makefile.json
+|   |       |-- projects
+|   |       |   `-- stormchild
+|   |       |       |-- stormchild_storyboard.csv
+|   |       |       |-- stormchild_storyboard.json
+|   |       |       `-- stormchild_storyboard.txt
+|   |       |-- Makefile
+|   |       `-- README.md
+|   |-- organization_scripts
+|   |   |-- migrators
+|   |   |   |-- migrate_old_dirs.py
+|   |   |   |-- migrate_projects.py
+|   |   |   `-- migrate_remaining_fixed.py
+|   |   |-- misc
+|   |   |   |-- auto_cleanup.py
+|   |   |   |-- categorize_html.py
+|   |   |   |-- cleanup_optimizer.py
+|   |   |   |-- complete_final_cleanup.py
+|   |   |   |-- deep_structure_cleanup.py
+|   |   |   |-- etsy_cleanup_optimizer.py
+|   |   |   |-- execute_comprehensive_cleanup.py
+|   |   |   |-- final_cleanup_summary_1.py
+|   |   |   |-- final_use_case_structure.py
+|   |   |   |-- home_cleanup.py
+|   |   |   |-- safe_duplicate_cleanup.py
+|   |   |   |-- second-pass-migration.py
+|   |   |   |-- smart_cleanup.py
+|   |   |   |-- tehSiTes_cleanup_script.py
+|   |   |   |-- tehSiTes_deep_cleanup.py
+|   |   |   |-- tehSiTes_targeted_cleanup.py
+|   |   |   `-- tehSiTes_ultimate_cleanup.py
+|   |   |-- movers
+|   |   |   |-- remove-duplicate-filenames.py
+|   |   |   `-- remove-redundant-prefixes.py
+|   |   |-- organizers_part1
+|   |   |   |-- ADVANCED_CONTENT_AWARE_ORGANIZER.py
+|   |   |   |-- BATCH_ORGANIZE_1337_FILES.py
+|   |   |   |-- content-aware-organizer.py
+|   |   |   |-- context_fluid_organizer.py
+|   |   |   |-- context_fluid_reorganizer.py
+|   |   |   |-- conversation-export-organizer.py
+|   |   |   |-- create_reorganization_map.py
+|   |   |   |-- deep_comprehensive_reorganization.py
+|   |   |   |-- deep_read_organizer.py
+|   |   |   |-- DOCUMENTS_CONTENT_AWARE_ORGANIZER.py
+|   |   |   |-- downloads-organizer-dedup.py
+|   |   |   |-- etsy_organizer.py
+|   |   |   |-- execute_context_fluid_reorganization.py
+|   |   |   |-- execute_improved_reorganization.py
+|   |   |   |-- execute_reorganization.py
+|   |   |   |-- execute_ultimate_reorganization.py
+|   |   |   |-- fixed_chat_organizer.py
+|   |   |   |-- intelligent_content_aware_reorganizer.py
+|   |   |   |-- intelligent_reorganizer.py
+|   |   |   |-- intelligent_script_reorganizer.py
+|   |   |   |-- organize-directory.py
+|   |   |   |-- organize-excel-files.py
+|   |   |   |-- organize-files-intelligent.py
+|   |   |   |-- organize-files.py
+|   |   |   `-- organize-printify-products.py
+|   |   |-- organizers_part2
+|   |   |   |-- organize_albums1.py
+|   |   |   |-- organize_and_optimize.py
+|   |   |   |-- organize_by_category.py
+|   |   |   |-- organize_docs.py
+|   |   |   |-- organize_hierarchical.py
+|   |   |   |-- organize_html_files.py
+|   |   |   |-- organize_media.py
+|   |   |   |-- organize_project2025_subdirs.py
+|   |   |   |-- organize_pythons_master.py
+|   |   |   |-- pyrepo_doc_organizer.py
+|   |   |   |-- python_organizer.py
+|   |   |   |-- reorganize-by-service.py
+|   |   |   |-- seo-content-organizer.py
+|   |   |   |-- simple-flat-organizer.py
+|   |   |   |-- simplify-organizer.py
+|   |   |   |-- smart-organizer.py
+|   |   |   |-- ultimate_content_organizer.py
+|   |   |   |-- ultimate_deep_reorganization.py
+|   |   |   |-- ultra_fluid_reorganizer.py
+|   |   |   `-- unified-organizer.py
+|   |   |-- renamers
+|   |   |   |-- comprehensive-dedup-rename.py
+|   |   |   |-- comprehensive-rename-cleaner.py
+|   |   |   |-- deep-content-renamer.py
+|   |   |   |-- execute-renames-with-restore.py
+|   |   |   |-- intelligent-rename-analyzer.py
+|   |   |   |-- preservation-renamer.py
+|   |   |   |-- python-intelligent-rename.py
+|   |   |   |-- rename-by-purpose.py
+|   |   |   |-- rename-files-utility.py
+|   |   |   |-- rename-only-analyzer.py
+|   |   |   |-- rename-with-doc-update.py
+|   |   |   |-- run-all-renamers.py
+|   |   |   |-- simple-smart-renamer.py
+|   |   |   |-- smart-conservative-renamer.py
+|   |   |   |-- smart-content-renamer-v3.py
+|   |   |   |-- smart-local-renamer.py
+|   |   |   |-- smart-rename-suggester.py
+|   |   |   |-- smart-rename-versions.py
+|   |   |   `-- truly-intelligent-renamer.py
+|   |   `-- sorters
+|   |       |-- robust_sort_and_dedupe.py
+|   |       |-- sort_python_files.py
+|   |       `-- verify-and-sort-missing-songs.py
+|   |-- spreadsheet_tools
+|   |   |-- .lh
+|   |   |   `-- autofill.py.json
+|   |   `-- csv_processing
+|   |-- test_data
+|   |   `-- test_transcript.json
+|   `-- analysis_results.json
+|-- dev_tools
+|   `-- cli-config-manager.py
+|-- documentation
+|   |-- .github
+|   |   `-- workflows
+|   |       |-- cd.yaml
+|   |       `-- ci.yaml
+|   |-- .vscode
+|   |   `-- settings.json
+|   |-- Comprehensive-setup-docs
+|   |   |-- AGENTS.md
+|   |   |-- CODE_BROWSER_GUIDE.md
+|   |   |-- Comprehensive AI-Powered Development Infrastructur.md
+|   |   |-- CONTENT_BASED_ORGANIZATION_SUMMARY.md
+|   |   |-- DOCUMENTATION_SETUP_GUIDE.md
+|   |   |-- DOCUMENTATION_SUMMARY.md
+|   |   |-- FINAL_ORGANIZATION_SUMMARY.md
+|   |   |-- FORMATTING_IMPROVEMENTS.md
+|   |   |-- INTELLIGENT_SETUP_ANALYSIS.md
+|   |   |-- NAVIGATION_GUIDE.md
+|   |   |-- project_analysis_report.md
+|   |   |-- README_MEDIUM_AUTOMATION.md
+|   |   |-- reorganization_plan.md
+|   |   `-- xAI-Setup-Guide.md
+|   |-- LLM-Engineers-Handbook-main
+|   |   `-- llm_engineering
+|   |       `-- application
+|   |           `-- rag
+|   |               |-- query_expanison.py
+|   |               |-- reranking.py
+|   |               `-- self_query.py
+|   |-- LLM_Course_Engineers_Handbook_Cover
+|   |   |-- .history
+|   |   |   |-- LLMEngineersHandbook-README_20251127003421.md
+|   |   |   |-- LLMEngineersHandbook-README_20251127003500.md
+|   |   |   `-- LLMEngineersHandbook-README_20251127003503.md
+|   |   |-- .vscode
+|   |   |   |-- extensions.json
+|   |   |   `-- settings.json
+|   |   |-- img
+|   |   |   |-- roadmap_engineer.png
+|   |   |   |-- roadmap_fundamentals.png
+|   |   |   `-- roadmap_scientist.png
+|   |   |-- 4_bit_LLM_Quantization_with_GPTQ.ipynb
+|   |   |-- Decoding_Strategies_in_Large_Language_Models.py
+|   |   |-- Decoding_Strategies_in_Large_Language Models.ipynb
+|   |   |-- Fine_tune_a_Mistral_7b_model_with_DPO.ipynb
+|   |   |-- Fine_tune_a_Mistral_7b_model_with_DPO.py
+|   |   |-- Fine_tune_Llama_2_in_Google_Colab.ipynb
+|   |   |-- Fine_tune_LLMs_with_Axolotl.ipynb
+|   |   |-- Introduction_to_Weight_Quantization.ipynb
+|   |   |-- Introduction_to_Weight_Quantization.py
+|   |   |-- LICENSE
+|   |   |-- LLMEngineersHandbook-README copy.md
+|   |   |-- LLMEngineersHandbook-README.md
+|   |   |-- Mergekit.ipynb
+|   |   |-- pyproject.toml
+|   |   |-- Quantize_Llama_2_models_using_GGUF_and_llama_cpp.ipynb
+|   |   |-- Quantize_models_with_ExLlamaV2.ipynb
+|   |   `-- README.md
+|   |-- md
+|   |   |-- ADVANCED_AI_SYSTEMS_MASTER_GUIDE.md
+|   |   |-- AI Automation Ecosystem-MASTER_SUMMARY_COMPLETE_SESSION.md
+|   |   |-- AI Automation EcosystemFINAL_SESSION_SUMMARY.md
+|   |   |-- AI_API_KEYS_INVENTORY.md
+|   |   |-- AI_INTELLIGENT_DOCS.md
+|   |   |-- AI_QUICK_START.md
+|   |   |-- AI_SETUP_COMPLETE_SUMMARY.md
+|   |   |-- CACHE_CLEANUP_PLAN.md
+|   |   |-- COMPLETE_SYSTEM_DISCOVERY_REPORT.md
+|   |   |-- HANDOFF_PROMPT.md
+|   |   |-- LLM_QUICKSTART.md
+|   |   |-- Python Automation Arsenal-CLAUDE.md
+|   |   |-- Python Automation Arsenal-DOCUMENTATION.md
+|   |   |-- Python Automation Arsenal-README.md
+|   |   |-- PYTHONS_DIRECTORY_ANALYSIS.md
+|   |   |-- README_ORGANIZATION.md
+|   |   |-- RENAME_HANDOFF_20251106.md
+|   |   |-- SCRIPTS_BY_CATEGORY.md
+|   |   |-- SESSION_HANDOFF_ADVANCED_AI_SYSTEMS.md
+|   |   |-- SESSION_SUMMARY.md
+|   |   |-- skills-PORTFOLIO_MASTER_INDEX.md
+|   |   |-- START_HERE_FIRST.md
+|   |   |-- TRANSCRIBE_CONSOLIDATION_PLAN.md
+|   |   |-- ULTIMATE_INTEGRATION_GUIDE.md
+|   |   |-- WARP.md
+|   |   `-- 🏷️_Python_Scripts_Rename_Handoff_-_2025-11-06.md
+|   |-- MDs
+|   |   `-- organize brew:python.sh
+|   |-- medium-articles
+|   |   |-- improved_medium_article.html
+|   |   `-- medium_article.html
+|   |-- medium_articles
+|   |   |-- article_data.json
+|   |   |-- article_metrics.csv
+|   |   |-- formatted_article_data.json
+|   |   |-- formatted_article_metrics.csv
+|   |   `-- formatted_medium_article.html
+|   |-- prompt_engineering
+|   |-- Python Automation Arsenal
+|   |   |-- .gitignore
+|   |   |-- Deep Content-Aware Analysis Tool.json
+|   |   |-- Python Automation ArsenalAI_INTELLIGENT_DOCS.md
+|   |   |-- Python Automation ArsenalDOCUMENTATION.md
+|   |   `-- Python Automation ArsenalREADME.md
+|   |-- .gitignore
+|   |-- .pre-commit-config.yaml
+|   |-- .python-version
+|   |-- 4_bit_LLM_Quantization_with_GPTQ.ipynb
+|   |-- ai-docs-generator.py
+|   |-- analyze_catalog_for_albums.py
+|   |-- AUTO_SAVE_SETUP.md
+|   |-- COMPLETE_HOOKS_CONFIG.json
+|   |-- create-sphinx-docs.py
+|   |-- csv-media-catalog-helper.py
+|   |-- docker-compose.yml
+|   |-- Dockerfile
+|   |-- docs-reorganizer.py
+|   |-- DOCS_PYTHON_archives_1.py
+|   |-- generate-rename-docs.py
+|   |-- generate-rich-docs.py
+|   |-- html-docs-generator.py
+|   |-- intelligent-docs-builder.py
+|   |-- LICENSE
+|   |-- LICENSE_from_LLM-Engineers-Handbook-main
+|   |-- merge-external-docs.py
+|   |-- Ollama_StepByStep_Guide.md
+|   |-- project-catalog-generator.py
+|   |-- quick_catalog_volumes.py
+|   `-- README_VIDEO_AUTOMATION.md
+|-- file_organization
+|   |-- analyze-file-migration.py
+|   |-- batch-cleanup-analyzer.py
+|   |-- batch-volume-cleanup.py
+|   |-- clean-folder-names-no-vols.py
+|   |-- CLEAN_FILENAMES.py
+|   |-- cleanup2.py
+|   |-- cleanup_and_map_filenames.py
+|   |-- cleanup_duplicates.py
+|   |-- CLEANUP_LOVE_IN_IMPERFECTION.py
+|   |-- CLEANUP_LOVE_IN_IMPERFECTION_v2.py
+|   |-- CLEANUP_NOCTURNE.py
+|   |-- comprehensive_cleanup.py
+|   |-- execute-smart-organization.py
+|   |-- execute_cleanup.py
+|   |-- execute_renames.py
+|   |-- flatten-all-album-structure.py
+|   |-- gpt-script-categorizer.py
+|   |-- instagram-aggressive-renamer.py
+|   |-- instagram-bulk-renamer.py
+|   |-- instagram-directory-organizer.py
+|   |-- instagram-rename-suno-files.py
+|   |-- instagram-reorganize.py
+|   |-- intelligent-renamer-1.py
+|   |-- INTELLIGENT_FOLDER_CLEANUP.py
+|   |-- ORGANIZE_BY_ALBUM_STRUCTURE.py
+|   |-- ORGANIZE_COMPLETE_SONGS.py
+|   |-- ORGANIZE_DEEP_FOLDERS.py
+|   |-- organize_into_albums.py
+|   |-- PROCESS_BATCH_RENAMES.py
+|   |-- process_renames.py
+|   |-- python-script-renamer.py
+|   |-- reddit-content-scraper.py
+|   |-- rename_and_standardize.py
+|   |-- rename_suno_files.py
+|   |-- REORGANIZE_FOLDER.py
+|   |-- REORGANIZE_SINGLES.py
+|   |-- REORGANIZE_SINGLES_FINAL.py
+|   |-- SMART_CLEANUP.py
+|   |-- smart_organize_with_metadata.py
+|   |-- smart_rename_with_durations.py
+|   |-- standardize_folders_and_cleanup.py
+|   |-- telegram-file-bot.py
+|   |-- thinketh-content-renamer-from-seo-optimizer.py
+|   |-- UNDO_CLEANUP.py
+|   `-- universal_rename.py
+|-- gol-ia-newq
+|   `-- nevets
+|       `-- sresU
+|           |-- openai-2025-12-04T11-26-22.216Z-4dc2efce.json
+|           |-- openai-2025-12-04T11-26-26.570Z-80fa6c92.json
+|           |-- openai-2025-12-04T11-26-33.418Z-34ea678b.json
+|           |-- openai-2025-12-04T11-26-36.269Z-a7153ac3.json
+|           |-- openai-2025-12-04T11-26-38.611Z-d27ddeee.json
+|           |-- openai-2025-12-04T11-26-41.052Z-17d8bcfd.json
+|           |-- openai-2025-12-04T11-26-44.854Z-932df0c5.json
+|           |-- openai-2025-12-04T11-26-49.587Z-b2971879.json
+|           |-- openai-2025-12-04T11-26-51.348Z-2ff6c055.json
+|           |-- openai-2025-12-04T11-26-54.450Z-97d00091.json
+|           |-- openai-2025-12-04T11-27-01.494Z-a99d7be9.json
+|           |-- openai-2025-12-04T11-27-04.279Z-3e6ffda9.json
+|           |-- openai-2025-12-04T11-28-38.909Z-55ce93b4.json
+|           |-- openai-2025-12-04T11-32-15.669Z-4616ae2c.json
+|           |-- openai-2025-12-04T11-32-20.596Z-fc27bb1a.json
+|           |-- openai-2025-12-04T11-32-24.425Z-67be5d03.json
+|           |-- openai-2025-12-04T11-32-28.950Z-b5fb98e8.json
+|           |-- openai-2025-12-04T11-32-45.953Z-5893acf5.json
+|           |-- openai-2025-12-04T11-32-52.660Z-c243116c.json
+|           |-- openai-2025-12-04T11-33-00.015Z-865dccf1.json
+|           |-- openai-2025-12-04T11-33-07.187Z-a3c779fb.json
+|           |-- openai-2025-12-04T11-33-31.210Z-c54df537.json
+|           |-- openai-2025-12-04T11-33-36.370Z-473415d0.json
+|           `-- openai-2025-12-04T11-33-45.195Z-db89f2c1.json
+|-- image_analysis
+|   |-- analyze-metadata.py
+|   |-- AVA_TAR_ARTS_scanpythons_1.py
+|   |-- batch-image.py
+|   |-- catalog_volumes_images.py
+|   |-- content-creation-nocturne.py
+|   |-- create-strip.py
+|   |-- createimages.py
+|   |-- etsy-image-metadata.py
+|   |-- gpt-vision-image-analyzer.py
+|   |-- image-add-text-overlay.py
+|   |-- image-batch-downloader.py
+|   |-- image-generator-generic.py
+|   |-- image-resize-aspect-ratios.py
+|   |-- image-taggy.py
+|   |-- image-ultimate.py
+|   |-- image-upscale-batch.py
+|   |-- instagram-story.py
+|   |-- openai-image-enrichment.py
+|   |-- openai-image-generater.py
+|   |-- openai-media-processing-image.py
+|   |-- pictures-ai-consolidation.py
+|   |-- pictures-ai-smart-consolidation.py
+|   |-- restore_pictures_20251106_122634.py
+|   |-- scan-and-categorize-files.py
+|   |-- services-gallery.py
+|   |-- simple-photo-gallery.py
+|   `-- upscale.py
+|-- image_generation
+|   `-- bot-photo.py
+|-- MEDIA_PROCESSING
+|   |-- data_processing
+|   |   `-- .DS_Store_20251026_054359
+|   |-- galleries
+|   |   |-- gallery_generation
+|   |   |   |-- legacy_categories
+|   |   |   |   `-- transcribe-analysis
+|   |   |   |       |-- requirements.txt
+|   |   |   |       |-- requirements_from_subtitle-handler.txt
+|   |   |   |       `-- requirements_from_transcription_analyzer.txt
+|   |   |   |-- album-sorting.py
+|   |   |   |-- album_sorter.py
+|   |   |   |-- auto-image-gallery.py
+|   |   |   |-- batch_gallery_generator.py
+|   |   |   |-- city_gallery_logic.py
+|   |   |   |-- generate_album-pages.py
+|   |   |   |-- generate_album_html-pages_2.py
+|   |   |   `-- html-auto-img-gallery.py
+|   |   |-- htmlsve
+|   |   |   |-- Install Homebrew Python3_files
+|   |   |   |   |-- 2802bd5f-a31531b9d6706608.js
+|   |   |   |   |-- 424-7f7835d330adbaab.js
+|   |   |   |   |-- 68a27ff6-21204d8ed6fd05d7.js
+|   |   |   |   |-- 6d391287ac9e74b2cd16e158331d2382.jpeg
+|   |   |   |   |-- [[...chatId]]-4b9a792c76abb4ab.js
+|   |   |   |   |-- _buildManifest.js
+|   |   |   |   |-- _ssgManifest.js
+|   |   |   |   `-- webpack-3802b16f68ae4203.js
+|   |   |   `-- Install Homebrew Python3.html
+|   |   |-- simplegallery-bin
+|   |   |   |-- simplegallery
+|   |   |   |   |-- data
+|   |   |   |   |   |-- netlify
+|   |   |   |   |   |   |-- deploy.jinja
+|   |   |   |   |   |   |-- error.jinja
+|   |   |   |   |   |   |-- footer.jinja
+|   |   |   |   |   |   |-- header.jinja
+|   |   |   |   |   |   `-- index.jinja
+|   |   |   |   |   `-- public
+|   |   |   |   |       `-- images
+|   |   |   |   |           |-- photos
+|   |   |   |   |           |   `-- .empty
+|   |   |   |   |           |-- thumbnails
+|   |   |   |   |           |   `-- .empty
+|   |   |   |   |           |-- default-skin.png
+|   |   |   |   |           |-- default-skin.svg
+|   |   |   |   |           `-- preloader.gif
+|   |   |   |   |-- logic
+|   |   |   |   `-- media.py
+|   |   |   |-- simplegallery-2025-proper
+|   |   |   |   |-- data
+|   |   |   |   |   |-- netlify
+|   |   |   |   |   |   |-- deploy.jinja
+|   |   |   |   |   |   |-- error.jinja
+|   |   |   |   |   |   |-- footer.jinja
+|   |   |   |   |   |   |-- header.jinja
+|   |   |   |   |   |   `-- index.jinja
+|   |   |   |   |   |-- public
+|   |   |   |   |   |   `-- images
+|   |   |   |   |   |       |-- photos
+|   |   |   |   |   |       |   `-- .empty
+|   |   |   |   |   |       |-- thumbnails
+|   |   |   |   |   |       |   `-- .empty
+|   |   |   |   |   |       |-- default-skin.png
+|   |   |   |   |   |       |-- default-skin.svg
+|   |   |   |   |   |       `-- preloader.gif
+|   |   |   |   |   `-- templates
+|   |   |   |   |       |-- gallery_macros.jinja
+|   |   |   |   |       |-- index_template-og.jinja
+|   |   |   |   |       |-- index_template.jinja
+|   |   |   |   |       `-- index_template.jinja.bak
+|   |   |   |   |-- gallery_build.py
+|   |   |   |   `-- gallery_init.py
+|   |   |   |-- simplegallery-app
+|   |   |   |   |-- simple_photo_gallery-1.5.6.dist-info
+|   |   |   |   |   |-- entry_points.txt
+|   |   |   |   |   |-- INSTALLER
+|   |   |   |   |   |-- LICENSE
+|   |   |   |   |   `-- top_level.txt
+|   |   |   |   `-- simplegallery-FINAL
+|   |   |   |       |-- .lh
+|   |   |   |       |   |-- data
+|   |   |   |       |   |   |-- public
+|   |   |   |       |   |   |   `-- css
+|   |   |   |       |   |   |       `-- main.css.json
+|   |   |   |       |   |   `-- templates
+|   |   |   |       |   |       |-- gallery_macros.jinja.json
+|   |   |   |       |   |       `-- index_template.jinja.json
+|   |   |   |       |   |-- .lhignore
+|   |   |   |       |   `-- gallery_init.py.json
+|   |   |   |       |-- data
+|   |   |   |       |   `-- public
+|   |   |   |       |       `-- images
+|   |   |   |       |           |-- default-skin.png
+|   |   |   |       |           |-- default-skin.svg
+|   |   |   |       |           `-- preloader.gif
+|   |   |   |       `-- examples
+|   |   |   |           |-- gallery_usa_multi
+|   |   |   |           |   |-- public
+|   |   |   |           |   |   `-- images
+|   |   |   |           |   |       |-- default-skin.png
+|   |   |   |           |   |       |-- default-skin.svg
+|   |   |   |           |   |       `-- preloader.gif
+|   |   |   |           |   |-- gallery.json
+|   |   |   |           |   `-- README.md
+|   |   |   |           `-- gallery_usa_simple
+|   |   |   |               |-- public
+|   |   |   |               |   `-- images
+|   |   |   |               |       |-- default-skin.png
+|   |   |   |               |       |-- default-skin.svg
+|   |   |   |               |       `-- preloader.gif
+|   |   |   |               |-- gallery.json
+|   |   |   |               |-- images_data.json
+|   |   |   |               `-- README.md
+|   |   |   |-- simplegallery-FINAL
+|   |   |   |   |-- .lh
+|   |   |   |   |   |-- .lhignore
+|   |   |   |   |   `-- gallery_init.py.json
+|   |   |   |   |-- doc
+|   |   |   |   |   |-- InstallWithVenv.md
+|   |   |   |   |   |-- README.md
+|   |   |   |   |   `-- Usage.md
+|   |   |   |   `-- examples
+|   |   |   |       `-- gallery_usa_multi
+|   |   |   |           |-- public
+|   |   |   |           |   `-- images
+|   |   |   |           |       |-- default-skin.png
+|   |   |   |           |       |-- default-skin.svg
+|   |   |   |           |       `-- preloader.gif
+|   |   |   |           |-- gallery.json
+|   |   |   |           `-- README.md
+|   |   |   |-- e4a5b636-1b9a-470d-bec1-22001abee26a_Export-7194d7ae-57e6-4a23-93d3-05b527a504f6.zip
+|   |   |   |-- simplegallery 2.zip
+|   |   |   `-- simplegallery-MY-TEMPLATE.zip
+|   |   |-- simplegallery-MY-TEMPLATE 2
+|   |   |   |-- data
+|   |   |   |   |-- netlify
+|   |   |   |   |   |-- deploy.jinja
+|   |   |   |   |   |-- error.jinja
+|   |   |   |   |   |-- footer.jinja
+|   |   |   |   |   |-- header.jinja
+|   |   |   |   |   `-- index.jinja
+|   |   |   |   `-- public
+|   |   |   |       `-- images
+|   |   |   |           |-- photos
+|   |   |   |           |   `-- .empty
+|   |   |   |           |-- thumbnails
+|   |   |   |           |   `-- .empty
+|   |   |   |           |-- default-skin.png
+|   |   |   |           |-- default-skin.svg
+|   |   |   |           `-- preloader.gif
+|   |   |   `-- test
+|   |   |-- clean-album.py
+|   |   |-- curate_albums_9_10_11_12_batch.py
+|   |   |-- curate_best_of_album.py
+|   |   |-- gallery-merge-system.py
+|   |   |-- merge-other-content-albums.py
+|   |   |-- onedrive-gallery-logic.py
+|   |   |-- test_file_gallery_logic.py
+|   |   `-- to-html-gallery.py
+|   |-- image_tools
+|   |   |-- ai_image_tools
+|   |   |   |-- dalle-batch-generator.py
+|   |   |   |-- leonardo-content-factory.py
+|   |   |   `-- leonardo-ssh-avatararts-downloader.py
+|   |   |-- converters
+|   |   |-- cross-stitch-pattern-maker
+|   |   |   |-- .gitignore
+|   |   |   |-- index.html
+|   |   |   `-- README.md
+|   |   |-- gallery_tools
+|   |   |-- image_upscaling
+|   |   |   |-- batch_upscale.py
+|   |   |   |-- create_enhanced_csv.py
+|   |   |   |-- enhance_vid.py
+|   |   |   |-- enhanced_analyzer.py
+|   |   |   |-- enhanced_intelligent_categorizer.py
+|   |   |   |-- enhanced_pipeline_1.py
+|   |   |   |-- fixed_batch_upscaler.py
+|   |   |   |-- image_upscaler.py
+|   |   |   |-- improved_image_upscaler.py
+|   |   |   |-- simple_upscaler.py
+|   |   |   `-- upscale_with_sips.py
+|   |   |-- misc_part1
+|   |   |   |-- add_zombot_images.py
+|   |   |   |-- api_photo_1.py
+|   |   |   |-- asl-analyzer.py
+|   |   |   |-- batch-img.py
+|   |   |   |-- image-metadata-helpers.py
+|   |   |   |-- image-sorter-with-exclusions.py
+|   |   |   `-- image.py
+|   |   |-- misc_part2
+|   |   |   |-- leocsv.py
+|   |   |   |-- multi_platform_product_recommender.py
+|   |   |   |-- orn-up.py
+|   |   |   |-- taggy.py
+|   |   |   `-- telegraph-download-images.py
+|   |   |-- photoshop-mockup-automation
+|   |   |   |-- photoshop-mockup-automation
+|   |   |   |   |-- name
+|   |   |   |   |-- readme.md
+|   |   |   |   `-- setup.sh
+|   |   |   |-- .gitignore
+|   |   |   `-- README.md
+|   |   |-- resizers
+|   |   |   |-- img-resizer.py
+|   |   |   |-- unified_image_resizer.py
+|   |   |   `-- upscalecreateimages.py
+|   |   |-- create_photo_grid.py
+|   |   |-- download_etsy_images.py
+|   |   |-- ImageCreator.py
+|   |   |-- youtube-adjust-image.py
+|   |   `-- youtube-dlimage.py
+|   `-- video_tools
+|       |-- video_processing
+|       |   |-- pexels-video-downloader.py
+|       |   |-- up-down-mp4.py
+|       |   |-- upload_video.py
+|       |   |-- video-compressor.py
+|       |   `-- videos.py
+|       |-- videoGenerator
+|       |   |-- .gitignore
+|       |   |-- config.json
+|       |   |-- LICENSE.md
+|       |   |-- readme.md
+|       |   `-- requirements.txt
+|       |-- clip-editor.py
+|       |-- clips-1.py
+|       |-- convert-video-segments.py
+|       |-- ffmpeg-downloader.py
+|       |-- final_video.py
+|       |-- tiktok-compile-videos-v1.py
+|       |-- transcribe-mp4.py
+|       |-- youtube-create-news-videos.py
+|       |-- youtube-create-video.py
+|       |-- youtube-media-processing-video-extract_simple.py
+|       |-- youtube-media-processing-video-render_simple.py
+|       |-- youtube-process-video.py
+|       `-- youtube-upload-video.py
+|-- streamlit_apps
+|   `-- cloud-services-aws-streamlit.py
+|-- utilities
+|   |-- ai_llm
+|   |   |-- batch.py
+|   |   |-- chatgpt.py
+|   |   |-- claude-deep.py
+|   |   |-- fancy.py
+|   |   |-- openai-download.py
+|   |   |-- openai-generate.py
+|   |   |-- openai-script.py
+|   |   `-- speak.py
+|   |-- analysis
+|   |   |-- analyze-suno-exports.py
+|   |   |-- analyze_all_headers.py
+|   |   |-- analyze_and_consolidate_home.py
+|   |   |-- analyze_chat_history.py
+|   |   |-- analyze_duration_duplicates.py
+|   |   |-- analyze_env_d.py
+|   |   |-- ANALYZE_FOLDER_DEPTHS.py
+|   |   |-- analyze_folder_naming.py
+|   |   |-- analyze_home_batch2.py
+|   |   |-- analyze_home_directory.py
+|   |   |-- analyze_home_intelligent.py
+|   |   |-- analyze_large_extract.py
+|   |   |-- analyze_missing_report.py
+|   |   |-- analyze_multi_folders.py
+|   |   |-- analyze_suno_collection.py
+|   |   |-- deep-folder-analyzer.py
+|   |   |-- deep_duplicate_analyzer.py
+|   |   |-- deep_env_volumes_analyzer.py
+|   |   |-- generate_comprehensive_report.py
+|   |   |-- intelligent_duplicate_analyzer.py
+|   |   |-- multi-depth-folder-analyzer.py
+|   |   `-- suno-prompt-analyzer.py
+|   |-- analyzers
+|   |   |-- COMPLETE_HOME_SCAN.py
+|   |   |-- DEEP_RECURSIVE_SCAN.py
+|   |   |-- promote_archived_projects.py
+|   |   |-- PROPER_CONTENT_SEPARATION.py
+|   |   `-- story-section.py
+|   |-- api_clients
+|   |   |-- api-key-inventory.py
+|   |   |-- client-v1.py
+|   |   |-- clientUI.py
+|   |   |-- context7_api_client.py
+|   |   |-- github-repo-audit.py
+|   |   |-- instabot-api-prepare.py
+|   |   |-- leonardo-content-creation-leonardo.py
+|   |   |-- leonardo-download-batch.py
+|   |   |-- openai-missingapikeyerror.py
+|   |   |-- playlist.py
+|   |   |-- snoopplugins.py
+|   |   `-- twitch-download.py
+|   |-- audio_editing
+|   |   `-- speech-transcription-mp3-wav.py
+|   |-- audio_tools
+|   |   `-- ANALYZE_MP3_COLLECTION.py
+|   |-- automation
+|   |-- chatgpt
+|   |   `-- finaltry.py
+|   |-- claude
+|   |   |-- advanced-content-pipeline.py
+|   |   |-- automation-discovery-engine.py
+|   |   |-- business-intelligence.py
+|   |   |-- compare_directories.py
+|   |   |-- deep-content-analyzer.py
+|   |   |-- domination-engine.py
+|   |   |-- evaluation.py
+|   |   |-- export-ai-conversations.py
+|   |   |-- leonardo-autonomous-content-agency.py
+|   |   |-- leonardo-brand-builder.py
+|   |   |-- leonardo-newsletter-empire.py
+|   |   |-- market-research-platform.py
+|   |   |-- multi-depth-folder-deepdive.py
+|   |   |-- research-assistant.py
+|   |   |-- revenue-engine.py
+|   |   |-- smart.py
+|   |   |-- ultra.py
+|   |   `-- workspace-audit.py
+|   |-- cleaners
+|   |   |-- actions.py
+|   |   |-- EXECUTE_ALBUM_CREATION.py
+|   |   |-- extract_ai_tools_v2.py
+|   |   |-- FINAL_MATCH_ALL_CONTENT.py
+|   |   |-- merge_duplicates_and_simplify.py
+|   |   |-- quicklook-fix.py
+|   |   `-- restarter.py
+|   |-- complex_tools
+|   |   |-- compare_all_suno_sources.py
+|   |   |-- compare_env_d_zshrc.py
+|   |   |-- comprehensive-folder-consolidation.py
+|   |   |-- consolidate_ultimate.py
+|   |   |-- consolidate_ultimate_fixed.py
+|   |   |-- consolidation.py
+|   |   |-- conversation_exporter.py
+|   |   |-- deep_scan_consolidator.py
+|   |   |-- deepdive_scan_root.py
+|   |   |-- devops.py
+|   |   |-- dualdomainstrategy-v1.py
+|   |   |-- edit.py
+|   |   |-- emoji-morph-animation.py
+|   |   |-- emotional.py
+|   |   |-- execute-consolidation.py
+|   |   |-- execute-organization-plan.py
+|   |   |-- finetune-unsloth.py
+|   |   |-- fix_spaces_and_merge.py
+|   |   |-- gui.py
+|   |   |-- html-keep.py
+|   |   |-- identify_duplicates.py
+|   |   |-- import_standardizer.py
+|   |   |-- leonardo.py
+|   |   |-- merge-moonlight-and-misc.py
+|   |   |-- merge_all_dr_adu_to_main.py
+|   |   |-- periodic.py
+|   |   |-- prompt-hunter.py
+|   |   |-- quicklook-plugin-manager.py
+|   |   |-- revenue_diversification_plan.py
+|   |   |-- robust.py
+|   |   |-- search.py
+|   |   |-- seo_domination_engine.py
+|   |   |-- simple_transcription_seo_integration.py
+|   |   |-- smart-dedup.py
+|   |   |-- snoopbanner.py
+|   |   |-- software.py
+|   |   |-- stability-medium.py
+|   |   |-- synthesize.py
+|   |   |-- ultimate_consolidator.py
+|   |   |-- ultimate_intelligent_consolidator.py
+|   |   |-- unified-workflow-poc.py
+|   |   |-- wiggle.py
+|   |   `-- workspace-optimizer.py
+|   |-- config_tools
+|   |   |-- filter-bad-names.py
+|   |   |-- fix_grok_setup.py
+|   |   |-- grok-langchain-agent.py
+|   |   |-- setuptools.py
+|   |   `-- utils-simple.py
+|   |-- converters
+|   |-- csv_excel
+|   |   |-- extract_ai_tools.py
+|   |   `-- extract_workflow_links.py
+|   |-- csv_tools
+|   |   |-- analyze_organization_plan.py
+|   |   |-- analyze_script_variants.py
+|   |   |-- analyze_xx_folder_depth.py
+|   |   |-- analyze_xx_unique_content.py
+|   |   |-- consolidate_script_variants.py
+|   |   |-- content-aware.py
+|   |   |-- dbl.py
+|   |   |-- deepdive_2txx_subfolders.py
+|   |   |-- import.py
+|   |   |-- mydesign-download.py
+|   |   |-- mydesigner.py
+|   |   |-- suno-discography.py
+|   |   |-- suno-extract-songs.py
+|   |   `-- upwork.py
+|   |-- data_analysis
+|   |-- data_ops
+|   |   |-- CREATE_RELATED_ITEMS_CSV.py
+|   |   |-- parse_inventory_report.py
+|   |   `-- parse_missing_report.py
+|   |-- download-all-the-gifs
+|   |-- downloaders
+|   |   |-- avatararts-flatten.py
+|   |   |-- basics.py
+|   |   |-- compatibility_tags.py
+|   |   |-- deduplicate_albums.py
+|   |   |-- development-apps-input.py
+|   |   |-- direct.py
+|   |   |-- direct_url.py
+|   |   |-- documents.py
+|   |   |-- extract.py
+|   |   |-- extract_prompts.py
+|   |   |-- gui-apps-downloader.py
+|   |   |-- home_directory_analysis.py
+|   |   |-- index.py
+|   |   |-- merge_similar.py
+|   |   |-- pip-build-environment.py
+|   |   |-- recover_missing_suno.py
+|   |   |-- script-simple.py
+|   |   |-- scriptwrapper.py
+|   |   |-- SMART_TRANSCRIPT_MATCHING.py
+|   |   |-- sora-sora-storyboard.py
+|   |   `-- targeted-v1.py
+|   |-- Drive-image-link-converter
+|   |   |-- index.html
+|   |   `-- README.md
+|   |-- fdupes
+|   |   |-- clean
+|   |   |   |-- audio-07-24-15:56.csv
+|   |   |   |-- audio.txt
+|   |   |   |-- docs.txt
+|   |   |   |-- image_data.txt
+|   |   |   |-- other-07-24-15:58.csv
+|   |   |   |-- other.txt
+|   |   |   |-- requirements.txt
+|   |   |   `-- vids.txt
+|   |   |-- audio.txt
+|   |   |-- docs.txt
+|   |   |-- image_data.txt
+|   |   |-- other.txt
+|   |   |-- requirements.txt
+|   |   `-- vids.txt
+|   |-- file_ops
+|   |   |-- analyze-file-versions.py
+|   |   |-- analyze-files-comprehensive.py
+|   |   |-- analyze_analysis_files.py
+|   |   |-- consolidate_found_files.py
+|   |   |-- csv-file-lister.py
+|   |   |-- csvsort.py
+|   |   |-- DEDUPLICATE_FILES.py
+|   |   |-- delete_exact_duplicates.py
+|   |   |-- etsy-sort.py
+|   |   |-- file-dedup-scanner.py
+|   |   |-- file_analyzer.py
+|   |   |-- generate-file-move-log.py
+|   |   |-- merge-files-intelligent.py
+|   |   |-- MYSTERY_FILES_CHECKER.py
+|   |   |-- remove-duplicates.py
+|   |   |-- remove_case_duplicates.py
+|   |   |-- removebg.py
+|   |   |-- sort.py
+|   |   `-- temp-file-manager.py
+|   |-- generators
+|   |   |-- alchemy-quiz.py
+|   |   |-- CONSOLIDATE_ALL.py
+|   |   |-- drive-compare.py
+|   |   |-- enhanced-categorization.py
+|   |   |-- find-portfolio-content.py
+|   |   |-- generate_artwork_batch.py
+|   |   |-- generate_individual_track_artwork.py
+|   |   |-- html-generate-category.py
+|   |   |-- pdf2html.py
+|   |   |-- performance.py
+|   |   |-- recovery.py
+|   |   |-- save-ai-outputs.py
+|   |   |-- subject.py
+|   |   `-- super-flatten.py
+|   |-- HTML-Embed-youtube-videos-on-webpage
+|   |-- image_ops
+|   |-- image_processing
+|   |   |-- 300dpi.py
+|   |   |-- 9mb.py
+|   |   |-- 9mbs.py
+|   |   |-- aspect_ratio_analyzer.py
+|   |   |-- etsy-listing-generator.py
+|   |   |-- fancier.py
+|   |   |-- ffdnet-denoiser.py
+|   |   |-- finalize_album_artwork.py
+|   |   |-- typography.py
+|   |   |-- upscale-sips.py
+|   |   |-- visual.py
+|   |   `-- yt-dalle-prompt.py
+|   |-- instagram
+|   |   |-- installed.py
+|   |   `-- pip-install-command.py
+|   |-- media_utils
+|   |   |-- batch_convert_to_pdf.py
+|   |   |-- convert_to_pdf.py
+|   |   |-- download_missing_media.py
+|   |   |-- media-prompt-analyzer.py
+|   |   `-- PSDImage.py
+|   |-- monitors
+|   |   `-- match_existing_artwork.py
+|   |-- scraping
+|   |   |-- advanced_batch_volume_analyzer.py
+|   |   |-- archive-reader.py
+|   |   |-- batch_volume_analyzer.py
+|   |   |-- deep_multi_volume_analyzer.py
+|   |   |-- extract-archived-content.py
+|   |   |-- suno-content-creation-suno.py
+|   |   `-- suno-extract-suno-html.py
+|   |-- small_scripts
+|   |-- small_tools
+|   |   |-- curl.py
+|   |   |-- curld.py
+|   |   |-- magickbg.py
+|   |   |-- merge_markdown.py
+|   |   |-- pdf-merge-with-toc.py
+|   |   |-- query.py
+|   |   |-- sitemap-random-product-extractor.py
+|   |   |-- split-chunks.py
+|   |   |-- sqs-queue-handler.py
+|   |   `-- subcomponents.py
+|   |-- sora-video-generator
+|   |   |-- background.js
+|   |   |-- manifest.json
+|   |   `-- popup.js
+|   |-- sorting
+|   |   |-- audio-07-11-14:21.csv
+|   |   |-- audio.txt
+|   |   |-- docs.txt
+|   |   |-- other.txt
+|   |   |-- requirements.txt
+|   |   `-- vids.txt
+|   |-- system_utils
+|   |   |-- cutout-process.py
+|   |   |-- processor.py
+|   |   |-- rollback_system.py
+|   |   |-- smart-archive-backups.py
+|   |   |-- system-monitor.py
+|   |   `-- system.py
+|   |-- text_utils
+|   |   |-- generate-text-overlay.py
+|   |   `-- stability-format.py
+|   |-- transcription
+|   |   `-- giphy-downloader.py
+|   |-- twitter
+|   |   `-- SendNotification.py
+|   |-- uncategorized
+|   |   |-- batch-folder-writer.py
+|   |   |-- consolidate-versions.py
+|   |   |-- consolidate_scripts_run.py
+|   |   |-- consolidate_willow.py
+|   |   |-- CONTENT_BASED_FOLDER_ANALYSIS.py
+|   |   |-- customer-complaint-classifier.py
+|   |   |-- DEEP_CONTENT_MATCH.py
+|   |   |-- DEEP_CONTENT_SWEEP.py
+|   |   |-- DEEP_FOLDER_TRANSCRIPT_ANALYSIS.py
+|   |   |-- DEEP_MULTI_FOLDER_ANALYSIS.py
+|   |   |-- egg_link.py
+|   |   |-- enforce_bundling.py
+|   |   |-- find_missing_candidates.py
+|   |   |-- FIND_MULTIPLE_SONG_FOLDERS.py
+|   |   |-- further_simplify_names.py
+|   |   |-- group_song_variations.py
+|   |   |-- hardcoded.py
+|   |   |-- INTELLIGENT_MERGE.py
+|   |   |-- match_transcripts.py
+|   |   |-- MATCH_TRANSCRIPTS_TO_ALBUMS.py
+|   |   |-- merge.py
+|   |   |-- search-portfolio-html.py
+|   |   |-- search-portfolio-markdown.py
+|   |   |-- simplify_all_folders.py
+|   |   |-- SMART_CONTENT_MATCHER.py
+|   |   |-- SMART_DUPLICATE_DETECTION.py
+|   |   |-- standardize_minimal.py
+|   |   |-- translation.py
+|   |   `-- update_env_loading.py
+|   |-- uploaders
+|   |   |-- adapter.py
+|   |   |-- gmupload.py
+|   |   `-- upload-manager.py
+|   |-- video_editing
+|   |   |-- background.py
+|   |   `-- engine_wrapper.py
+|   |-- web_apps
+|   |   |-- advanced-script-finder.py
+|   |   `-- scan-volumes.py
+|   |-- web_automation
+|   |   |-- bypass.py
+|   |   |-- GmailBot.py
+|   |   `-- multi_platform_content_extractor.py
+|   |-- youtube
+|   |   |-- analyze_my_python_code.py
+|   |   |-- ascii-python.py
+|   |   |-- development-frameworks-python.py
+|   |   |-- home_directory_python_scanner.py
+|   |   |-- python-documentation.py
+|   |   `-- suno-analytics-tools.py
+|   |-- arithmetic_1.py
+|   |-- array_like_1.py
+|   |-- bot_archive.py
+|   |-- bot_delete.py
+|   |-- bot_stats.py
+|   |-- check-ai-sdks.py
+|   |-- check_suno_inventory.py
+|   |-- check_suno_inventory_v3.py
+|   |-- color_triplet_1.py
+|   |-- common_rules_1.py
+|   |-- debug_match.py
+|   |-- dedupe_python.py
+|   |-- executor_1.py
+|   |-- get_gal_1.py
+|   |-- handle_availability_checker.py
+|   |-- parser.py
+|   |-- recursion.py
+|   |-- test_bot_get.py
+|   |-- test_imports.py
+|   |-- test_lexsort.py
+|   |-- test_netlify_uploader.py
+|   |-- test_set_name.py
+|   |-- test_utils.py
+|   |-- ufunclike_1.py
+|   |-- win_interrupt_1.py
+|   `-- word-validate-changes.py
+|--  Next-Gen Content Analyzer.md
+|-- .bumpversion.cfg
+|-- .editorconfig
+|-- .gitattributes
+|-- .gitignore
+|-- .pre-commit-config.yaml
+|-- .pylintrc
+|-- 1001.html
+|-- 11.txt
+|-- 1requirements.txt
+|-- 4_bit_LLM_Quantization_with_GPTQ.ipynb
+|-- _FROM_FILES_ANALYSIS.md
+|-- _phase3_deletion_list.json
+|-- _scripts_embed.js
+|-- ABSOLUTE_FINAL_STATUS.md
+|-- advanced_scripts_analysis_20251106_123938.json
+|-- AGGRESSIVE_CLEANUP_EXECUTE.py
+|-- AGGRESSIVE_CLEANUP_PLAN.md
+|-- AGGRESSIVE_DEDUPE.py
+|-- ai-instructions.md
+|-- ai_tools_database.csv
+|-- ai_tools_database.json
+|-- all-pythons.txt
+|-- ANALYSIS_AND_SUGGESTIONS.md
+|-- analyzed_images.csv
+|-- applypatch-msg.sample
+|-- ARCHIVE_COMPARISON_REPORT.md
+|-- audio.py-bak
+|-- audio_video_editors_Twitch_API.ipynb
+|-- autoblog using the ChatGPT AssistantREADME.md
+|-- AUTOMATION_BOTS_DEEP_DIVE_ANALYSIS.txt
+|-- AVA_TAR_ARTS_.gitignore_1
+|-- batch-apis.txt
+|-- batch_folder_action.scpt
+|-- bubble-top.txt
+|-- bubble-top_1.txt
+|-- build an AI that can answer crawl-website-embeddings.txt
+|-- carbon-now-53kvVbA6A-.png
+|-- carbon-now-d9CesFCEy5.png
+|-- CATEGORIES_AND_ACTIONS.md
+|-- ChatGpt-Python-ADVANCED.md
+|-- Claude Project Files Extractor-3.0.user.js
+|-- CLAUDE.md
+|-- CLAUDE_API_KEY_FIX.md
+|-- CLEANUP_PLAN.json
+|-- CLEANUP_ROOT_DUPLICATES.py
+|-- CLI_SETUP-HANDOFF_2025-12-01.md
+|-- CODE_QUALITY_IMPROVEMENTS_SUMMARY.md
+|-- CODEBASE_ANALYSIS_REPORT.md
+|-- colab.svg
+|-- commit-msg.sample
+|-- COMPLETE_CLEANUP_FINAL_REPORT.md
+|-- COMPLETE_SUCCESS_REPORT.md
+|-- COMPREHENSIVE_CONTENT_ANALYSIS_REPORT.md
+|-- COMPREHENSIVE_DIRECTORY_CLEANUP.py
+|-- COMPREHENSIVE_PYTHON_ECOSYSTEM_SUMMARY.md
+|-- config.rc
+|-- configure.ac
+|-- CONSOLIDATION_ACTION_PLAN.md
+|-- CONSOLIDATION_ANALYSIS_BY_FOLDER.csv
+|-- CONSOLIDATION_REPORT.csv
+|-- CONSOLIDATION_SUMMARY.csv
+|-- CONTENT_SIMILARITY_SCANNER.py
+|-- Context-Fluid Organizer vs Ultimate Organizer.md
+|-- CONTRIBUTING.rst
+|-- convert_to_pdf_service.scpt
+|-- Converting markdown to PDFs with pandoc on macOS.md
+|-- Creating a shortcut in vscode to switch between the terminal and editor.md
+|-- CREATIVE_CONTENT_QUICK_REFERENCE.md
+|-- CREATIVE_CONTENT_README.md
+|-- CREATIVE_CONTENT_USAGE_GUIDE.md
+|-- CREATIVE_CONTENT_WORKFLOWS.md
+|-- CSV_ANALYSIS_AND_STRATEGY.md
+|-- CSV_FILES_README.md
+|-- CustomDark.sublime-color-scheme
+|-- deep_analysis_20251106_105540.json
+|-- DEEP_DIVE_ANALYSIS_COMPLETE.md
+|-- DEEP_DIVE_SUMMARY.md
+|-- DEEP_SCAN_ALL_CONTENT.py
+|-- DEEP_SCAN_API_USAGE_20251204_051103.csv
+|-- DEEP_SCAN_API_USAGE_20251204_062833.csv
+|-- DEEP_SCAN_DETAILED_20251204_050925.csv
+|-- DEEP_SCAN_DETAILED_20251204_051102.csv
+|-- DEEP_SCAN_DETAILED_20251204_062832.csv
+|-- DEEP_SCAN_FINAL_REPORT.md
+|-- DEEP_SCAN_SUMMARY_20251204_051103.csv
+|-- DEEP_SCAN_SUMMARY_20251204_062833.csv
+|-- DELETION_PLAN_20251204_042431.csv
+|-- diagnose.py
+|-- dir_file_counts.csv
+|-- dir_line_counts.csv
+|-- DIRECTORY_ANALYSIS.txt
+|-- DOTFILES_CLEANUP_PLAN.md
+|-- drag_drop_converter.scpt
+|-- DUPLICATES_COMPARISON.csv
+|-- ECOSYSTEM_ANALYSIS_SUMMARY.md
+|-- enriched_duplicates_output.log
+|-- ENV_D_ANALYSIS_SUMMARY.md
+|-- ENV_D_ZSHRC_COMPARISON_SUMMARY.md
+|-- environment.yml
+|-- EXACT_DUPLICATES_20251204_054321.csv
+|-- EXACT_DUPLICATES_20251204_054534.csv
+|-- fancy.html
+|-- FAST_SIMILARITY_SCANNER.py
+|-- files_missing_main_guard.txt
+|-- FINAL_1554_FILES_20251204_062022.csv
+|-- FINAL_COMPLETE_REPORT.md
+|-- FINAL_INTELLIGENT_CATEGORIZE.py
+|-- FINAL_ORGANIZATION_REPORT.txt
+|-- FINAL_POLISH_CLEANUP.py
+|-- FINAL_REPORT_86_PERCENT.md
+|-- FINAL_SCAN_REPORT.md
+|-- FINAL_SCAN_SUMMARY.md
+|-- FINAL_SESSION_CONSOLIDATION_SUMMARY.txt
+|-- FINAL_UNIQUE_FILES_20251204_062325.csv
+|-- Finalize_artist_identity.html
+|-- FIND_DUPLICATE_CONTENT.py
+|-- fix-termenv.txt
+|-- FIX_MISPLACED_FILES.py
+|-- FIX_NAMING_ISSUES.py
+|-- folder_action.scpt
+|-- FOLDER_ANALYSIS_SUMMARY.md
+|-- FOLDER_CONTENTS_REPORT.txt
+|-- fsmonitor-watchman.sample
+|-- FUNCTIONAL_DUPLICATE_SCANNER.py
+|-- gallery_macros.jinja
+|-- Giphy-gif-downloadREADME.md
+|-- grid.html
+|-- gtrivia-emoji.xlsx
+|-- handoff_enhanced_cleanup.md
+|-- HANDOFF_PROMPT.md
+|-- HIDDEN_GEMS_ANALYSIS.md
+|-- HOME_DIRECTORY_ACTION_PLAN.md
+|-- home_directory_python_analysis.csv
+|-- HOME_DIRECTORY_SCAN_REPORT.md
+|-- IDENTICAL_CODE_20251204_055538.csv
+|-- IDENTICAL_CODE_20251204_055707.csv
+|-- image_paths.txt
+|-- images_data.json
+|-- imgconvert_colab.html
+|-- imgconvert_colab_1.html
+|-- include.ac
+|-- index
+|-- installation.rst
+|-- Intelligent Content-Aware Analysis.md
+|-- Intelligent_Organization_Systems_for_Creative_Automation_Developers_2025_Implementation_Guide.md
+|-- INTELLIGENT_VERSION_ANALYZER.py
+|-- interactive-search-standalone.html
+|-- interactive-search-v2.html
+|-- interactive-search.html
+|-- introductory_AI_courses.txt
+|-- layout.html
+|-- make.bat
+|-- Makefile.am
+|-- MANIFEST
+|-- MANUAL_REVIEW_NEEDED.txt
+|-- md-pdf.md
+|-- missing
+|-- MULTI_DEPTH_DEEP_DIVE_SUMMARY.md
+|-- ORGANIZATION_PLAN.md
+|-- ORGANIZATION_PLAN_20251204_045454.csv
+|-- ORGANIZATION_PLAN_20251204_045520.csv
+|-- ORGANIZATION_SUMMARY.txt
+|-- other-simple.py
+|-- Package.swift
+|-- packages.config
+|-- PATTERN_DUPLICATES_20251204_054321.csv
+|-- Personal-GPT.txt
+|-- Personal-GPT_1.txt
+|-- PHASE_4_CONSOLIDATION_ACTIONS.csv
+|-- pipfreezed.txt
+|-- PKG-INFO
+|-- popup.html
+|-- PORTFOLIO_FINDINGS_SUMMARY.txt
+|-- pre-commit.sample
+|-- pre-push.sample
+|-- pre-rebase.sample
+|-- prepare-commit-msg.sample
+|-- prepare-missing-song-folders.py
+|-- proxys.txt
+|-- push-to-checkout.sample
+|-- puzzle 3-174.xlsx
+|-- puzzlers 1-250.xlsx
+|-- Python Projects Showcase.html
+|-- Python Projects Showcase_1.html
+|-- Python Script for JSON to CSV Conversion.md
+|-- Python Tools Automation Collection-README.md
+|-- python_analysis_complete_20251204_002219.tar.gz
+|-- python_analysis_complete_final.tar.gz
+|-- python_analysis_detailed.json
+|-- PYTHON_AUTOMATION_ECOSYSTEM_ANALYSIS.md
+|-- pythons.txt
+|-- pythons_duplicates.log
+|-- QUICKLOOK_COMPLETE_SUMMARY.md
+|-- QUICKLOOK_SCAN_REPORT.md
+|-- QWEN.md
+|-- QWEN_SETUP_README.md
+|-- README.md
+|-- readme.txt
+|-- README_20221230174656.rst
+|-- README_QUICKLOOK.md
+|-- RECURSIVE_DEEP_SCAN.py
+|-- RECURSIVE_FILE_SCAN_20251204_052507.csv
+|-- RECURSIVE_FOLDER_SCAN_20251204_052507.csv
+|-- REMOVE_CONTENT_DUPLICATES.py
+|-- RENAME_LOG_20251204_055017.txt
+|-- render-text.py
+|-- requirements-advanced.txt
+|-- requirements-py.txt
+|-- resize-py.txt
+|-- resume.txt
+|-- right_click_service.scpt
+|-- rsnapshot-copy
+|-- rsnapshot.conf.default.in
+|-- rsnaptar
+|-- safe_duplicate_removal.sh
+|-- SAME_NAME_DIFFERENT_LOCATION.csv
+|-- saved_resource.html
+|-- SCAN_COMPLETE_82_PERCENT.md
+|-- Script generate_md_links.sh.md
+|-- script-search.html
+|-- scripts_data.json
+|-- scripty.py
+|-- SEO_branding_analysis.html
+|-- SEO_keyword_trends_analysis.html
+|-- Sherlock-username-search-notebook---Claude-2025-11-27.md
+|-- SIMILAR_IMPORTS_20251204_055538.csv
+|-- SIMILAR_IMPORTS_20251204_055707.csv
+|-- SIMILAR_NAMES_20251204_054321.csv
+|-- SIMILAR_STRUCTURE_20251204_055538.csv
+|-- SIMILAR_STRUCTURE_20251204_055707.csv
+|-- SMART_DEDUPLICATE.py
+|-- SMART_SUB_CATEGORIZE.py
+|-- SMART_VERSION_CONSOLIDATION.py
+|-- social media and content analysis expert gpt.txt
+|-- social media and content analysis expert gpt_1.txt
+|-- STRUCTURAL_CLEANUP_MASTER.py
+|-- SUB_CATEGORIZE_BIG_FOLDERS.py
+|-- SUCCESS_PERFECT_DISTRIBUTION.md
+|-- Suno AI Scraper Pricing Strategy.md
+|-- suno_analytics.ipynb
+|-- SYSTEM_ARCHITECTURE_DEEP_DIVE.md
+|-- SYSTEMS_CHECK_REPORT.md
+|-- SysWrap.pm.in
+|-- test_20250102115142.html
+|-- test_sample.html
+|-- test_sample.md
+|-- test_sample.pdf
+|-- test_sample.txt
+|-- test_sample_html.pdf
+|-- test_sample_text.pdf
+|-- The Ultimate Code Organization System-SPECIFIC_FUNCTIONAL_CATEGORIES.md
+|-- This script focuses on generating SEO-optimized na_1.txt
+|-- This script focuses on generating SEO-optimized.txt
+|-- toc.md
+|-- typography cover image.txt
+|-- typography cover image_1.txt
+|-- ULTIMATE_FINAL_REPORT.md
+|-- ULTRA_AGGRESSIVE_SIMILARITY.py
+|-- undo-collection-and-merge.py
+|-- Unified Creative Automation Workspace.md
+|-- UNIQUE_FILES.csv
+|-- Untitled.png
+|-- usedQuotes.txt
+|-- VERSION_ANALYSIS_OUTPUT.txt
+|-- VERSION_ANALYSIS_REPORT_20251204_050037.csv
+|-- Video-Clip-Auto-Style-Engine-v021---Claude-2025-09-11.md
+|-- volumes_scan_20251106_123141.json
+|-- waLL-art.md
+|-- workflow_templates.csv
+|-- workflow_templates.json
+|-- workflow_templates.md
+|-- yt-cli-upload-README.md
+|-- yt-dlp.md
+`-- yt-dlp_1.md
+
+</code></pre>
+<h4 id="spicy-review">Spicy Review</h4>
+<ul>
+<li>Spicy Level: ⚪️  score=0/100</li>
+<li>Counts: {&#39;ok&#39;: 0, &#39;warn&#39;: 0, &#39;risk&#39;: 0, &#39;high&#39;: 0, &#39;critical&#39;: 0}</li>
+</ul>

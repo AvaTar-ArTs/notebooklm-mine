@@ -1,0 +1,697 @@
+<h3 id="nocturnemelodies-v4-api-reference">nocTurneMeLoDieS V4 - API Reference</h3>
+<h4 id="avatararts-github-suno-integration-platform">AvatarArts GitHub &amp; Suno Integration Platform</h4>
+<h5 id="overview">Overview</h5>
+<p>The nocTurneMeLoDieS V4 system provides a comprehensive API for managing the integration between Suno.com/@avatararts and GitHub.com/ichoake/AvaTar-Arts. This API enables programmatic access to all system features including content organization, AI analysis, and cross-platform integration.</p>
+<h5 id="base-url">Base URL</h5>
+<p>All API endpoints are rooted at:</p>
+<pre><code>https://avatararts.org/api/v4/nocTurneMeLoDieS
+
+</code></pre>
+<h5 id="authentication">Authentication</h5>
+<p>Most endpoints require authentication using a Bearer token:</p>
+<pre><code>Authorization: Bearer {your_api_token}
+
+</code></pre>
+<p>API tokens can be obtained through the AvatarArts dashboard or by contacting Steven Chaplinski directly.</p>
+<h5 id="content-endpoints">Content Endpoints</h5>
+<h6 id="get-content-search">GET /content/search</h6>
+<p>Search for content across both Suno and GitHub platforms
+<strong>Parameters:</strong></p>
+<ul>
+<li>q (string, required): Search query</li>
+<li>limit (integer, optional): Number of results to return (default: 20, max: 100)</li>
+<li>platform (string, optional): Filter by platform (&#39;suno&#39;, &#39;github&#39;, &#39;both&#39;)</li>
+<li>theme (string, optional): Filter by thematic collection</li>
+<li>mood (string, optional): Filter by mood (&#39;energetic&#39;, &#39;calm&#39;, &#39;melancholic&#39;, &#39;epic&#39;, &#39;joyful&#39;)</li>
+<li>genre (string, optional): Filter by genre
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;query&#34;: &#34;alley&#34;,
+  &#34;results&#34;: [
+    {
+      &#34;id&#34;: &#34;suno-track-1&#34;,
+      &#34;title&#34;: &#34;In This Alley Where I Hide&#34;,
+      &#34;platform&#34;: &#34;suno&#34;,
+      &#34;type&#34;: &#34;audio&#34;,
+      &#34;description&#34;: &#34;Urban mythology composition exploring hidden emotions in alleyways&#34;,
+      &#34;tags&#34;: [&#34;alley&#34;, &#34;urban&#34;, &#34;mythology&#34;, &#34;hide&#34;, &#34;emotional&#34;, &#34;street&#34;],
+      &#34;url&#34;: &#34;https://suno.com/@avatararts/in-this-alley-where-i-hide&#34;,
+      &#34;created_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+      &#34;duration&#34;: 225.0,
+      &#34;genre&#34;: &#34;Folk/Acoustic&#34;,
+      &#34;mood&#34;: &#34;melancholic&#34;,
+      &#34;theme&#34;: &#34;Urban Mythology&#34;,
+      &#34;relevance_score&#34;: 0.95
+    }
+  ],
+  &#34;total_results&#34;: 151,
+  &#34;search_time_ms&#34;: 125,
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-content-track-track_id">GET /content/track/{track_id}</h6>
+<p>Get detailed information about a specific track
+<strong>Parameters:</strong></p>
+<ul>
+<li>track_id (string, required): ID of the track to retrieve
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;id&#34;: &#34;suno-track-1&#34;,
+  &#34;title&#34;: &#34;In This Alley Where I Hide&#34;,
+  &#34;description&#34;: &#34;Urban mythology composition exploring hidden emotions in alleyways&#34;,
+  &#34;tags&#34;: [&#34;alley&#34;, &#34;urban&#34;, &#34;mythology&#34;, &#34;hide&#34;, &#34;emotional&#34;, &#34;street&#34;],
+  &#34;audio_url&#34;: &#34;https://suno.com/audio/in-this-alley-where-i-hide.mp3&#34;,
+  &#34;image_url&#34;: &#34;https://suno.com/images/in-this-alley-where-i-hide.jpg&#34;,
+  &#34;created_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+  &#34;share_hash&#34;: &#34;abc123&#34;,
+  &#34;short_url&#34;: &#34;https://suno.com/s/abc123&#34;,
+  &#34;download_url&#34;: &#34;https://suno.com/download/in-this-alley-where-i-hide.mp3&#34;,
+  &#34;artist&#34;: &#34;AvatarArts&#34;,
+  &#34;album&#34;: &#34;Alley Chronicles&#34;,
+  &#34;duration&#34;: 225.0,
+  &#34;genre&#34;: &#34;Folk/Acoustic&#34;,
+  &#34;mood&#34;: &#34;melancholic&#34;,
+  &#34;theme&#34;: &#34;Urban Mythology&#34;,
+  &#34;lyrics&#34;: &#34;In this alley where I hide, shadows dance and dreams collide...&#34;,
+  &#34;model_version&#34;: &#34;v3&#34;,
+  &#34;instrumental&#34;: false,
+  &#34;explicit&#34;: false,
+  &#34;likes_count&#34;: 151,
+  &#34;plays_count&#34;: 1247,
+  &#34;ai_analysis&#34;: {
+    &#34;mood_confidence&#34;: 0.89,
+    &#34;theme_confidence&#34;: 0.92,
+    &#34;genre_confidence&#34;: 0.87,
+    &#34;sentiment&#34;: {
+      &#34;label&#34;: &#34;negative&#34;,
+      &#34;score&#34;: 0.78
+    },
+    &#34;audio_features&#34;: {
+      &#34;tempo&#34;: 120.5,
+      &#34;key&#34;: &#34;C&#34;,
+      &#34;mode&#34;: &#34;major&#34;,
+      &#34;energy&#34;: 0.45,
+      &#34;danceability&#34;: 0.32,
+      &#34;valence&#34;: 0.28,
+      &#34;acousticness&#34;: 0.87,
+      &#34;instrumentalness&#34;: 0.12
+    }
+  },
+  &#34;cross_platform_links&#34;: [
+    {
+      &#34;platform&#34;: &#34;github&#34;,
+      &#34;repo_name&#34;: &#34;alley-chronicles-analysis&#34;,
+      &#34;description&#34;: &#34;Analysis and documentation for alley-themed content&#34;,
+      &#34;correlation_score&#34;: 0.78,
+      &#34;link_created_at&#34;: &#34;2026-01-30T09:15:00Z&#34;
+    }
+  ],
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-content-album-album_name">GET /content/album/{album_name}</h6>
+<p>Get all variations of a specific album/song
+<strong>Parameters:</strong></p>
+<ul>
+<li>album_name (string, required): Name of the album to retrieve
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;album_name&#34;: &#34;In_This_Alley_Where_I_Hide&#34;,
+  &#34;description&#34;: &#34;Collection of all variations of &#39;In This Alley Where I Hide&#39;&#34;,
+  &#34;track_count&#34;: 151,
+  &#34;primary_theme&#34;: &#34;Urban Mythology&#34;,
+  &#34;mood&#34;: &#34;melancholic&#34;,
+  &#34;genre&#34;: &#34;Folk/Acoustic&#34;,
+  &#34;created_at&#34;: &#34;2025-06-15T10:00:00Z&#34;,
+  &#34;updated_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+  &#34;tracks&#34;: [
+    {
+      &#34;id&#34;: &#34;suno-track-1&#34;,
+      &#34;title&#34;: &#34;In This Alley Where I Hide&#34;,
+      &#34;version&#34;: &#34;original&#34;,
+      &#34;duration&#34;: 225.0,
+      &#34;url&#34;: &#34;https://suno.com/@avatararts/in-this-alley-where-i-hide&#34;,
+      &#34;created_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+      &#34;tags&#34;: [&#34;alley&#34;, &#34;urban&#34;, &#34;mythology&#34;, &#34;hide&#34;, &#34;emotional&#34;, &#34;street&#34;]
+    },
+    {
+      &#34;id&#34;: &#34;suno-track-2&#34;,
+      &#34;title&#34;: &#34;In-This-aLLey-Where-i-HiDe&#34;,
+      &#34;version&#34;: &#34;variation&#34;,
+      &#34;duration&#34;: 227.0,
+      &#34;url&#34;: &#34;https://suno.com/@avatararts/in-this-alley-where-i-hide-v2&#34;,
+      &#34;created_at&#34;: &#34;2026-01-29T15:30:00Z&#34;,
+      &#34;tags&#34;: [&#34;alley&#34;, &#34;urban&#34;, &#34;mythology&#34;, &#34;hide&#34;, &#34;emotional&#34;, &#34;street&#34;, &#34;variation&#34;]
+    }
+  ],
+  &#34;ai_analysis&#34;: {
+    &#34;thematic_consistency&#34;: 0.94,
+    &#34;mood_coherence&#34;: 0.89,
+    &#34;evolution_timeline&#34;: [
+      {&#34;version&#34;: &#34;original&#34;, &#34;date&#34;: &#34;2025-06-15&#34;},
+      {&#34;version&#34;: &#34;remix&#34;, &#34;date&#34;: &#34;2025-07-22&#34;},
+      {&#34;version&#34;: &#34;remastered&#34;, &#34;date&#34;: &#34;2025-08-30&#34;}
+    ]
+  },
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h5 id="suno-integration-endpoints">Suno Integration Endpoints</h5>
+<h6 id="get-suno-profile">GET /suno/profile</h6>
+<p>Get the AvatarArts Suno profile information
+<strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;username&#34;: &#34;avatararts&#34;,
+  &#34;display_name&#34;: &#34;AvatarArts&#34;,
+  &#34;bio&#34;: &#34;Creative Automation Engineer | AI Developer for Artists &amp; Musicians | Python &amp; AI Alchemist&#34;,
+  &#34;followers_count&#34;: 156,
+  &#34;following_count&#34;: 89,
+  &#34;tracks_count&#34;: 1184,
+  &#34;playlists_count&#34;: 23,
+  &#34;join_date&#34;: &#34;2025-06-15&#34;,
+  &#34;avatar_url&#34;: &#34;https://suno.com/avatars/avatararts.jpg&#34;,
+  &#34;banner_url&#34;: &#34;https://suno.com/banners/avatararts_banner.jpg&#34;,
+  &#34;verified&#34;: true,
+  &#34;location&#34;: &#34;Gainesville, FL, USA&#34;,
+  &#34;website&#34;: &#34;https://avatararts.org&#34;,
+  &#34;latest_tracks&#34;: [
+    {
+      &#34;id&#34;: &#34;suno-track-1&#34;,
+      &#34;title&#34;: &#34;In This Alley Where I Hide&#34;,
+      &#34;created_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+      &#34;url&#34;: &#34;https://suno.com/@avatararts/in-this-alley-where-i-hide&#34;
+    }
+  ],
+  &#34;top_themes&#34;: [
+    {&#34;theme&#34;: &#34;Urban Mythology&#34;, &#34;track_count&#34;: 151},
+    {&#34;theme&#34;: &#34;Nature Mythology&#34;, &#34;track_count&#34;: 47},
+    {&#34;theme&#34;: &#34;Emotional Journey&#34;, &#34;track_count&#34;: 34}
+  ],
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-suno-tracks">GET /suno/tracks</h6>
+<p>Get all tracks from the AvatarArts Suno account
+<strong>Parameters:</strong></p>
+<ul>
+<li>limit (integer, optional): Number of tracks to return (default: 50, max: 200)</li>
+<li>offset (integer, optional): Offset for pagination (default: 0)</li>
+<li>theme (string, optional): Filter by thematic collection</li>
+<li>mood (string, optional): Filter by mood</li>
+<li>genre (string, optional): Filter by genre
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;tracks&#34;: [
+    {
+      &#34;id&#34;: &#34;suno-track-1&#34;,
+      &#34;title&#34;: &#34;In This Alley Where I Hide&#34;,
+      &#34;description&#34;: &#34;Urban mythology composition exploring hidden emotions in alleyways&#34;,
+      &#34;tags&#34;: [&#34;alley&#34;, &#34;urban&#34;, &#34;mythology&#34;, &#34;hide&#34;, &#34;emotional&#34;, &#34;street&#34;],
+      &#34;audio_url&#34;: &#34;https://suno.com/audio/in-this-alley-where-i-hide.mp3&#34;,
+      &#34;image_url&#34;: &#34;https://suno.com/images/in-this-alley-where-i-hide.jpg&#34;,
+      &#34;created_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+      &#34;share_hash&#34;: &#34;abc123&#34;,
+      &#34;short_url&#34;: &#34;https://suno.com/s/abc123&#34;,
+      &#34;download_url&#34;: &#34;https://suno.com/download/in-this-alley-where-i-hide.mp3&#34;,
+      &#34;artist&#34;: &#34;AvatarArts&#34;,
+      &#34;album&#34;: &#34;Alley Chronicles&#34;,
+      &#34;duration&#34;: 225.0,
+      &#34;genre&#34;: &#34;Folk/Acoustic&#34;,
+      &#34;mood&#34;: &#34;melancholic&#34;,
+      &#34;theme&#34;: &#34;Urban Mythology&#34;,
+      &#34;lyrics&#34;: &#34;In this alley where I hide, shadows dance and dreams collide...&#34;,
+      &#34;model_version&#34;: &#34;v3&#34;,
+      &#34;instrumental&#34;: false,
+      &#34;explicit&#34;: false,
+      &#34;likes_count&#34;: 151,
+      &#34;plays_count&#34;: 1247
+    }
+  ],
+  &#34;pagination&#34;: {
+    &#34;limit&#34;: 50,
+    &#34;offset&#34;: 0,
+    &#34;total_tracks&#34;: 1184,
+    &#34;total_pages&#34;: 24,
+    &#34;current_page&#34;: 1
+  },
+  &#34;filters_applied&#34;: {},
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h5 id="github-integration-endpoints">GitHub Integration Endpoints</h5>
+<h6 id="get-github-profile">GET /github/profile</h6>
+<p>Get the AvatarArts GitHub profile information
+<strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;login&#34;: &#34;ichoake&#34;,
+  &#34;id&#34;: 123456789,
+  &#34;name&#34;: &#34;Steven Chaplinski&#34;,
+  &#34;bio&#34;: &#34;Creative Automation Engineer | AI Developer for Artists &amp; Musicians | Python &amp; AI Alchemist&#34;,
+  &#34;company&#34;: &#34;AvatarArts&#34;,
+  &#34;location&#34;: &#34;Gainesville, FL, USA&#34;,
+  &#34;email&#34;: &#34;sjchaplinski@gmail.com&#34;,
+  &#34;blog&#34;: &#34;https://avatararts.org&#34;,
+  &#34;avatar_url&#34;: &#34;https://avatars.githubusercontent.com/u/123456789?v=4&#34;,
+  &#34;followers&#34;: 156,
+  &#34;following&#34;: 89,
+  &#34;public_repos&#34;: 47,
+  &#34;public_gists&#34;: 12,
+  &#34;created_at&#34;: &#34;2020-01-15T10:00:00Z&#34;,
+  &#34;updated_at&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+  &#34;type&#34;: &#34;User&#34;,
+  &#34;hireable&#34;: true,
+  &#34;twitter_username&#34;: &#34;avatararts&#34;,
+  &#34;avatararts_repos&#34;: [
+    {
+      &#34;name&#34;: &#34;nocTurneMeLoDieS&#34;,
+      &#34;description&#34;: &#34;AI-powered music organization and enhancement system&#34;,
+      &#34;url&#34;: &#34;https://github.com/ichoake/nocTurneMeLoDieS&#34;,
+      &#34;created_at&#34;: &#34;2025-12-01T00:00:00Z&#34;,
+      &#34;updated_at&#34;: &#34;2026-01-30T09:00:00Z&#34;,
+      &#34;language&#34;: &#34;Python&#34;,
+      &#34;stars&#34;: 15,
+      &#34;forks&#34;: 3,
+      &#34;is_avatararts_repo&#34;: true
+    }
+  ],
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-github-repos">GET /github/repos</h6>
+<p>Get all repositories for the AvatarArts GitHub account
+<strong>Parameters:</strong></p>
+<ul>
+<li>limit (integer, optional): Number of repositories to return (default: 50, max: 100)</li>
+<li>avatararts_only (boolean, optional): Only return AvatarArts-specific repositories (default: false)
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;repositories&#34;: [
+    {
+      &#34;id&#34;: &#34;repo-12345&#34;,
+      &#34;name&#34;: &#34;nocTurneMeLoDieS&#34;,
+      &#34;full_name&#34;: &#34;ichoake/nocTurneMeLoDieS&#34;,
+      &#34;description&#34;: &#34;AI-powered music organization and enhancement system&#34;,
+      &#34;url&#34;: &#34;https://github.com/ichoake/nocTurneMeLoDieS&#34;,
+      &#34;created_at&#34;: &#34;2025-12-01T00:00:00Z&#34;,
+      &#34;updated_at&#34;: &#34;2026-01-30T09:00:00Z&#34;,
+      &#34;language&#34;: &#34;Python&#34;,
+      &#34;stars&#34;: 15,
+      &#34;forks&#34;: 3,
+      &#34;owner&#34;: &#34;ichoake&#34;,
+      &#34;is_avatararts_repo&#34;: true,
+      &#34;private&#34;: false,
+      &#34;archived&#34;: false,
+      &#34;has_issues&#34;: true,
+      &#34;has_projects&#34;: true,
+      &#34;has_wiki&#34;: true,
+      &#34;has_pages&#34;: false,
+      &#34;license&#34;: &#34;MIT&#34;,
+      &#34;topics&#34;: [&#34;ai&#34;, &#34;music&#34;, &#34;organization&#34;, &#34;automation&#34;, &#34;python&#34;],
+      &#34;size_kb&#34;: 152048,
+      &#34;default_branch&#34;: &#34;main&#34;,
+      &#34;related_suno_content&#34;: [
+        {
+          &#34;track_id&#34;: &#34;suno-track-1&#34;,
+          &#34;track_title&#34;: &#34;In This Alley Where I Hide&#34;,
+          &#34;correlation_score&#34;: 0.85,
+          &#34;relationship_type&#34;: &#34;audio_analysis&#34;
+        }
+      ]
+    }
+  ],
+  &#34;pagination&#34;: {
+    &#34;limit&#34;: 50,
+    &#34;offset&#34;: 0,
+    &#34;total_repos&#34;: 47,
+    &#34;total_avatararts_repos&#34;: 12
+  },
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h5 id="ai-enhancement-endpoints">AI Enhancement Endpoints</h5>
+<h6 id="post-ai-analyze-content">POST /ai/analyze-content</h6>
+<p>Analyze content using AI models
+<strong>Request Body:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;content_id&#34;: &#34;suno-track-1&#34;,
+  &#34;content_type&#34;: &#34;audio&#34;,  // &#39;audio&#39;, &#39;text&#39;, &#39;image&#39;, &#39;code&#39;
+  &#34;analysis_types&#34;: [
+    &#34;mood_detection&#34;,
+    &#34;thematic_analysis&#34;, 
+    &#34;genre_classification&#34;,
+    &#34;lyrical_analysis&#34;,
+    &#34;audio_features&#34;
+  ]
+}
+
+</code></pre>
+<p><strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;content_id&#34;: &#34;suno-track-1&#34;,
+  &#34;analysis_results&#34;: {
+    &#34;mood_detection&#34;: {
+      &#34;primary_mood&#34;: &#34;melancholic&#34;,
+      &#34;confidence&#34;: 0.89,
+      &#34;secondary_moods&#34;: [&#34;calm&#34;, &#34;reflective&#34;],
+      &#34;mood_breakdown&#34;: {
+        &#34;melancholic&#34;: 0.89,
+        &#34;calm&#34;: 0.65,
+        &#34;reflective&#34;: 0.52
+      }
+    },
+    &#34;thematic_analysis&#34;: {
+      &#34;primary_theme&#34;: &#34;Urban Mythology&#34;,
+      &#34;confidence&#34;: 0.92,
+      &#34;secondary_themes&#34;: [&#34;Emotional Journey&#34;, &#34;Hidden Emotions&#34;],
+      &#34;theme_breakdown&#34;: {
+        &#34;Urban Mythology&#34;: 0.92,
+        &#34;Emotional Journey&#34;: 0.78,
+        &#34;Hidden Emotions&#34;: 0.65
+      }
+    },
+    &#34;genre_classification&#34;: {
+      &#34;primary_genre&#34;: &#34;Folk/Acoustic&#34;,
+      &#34;confidence&#34;: 0.87,
+      &#34;secondary_genres&#34;: [&#34;Indie&#34;, &#34;Alternative&#34;],
+      &#34;genre_breakdown&#34;: {
+        &#34;Folk/Acoustic&#34;: 0.87,
+        &#34;Indie&#34;: 0.65,
+        &#34;Alternative&#34;: 0.52
+      }
+    },
+    &#34;lyrical_analysis&#34;: {
+      &#34;sentiment&#34;: {
+        &#34;label&#34;: &#34;negative&#34;,
+        &#34;score&#34;: 0.78
+      },
+      &#34;themes&#34;: [&#34;urban&#34;, &#34;hiding&#34;, &#34;shadows&#34;, &#34;dreams&#34;, &#34;emotions&#34;],
+      &#34;entities&#34;: [&#34;alley&#34;, &#34;shadows&#34;, &#34;dreams&#34;],
+      &#34;language&#34;: &#34;en&#34;,
+      &#34;readability_score&#34;: 0.72
+    },
+    &#34;audio_features&#34;: {
+      &#34;tempo&#34;: 120.5,
+      &#34;key&#34;: &#34;C&#34;,
+      &#34;mode&#34;: &#34;major&#34;,
+      &#34;energy&#34;: 0.45,
+      &#34;danceability&#34;: 0.32,
+      &#34;valence&#34;: 0.28,
+      &#34;acousticness&#34;: 0.87,
+      &#34;instrumentalness&#34;: 0.12,
+      &#34;liveness&#34;: 0.23,
+      &#34;speechiness&#34;: 0.05
+    }
+  },
+  &#34;processing_time_ms&#34;: 1250,
+  &#34;model_versions&#34;: {
+    &#34;mood_model&#34;: &#34;avatararts-mood-v4.1&#34;,
+    &#34;theme_model&#34;: &#34;avatararts-theme-v4.2&#34;,
+    &#34;genre_model&#34;: &#34;avatararts-genre-v4.0&#34;,
+    &#34;lyrical_model&#34;: &#34;avatararts-lyrical-v4.3&#34;
+  },
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-ai-recommendations">GET /ai/recommendations</h6>
+<p>Get personalized recommendations
+<strong>Parameters:</strong></p>
+<ul>
+<li>limit (integer, optional): Number of recommendations to return (default: 10, max: 50)</li>
+<li>user_id (string, optional): User ID for personalized recommendations (default: &#34;avatararts_user&#34;)</li>
+<li>context (string, optional): Context for recommendations (&#39;mood&#39;, &#39;theme&#39;, &#39;genre&#39;, &#39;activity&#39;)
+<strong>Response:</strong></li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;user_id&#34;: &#34;avatararts_user&#34;,
+  &#34;recommendations&#34;: [
+    {
+      &#34;id&#34;: &#34;suno-track-2&#34;,
+      &#34;title&#34;: &#34;Willow Whispers&#34;,
+      &#34;artist&#34;: &#34;AvatarArts&#34;,
+      &#34;relevance_score&#34;: 0.89,
+      &#34;reason&#34;: &#34;Similar nature mythology theme to your recent listening&#34;,
+      &#34;mood&#34;: &#34;calm&#34;,
+      &#34;theme&#34;: &#34;Nature Mythology&#34;,
+      &#34;genre&#34;: &#34;Ambient&#34;,
+      &#34;url&#34;: &#34;https://suno.com/@avatararts/willow-whispers&#34;,
+      &#34;created_at&#34;: &#34;2026-01-29T15:30:00Z&#34;
+    }
+  ],
+  &#34;context&#34;: &#34;nature_mythology_exploration&#34;,
+  &#34;algorithm&#34;: &#34;avatararts-hybrid-filtering-v4&#34;,
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h5 id="integration-endpoints">Integration Endpoints</h5>
+<h6 id="post-integration-sync-full">POST /integration/sync-full</h6>
+<p>Run a full synchronization between Suno and GitHub
+<strong>Request Body:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;sync_options&#34;: {
+    &#34;suno_sync&#34;: true,
+    &#34;github_sync&#34;: true,
+    &#34;cross_platform_linking&#34;: true,
+    &#34;ai_enhancement&#34;: true,
+    &#34;backup_before_sync&#34;: true
+  }
+}
+
+</code></pre>
+<p><strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;sync_id&#34;: &#34;sync_20260130_103000_12345&#34;,
+  &#34;status&#34;: &#34;completed&#34;,
+  &#34;start_time&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+  &#34;end_time&#34;: &#34;2026-01-30T10:45:00Z&#34;,
+  &#34;duration_seconds&#34;: 900,
+  &#34;suno_sync&#34;: {
+    &#34;tracks_processed&#34;: 1184,
+    &#34;status&#34;: &#34;completed&#34;
+  },
+  &#34;github_sync&#34;: {
+    &#34;repos_processed&#34;: 47,
+    &#34;avatararts_repos&#34;: 12,
+    &#34;status&#34;: &#34;completed&#34;
+  },
+  &#34;cross_platform_linking&#34;: {
+    &#34;links_created&#34;: 2456,
+    &#34;status&#34;: &#34;completed&#34;
+  },
+  &#34;ai_enhancement&#34;: {
+    &#34;content_analyzed&#34;: 1184,
+    &#34;recommendations_generated&#34;: 2456,
+    &#34;status&#34;: &#34;completed&#34;
+  },
+  &#34;errors&#34;: [],
+  &#34;summary&#34;: {
+    &#34;total_items_synced&#34;: 1231,
+    &#34;items_linked&#34;: 2456,
+    &#34;ai_analysis_completed&#34;: 1184
+  }
+}
+
+</code></pre>
+<h6 id="get-integration-status">GET /integration/status</h6>
+<p>Get the status of the integration system
+<strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;system_name&#34;: &#34;avatararts-v4-integration-platform&#34;,
+  &#34;version&#34;: &#34;4.0.0&#34;,
+  &#34;suno_integration&#34;: {
+    &#34;username&#34;: &#34;avatararts&#34;,
+    &#34;status&#34;: &#34;connected&#34;,
+    &#34;last_sync&#34;: &#34;2026-01-30T10:00:00Z&#34;,
+    &#34;tracks_count&#34;: 1184
+  },
+  &#34;github_integration&#34;: {
+    &#34;username&#34;: &#34;ichoake&#34;,
+    &#34;status&#34;: &#34;connected&#34;,
+    &#34;last_sync&#34;: &#34;2026-01-30T09:30:00Z&#34;,
+    &#34;repos_count&#34;: 47,
+    &#34;avatararts_repos&#34;: 12
+  },
+  &#34;cross_platform_links&#34;: 2456,
+  &#34;ai_models_status&#34;: {
+    &#34;content_analysis&#34;: &#34;active&#34;,
+    &#34;similarity_detection&#34;: &#34;active&#34;,
+    &#34;recommendation_engine&#34;: &#34;active&#34;,
+    &#34;generation_models&#34;: &#34;active&#34;
+  },
+  &#34;system_health&#34;: &#34;operational&#34;,
+  &#34;active_tasks&#34;: 0,
+  &#34;completed_tasks_today&#34;: 15,
+  &#34;avatararts_brand&#34;: &#34;AvatarArts&#34;,
+  &#34;artist_identity&#34;: &#34;Steven Chaplinski&#34;,
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h5 id="utility-endpoints">Utility Endpoints</h5>
+<h6 id="get-system-stats">GET /system/stats</h6>
+<p>Get system statistics and metrics
+<strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;system_stats&#34;: {
+    &#34;total_tracks&#34;: 1184,
+    &#34;total_albums&#34;: 665,
+    &#34;total_repositories&#34;: 47,
+    &#34;avatararts_repositories&#34;: 12,
+    &#34;total_cross_links&#34;: 2456,
+    &#34;ai_analysis_completed&#34;: 1184,
+    &#34;recommendations_generated&#34;: 2456,
+    &#34;content_synced_today&#34;: 156,
+    &#34;storage_used_gb&#34;: 45.7,
+    &#34;estimated_collection_size&#34;: &#34;1247 hours&#34;
+  },
+  &#34;thematic_distribution&#34;: {
+    &#34;Urban Mythology&#34;: 151,
+    &#34;Nature Mythology&#34;: 47,
+    &#34;Emotional Journey&#34;: 34,
+    &#34;Hero Mythology&#34;: 30,
+    &#34;Classical Mythology&#34;: 10
+  },
+  &#34;special_collections&#34;: {
+    &#34;Alley Chronicles&#34;: {
+      &#34;name&#34;: &#34;Alley Chronicles&#34;,
+      &#34;track_count&#34;: 151,
+      &#34;primary_theme&#34;: &#34;Urban Mythology&#34;
+    },
+    &#34;Willow Variations&#34;: {
+      &#34;name&#34;: &#34;Willow Variations&#34;, 
+      &#34;track_count&#34;: 47,
+      &#34;primary_theme&#34;: &#34;Nature Mythology&#34;
+    },
+    &#34;Summer Remixes&#34;: {
+      &#34;name&#34;: &#34;Summer Remixes&#34;,
+      &#34;track_count&#34;: 34,
+      &#34;primary_theme&#34;: &#34;Emotional Journey&#34;
+    }
+  },
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+}
+
+</code></pre>
+<h6 id="get-system-health">GET /system/health</h6>
+<p>Get system health information
+<strong>Response:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;status&#34;: &#34;operational&#34;,
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+  &#34;services&#34;: {
+    &#34;suno_connector&#34;: {
+      &#34;status&#34;: &#34;operational&#34;,
+      &#34;latency_ms&#34;: 125,
+      &#34;last_check&#34;: &#34;2026-01-30T10:29:45Z&#34;
+    },
+    &#34;github_automation&#34;: {
+      &#34;status&#34;: &#34;operational&#34;,
+      &#34;latency_ms&#34;: 89,
+      &#34;last_check&#34;: &#34;2026-01-30T10:29:52Z&#34;
+    },
+    &#34;ai_enhancement_engine&#34;: {
+      &#34;status&#34;: &#34;operational&#34;,
+      &#34;model_load_status&#34;: &#34;all_models_loaded&#34;,
+      &#34;gpu_utilization&#34;: 23,
+      &#34;last_check&#34;: &#34;2026-01-30T10:29:58Z&#34;
+    },
+    &#34;web_interface&#34;: {
+      &#34;status&#34;: &#34;operational&#34;,
+      &#34;response_time_ms&#34;: 45,
+      &#34;last_check&#34;: &#34;2026-01-30T10:30:00Z&#34;
+    }
+  },
+  &#34;system_resources&#34;: {
+    &#34;cpu_usage_percent&#34;: 15.2,
+    &#34;memory_usage_percent&#34;: 42.7,
+    &#34;disk_usage_percent&#34;: 65.3,
+    &#34;network_io&#34;: {
+      &#34;bytes_in_per_sec&#34;: 125000,
+      &#34;bytes_out_per_sec&#34;: 89000
+    }
+  }
+}
+
+</code></pre>
+<h5 id="error-handling">Error Handling</h5>
+<p>The API uses standard HTTP status codes:</p>
+<ul>
+<li>200 OK: Request successful</li>
+<li>400 Bad Request: Invalid request parameters</li>
+<li>401 Unauthorized: Authentication required</li>
+<li>403 Forbidden: Access denied</li>
+<li>404 Not Found: Resource not found</li>
+<li>500 Internal Server Error: Server error</li>
+<li>503 Service Unavailable: Service temporarily unavailable
+All error responses follow this format:</li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;error&#34;: {
+    &#34;code&#34;: &#34;ERROR_CODE&#34;,
+    &#34;message&#34;: &#34;Human-readable error message&#34;,
+    &#34;details&#34;: &#34;Additional error details&#34;,
+    &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;
+  }
+}
+
+</code></pre>
+<h5 id="rate-limiting">Rate Limiting</h5>
+<p>The API implements rate limiting:</p>
+<ul>
+<li>Standard users: 100 requests per 15 minutes</li>
+<li>Premium users: 500 requests per 15 minutes</li>
+<li>Enterprise users: 1000 requests per 15 minutes
+Rate limit information is included in response headers:</li>
+</ul>
+<pre><code>X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 95
+X-RateLimit-Reset: 1643625000  # Unix timestamp
+
+</code></pre>
+<h5 id="webhooks">WebHooks</h5>
+<p>The system supports webhooks for real-time notifications:</p>
+<h6 id="available-events">Available Events</h6>
+<ul>
+<li>suno_track_added: When a new track is added to Suno</li>
+<li>github_repo_updated: When a GitHub repository is updated</li>
+<li>content_analyzed: When AI analysis is completed</li>
+<li>recommendation_generated: When new recommendations are generated</li>
+<li>sync_completed: When a synchronization is completed</li>
+</ul>
+<h6 id="webhook-payload">WebHook Payload</h6>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;event&#34;: &#34;suno_track_added&#34;,
+  &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+  &#34;data&#34;: {
+    &#34;track_id&#34;: &#34;suno-track-123&#34;,
+    &#34;title&#34;: &#34;New Track Title&#34;,
+    &#34;url&#34;: &#34;https://suno.com/@avatararts/new-track-title&#34;,
+    &#34;platform&#34;: &#34;suno&#34;
+  }
+}
+
+</code></pre>
+<h5 id="contact-support">Contact &amp; Support</h5>
+<p>For API access and support:</p>
+<ul>
+<li><strong>Developer</strong> : Steven Chaplinski</li>
+<li><strong>Brand</strong> : AvatarArts</li>
+<li><strong>Email</strong> : <a href="mailto:sjchaplinski@gmail.com">sjchaplinski@gmail.com</a></li>
+<li><strong>GitHub</strong> : <a href="https://github.com/ichoake">https://github.com/ichoake</a></li>
+<li><strong>Suno</strong> : <a href="https://suno.com/@avatararts">https://suno.com/@avatararts</a></li>
+<li><strong>API Documentation</strong> : <a href="https://avatararts.org/api/v4/docs">https://avatararts.org/api/v4/docs</a></li>
+<li><strong>Rate Limits</strong> : Check response headers for current limits</li>
+</ul>

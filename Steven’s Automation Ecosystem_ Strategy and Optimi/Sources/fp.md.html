@@ -1,0 +1,49 @@
+<h3 id="fp-guide">FP Guide</h3>
+<p><strong>date-fns</strong>  v2.x provides functional programming (FP) friendly functions, like those in lodash, that support currying.</p>
+<h4 id="table-of-contents">Table of Contents</h4>
+<ul>
+<li>Usage</li>
+<li>Using Function Composition</li>
+</ul>
+<h4 id="usage">Usage</h4>
+<p>FP functions are provided via &#39;date-fns/fp&#39; submodule.
+Functions with options (format, parse, etc.) have two FP counterparts: one that has the options object as its first argument and one that hasn&#39;t. The name of the former has WithOptions added to the end of its name.
+In  <strong>date-fns&#39;</strong>  FP functions, the order of arguments is reversed.</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">import { addYears, formatWithOptions } from &#39;date-fns/fp&#39;
+import { eo } from &#39;date-fns/locale&#39;
+import toUpper from &#39;lodash/fp/toUpper&#39; // &#39;date-fns/fp&#39; is compatible with &#39;lodash/fp&#39;!
+
+// If FP function has not received enough arguments, it returns another function
+const addFiveYears = addYears(5)
+
+// Several arguments can be curried at once
+const dateToString = formatWithOptions({ locale: eo }, &#39;d MMMM yyyy&#39;)
+
+const dates = [
+  new Date(2017, 0 /* Jan */, 1),
+  new Date(2017, 1 /* Feb */, 11),
+  new Date(2017, 6 /* Jul */, 2)
+]
+
+const formattedDates = dates.map(addFiveYears).map(dateToString).map(toUpper)
+//=&gt; [&#39;1 JANUARO 2022&#39;, &#39;11 FEBRUARO 2022&#39;, &#39;2 JULIO 2022&#39;]
+
+</code></pre>
+<h4 id="using-function-composition">Using Function Composition</h4>
+<p>The main advantage of FP functions is support of functional-style function composing.
+In the example above, you can compose addFiveYears, dateToString and toUpper into a single function:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">const formattedDates = dates.map((date) =&gt; toUpper(dateToString(addFiveYears(date))))
+
+</code></pre>
+<p>Or you can use compose function provided by lodash to do the same in more idiomatic way:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">import compose from &#39;lodash/fp/compose&#39;
+
+const formattedDates = dates.map(compose(toUpper, dateToString, addFiveYears))
+
+</code></pre>
+<p>Or if you prefer natural direction of composing (as opposed to the computationally correct order), you can use lodash&#39; flow instead:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">import flow from &#39;lodash/fp/flow&#39;
+
+const formattedDates = dates.map(flow(addFiveYears, dateToString, toUpper))
+
+</code></pre>

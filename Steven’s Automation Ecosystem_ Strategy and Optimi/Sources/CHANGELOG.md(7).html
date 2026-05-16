@@ -1,0 +1,234 @@
+<h3 id="changelog">Changelog</h3>
+<p>All notable changes to this project will be documented in this file. See standard-version for commit guidelines.</p>
+<h4 id="2022-08-04">(2022-08-04)</h4>
+<h5 id="bug-fixes">Bug Fixes</h5>
+<ul>
+<li><strong>typescript:</strong>  ignore .cts files during publish (#454) (d69f9c3), closes #452</li>
+</ul>
+<h4 id="2022-08-03">(2022-08-03)</h4>
+<h5 id="features">Features</h5>
+<ul>
+<li>allow the browser build to be imported (#443) (a89259f)</li>
+</ul>
+<h5 id="bug-fixes-2">Bug Fixes</h5>
+<ul>
+<li><strong>halt-at-non-option:</strong>  prevent known args from being parsed when &#34;unknown-options-as-args&#34; is enabled (#438) (c474bc1)</li>
+<li>node version check now uses process.versions.node (#450) (d07bcdb)</li>
+<li>parse options ending with 3+ hyphens (#434) (4f1060b)</li>
+</ul>
+<h5 id="2022-02-27">(2022-02-27)</h5>
+<h5 id="bug-fixes-3">Bug Fixes</h5>
+<ul>
+<li>return deno env object (#432) (b00eb87)</li>
+</ul>
+<h4 id="2021-11-15">(2021-11-15)</h4>
+<h5 id="breaking-changes">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>drops support for 10 (#421)</li>
+</ul>
+<h5 id="bug-fixes-4">Bug Fixes</h5>
+<ul>
+<li>esm json import (#416) (90f970a)</li>
+<li>parser should preserve inner quotes (#407) (ae11f49)</li>
+</ul>
+<h5 id="code-refactoring">Code Refactoring</h5>
+<ul>
+<li>drops support for 10 (#421) (3aaf878)</li>
+</ul>
+<h5 id="2021-06-20">(2021-06-20)</h5>
+<h5 id="bug-fixes-5">Bug Fixes</h5>
+<ul>
+<li><strong>build:</strong>  fixed automated release pipeline (1fe9135)</li>
+</ul>
+<h5 id="2021-06-20-2">(2021-06-20)</h5>
+<h5 id="bug-fixes-6">Bug Fixes</h5>
+<ul>
+<li><strong>locale:</strong>  Turkish camelize and decamelize issues with toLocaleLowerCase/toLocaleUpperCase (2617303)</li>
+<li><strong>perf:</strong>  address slow parse when using unknown-options-as-args (#394) (441f059)</li>
+<li><strong>string-utils:</strong>  detect [0,1] ranged values as numbers (#388) (efcc32c)</li>
+</ul>
+<h5 id="2021-03-10">(2021-03-10)</h5>
+<h5 id="bug-fixes-7">Bug Fixes</h5>
+<ul>
+<li><strong>deno:</strong>  force release for Deno (6687c97)</li>
+</ul>
+<h5 id="2021-02-22">(2021-02-22)</h5>
+<h5 id="bug-fixes-8">Bug Fixes</h5>
+<ul>
+<li><strong>populate--:</strong>  -- should always be array (#354) (585ae8f)</li>
+</ul>
+<h5 id="2021-02-13">(2021-02-13)</h5>
+<h5 id="bug-fixes-9">Bug Fixes</h5>
+<ul>
+<li>do not lowercase camel cased string (#348) (5f4da1f)</li>
+</ul>
+<h5 id="2020-11-09">(2020-11-09)</h5>
+<h5 id="bug-fixes-10">Bug Fixes</h5>
+<ul>
+<li><strong>deno:</strong>  address import issues in Deno (#339) (3b54e5e)</li>
+</ul>
+<h5 id="2020-10-16">(2020-10-16)</h5>
+<h5 id="bug-fixes-11">Bug Fixes</h5>
+<ul>
+<li><strong>exports:</strong>  node 13.0 and 13.1 require the dotted object form  <em>with</em>  a string fallback (#336) (3ae7242)</li>
+</ul>
+<h5 id="2020-10-14">(2020-10-14)</h5>
+<h5 id="bug-fixes-12">Bug Fixes</h5>
+<ul>
+<li><strong>exports:</strong>  node 13.0-13.6 require a string fallback (#333) (291aeda)</li>
+</ul>
+<h5 id="2020-10-01">(2020-10-01)</h5>
+<h5 id="bug-fixes-13">Bug Fixes</h5>
+<ul>
+<li><strong>deno:</strong>  update types for deno ^1.4.0 (#330) (0ab92e5)</li>
+</ul>
+<h4 id="2020-09-21">(2020-09-21)</h4>
+<h5 id="features-2">Features</h5>
+<ul>
+<li><strong>string-utils:</strong>  export looksLikeNumber helper (#324) (c8580a2)</li>
+</ul>
+<h5 id="bug-fixes-14">Bug Fixes</h5>
+<ul>
+<li><strong>unknown-options-as-args:</strong>  convert positionals that look like numbers (#326) (f85ebb4)</li>
+</ul>
+<h4 id="2020-09-20">(2020-09-20)</h4>
+<h5 id="features-3">Features</h5>
+<ul>
+<li>adds parse-positional-numbers configuration (#321) (9cec00a)</li>
+</ul>
+<h5 id="bug-fixes-15">Bug Fixes</h5>
+<ul>
+<li><strong>build:</strong>  update release-please; make labels kick off builds (#323) (09f448b)</li>
+</ul>
+<h4 id="2020-09-09">(2020-09-09)</h4>
+<h5 id="breaking-changes-2">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>do not ship type definitions (#318)</li>
+</ul>
+<h5 id="bug-fixes-16">Bug Fixes</h5>
+<ul>
+<li>only strip camel case if hyphenated (#316) (95a9e78), closes #315</li>
+</ul>
+<h5 id="code-refactoring-2">Code Refactoring</h5>
+<ul>
+<li>do not ship type definitions (#318) (8fbd56f)</li>
+</ul>
+<h5 id="2020-08-27">(2020-08-27)</h5>
+<h5 id="bug-fixes-17">Bug Fixes</h5>
+<ul>
+<li><strong>build:</strong>  fixing publication (#310) (5d3c6c2)</li>
+</ul>
+<h5 id="2020-08-27-2">(2020-08-27)</h5>
+<h5 id="bug-fixes-18">Bug Fixes</h5>
+<ul>
+<li><strong>build:</strong>  switch to action for publish (#308) (5c2f305)</li>
+</ul>
+<h5 id="2020-08-27-3">(2020-08-27)</h5>
+<h5 id="bug-fixes-19">Bug Fixes</h5>
+<ul>
+<li><strong>types:</strong>  envPrefix should be optional (#305) (ae3f180)</li>
+</ul>
+<h5 id="2020-08-09">(2020-08-09)</h5>
+<h5 id="bug-fixes-20">Bug Fixes</h5>
+<ul>
+<li><strong>build:</strong>  push tag created for deno (2186a14)</li>
+</ul>
+<h4 id="2020-08-09-2">(2020-08-09)</h4>
+<h5 id="breaking-changes-3">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>adds support for ESM and Deno (#295)</li>
+<li><strong>ts:</strong>  projects using @types/yargs-parser may see variations in type definitions.</li>
+<li>drops Node 6. begin following Node.js LTS schedule (#278)</li>
+</ul>
+<h5 id="features-4">Features</h5>
+<ul>
+<li>adds support for ESM and Deno (#295) (195bc4a)</li>
+<li>expose camelCase and decamelize helpers (#296) (39154ce)</li>
+<li><strong>deps:</strong>  update to latest camelcase/decamelize (#281) (8931ab0)</li>
+</ul>
+<h5 id="bug-fixes-21">Bug Fixes</h5>
+<ul>
+<li>boolean numeric short option (#294) (f600082)</li>
+<li>raise permission error for Deno if config load fails (#298) (1174e2b)</li>
+<li><strong>deps:</strong>  update dependency decamelize to v3 (#274) (4d98698)</li>
+<li><strong>types:</strong>  switch back to using Partial types (#293) (bdc80ba)</li>
+</ul>
+<h5 id="build-system">Build System</h5>
+<ul>
+<li>drops Node 6. begin following Node.js LTS schedule (#278) (9014ed7)</li>
+</ul>
+<h5 id="code-refactoring-3">Code Refactoring</h5>
+<ul>
+<li><strong>ts:</strong>  move index.js to TypeScript (#292) (f78d2b9)</li>
+</ul>
+<h5 id="2020-04-16">(2020-04-16)</h5>
+<h5 id="bug-fixes-22">Bug Fixes</h5>
+<ul>
+<li><strong>setArg:</strong>  options using camel-case and dot-notation populated twice (#268) (f7e15b9)</li>
+</ul>
+<h5 id="2020-03-26">(2020-03-26)</h5>
+<h5 id="bug-fixes-23">Bug Fixes</h5>
+<ul>
+<li><strong>array, nargs:</strong>  support -o=--value and --option=--value format (#262) (41d3f81)</li>
+</ul>
+<h5 id="2020-03-16">(2020-03-16)</h5>
+<h5 id="bug-fixes-24">Bug Fixes</h5>
+<ul>
+<li><strong>proto</strong> will now be replaced with <em><strong>proto</strong></em> in parse (#258), patching a potential prototype pollution vulnerability. This was reported by the Snyk Security Research Team.(63810ca)</li>
+</ul>
+<h4 id="2020-03-07">(2020-03-07)</h4>
+<h5 id="features-5">Features</h5>
+<ul>
+<li>introduce single-digit boolean aliases (#255) (9c60265)</li>
+</ul>
+<h4 id="2020-03-02">(2020-03-02)</h4>
+<h5 id="breaking-changes-4">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>the narg count is now enforced when parsing arrays.</li>
+</ul>
+<h5 id="features-6">Features</h5>
+<ul>
+<li>NaN can now be provided as a value for nargs, indicating &#34;at least&#34; one value is expected for array (#251) (9db4be8)</li>
+</ul>
+<h4 id="2020-03-01">(2020-03-01)</h4>
+<h5 id="features-7">Features</h5>
+<ul>
+<li>introduce greedy-arrays config, for specifying whether arrays consume multiple positionals (#249) (60e880a)</li>
+</ul>
+<h5 id="2020-02-29">(2020-02-29)</h5>
+<h5 id="bug-fixes-25">Bug Fixes</h5>
+<ul>
+<li>normalized keys were not enumerable (#247) (57119f9)</li>
+</ul>
+<h4 id="2020-02-10">(2020-02-10)</h4>
+<h5 id="breaking-changes-5">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>this reverts parsing behavior of booleans to that of yargs@14</li>
+<li>objects used during parsing are now created with a null prototype. There may be some scenarios where this change in behavior leaks externally.</li>
+</ul>
+<h5 id="features-8">Features</h5>
+<ul>
+<li>boolean arguments will not be collected into an implicit array (#236) (34c4e19)</li>
+<li>introduce nargs-eats-options config option (#246) (d50822a)</li>
+</ul>
+<h5 id="bug-fixes-26">Bug Fixes</h5>
+<ul>
+<li>address bugs with &#34;uknown-options-as-args&#34; (bc023e3)</li>
+<li>array should take precedence over nargs, but enforce nargs (#243) (4cbc188)</li>
+<li>support keys that collide with object prototypes (#234) (1587b6d)</li>
+<li>unknown options terminated with digits now handled by unknown-options-as-args (#238) (d36cdfa)</li>
+</ul>
+<h4 id="2019-11-01">(2019-11-01)</h4>
+<h5 id="breaking-changes-6">⚠ BREAKING CHANGES</h5>
+<ul>
+<li>populate error if incompatible narg/count or array/count options are used (#191)</li>
+</ul>
+<h5 id="features-9">Features</h5>
+<ul>
+<li>options that have had their default value used are now tracked (#211) (a525234)</li>
+<li>populate error if incompatible narg/count or array/count options are used (#191) (84a401f)</li>
+</ul>
+<h5 id="reverts">Reverts</h5>
+<ul>
+<li>revert 16.0.0 CHANGELOG entry (920320a)</li>
+</ul>

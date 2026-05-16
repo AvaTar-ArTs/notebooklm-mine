@@ -1,0 +1,108 @@
+{
+  "title": "Architecting your portfolio for AI agents",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "2a26ee4a-97ba-447f-ad63-5bcf46ec003a"
+    }
+  }, {
+    "sourceId": {
+      "id": "149c8e24-7bae-418e-960f-45427e892460"
+    }
+  }, {
+    "sourceId": {
+      "id": "d0e8ad47-229b-4659-9053-82fb2dbc1646"
+    }
+  }, {
+    "sourceId": {
+      "id": "7d935b19-6e49-4a8c-adbd-2be9c78c3593"
+    }
+  }, {
+    "sourceId": {
+      "id": "dfd7b30b-42c5-4cc5-a73c-6b1da2da9235"
+    }
+  }, {
+    "sourceId": {
+      "id": "3748af26-c263-4e68-9add-e0f0c6240909"
+    }
+  }, {
+    "sourceId": {
+      "id": "ec82929c-4ce2-48b8-ad42-891d85e89435"
+    }
+  }, {
+    "sourceId": {
+      "id": "3736028b-5cc7-4a84-a7d4-c681eb6b4f5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "1c1f4524-7e44-432b-97f7-3a999162e57a"
+    }
+  }, {
+    "sourceId": {
+      "id": "26a0d465-a2cc-404d-be05-5cc99681568e"
+    }
+  }, {
+    "sourceId": {
+      "id": "4892adf6-1ed6-4a51-b08d-7e4fe115e68e"
+    }
+  }, {
+    "sourceId": {
+      "id": "65af14b6-640b-46e8-99fa-e4e2bbbce511"
+    }
+  }, {
+    "sourceId": {
+      "id": "db45ac6f-7caa-4316-b13c-88792cd8c8a3"
+    }
+  }, {
+    "sourceId": {
+      "id": "f76aec64-0c85-4192-9bd7-e43a17b9c8ff"
+    }
+  }, {
+    "sourceId": {
+      "id": "e1d5418a-b92a-469f-b819-8b8040e55f08"
+    }
+  }, {
+    "sourceId": {
+      "id": "06a11acd-2275-468b-903c-781344cf1461"
+    }
+  }, {
+    "sourceId": {
+      "id": "808b3a19-4584-472e-81ee-4cc87d810139"
+    }
+  }, {
+    "sourceId": {
+      "id": "c5f0733d-c9f9-48d5-b59d-31dd4c70e707"
+    }
+  }, {
+    "sourceId": {
+      "id": "cb32001b-dfe5-4475-b45e-e7d2df635c9e"
+    }
+  }, {
+    "sourceId": {
+      "id": "9b5f9bbb-ce0e-43a9-864a-74d73087eaa6"
+    }
+  }, {
+    "sourceId": {
+      "id": "9d362673-87d1-47e3-928f-a671c9db0bce"
+    }
+  }, {
+    "sourceId": {
+      "id": "22e80ded-0a72-44dc-8533-1fedefcb9ffb"
+    }
+  }, {
+    "sourceId": {
+      "id": "4b5b5e0a-5437-418b-9c35-ddce528e7c38"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "audioOverview": {
+    "generationOptions": {
+      "episodeFocus": "# Creative Automation Portfolio Strategy## Unifying Your Technical Artistry Across Digital LandscapesAfter analyzing your comprehensive content archive and research, I see a fascinating creative technologist who builds both **tools and visuals**—someone who transforms automation into artistry. Your challenge isn\u0027t lack of content; it\u0027s **strategic curation and narrative coherence** across platforms.## Current State AnalysisYour `linkseo.html` archive reveals remarkable breadth: Python automation scripts, AI-powered media processing, creative tools, and extensive documentation. However, this wealth of content suffers from **organizational entropy**—valuable projects buried in lists without clear value propositions or visual hierarchy.The HeartBreak Alley storyboard framework you\u0027ve developed demonstrates sophisticated narrative thinking, while your technical projects show deep automation expertise. Your emerging brand identity around \"AI Alchemist\" and \"Creative Automation Engineer\" needs architectural coherence.## Strategic Brand Architecture### Core Identity Framework**Primary Brand**: @AIAutomationAlchemist  **Domain Strategy**: alchemist.tech → avatararts.org/alchemy  **Tagline**: \"Transmuting technical chaos into creative gold\"This aligns perfectly with your existing work—you literally transform mundane automation tasks into elegant solutions while creating visual art that tells stories.### Content Ecosystem MapTransform your current linear archive into **themed galaxies**:**The Automation Foundry**- SerpentFlow CLI (audio transcription + analysis)- BulkImage Alchemist (batch processing with personality)- LinkedIn Generator Bot (content automation)**Visual Narrative Labs**  - HeartBreak Alley storyboard series- DALL-E automation frameworks- Typography-driven design systems**Technical Grimoire**- Python workflow documentation- API integration tutorials- Creative coding educational content## Multi-Platform Content Strategy### GitHub: The Open LaboratoryStructure repositories as **storytelling entities**:```QuantumForgeLabs/├── SerpentFlow-CLI/│   ├── README.md (narrative-driven documentation)│   ├── demos/ (visual examples)│   └── case-studies/ (real-world applications)├── HeartBreak-Alley/│   ├── storyboard-framework/│   ├── visual-assets/│   └── narrative-documentation/└── Creative-Automation-Toolkit/    ├── bulk-processors/    ├── content-generators/    └── integration-guides/```### LinkedIn: The Professional NarrativeTransform your technical posts into **micro-case studies**:- \"How I automated 10 hours of manual work into 2 minutes of Python\"- \"From chaos to creativity: Building tools that think like artists\"- Visual before/after demonstrations of automation results### Medium/Blog: The Technical StorytellerCreate **tutorial narratives** that blend technical instruction with creative philosophy:- \"The Art of Elegant Automation: Lessons from Building SerpentFlow\"- \"Visual Storytelling with Code: How HeartBreak Alley Became a Framework\"- \"API Alchemy: Transforming Data into Digital Gold\"## Visual Identity System### Typography as Art DirectionYour background in typography-driven narratives suggests treating code documentation like **design artifacts**. Every README, every tutorial, every technical explanation becomes an opportunity for visual storytelling.### Consistent Visual Language- **Color Palette**: Deep purples and electric blues (alchemical mystique + technical precision)- **Visual Motifs**: Circuit patterns morphing into artistic elements- **Photography Style**: Behind-the-scenes automation in action, tools in use## Content Creation Workflow### The Automation Alchemist\u0027s Publishing Pipeline1. **Create** → Document the technical solution2. **Visualize** → Generate supporting graphics/screenshots3. **Narrativize** → Frame within creative context4. **Distribute** → Adapt for each platform\u0027s strengths5. **Cross-pollinate** → Link between related content pieces### Screengrabs as Strategic ContentYour planned screengrabs should tell **micro-stories**:- Terminal sessions that reveal personality in command choices- Before/after file organization transformations- Real-time automation workflows solving actual problems## Implementation Roadmap### Phase 1: Foundation (Next 30 days)- Restructure GitHub repositories with narrative documentation- Create unified visual identity assets- Launch @AIAutomationAlchemist LinkedIn optimization### Phase 2: Content Engine (30-60 days)- Publish first \"Automation Alchemy\" tutorial series- Release HeartBreak Alley framework as open-source storytelling tool- Create automated content distribution system### Phase 3: Community Building (60-90 days)- Engage with creative coding communities- Collaborate with other artist-programmers- Develop signature workshops/talks## Unique Positioning StatementYou\u0027re not just another Python developer or digital artist—you\u0027re a **Creative Automation Engineer** who treats code like poetry and automation like alchemy. Your tools don\u0027t just solve ",
+      "episodeLength": "EPISODE_LENGTH_LONG",
+      "targetAudience": "TARGET_AUDIENCE_UNSPECIFIED",
+      "languageCode": "en",
+      "showFormat": "SHOW_FORMAT_UNSPECIFIED"
+    },
+    "isInteractive": true
+  }
+}

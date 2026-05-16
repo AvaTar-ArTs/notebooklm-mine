@@ -1,0 +1,78 @@
+{
+  "title": "Tapestry of Tyranny: A Guide to the Grand Game",
+  "type": "ARTIFACT_TYPE_EXPLAINER_VIDEO",
+  "sources": [{
+    "sourceId": {
+      "id": "1c9a0cc5-e04b-43f6-af27-c53bbfaebf2a"
+    }
+  }, {
+    "sourceId": {
+      "id": "c2801932-0565-4ff6-bc9b-56590c12688a"
+    }
+  }, {
+    "sourceId": {
+      "id": "814f31b2-5874-4de7-adfd-ceb652a2be4d"
+    }
+  }, {
+    "sourceId": {
+      "id": "ca0bfb3b-70c8-4fe0-98c8-1a466e4ad048"
+    }
+  }, {
+    "sourceId": {
+      "id": "20ecb581-463d-49a7-a726-1751ec85cd5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "cdb71c81-4cbd-4d3f-8336-acb61325329d"
+    }
+  }, {
+    "sourceId": {
+      "id": "82377fcd-3957-494f-8b3b-4947418b9dfe"
+    }
+  }, {
+    "sourceId": {
+      "id": "7e3ca4ba-53f1-4efe-a61e-be74c85224ad"
+    }
+  }, {
+    "sourceId": {
+      "id": "0accaad2-af99-4234-9ec6-c97b0e83b4c0"
+    }
+  }, {
+    "sourceId": {
+      "id": "057e7f6f-b105-484e-8072-057b35843fe4"
+    }
+  }, {
+    "sourceId": {
+      "id": "71af4b09-6c2f-4dd2-9d03-ec4180b4c728"
+    }
+  }, {
+    "sourceId": {
+      "id": "04765263-ec60-481b-a5bd-fb68a7970be4"
+    }
+  }, {
+    "sourceId": {
+      "id": "e95ebfc0-3d9c-4f63-9246-38b21316a3e1"
+    }
+  }, {
+    "sourceId": {
+      "id": "3297ec30-096d-43f8-bd85-ce49b0bf2fa2"
+    }
+  }, {
+    "sourceId": {
+      "id": "4f4e163c-8ea4-412f-bfc1-be35294214c3"
+    }
+  }, {
+    "sourceId": {
+      "id": "b724d06c-efbe-460a-812a-7ec59818dd1d"
+    }
+  }, {
+    "sourceId": {
+      "id": "00fbe283-2e68-4dc0-b8d3-74465d522dce"
+    }
+  }, {
+    "sourceId": {
+      "id": "052d33ce-e2e4-47d5-828c-fba12a5b1c96"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY"
+}

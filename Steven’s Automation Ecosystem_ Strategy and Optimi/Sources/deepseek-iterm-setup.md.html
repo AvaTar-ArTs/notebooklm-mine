@@ -1,0 +1,522 @@
+<hr>
+<h4 id="title-setup-iterm2-on-intel-mac-guide-date-2-4-2026-11-23-55-pmsource-deepseekurl-https-chat-deepseek-com-a-chat-s-e2f4ccae-a16e-45d6-b2c1-57e80e999110">title: &#34;Setup iTerm2 on Intel Mac Guide&#34;date: 2/4/2026, 11:23:55 PMsource: deepseekURL: <a href="https://chat.deepseek.com/a/chat/s/e2f4ccae-a16e-45d6-b2c1-57e80e999110">https://chat.deepseek.com/a/chat/s/e2f4ccae-a16e-45d6-b2c1-57e80e999110</a></h4>
+<h3 id="user">🧑🏻‍💻 User:</h3>
+<p>on macos intel step by step to setup my iterm2 with you</p>
+<h3 id="ai">🤖 AI:</h3>
+<p>I&#39;ll help you set up iTerm2 on your Intel Mac! Here&#39;s a complete step-by-step guide:</p>
+<h4 id="step-1-install-iterm2"><strong>Step 1: Install iTerm2</strong></h4>
+<ol>
+<li><strong>Download iTerm2:</strong>
+<ul>
+<li>Go to <a href="https://iterm2.com/">https://iterm2.com/</a></li>
+<li>Click &#34;Download&#34; (it will automatically detect macOS Intel version)</li>
+<li>Once downloaded, drag iTerm2 to your Applications folder</li>
+</ul>
+</li>
+<li><strong>First Launch:</strong>
+<ul>
+<li>Open iTerm2 from Applications</li>
+<li>Grant necessary permissions if prompted</li>
+</ul>
+</li>
+</ol>
+<h4 id="step-2-basic-configuration"><strong>Step 2: Basic Configuration</strong></h4>
+<ol>
+<li><strong>Set iTerm2 as Default Terminal:</strong>
+<ul>
+<li>Check &#34;iTerm2 as Default Term&#34;</li>
+<li>Or manually: System Settings → Privacy &amp; Security → Terminal → Allow iTerm2</li>
+</ul>
+</li>
+<li><strong>Set Up Your Shell (ZSH):</strong>
+<ul>
+<li>iTerm2 uses ZSH by default on modern macOS</li>
+<li>Verify your shell: echo $SHELL (should show /bin/zsh)</li>
+</ul>
+</li>
+<li><strong>Configure Appearance:</strong>
+<ul>
+<li>Theme: &#34;Minimal&#34;</li>
+<li>Hide scrollbars if desired</li>
+<li>Adjust transparency as needed</li>
+</ul>
+</li>
+</ol>
+<h4 id="step-3-essential-customizations"><strong>Step 3: Essential Customizations</strong></h4>
+<ol>
+<li><strong>Create a Profile:</strong>
+<ul>
+<li>Click &#34;+&#34; to create new profile</li>
+<li>Name it &#34;My Default&#34;</li>
+</ul>
+</li>
+<li><strong>Colors &amp; Text:</strong>
+<ul>
+<li>Colors tab: Choose a color preset (I recommend &#34;Solarized Dark&#34;)</li>
+<li>Text tab: Set font size (14-16pt is comfortable), font family (I use &#34;Fira Code&#34; or &#34;Monaco&#34;)</li>
+</ul>
+</li>
+<li><strong>Window Settings:</strong>
+<ul>
+<li>Adjust columns/rows: 110 columns × 30 rows is good</li>
+<li>Enable &#34;Show border around window&#34;</li>
+</ul>
+</li>
+</ol>
+<h4 id="step-4-install-homebrew-package-manager"><strong>Step 4: Install Homebrew (Package Manager)</strong></h4>
+<ol>
+<li><strong>Open iTerm2</strong>  and run:</li>
+<li><strong>Add Homebrew to PATH:</strong></li>
+<li><strong>Verify installation:</strong></li>
+</ol>
+<h4 id="step-5-enhance-your-shell"><strong>Step 5: Enhance Your Shell</strong></h4>
+<ol>
+<li><strong>Install Oh My Zsh:</strong></li>
+<li><strong>Choose a theme:</strong>
+<ul>
+<li>Edit ~/.zshrc:</li>
+<li>Set ZSH_THEME=&#34;agnoster&#34; (or try &#34;robbyrussell&#34;)</li>
+</ul>
+</li>
+<li><strong>Useful plugins:</strong></li>
+<li>Then edit ~/.zshrc:</li>
+</ol>
+<h4 id="step-6-install-useful-tools"><strong>Step 6: Install Useful Tools</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Modern replacements for common commands
+brew install bat      # Better cat
+brew install exa      # Better ls
+brew install fd       # Better find
+brew install ripgrep  # Better grep
+brew install fzf      # Fuzzy finder
+brew install htop     # Process viewer
+
+</code></pre>
+<h4 id="step-7-powerline-fonts-for-fancy-prompts"><strong>Step 7: Powerline Fonts (for fancy prompts)</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install fonts
+git clone https://github.com/powerline/fonts.git
+cd fonts
+./install.sh
+cd ..
+rm -rf fonts
+
+# Then in iTerm2:
+# Settings → Profiles → Text → Change Font
+# Choose a Powerline font like &#34;Meslo LG S Regular for Powerline&#34;
+
+</code></pre>
+<h4 id="step-8-keyboard-shortcuts"><strong>Step 8: Keyboard Shortcuts</strong></h4>
+<p>Essential iTerm2 shortcuts:</p>
+<ul>
+<li>⌘ + T - New tab</li>
+<li>⌘ + D - Split pane vertically</li>
+<li>⌘ + ⇧ + D - Split pane horizontally</li>
+<li>⌘ + ] / ⌘ + [ - Switch tabs</li>
+<li>⌘ + Click - Open URL</li>
+<li>⌘ + ⇧ + F - Find</li>
+<li>⌘ + R - Clear scrollback</li>
+</ul>
+<h4 id="step-9-advanced-features"><strong>Step 9: Advanced Features</strong></h4>
+<ol>
+<li><strong>Shell Integration:</strong></li>
+<li>This enables additional features like command history and marks</li>
+<li><strong>Smart Selection:</strong>
+<ul>
+<li>Configure to open files in your preferred editor</li>
+</ul>
+</li>
+<li><strong>Password Manager Integration:</strong>  Enable iTerm2 to use macOS Keychain for passwords</li>
+</ol>
+<h4 id="step-10-backup-your-settings"><strong>Step 10: Backup Your Settings</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Export your profiles
+iTerm2 → Settings → General → Preferences
+- Check &#34;Load preferences from a custom folder&#34;
+- Choose a folder and save
+- This creates JSON files you can backup
+
+</code></pre>
+<h4 id="quick-test-commands"><strong>Quick Test Commands:</strong></h4>
+<p>Try these in your new setup:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Test git integration
+git --version
+
+# Test Homebrew
+brew doctor
+
+# Test colorful output
+ls -la
+
+</code></pre>
+<h4 id="additional-recommendations"><strong>Additional Recommendations:</strong></h4>
+<ol>
+<li><strong>Keep iTerm2 Updated:</strong></li>
+<li><strong>Use tmux (optional):</strong></li>
+<li><strong>Create aliases in ~/.zshrc:</strong>
+That&#39;s it! Your iTerm2 should now be fully configured and productive. The combination of iTerm2 + Zsh + Oh My Zsh + Homebrew gives you a powerful terminal environment on your Intel Mac.
+Want help customizing any specific aspect further?</li>
+</ol>
+<h3 id="user-2">🧑🏻‍💻 User:</h3>
+<p>basically for code work and agentics etc</p>
+<h3 id="ai-2">🤖 AI:</h3>
+<p>Perfect! For code work and agentics (AI agents, automation, etc.), here&#39;s a specialized setup optimized for development and AI workflows on your Intel Mac:</p>
+<h4 id="step-1-install-iterm2-essential-dev-tools"><strong>Step 1: Install iTerm2 &amp; Essential Dev Tools</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install iTerm2 (if not done)
+# Download from https://iterm2.com/
+
+# Install Homebrew first
+/bin/bash -c &#34;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&#34;
+
+# Add to PATH
+echo &#39;eval &#34;$(/usr/local/bin/brew shellenv)&#34;&#39; &gt;&gt; ~/.zshrc
+source ~/.zshrc
+
+</code></pre>
+<h4 id="step-2-essential-development-tools"><strong>Step 2: Essential Development Tools</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Git with proper configuration
+brew install git
+brew install gh  # GitHub CLI
+
+# Modern Unix tools (replace old ones)
+brew install bat          # Better cat
+brew install exa          # Better ls
+brew install fd           # Better find
+brew install ripgrep      # Better grep
+brew install fzf          # Fuzzy finder
+brew install jq           # JSON processor
+brew install yq           # YAML processor
+brew install tree         # Directory tree
+brew install htop         # Process viewer
+brew install ncdu         # Disk usage
+brew install tldr         # Simplified man pages
+brew install wget         # Better curl alternative
+
+# Modern terminal UI tools
+brew install lsd          # LSDeluxe - fancy ls
+brew install bottom       # System monitor (like htop++)
+brew install gping        # Graphical ping
+brew install duf          # Better df
+brew install procs        # Better ps
+
+</code></pre>
+<h4 id="step-3-development-environment"><strong>Step 3: Development Environment</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Python (multiple versions for AI/ML)
+brew install python
+brew install pyenv        # Python version manager
+
+# Node.js ecosystem
+brew install node
+brew install nvm          # Node version manager
+
+# Java
+brew install openjdk
+
+# Rust (for modern tooling)
+curl --proto &#39;=https&#39; --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# Containers
+brew install docker
+brew install docker-compose
+brew install colima       # Docker for macOS alternative
+
+# Databases
+brew install postgresql
+brew install redis
+brew install sqlite
+
+# API tools
+brew install curl
+brew install httpie       # Better curl for APIs
+brew install insomnia     # API client (or use brew install --cask insomnia)
+
+</code></pre>
+<h4 id="step-4-ai-ml-data-science-tools"><strong>Step 4: AI/ML &amp; Data Science Tools</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Python data science stack
+pip3 install numpy pandas matplotlib scikit-learn
+
+# Jupyter ecosystem
+pip3 install jupyterlab notebook ipython
+
+# AI/ML frameworks
+pip3 install torch torchvision torchaudio
+pip3 install tensorflow
+pip3 install transformers  # Hugging Face
+pip3 install openai        # OpenAI SDK
+pip3 install langchain
+pip3 install llama-index
+
+# ML tools
+pip3 install mlflow
+pip3 install wandb        # Weights &amp; Biases
+pip3 install dvc          # Data version control
+
+# Vector databases (for AI agents)
+pip3 install chromadb
+pip3 install pinecone-client
+
+</code></pre>
+<h4 id="step-5-iterm2-configuration-for-development"><strong>Step 5: iTerm2 Configuration for Development</strong></h4>
+<p><strong>Create a developer profile:</strong></p>
+<ol>
+<li>iTerm2 → Settings → Profiles</li>
+<li>Create new profile named &#34;Developer&#34;</li>
+<li>Colors: Use &#34;Solarized Dark&#34; or &#34;One Dark&#34;</li>
+<li>Text: Font &#34;JetBrains Mono&#34; or &#34;Fira Code&#34; with ligatures enabled
+<strong>Install iTerm2 shell integration:</strong></li>
+</ol>
+<pre><code>iTerm2 → Install Shell Integration
+
+</code></pre>
+<p><strong>Add useful triggers:</strong></p>
+<pre><code>iTerm2 → Settings → Advanced → Triggers
+Add:
+- Pattern: ERROR, Action: Highlight Text, Parameters: Red background
+- Pattern: WARNING, Action: Highlight Text, Parameters: Yellow background
+- Pattern: INFO, Action: Highlight Text, Parameters: Blue background
+
+</code></pre>
+<h4 id="step-6-enhanced-zsh-configuration"><strong>Step 6: Enhanced ZSH Configuration</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install Oh My Zsh
+sh -c &#34;$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)&#34;
+
+# Install useful plugins
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+git clone https://github.com/zsh-users/zsh-completions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-completions
+
+# Install Powerlevel10k theme
+git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
+
+</code></pre>
+<p><strong>Edit ~/.zshrc:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ZSH_THEME=&#34;powerlevel10k/powerlevel10k&#34;
+
+plugins=(
+  git
+  docker
+  docker-compose
+  python
+  node
+  npm
+  yarn
+  brew
+  macos
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+  zsh-completions
+)
+
+# Add aliases
+alias ll=&#34;exa -la --git --icons&#34;
+alias tree=&#34;exa --tree --icons&#34;
+alias cat=&#34;bat&#34;
+alias find=&#34;fd&#34;
+alias grep=&#34;rg&#34;
+alias top=&#34;htop&#34;
+alias ps=&#34;procs&#34;
+alias du=&#34;ncdu&#34;
+alias df=&#34;duf&#34;
+alias ping=&#34;gping&#34;
+alias http=&#34;httpie&#34;
+
+# Git shortcuts
+alias gs=&#34;git status&#34;
+alias ga=&#34;git add&#34;
+alias gc=&#34;git commit&#34;
+alias gp=&#34;git push&#34;
+alias gl=&#34;git log --oneline --graph&#34;
+alias gd=&#34;git diff&#34;
+
+# Python
+alias py=&#34;python3&#34;
+alias python=&#34;python3&#34;
+alias pip=&#34;pip3&#34;
+
+# Docker
+alias d=&#34;docker&#34;
+alias dc=&#34;docker-compose&#34;
+
+</code></pre>
+<h4 id="step-7-install-productivity-tools"><strong>Step 7: Install Productivity Tools</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Terminal multiplexer (essential for agentics)
+brew install tmux
+
+# Terminal file manager
+brew install ranger      # Visual file manager
+brew install broot       # Better tree navigation
+brew install lf          # Terminal file manager
+
+# Clipboard tools
+brew install pbcopy pbpaste
+
+# Monitoring
+brew install glances     # System monitoring
+brew install btop        # Resource monitor
+brew install vtop        # Process viewer
+
+# Network tools
+brew install nmap
+brew install speedtest-cli
+brew install mtr
+
+</code></pre>
+<h4 id="step-8-agentics-automation-setup"><strong>Step 8: Agentics &amp; Automation Setup</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Task runners
+brew install task
+brew install just       # Modern alternative to make
+
+# Process management
+brew install pm2        # Process manager for Node.js
+brew install supervisor
+
+# Automation
+pip3 install playwright  # Browser automation
+pip3 install selenium
+pip3 install requests beautifulsoup4
+
+# CLI tools for AI
+brew install ollama     # Run LLMs locally
+npm install -g @anthropic-ai/sdk
+npm install -g openai
+
+# API testing tools
+brew install vegeta     # HTTP load testing
+brew install k6         # Modern load testing
+
+</code></pre>
+<h4 id="step-9-custom-iterm2-setup-for-agentics"><strong>Step 9: Custom iTerm2 Setup for Agentics</strong></h4>
+<p><strong>Create a tmux-like session manager:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create startup script
+mkdir -p ~/.iterm2
+cat &gt; ~/.iterm2/startup.sh &lt;&lt; &#39;EOF&#39;
+#!/bin/bash
+# Start tmux session for projects
+if command -v tmux &amp;&gt; /dev/null &amp;&amp; [ -z &#34;$TMUX&#34; ]; then
+    tmux new-session -A -s workspace
+fi
+EOF
+chmod +x ~/.iterm2/startup.sh
+
+</code></pre>
+<p><strong>Configure iTerm2 to run on startup:</strong></p>
+<ol>
+<li>iTerm2 → Settings → Profiles → Your Profile → General</li>
+<li>Command: Select &#34;Login Shell&#34;</li>
+<li>Send text at start: source ~/.iterm2/startup.sh</li>
+</ol>
+<h4 id="step-10-create-project-structure"><strong>Step 10: Create Project Structure</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create organized workspace
+mkdir -p ~/workspace/{projects,experiments,agents,tools,data,docs}
+
+# Gitignore for agentics
+cat &gt; ~/workspace/.gitignore &lt;&lt; &#39;EOF&#39;
+.env
+.env.local
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+node_modules/
+.DS_Store
+*.log
+models/
+data/
+EOF
+
+</code></pre>
+<h4 id="step-11-quick-setup-script"><strong>Step 11: Quick Setup Script</strong></h4>
+<p>Save this as setup_dev.sh:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/bin/bash
+echo &#34;Setting up development environment...&#34;
+
+# Update brew
+brew update &amp;&amp; brew upgrade
+
+# Install core tools
+brew bundle --file=- &lt;&lt;EOF
+tap &#34;homebrew/bundle&#34;
+tap &#34;homebrew/cask&#34;
+tap &#34;homebrew/core&#34;
+
+# Dev tools
+brew &#34;git&#34;
+brew &#34;gh&#34;
+brew &#34;python&#34;
+brew &#34;node&#34;
+brew &#34;docker&#34;
+brew &#34;colima&#34;
+
+# Terminal enhancements
+brew &#34;tmux&#34;
+brew &#34;zsh&#34;
+brew &#34;fzf&#34;
+brew &#34;bat&#34;
+brew &#34;exa&#34;
+brew &#34;fd&#34;
+brew &#34;ripgrep&#34;
+brew &#34;jq&#34;
+brew &#34;yq&#34;
+
+# AI/ML tools
+brew &#34;ollama&#34;
+cask &#34;miniconda&#34;
+EOF
+
+echo &#34;Installation complete!&#34;
+
+</code></pre>
+<h4 id="step-12-essential-aliases-for-agentics-work"><strong>Step 12: Essential Aliases for Agentics Work</strong></h4>
+<p>Add to ~/.zshrc:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Project navigation
+export WORKSPACE=&#34;$HOME/workspace&#34;
+alias ws=&#34;cd $WORKSPACE&#34;
+alias projects=&#34;cd $WORKSPACE/projects&#34;
+alias agents=&#34;cd $WORKSPACE/agents&#34;
+
+# Python environments
+alias venv=&#34;python3 -m venv .venv &amp;&amp; source .venv/bin/activate&#34;
+alias activate=&#34;source .venv/bin/activate&#34;
+
+# Docker shortcuts
+alias dps=&#34;docker ps --format \&#34;table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}\&#34;&#34;
+alias dlogs=&#34;docker logs -f&#34;
+alias dclean=&#34;docker system prune -af&#34;
+
+# Git shortcuts
+alias gclean=&#34;git branch --merged | grep -v \&#34;\\*\&#34; | xargs -n 1 git branch -d&#34;
+alias greset=&#34;git reset --hard HEAD&#34;
+
+# Process management
+alias ports=&#34;lsof -i -P -n | grep LISTEN&#34;
+alias killport=&#34;fuser -k -n tcp&#34;
+
+# Quick editors
+alias edit=&#34;code&#34;  # or &#34;vim&#34; or &#34;nano&#34;
+alias notes=&#34;code $WORKSPACE/docs/notes.md&#34;
+
+</code></pre>
+<h4 id="step-13-quick-test-your-setup"><strong>Step 13: Quick Test Your Setup</strong></h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Test your environment
+dev-test() {
+    echo &#34;=== Testing Development Environment ===&#34;
+    python3 --version
+    node --version
+    git --version
+    docker --version
+    echo &#34;=== Python packages ===&#34;
+    python3 -c &#34;import torch; print(f&#39;PyTorch: {torch.__version__}&#39;)&#34;
+    echo &#34;=== Terminal tools ===&#34;
+    bat --version
+    exa --version
+    echo &#34;=== All good! ===&#34;
+}
+
+</code></pre>
+<h4 id="pro-tips-for-agentics-development"><strong>Pro Tips for Agentics Development:</strong></h4>
+<ol>
+<li><strong>Use tmux for session persistence:</strong></li>
+<li><strong>Create project-specific environments:</strong></li>
+<li><strong>Use direnv for environment variables:</strong></li>
+<li><strong>Set up git hooks for AI projects:</strong>
+This setup gives you a professional-grade terminal environment optimized for code development, AI/ML work, and building agentic systems. Everything is automated, repeatable, and ready for production-level work.</li>
+</ol>

@@ -1,0 +1,107 @@
+{
+  "title": "The AI Workflow Architect",
+  "type": "ARTIFACT_TYPE_INFOGRAPHIC",
+  "sources": [{
+    "sourceId": {
+      "id": "2a26ee4a-97ba-447f-ad63-5bcf46ec003a"
+    }
+  }, {
+    "sourceId": {
+      "id": "149c8e24-7bae-418e-960f-45427e892460"
+    }
+  }, {
+    "sourceId": {
+      "id": "d0e8ad47-229b-4659-9053-82fb2dbc1646"
+    }
+  }, {
+    "sourceId": {
+      "id": "7d935b19-6e49-4a8c-adbd-2be9c78c3593"
+    }
+  }, {
+    "sourceId": {
+      "id": "dfd7b30b-42c5-4cc5-a73c-6b1da2da9235"
+    }
+  }, {
+    "sourceId": {
+      "id": "3748af26-c263-4e68-9add-e0f0c6240909"
+    }
+  }, {
+    "sourceId": {
+      "id": "ec82929c-4ce2-48b8-ad42-891d85e89435"
+    }
+  }, {
+    "sourceId": {
+      "id": "3736028b-5cc7-4a84-a7d4-c681eb6b4f5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "1c1f4524-7e44-432b-97f7-3a999162e57a"
+    }
+  }, {
+    "sourceId": {
+      "id": "26a0d465-a2cc-404d-be05-5cc99681568e"
+    }
+  }, {
+    "sourceId": {
+      "id": "4892adf6-1ed6-4a51-b08d-7e4fe115e68e"
+    }
+  }, {
+    "sourceId": {
+      "id": "65af14b6-640b-46e8-99fa-e4e2bbbce511"
+    }
+  }, {
+    "sourceId": {
+      "id": "db45ac6f-7caa-4316-b13c-88792cd8c8a3"
+    }
+  }, {
+    "sourceId": {
+      "id": "f76aec64-0c85-4192-9bd7-e43a17b9c8ff"
+    }
+  }, {
+    "sourceId": {
+      "id": "e1d5418a-b92a-469f-b819-8b8040e55f08"
+    }
+  }, {
+    "sourceId": {
+      "id": "06a11acd-2275-468b-903c-781344cf1461"
+    }
+  }, {
+    "sourceId": {
+      "id": "808b3a19-4584-472e-81ee-4cc87d810139"
+    }
+  }, {
+    "sourceId": {
+      "id": "c5f0733d-c9f9-48d5-b59d-31dd4c70e707"
+    }
+  }, {
+    "sourceId": {
+      "id": "cb32001b-dfe5-4475-b45e-e7d2df635c9e"
+    }
+  }, {
+    "sourceId": {
+      "id": "9b5f9bbb-ce0e-43a9-864a-74d73087eaa6"
+    }
+  }, {
+    "sourceId": {
+      "id": "9d362673-87d1-47e3-928f-a671c9db0bce"
+    }
+  }, {
+    "sourceId": {
+      "id": "22e80ded-0a72-44dc-8533-1fedefcb9ffb"
+    }
+  }, {
+    "sourceId": {
+      "id": "4b5b5e0a-5437-418b-9c35-ddce528e7c38"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "infographic": {
+    "generationOptions": {
+      "userSteeringPrompt": "Creative Automation Engineer | AI Workflow Architect\n\nI build agentic AI systems that turn ideas into assets and workflows into revenue.\n\nFrom DALL·E batch pipelines to full-scale content automation, I specialize in eliminating manual work and replacing it with systems that actually scale.",
+      "languageCode": "en",
+      "aspectRatio": "ASPECT_RATIO_PORTRAIT",
+      "style": "STYLE_AUTO"
+    },
+    "title": "The AI Workflow Architect"
+  }
+}

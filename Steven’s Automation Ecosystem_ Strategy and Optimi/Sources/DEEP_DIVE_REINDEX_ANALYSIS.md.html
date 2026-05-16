@@ -1,0 +1,698 @@
+<h3 id="deep-dive-reindex-content-purpose-analysis">Deep-Dive Reindex &amp; Content/Purpose Analysis</h3>
+<p><strong>nocTurneMeLoDieS</strong>  – Complete folder and file inventory, content analysis, and purpose documentation.
+Generated for understanding, maintenance, and planning.</p>
+<hr>
+<h4 id="1-executive-summary">1. Executive Summary</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total files (scan)</strong></td>
+<td>~18,145</td>
+</tr>
+<tr>
+<td><strong>Python files</strong></td>
+<td>~2,143</td>
+</tr>
+<tr>
+<td><strong>Markdown files</strong></td>
+<td>~506</td>
+</tr>
+<tr>
+<td><strong>HTML files</strong></td>
+<td>~43</td>
+</tr>
+<tr>
+<td><strong>CSV files</strong></td>
+<td>~25</td>
+</tr>
+<tr>
+<td><strong>JSON files</strong></td>
+<td>~1,315</td>
+</tr>
+<tr>
+<td><strong>Core purpose</strong></td>
+<td>Music intelligence engine: AI indexing, analysis, tagging, organization</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Canonical root:</strong>  /Users/steven/Music/nocTurneMeLoDieS
+<strong>Key principle:</strong>  nocTurneMeLoDieS is the engine. AvatarArts (~/AVATARARTS) is the brand that consumes it. All content in this repo is canonical for the engine; web/HTML may be mirrored elsewhere.</p>
+<hr>
+<h4 id="2-directory-structure-full-tree">2. Directory Structure (Full Tree)</h4>
+<pre><code>nocTurneMeLoDieS/
+├── .git/                          # Git + AI working logs
+├── .serena/                       # Serena agent config
+├── ALBUMS/                        # Music content (index target)
+│   └── Jingle_My_Bells/
+├── AVATARARTS_WEBSITE/            # Flask/Node site (templates, static)
+│   ├── CONFIG/
+│   ├── CORE/APP/
+│   ├── DEPLOYMENT/
+│   ├── SETUP/
+│   ├── STATIC/
+│   ├── TEMPLATES/
+│   └── dev-server.sh
+├── disco/                         # Discography HTML pages
+│   ├── index.html
+│   ├── disco-25.html
+│   └── trashcat.html
+├── DISTROKID_INTEGRATION/         # DistroKid API (root-level)
+│   ├── __init__.py
+│   └── distrokid_api.py
+├── docs/                          # Docusaurus + analysis docs
+│   ├── current/
+│   │   ├── analysis/              # CSVs, MDs (folder maps, reorganization)
+│   │   ├── *.md                   # V5, Cursor, AI integration, XeO
+│   └── archive/                   # Historical project docs
+├── fastapi_app/                   # REST API backend
+│   ├── config.py, database.py
+│   ├── main.py
+│   ├── Dockerfile, startup.sh
+│   └── README.md, STRUCTURE.md
+├── github.com/ichoake/AvaTar-Arts/ # V4 Suno clone (reference)
+│   └── V4_SUNO_INTEGRATION/
+│       ├── CORE/
+│       ├── CORE_CONTROLLER/
+│       └── GITHUB_AUTOMATION/
+├── MUSIC_DISTRIBUTION/            # Multi-platform distribution
+│   ├── MAIN_DISTRIBUTION_MANAGER.py
+│   ├── DISTROKID_INTEGRATION/
+│   ├── SPOTIFY_INTEGRATION/
+│   └── SOUNDCLOUD_INTEGRATION/
+├── run/                           # Entry points into scripts/
+│   ├── album.py, apply.py, backup.py
+│   ├── core.py, data.py, media.py
+│   ├── specialized.py, uuid.py
+│   ├── verify.py, web.py
+├── scripts/                       # Feature-based script ecosystem
+│   ├── album/                     # Album-based organization (~18 scripts)
+│   ├── apply/                     # APPLY_* from CSV (~6 scripts)
+│   ├── backup/                    # Backup managers (~14 scripts)
+│   ├── core/                      # consolidate, organize, transcribe
+│   ├── media/                     # move_volume, sync, integrate
+│   ├── shell/                     # Shell scripts (archive, verify)
+│   ├── specialized/               # rename_csv, etc.
+│   ├── tools/                     # consolidate, cleanup, update_run
+│   ├── uuid/                      # UUID renamers (~10 scripts)
+│   ├── verify/                    # verify_* (~12 scripts)
+│   └── web/                       # create_avatararts_website*, create_nocturnemelodies*
+├── SOUNDCLOUD_INTEGRATION/        # SoundCloud API (root-level)
+│   └── soundcloud_api.py
+├── SPOTIFY_INTEGRATION/           # Spotify API (root-level)
+│   └── spotify_api.py
+├── TRASHCAT_NOCTURNEMELODIES/     # TrashCat consolidation (manifest, links)
+│   ├── MANIFEST.md
+│   ├── README.md
+│   └── build_trashcat_links.py
+├── v1-4/                          # Version history (archived)
+│   ├── V1_BASIC_ORGANIZATION/
+│   ├── V2_AI_ENHANCED/
+│   ├── V3_WEB_PLATFORM/
+│   └── V4_SUNO_INTEGRATION_PLATFORM/
+├── web/                           # Static pages (avatararts_org, collections)
+│   ├── pages/, collections/
+│   ├── about/, contact/, music/
+│   └── README.md, favicon.ico
+├── WEB_HIERARCHY/                 # Alternate site structure
+│   ├── index.html
+│   ├── about/, collections/, contact/, music/
+│   ├── css/, js/
+│   └── sitemap.xml
+├── nocturnememory.py              # Base content indexing
+├── nocturnememory_ai.py           # Multi-LLM indexing
+├── nocturnememory_ai_enhanced.py  # ML pipelines, embeddings
+├── nocturnememory_ai_orchestrator.py # AI routing
+├── nocturnememory_autotag_core.py # AutoTag core
+├── nocturnememory_autotag_enhanced.py
+├── nocturnememory_embeddings.py   # Embedding models
+├── nocturne_core.py               # Streamlined queries
+├── nocturne_melodies.py           # Musical analysis
+├── nocturne_nexus.py              # Relationship analysis
+├── nocturne_nexus_enhanced.py     # Ecosystem tool integration
+├── tag_it_all.py                  # Multi-tier tagging
+├── avatararts_distribution_manager.py  # Distribution coordinator
+├── scan_all_directories.py        # File inventory
+├── scan_all_system.py             # Extended scan
+├── tiered_batch_execution.py      # Batch execution
+├── demo_*.py                      # Demos (distribution, nocturnememory, working_systems)
+├── test_*.py                      # Tests
+├── results.csv                    # Scan output
+├── results_summary.json           # Scan stats
+├── results_more.csv               # Extended scan
+├── avatararts_distribution_config.json
+├── pyproject.toml                 # Ruff, Black, isort
+├── CLAUDE.md                      # AI guidance
+├── PROJECT_MAP.md                 # Canonical map
+├── CSV_INDEX.md                   # CSV reference
+├── STYLES_STRUCTURE_REVIEW.md     # Styles review
+├── HUMAN_LINKED_INDEX_DESIGN.md
+├── RESEARCH_ANALYSIS_REINDEX.md
+├── CLEANUP_PLAN.md
+├── ACTIVATION_MASTER_PLAN.md
+├── XEO_GEO_MONETIZATION_STRATEGY.md
+├── NOCTURNEMELODIES_MONETIZATION_STRATEGY.md
+├── GUMROAD_*.md, MARKETPLACE_*.md
+└── *.md (strategy, docs)
+
+</code></pre>
+<hr>
+<h4 id="3-folder-by-folder-purpose-analysis">3. Folder-by-Folder Purpose Analysis</h4>
+<h5 id="3-1-core-intelligence-root-level-python">3.1 Core Intelligence (Root-Level Python)</h5>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nocturnememory.py</td>
+<td>Base content indexing: AI prompts, lyrics, analysis, originals. SQLite cache, semantic categories.</td>
+</tr>
+<tr>
+<td>nocturnememory_ai.py</td>
+<td>Multi-LLM support (Claude, OpenAI, Grok, Gemini). Content indexing with AI.</td>
+</tr>
+<tr>
+<td>nocturnememory_ai_enhanced.py</td>
+<td>ML pipelines, embedding models, advanced indexing.</td>
+</tr>
+<tr>
+<td>nocturnememory_ai_orchestrator.py</td>
+<td>AI routing, complexity, model selection.</td>
+</tr>
+<tr>
+<td>nocturnememory_autotag_core.py</td>
+<td>AutoTag integration, multi-tier tagging core.</td>
+</tr>
+<tr>
+<td>nocturnememory_autotag_enhanced.py</td>
+<td>Enhanced AutoTag.</td>
+</tr>
+<tr>
+<td>nocturnememory_embeddings.py</td>
+<td>Embedding generation and storage.</td>
+</tr>
+<tr>
+<td>nocturne_core.py</td>
+<td>Streamlined core queries.</td>
+</tr>
+<tr>
+<td>nocturne_melodies.py</td>
+<td>Musical analysis: melodic, lyrical, nocturne themes.</td>
+</tr>
+<tr>
+<td>nocturne_nexus.py</td>
+<td>Multi-dimensional relationship analysis.</td>
+</tr>
+<tr>
+<td>nocturne_nexus_enhanced.py</td>
+<td>Full ecosystem tool integration (Suno, GitHub).</td>
+</tr>
+<tr>
+<td>tag_it_all.py</td>
+<td>Comprehensive multi-tier tagging across content.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-2-distribution-apis">3.2 Distribution &amp; APIs</h5>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>avatararts_distribution_manager.py</td>
+<td>Coordinates DistroKid, Spotify, SoundCloud.</td>
+</tr>
+<tr>
+<td>MUSIC_DISTRIBUTION/</td>
+<td>MAIN_DISTRIBUTION_MANAGER + platform engines.</td>
+</tr>
+<tr>
+<td>DISTROKID_INTEGRATION/</td>
+<td>Root-level DistroKid API.</td>
+</tr>
+<tr>
+<td>SOUNDCLOUD_INTEGRATION/</td>
+<td>Root-level SoundCloud API.</td>
+</tr>
+<tr>
+<td>SPOTIFY_INTEGRATION/</td>
+<td>Root-level Spotify API.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-3-scripts-feature-based">3.3 Scripts (Feature-Based)</h5>
+<table>
+<thead>
+<tr>
+<th>Subfolder</th>
+<th>Purpose</th>
+<th>Script Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scripts/album</td>
+<td>Album-based organization, music analyzers</td>
+<td>~18</td>
+</tr>
+<tr>
+<td>scripts/apply</td>
+<td>APPLY_* from CSV, knowledge application</td>
+<td>~6</td>
+</tr>
+<tr>
+<td>scripts/backup</td>
+<td>Backup managers, collection backup</td>
+<td>~14</td>
+</tr>
+<tr>
+<td>scripts/core</td>
+<td>consolidate, organize, transcribe</td>
+<td>4</td>
+</tr>
+<tr>
+<td>scripts/media</td>
+<td>move_volume, sync, integrate downloads</td>
+<td>~10</td>
+</tr>
+<tr>
+<td>scripts/shell</td>
+<td>Shell scripts for archival, verification</td>
+<td>5</td>
+</tr>
+<tr>
+<td>scripts/specialized</td>
+<td>rename_csv, consolidate</td>
+<td>2+</td>
+</tr>
+<tr>
+<td>scripts/tools</td>
+<td>consolidate, cleanup, update_run</td>
+<td>~8</td>
+</tr>
+<tr>
+<td>scripts/uuid</td>
+<td>UUID renamers, unmapped handling</td>
+<td>~10</td>
+</tr>
+<tr>
+<td>scripts/verify</td>
+<td>verify_*, duplicate reports</td>
+<td>~12</td>
+</tr>
+<tr>
+<td>scripts/web</td>
+<td>create_avatararts_website*, create_nocturnemelodies_*</td>
+<td>~8</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-4-web-presentation">3.4 Web &amp; Presentation</h5>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>disco/</td>
+<td>Discography HTML: index, disco-25, trashcat.</td>
+</tr>
+<tr>
+<td>web/</td>
+<td>Pages: avatararts_org_index, collections (willow, ally), about, contact, music.</td>
+</tr>
+<tr>
+<td>WEB_HIERARCHY/</td>
+<td>Alternate site: index, about, collections, contact, music, sitemap.</td>
+</tr>
+<tr>
+<td>AVATARARTS_WEBSITE/</td>
+<td>Flask/Node app: templates, static, deployment.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-5-version-history-reference">3.5 Version History &amp; Reference</h5>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1-4/</td>
+<td>Archived V1–V4: basic org, AI-enhanced, web platform, Suno integration.</td>
+</tr>
+<tr>
+<td>github.com/ichoake/AvaTar-Arts/</td>
+<td>AvaTar-Arts clone for V4 Suno (reference).</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-6-data-docs">3.6 Data &amp; Docs</h5>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALBUMS/</td>
+<td>Music content (index target).</td>
+</tr>
+<tr>
+<td>docs/</td>
+<td>Docusaurus, current/archive analysis, V5 plans, CSVs.</td>
+</tr>
+<tr>
+<td>TRASHCAT_NOCTURNEMELODIES/</td>
+<td>TrashCat manifest, build_trashcat_links.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="3-7-infrastructure">3.7 Infrastructure</h5>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>fastapi_app/</td>
+<td>REST API: albums, tracks, AI insights.</td>
+</tr>
+<tr>
+<td>run/</td>
+<td>Entry points into scripts (album, apply, backup, core, etc.).</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="4-key-file-content-purpose">4. Key File Content &amp; Purpose</h4>
+<h5 id="4-1-scan-inventory">4.1 Scan &amp; Inventory</h5>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>results.csv</td>
+<td>Full file inventory: path, hash, size, modified. ~18k rows.</td>
+</tr>
+<tr>
+<td>results_more.csv</td>
+<td>Extended scan (e.g. iCloud). ~32k rows.</td>
+</tr>
+<tr>
+<td>results_summary.json</td>
+<td>Scan stats: file types, total size, timestamp.</td>
+</tr>
+<tr>
+<td>scan_all_directories.py</td>
+<td>Generates results.csv.</td>
+</tr>
+<tr>
+<td>scan_all_system.py</td>
+<td>Extended scan.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="4-2-csvs-see-csv_index-md">4.2 CSVs (see CSV_INDEX.md)</h5>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Rows</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>results.csv</td>
+<td>~18k</td>
+<td>Project file inventory</td>
+</tr>
+<tr>
+<td>results_more.csv</td>
+<td>~32k</td>
+<td>Extended scan</td>
+</tr>
+<tr>
+<td>docs/current/analysis/PARENT_CHILD_FOLDER_MAP.csv</td>
+<td>~53</td>
+<td>Folder hierarchy</td>
+</tr>
+<tr>
+<td>docs/current/analysis/FOLDER_REORGANIZATION_PROPOSAL.csv</td>
+<td>~26</td>
+<td>Reorganization plan</td>
+</tr>
+<tr>
+<td>docs/current/analysis/REORGANIZATION_PREVIEW.csv</td>
+<td>~21</td>
+<td>Script mapping</td>
+</tr>
+<tr>
+<td>docs/current/analysis/EXTERNAL_SUNO_CSV_PATHS.csv</td>
+<td>~78</td>
+<td>External Suno CSVs</td>
+</tr>
+<tr>
+<td>docs/current/analysis/COMPREHENSIVE_FINDINGS_INVENTORY.csv</td>
+<td>~45</td>
+<td>Lyrics, transcripts</td>
+</tr>
+</tbody>
+</table>
+<h5 id="4-3-documentation-index">4.3 Documentation Index</h5>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLAUDE.md</td>
+<td>AI guidance, architecture, commands.</td>
+</tr>
+<tr>
+<td>PROJECT_MAP.md</td>
+<td>Canonical map, naming, data locations.</td>
+</tr>
+<tr>
+<td>CSV_INDEX.md</td>
+<td>CSV reference for all project CSVs.</td>
+</tr>
+<tr>
+<td>STYLES_STRUCTURE_REVIEW.md</td>
+<td>Styles for avatararts.org / disco.</td>
+</tr>
+<tr>
+<td>CLEANUP_PLAN.md</td>
+<td>Archive/consolidation plan.</td>
+</tr>
+<tr>
+<td>ACTIVATION_MASTER_PLAN.md</td>
+<td>Activation strategy.</td>
+</tr>
+</tbody>
+</table>
+<h5 id="4-4-strategy-monetization">4.4 Strategy &amp; Monetization</h5>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XEO_GEO_MONETIZATION_STRATEGY.md</td>
+<td>XEO, GEO, monetization.</td>
+</tr>
+<tr>
+<td>NOCTURNEMELODIES_MONETIZATION_STRATEGY.md</td>
+<td>NocturneMelodies revenue.</td>
+</tr>
+<tr>
+<td>GUMROAD_*.md</td>
+<td>Gumroad bundles, phases, email.</td>
+</tr>
+<tr>
+<td>MARKETPLACE_PLATFORM_QUICK_REFERENCE.md</td>
+<td>Marketplace quick ref.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="5-data-flow-relationships">5. Data Flow &amp; Relationships</h4>
+<pre><code>ALBUMS/ (music content)
+    ↓
+nocturnememory*, nocturne_*, tag_it_all (index, analyze, tag)
+    ↓
+~/.nocturne_memory/, ~/.nexus/, ~/.tagged/, ~/.memory/
+    ↓
+results.csv, results_summary.json
+    ↓
+fastapi_app (REST), AVATARARTS_WEBSITE, web/, disco/
+    ↓
+MUSIC_DISTRIBUTION (DistroKid, Spotify, SoundCloud)
+
+</code></pre>
+<p><strong>External dependencies:</strong></p>
+<ul>
+<li>~/AutoTagger/ – AutoTag integration</li>
+<li>~/.env.d/ – API keys (Claude, OpenAI, etc.)</li>
+<li>~/AVATARARTS, ~/XEO – Ecosystem roots</li>
+</ul>
+<hr>
+<h4 id="6-naming-inconsistencies-canonical-variants">6. Naming Inconsistencies (Canonical → Variants)</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Canonical</th>
+<th>Variants</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TrashCat</td>
+<td>TrashCat</td>
+<td>TRASHCAT_COLLECTION, Junkyard_Symphony</td>
+</tr>
+<tr>
+<td>Alley</td>
+<td>Alley Chronicles</td>
+<td>ally-collection, ALLEY_COLLECTION</td>
+</tr>
+<tr>
+<td>Willow</td>
+<td>Willow Variations</td>
+<td>willow-collection</td>
+</tr>
+<tr>
+<td>Summer</td>
+<td>Summer Remixes</td>
+<td>summer-collection</td>
+</tr>
+<tr>
+<td>Hero</td>
+<td>Hero Collections</td>
+<td>hero-collection</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="7-duplication-overlap">7. Duplication &amp; Overlap</h4>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Duplication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribution APIs</td>
+<td>Root-level (DISTROKID_INTEGRATION, etc.) vs MUSIC_DISTRIBUTION subdirs</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>v1-4/V4_SUNO_INTEGRATION_PLATFORM vs github.com/ichoake/AvaTar-Arts/V4_SUNO_INTEGRATION</td>
+</tr>
+<tr>
+<td>Web trees</td>
+<td>web/, WEB_HIERARCHY/, AVATARARTS_WEBSITE/ (three separate structures)</td>
+</tr>
+<tr>
+<td>TrashCat targets</td>
+<td>ALBUMS/Junkyard_Symphony, MUSIC_ORGANIZED_SIMPLIFIED/TRASHCAT_COLLECTION, MUSIC/COLLECTIONS/TrashCat_Collections</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="8-data-locations-outside-repo">8. Data Locations (Outside Repo)</h4>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NocturneMemory AI</td>
+<td>~/.memory/nocturnememory_ai.db</td>
+</tr>
+<tr>
+<td>NocturneMelodies</td>
+<td>~/.nocturne_memory/</td>
+</tr>
+<tr>
+<td>NocturneNexus</td>
+<td>~/.nexus/</td>
+</tr>
+<tr>
+<td>Tag It All</td>
+<td>~/.tagged/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="9-recommendations">9. Recommendations</h4>
+<ol>
+<li><strong>Canonical root:</strong>  Keep everything in /Users/steven/Music/nocTurneMeLoDieS.</li>
+<li><strong>Consolidate distribution:</strong>  Prefer MUSIC_DISTRIBUTION; deprecate root-level DISTROKID/SOUNDCLOUD/SPOTIFY.</li>
+<li><strong>Pick V4 source:</strong>  Choose v1-4 or github.com clone; remove or archive the other.</li>
+<li><strong>Unify web trees:</strong>  Decide canonical: web/, WEB_HIERARCHY/, or AVATARARTS_WEBSITE.</li>
+<li><strong>TrashCat targets:</strong>  Use TRASHCAT_NOCTURNEMELODIES/MANIFEST.md as reference; standardize target paths.</li>
+</ol>
+<hr>
+<h4 id="10-reindex-commands">10. Reindex Commands</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/Music/nocTurneMeLoDieS
+source venv313/bin/activate
+
+# Scan
+python scan_all_directories.py
+
+# Core systems
+python nocturne_melodies.py analyze --target .
+python nocturne_nexus.py analyze --target .
+python tag_it_all.py tag --target .
+python nocturnememory_ai.py scan --path .
+
+# Tests
+python test_all_systems.py
+python test_enhanced_system.py
+python test_ai_indexing.py
+
+</code></pre>
+<hr>
+<p><em>Generated: deep-dive reindex and content/purpose analysis for nocTurneMeLoDieS.</em></p>

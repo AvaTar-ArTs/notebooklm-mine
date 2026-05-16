@@ -1,0 +1,309 @@
+<h3 id="csv-index-understanding-comprehension">CSV Index — Understanding &amp; Comprehension</h3>
+<p>A single reference for all CSVs in the nocTurneMeLoDieS project. Use this to understand structure, purpose, and relationships before opening or querying any file.</p>
+<hr>
+<h4 id="quick-reference-table">Quick Reference Table</h4>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Rows</th>
+<th>Purpose</th>
+<th>Primary Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>results.csv</td>
+<td>~18k</td>
+<td>Project file inventory</td>
+<td>path, hash</td>
+</tr>
+<tr>
+<td>results_more.csv</td>
+<td>~32k</td>
+<td>Extended scan (iCloud)</td>
+<td>path</td>
+</tr>
+<tr>
+<td>PARENT_CHILD_FOLDER_MAP.csv</td>
+<td>~53</td>
+<td>Folder hierarchy</td>
+<td>parent, child</td>
+</tr>
+<tr>
+<td>FOLDER_REORGANIZATION_PROPOSAL.csv</td>
+<td>~26</td>
+<td>Reorganization plan</td>
+<td>folder</td>
+</tr>
+<tr>
+<td>REORGANIZATION_PREVIEW.csv</td>
+<td>~21</td>
+<td>Before/after script mapping</td>
+<td>category</td>
+</tr>
+<tr>
+<td>EXTERNAL_SUNO_CSV_PATHS.csv</td>
+<td>~78</td>
+<td>External Suno CSV locations</td>
+<td>path</td>
+</tr>
+<tr>
+<td>COMPREHENSIVE_FINDINGS_INVENTORY.csv</td>
+<td>~45</td>
+<td>Lyrics, transcripts, CSVs</td>
+<td>category, type</td>
+</tr>
+<tr>
+<td>albums-metadata.csv</td>
+<td>~17</td>
+<td>Album themes, moods, genres</td>
+<td>Album Name</td>
+</tr>
+<tr>
+<td>suno-export-*.csv</td>
+<td>varies</td>
+<td>Suno track exports</td>
+<td>id</td>
+</tr>
+<tr>
+<td>COMPLETE_MUSIC_COLLECTION_INVENTORY.csv</td>
+<td>~1.9k</td>
+<td>MP3 file inventory</td>
+<td>File Path</td>
+</tr>
+<tr>
+<td>CONTENT_ORGANIZATION_SUGGESTIONS.csv</td>
+<td>~11</td>
+<td>Content consolidation prompts</td>
+<td>Suggestion ID</td>
+</tr>
+<tr>
+<td>duplicate_files_analysis.csv</td>
+<td>~8</td>
+<td>Duplicate file groups</td>
+<td>duplicate_group_id</td>
+</tr>
+<tr>
+<td>consolidation_preview.csv</td>
+<td>~502</td>
+<td>File consolidation plan</td>
+<td>original_path</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="1-scan-inventory-csvs">1. Scan &amp; Inventory CSVs</h4>
+<h5 id="results-csv-project-root">results.csv (project root)</h5>
+<p><strong>Source:</strong>  scan_all_directories.py / scan_all_system.py
+<strong>Purpose:</strong>  Complete file inventory of the nocTurneMeLoDieS directory.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| path | string | Relative path from project root |
+| filename | string | File name only |
+| extension | string | File extension (e.g. .py, .md) |
+| size_bytes | int | File size in bytes |
+| size_mb | float | File size in MB |
+| modified | ISO8601 | Last modified timestamp |
+| directory | string | Parent directory |
+| hash | string | Content hash (SHA-256) |</p>
+<p><strong>Use when:</strong>  Finding files by path, extension, or hash; checking project scope.</p>
+<hr>
+<h5 id="results_more-csv-project-root">results_more.csv (project root)</h5>
+<p><strong>Source:</strong>  Extended scan (e.g. iCloud)
+<strong>Purpose:</strong>  Broader filesystem scan including external paths.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| scan_root | string | Root path scanned (e.g. /Users/steven/iCloud) |
+| path | string | Full absolute path |
+| rel_path | string | Path relative to scan_root |
+| ext | string | File extension |
+| size_bytes | int | File size |
+| mtime | ISO8601 | Modification time |
+| depth | int | Directory depth |
+| parent_dir | string | Parent directory |</p>
+<p><strong>Use when:</strong>  Cross-project or iCloud content lookup.</p>
+<hr>
+<h4 id="2-analysis-reorganization-csvs">2. Analysis &amp; Reorganization CSVs</h4>
+<h5 id="docs-current-analysis-parent_child_folder_map-csv">docs/current/analysis/PARENT_CHILD_FOLDER_MAP.csv</h5>
+<p><strong>Purpose:</strong>  Folder hierarchy — which folders contain which, plus notes.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| parent | string | Parent folder name or path |
+| child | string | Child folder name |
+| depth | int | Hierarchy depth |
+| child_count | int | Number of direct children |
+| notes | string | Descriptive notes (e.g. &#34;agents workflows&#34;, &#34;song folders&#34;) |</p>
+<p><strong>Use when:</strong>  Understanding project structure; planning merges or moves.</p>
+<hr>
+<h5 id="docs-current-analysis-folder_reorganization_proposal-csv">docs/current/analysis/FOLDER_REORGANIZATION_PROPOSAL.csv</h5>
+<p><strong>Purpose:</strong>  Proposed reorganization — current vs target structure.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| folder | string | Folder or path |
+| current_structure | string | What exists now |
+| proposed_structure | string | Target layout |
+| notes | string | Rationale or action |</p>
+<p><strong>Use when:</strong>  Implementing folder consolidation; reducing duplication.</p>
+<hr>
+<h5 id="docs-current-analysis-reorganization_preview-csv">docs/current/analysis/REORGANIZATION_PREVIEW.csv</h5>
+<p><strong>Purpose:</strong>  Script and data mapping — before/after for entry points, scripts, docs.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| category | string | e.g. Entry Points, Organization, Data, Docs |
+| before | string | Current scattered locations |
+| after | string | Proposed canonical paths |
+| notes | string | Implementation notes |</p>
+<p><strong>Use when:</strong>  Deciding where to move scripts, data, or docs.</p>
+<hr>
+<h5 id="docs-current-analysis-external_suno_csv_paths-csv">docs/current/analysis/EXTERNAL_SUNO_CSV_PATHS.csv</h5>
+<p><strong>Purpose:</strong>  Registry of Suno-related CSVs outside the main project (iCloud, DATA, etc.).
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| source | string | suno_scrape, suno_export, suno_merged, etc. |
+| path | string | Absolute path to CSV |
+| has_lyrics | string | Y/N/unknown |
+| notes | string | e.g. &#34;scraper full dataset&#34; |</p>
+<p><strong>Use when:</strong>  Finding the authoritative Suno CSV; checking for lyrics.</p>
+<hr>
+<h5 id="docs-current-analysis-comprehensive_findings_inventory-csv">docs/current/analysis/COMPREHENSIVE_FINDINGS_INVENTORY.csv</h5>
+<p><strong>Purpose:</strong>  Catalog of lyrics, transcripts, and project CSVs.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| category | string | Lyrics &amp; Transcripts, Project CSVs, External CSVs |
+| type | string | transcript, analysis, metadata, suno_master, etc. |
+| path | string | Path or glob pattern |
+| description | string | What the file contains |
+| has_lyrics | string | Y/N |
+| count_or_notes | string | Approx count or notes |</p>
+<p><strong>Use when:</strong>  Understanding where lyrics/transcripts live; discovering CSV types.</p>
+<hr>
+<h4 id="3-music-album-csvs">3. Music &amp; Album CSVs</h4>
+<h5 id="ai_enhanced_organization-data-albums-metadata-csv">AI_ENHANCED_ORGANIZATION/DATA/albums-metadata.csv</h5>
+<p><strong>Purpose:</strong>  Album-level metadata — themes, moods, genres, related tracks.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| Album Name | string | Canonical album/song name |
+| Track Count | int | Number of variations |
+| Primary Theme | string | Urban Mythology, Nature Mythology, etc. |
+| Secondary Themes | string | Tags/keywords |
+| Mood | string | Melancholic, Calm, Joyful, etc. |
+| Genre | string | Folk/Acoustic, Ambient, etc. |
+| Instruments | string | Guitar, Vocals, etc. |
+| Avg Tempo, Key, Duration | — | Musical attributes |
+| Energy, Danceability, Valence, etc. | float | Spotify-like metrics |
+| Related Tracks | string | Comma-separated related track names |
+| Thematic Cluster | string | Theme grouping |
+| Created Date, Last Updated | date | Timestamps |</p>
+<p><strong>Use when:</strong>  Thematic analysis; finding related tracks; generating reports.</p>
+<hr>
+<h5 id="ai_enhanced_organization-data-suno-export-yyyy-mm-ddthh-mm-ss-csv">AI_ENHANCED_ORGANIZATION/DATA/suno-export-YYYY-MM-DDTHH-MM-SS.csv</h5>
+<p><strong>Purpose:</strong>  Suno.ai export — one row per track.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| id | UUID | Suno track ID |
+| title | string | Track title |
+| url | string | Suno page URL |
+| shareUrl | string | Share link |
+| audioUrl | string | MP3 CDN URL |
+| imageUrl | string | Cover art URL |
+| duration | — | Track length |
+| tags | string | Suno tags |
+| author, authorLink | string | Creator info |
+| plays, likes | — | Engagement (often empty) |
+| extractedAt | ISO8601 | Export timestamp |</p>
+<p><strong>Use when:</strong>  Matching local files to Suno; building playlists; distribution prep.
+<strong>Note:</strong>  Multiple exports exist; most recent usually best. Check EXTERNAL_SUNO_CSV_PATHS.csv for full list.</p>
+<hr>
+<h5 id="ai_enhanced_organization-data-complete_music_collection_inventory-csv">AI_ENHANCED_ORGANIZATION/DATA/COMPLETE_MUSIC_COLLECTION_INVENTORY.csv</h5>
+<p><strong>Purpose:</strong>  Full MP3 inventory — every audio file with path, hash, theme.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| File Path | string | Absolute path to MP3 |
+| Album Series | string | Album name (if known) |
+| Content Type | string | Music, etc. |
+| Directory | string | Parent directory |
+| File Hash | string | Content hash |
+| File Type | string | audio, .mp3 |
+| Modified Date | ISO8601 | Last modified |
+| Size (bytes) | int | File size |
+| Thematic Category | string | Urban Mythology, Emotional Journey, etc. |</p>
+<p><strong>Use when:</strong>  Verifying MP3 coverage; deduplication; thematic grouping.</p>
+<hr>
+<h4 id="4-organization-consolidation-csvs">4. Organization &amp; Consolidation CSVs</h4>
+<h5 id="ai_enhanced_organization-data-content_organization_suggestions-csv">AI_ENHANCED_ORGANIZATION/DATA/CONTENT_ORGANIZATION_SUGGESTIONS.csv</h5>
+<p><strong>Purpose:</strong>  High-level content organization prompts (Suno, branding, galleries, etc.).
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| Suggestion ID | int | 1, 2, 3... |
+| Category | string | Suno Content, AvatarArts Branding, etc. |
+| Description | string | What to do |
+| Implementation Priority | string | High, Medium, Low |
+| Location | string | Target path |
+| Status | string | Pending, Done, etc. |</p>
+<p><strong>Use when:</strong>  Planning content consolidation; prioritization.</p>
+<hr>
+<h5 id="ai_enhanced_organization-data-duplicate_files_analysis-csv">AI_ENHANCED_ORGANIZATION/DATA/duplicate_files_analysis.csv</h5>
+<p><strong>Purpose:</strong>  Duplicate file groups — same content, multiple paths.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| duplicate_group_id | string | Group identifier (often hash prefix) |
+| original_path | string | Preferred path |
+| duplicate_path | string | Duplicate location |
+| content_hash | string | Full content hash |</p>
+<p><strong>Use when:</strong>  Cleanup; deciding which copy to keep.</p>
+<hr>
+<h5 id="ai_enhanced_organization-data-consolidation_preview-csv">AI_ENHANCED_ORGANIZATION/DATA/consolidation_preview.csv</h5>
+<p><strong>Purpose:</strong>  File-level consolidation plan — where each file would move.
+| Column | Type | Description |
+| ------ | ------ | ------ |
+| original_path | string | Current path |
+| filename | string | File name |
+| extension | string | File type |
+| size_bytes | int | File size |
+| modified_date | ISO8601 | Last modified |
+| predicted_category | string | e.g. web_content/conversations |
+| new_path | string | Proposed destination |
+| would_be_mobilized | bool | Move to CONSOLIDATED_CONTENT_STEVEN? |
+| file_hash | string | Content hash |
+| is_duplicate | bool | Part of duplicate group? |</p>
+<p><strong>Use when:</strong>  Executing consolidation; previewing moves.</p>
+<hr>
+<h4 id="relationships-quick-map">Relationships (Quick Map)</h4>
+<pre><code>results.csv ────────────────────────► Full project file inventory
+     │
+     └──► COMPLETE_MUSIC_COLLECTION_INVENTORY.csv (MP3 subset)
+
+PARENT_CHILD_FOLDER_MAP.csv ─────────► Folder hierarchy
+     │
+     └──► FOLDER_REORGANIZATION_PROPOSAL.csv (current → proposed)
+
+albums-metadata.csv ◄──► COMPLETE_MUSIC_COLLECTION_INVENTORY.csv
+     │                           (Album Name ↔ Album Series)
+     └──► suno-export-*.csv (title matching)
+
+duplicate_files_analysis.csv ────────► consolidation_preview.csv
+     │                           (is_duplicate, content_hash)
+     └──► EXTERNAL_SUNO_CSV_PATHS.csv (Suno CSV registry)
+
+COMPREHENSIVE_FINDINGS_INVENTORY.csv ─► Master catalog of lyrics/transcripts/CSVs
+
+</code></pre>
+<hr>
+<h4 id="external-referenced-csvs-outside-project">External / Referenced CSVs (Outside Project)</h4>
+<p>These are referenced in docs but may live elsewhere:
+| File | Typical Location | Purpose |
+| ------ | ------ | ------ |
+| EXECUTABLE_SCRIPTS_RANKED.csv | ~/ or ~/nocTurneMeLoDieS | Script quality tiers for Gumroad bundles |
+| SUNO_ULTIMATE_MASTER_<em>.csv | DATA/CSV/suno-csv/ | Merged Suno data with lyrics |
+| report_</em>.csv | ~/reports/ | Usage/audit reports |</p>
+<hr>
+<h4 id="how-to-use-this-index">How to Use This Index</h4>
+<ol>
+<li><strong>Find the right CSV:</strong>  Use the Quick Reference Table by purpose or row count.</li>
+<li><strong>Understand columns:</strong>  Check the table for each file before querying.</li>
+<li><strong>Trace relationships:</strong>  Use the Relationships map when joining or cross-referencing.</li>
+<li><strong>External lookups:</strong>  Check EXTERNAL_SUNO_CSV_PATHS and COMPREHENSIVE_FINDINGS_INVENTORY for paths outside the project.</li>
+</ol>
+<hr>
+<p><em>Generated for nocTurneMeLoDieS. Update this index when adding or changing CSVs.</em></p>

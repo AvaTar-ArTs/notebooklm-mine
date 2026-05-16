@@ -1,0 +1,1199 @@
+{
+  "title": "The Heartbreak Alley Creative Blueprint",
+  "type": "ARTIFACT_TYPE_INFOGRAPHIC",
+  "sources": [{
+    "sourceId": {
+      "id": "74ab3ed4-7e98-4cbd-9fa4-330e5efc726a"
+    }
+  }, {
+    "sourceId": {
+      "id": "8265ae3b-26e3-48f6-a24e-ab7d5101c2e0"
+    }
+  }, {
+    "sourceId": {
+      "id": "f9632a51-7f46-4df0-bd5f-0b45c8ce3e6a"
+    }
+  }, {
+    "sourceId": {
+      "id": "c325548e-4599-4e8f-8118-7e6094c71417"
+    }
+  }, {
+    "sourceId": {
+      "id": "29e95fc7-2bfd-4b80-b98e-e205c51f8f9b"
+    }
+  }, {
+    "sourceId": {
+      "id": "0a311fd9-05b7-4d3d-bb10-c076edf332ac"
+    }
+  }, {
+    "sourceId": {
+      "id": "532b8708-7e34-4f2e-bc3d-97f54317e46f"
+    }
+  }, {
+    "sourceId": {
+      "id": "a9c41d87-4c18-46d9-8c2e-d638e8d60d68"
+    }
+  }, {
+    "sourceId": {
+      "id": "b15c626d-bfc1-4e9e-9cb4-9674db23f83d"
+    }
+  }, {
+    "sourceId": {
+      "id": "a1509110-dc97-4122-bef7-4eeaa833a5e4"
+    }
+  }, {
+    "sourceId": {
+      "id": "c29722e7-549a-43ed-9d35-043a3c185f39"
+    }
+  }, {
+    "sourceId": {
+      "id": "d16a3be8-8558-4d67-aeb9-34a7cec1dfde"
+    }
+  }, {
+    "sourceId": {
+      "id": "bead31d9-5b21-4c71-a86f-8335d8d79c92"
+    }
+  }, {
+    "sourceId": {
+      "id": "b8bd6a1e-d29e-4300-bb83-da6daf7413a2"
+    }
+  }, {
+    "sourceId": {
+      "id": "9bdc5450-c58f-405c-b7e7-ccccc78752eb"
+    }
+  }, {
+    "sourceId": {
+      "id": "92c463a1-6316-4100-bbdb-2324ee56c244"
+    }
+  }, {
+    "sourceId": {
+      "id": "5e3fd1c3-07f5-49a6-9aa6-8be1146fe08a"
+    }
+  }, {
+    "sourceId": {
+      "id": "98015f35-bee7-4f79-9871-ff67518cf790"
+    }
+  }, {
+    "sourceId": {
+      "id": "e834a00c-f923-41f7-9656-ca9d7ba91778"
+    }
+  }, {
+    "sourceId": {
+      "id": "66fd052d-f648-4519-b72f-6f5ede209244"
+    }
+  }, {
+    "sourceId": {
+      "id": "9f9491dd-5428-4291-80ca-b84667af3593"
+    }
+  }, {
+    "sourceId": {
+      "id": "eff58d17-4622-4450-b3af-c0df8e1e4da3"
+    }
+  }, {
+    "sourceId": {
+      "id": "def2e402-601a-45cb-b235-68ad59f1f1ac"
+    }
+  }, {
+    "sourceId": {
+      "id": "a983ea33-e856-435c-9dcf-60ea92578ab5"
+    }
+  }, {
+    "sourceId": {
+      "id": "02272180-463d-4475-af22-b42f31fbf214"
+    }
+  }, {
+    "sourceId": {
+      "id": "43af46ab-e2a4-4026-99ba-785ea8bb279b"
+    }
+  }, {
+    "sourceId": {
+      "id": "560107f1-afd5-40ea-975c-aa301937e982"
+    }
+  }, {
+    "sourceId": {
+      "id": "66281938-72b5-4479-867c-87781094ef9f"
+    }
+  }, {
+    "sourceId": {
+      "id": "c8719f1e-2f8c-4f84-bcfd-a9f7e93e3f5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "3720d75a-0525-4435-9bc8-905ed85c2693"
+    }
+  }, {
+    "sourceId": {
+      "id": "9e79539d-42a7-4adc-8e69-f1639b304583"
+    }
+  }, {
+    "sourceId": {
+      "id": "5509e418-5a18-4e5f-963e-04fc76fe16fe"
+    }
+  }, {
+    "sourceId": {
+      "id": "d6d53de4-03d5-452e-9518-97e90e423eed"
+    }
+  }, {
+    "sourceId": {
+      "id": "7309fa02-6917-44d9-b3e4-cf9493d55534"
+    }
+  }, {
+    "sourceId": {
+      "id": "b554bb68-a006-4946-af6b-006e1e7b9b94"
+    }
+  }, {
+    "sourceId": {
+      "id": "df396379-c55a-413b-a31f-e58f23e3223d"
+    }
+  }, {
+    "sourceId": {
+      "id": "13123807-3e6d-4329-8255-dca1a5a2e047"
+    }
+  }, {
+    "sourceId": {
+      "id": "f418ce6d-67ed-4c56-98c0-69306dab75fb"
+    }
+  }, {
+    "sourceId": {
+      "id": "345dd4ae-10ce-47ab-b870-fb9872b0935c"
+    }
+  }, {
+    "sourceId": {
+      "id": "5148ba39-0d38-453f-bc41-5aed4f21b3c8"
+    }
+  }, {
+    "sourceId": {
+      "id": "ddf79132-add3-411c-903e-bb625acf536b"
+    }
+  }, {
+    "sourceId": {
+      "id": "8b5ae9b8-e90d-4d15-bb0b-3eaf9c891a13"
+    }
+  }, {
+    "sourceId": {
+      "id": "fa03ea6c-21ab-4021-ad6b-dbb52bbf04d9"
+    }
+  }, {
+    "sourceId": {
+      "id": "2eadde22-22dc-4ed3-98ca-ccd825e1ae4d"
+    }
+  }, {
+    "sourceId": {
+      "id": "95c8e3f7-35b7-44f5-9afa-79a5645a45d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "dab8c618-f3f0-4d51-8f68-98b1b019f99e"
+    }
+  }, {
+    "sourceId": {
+      "id": "697cab7b-db89-4feb-a3b2-99996d873870"
+    }
+  }, {
+    "sourceId": {
+      "id": "e710a6fa-e7f3-4e31-ab4c-ca256774594f"
+    }
+  }, {
+    "sourceId": {
+      "id": "1030abfa-2014-4752-a78c-053263b64333"
+    }
+  }, {
+    "sourceId": {
+      "id": "81fe70b0-f170-4e43-8ce8-7e8543ee72d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "c7b995c2-ccb2-4381-8552-36c590a45848"
+    }
+  }, {
+    "sourceId": {
+      "id": "cea56588-390c-4f6d-af13-6fe5a90acd95"
+    }
+  }, {
+    "sourceId": {
+      "id": "625bca01-64ca-4af4-bd75-9bd620c537d7"
+    }
+  }, {
+    "sourceId": {
+      "id": "7c90402b-2622-438e-ba69-5e66a1236899"
+    }
+  }, {
+    "sourceId": {
+      "id": "62b14522-d356-42fc-8000-8a70c319ff85"
+    }
+  }, {
+    "sourceId": {
+      "id": "05dd9551-c6d0-41d4-945a-8efe73c0f771"
+    }
+  }, {
+    "sourceId": {
+      "id": "eb279d48-b0cb-465c-abf5-a1e5a2ea2dc7"
+    }
+  }, {
+    "sourceId": {
+      "id": "af890434-665e-4385-8119-a5d7e48d695f"
+    }
+  }, {
+    "sourceId": {
+      "id": "d83c3af6-c71d-46de-b2eb-7918714cacb3"
+    }
+  }, {
+    "sourceId": {
+      "id": "15f570da-2769-40b0-9f85-3081dea50e16"
+    }
+  }, {
+    "sourceId": {
+      "id": "bded48b4-94ae-4bfc-bc8b-e89f585ada96"
+    }
+  }, {
+    "sourceId": {
+      "id": "df87c4c5-a9a5-43c4-8f90-c712b480a881"
+    }
+  }, {
+    "sourceId": {
+      "id": "a9d7729d-4b3a-4c53-9034-e1f166aefea4"
+    }
+  }, {
+    "sourceId": {
+      "id": "87d432aa-46f2-4b1c-be58-83e3b89463d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "4f04e87e-9092-4f43-918d-60c137f62a37"
+    }
+  }, {
+    "sourceId": {
+      "id": "cf655d80-073e-4511-bcfd-457cf8ac5834"
+    }
+  }, {
+    "sourceId": {
+      "id": "1b05b605-867e-4b05-bea7-a5e69ceb60c6"
+    }
+  }, {
+    "sourceId": {
+      "id": "086d0fc6-04ac-4421-9631-b2934f380468"
+    }
+  }, {
+    "sourceId": {
+      "id": "11d2b308-b68e-48f8-95a8-9ca36b43aa30"
+    }
+  }, {
+    "sourceId": {
+      "id": "18d78a9b-3064-4f5e-8b13-41badf0695da"
+    }
+  }, {
+    "sourceId": {
+      "id": "6b6d3c3f-978f-48d6-b175-c7108a4a93f4"
+    }
+  }, {
+    "sourceId": {
+      "id": "85c21d6d-d7d2-419e-b7c1-2fd649ba148c"
+    }
+  }, {
+    "sourceId": {
+      "id": "8cac3bf5-60b5-42f3-be19-5f335910bf05"
+    }
+  }, {
+    "sourceId": {
+      "id": "e9333857-24b5-4d5b-b6d0-90ccea238d1a"
+    }
+  }, {
+    "sourceId": {
+      "id": "feb9bd63-091e-4e91-a5d2-4013c3016e57"
+    }
+  }, {
+    "sourceId": {
+      "id": "f6c75781-4d01-4b4c-ae36-942fa505fc66"
+    }
+  }, {
+    "sourceId": {
+      "id": "112fe507-1ccd-4e3d-9eec-29b73eb09505"
+    }
+  }, {
+    "sourceId": {
+      "id": "e1f8e09e-2f9e-42b3-93ea-60710ef6b2fc"
+    }
+  }, {
+    "sourceId": {
+      "id": "25fbe2ed-2ab6-4752-b979-024ea4f3edec"
+    }
+  }, {
+    "sourceId": {
+      "id": "a2ae9004-6fb3-4a42-b7ed-52a9fe5e82d7"
+    }
+  }, {
+    "sourceId": {
+      "id": "5c11d4aa-7960-49a1-8936-68caef411a68"
+    }
+  }, {
+    "sourceId": {
+      "id": "8814d526-22be-437f-8aff-34b921066b9b"
+    }
+  }, {
+    "sourceId": {
+      "id": "92086ed8-73be-4b4a-8a3f-29e4ab17b0a8"
+    }
+  }, {
+    "sourceId": {
+      "id": "7f0610b2-4ca0-481b-b66d-7263a31a6d92"
+    }
+  }, {
+    "sourceId": {
+      "id": "8e81f3c5-6ba7-46f0-b1dc-435149ebfb97"
+    }
+  }, {
+    "sourceId": {
+      "id": "f38cb6f8-ad78-4a01-8cf9-c2f2839cb773"
+    }
+  }, {
+    "sourceId": {
+      "id": "128fd226-9a21-42d8-a9ef-e39118d60a4e"
+    }
+  }, {
+    "sourceId": {
+      "id": "7029d452-6052-48d7-a14f-003a80bb8db4"
+    }
+  }, {
+    "sourceId": {
+      "id": "952aff3f-903e-4bfa-945a-dcbf6e3a4636"
+    }
+  }, {
+    "sourceId": {
+      "id": "a46b9a82-c87f-43b8-a1dc-d58430e94bcb"
+    }
+  }, {
+    "sourceId": {
+      "id": "004a4a4e-7536-48e8-8d14-85397b5cb91b"
+    }
+  }, {
+    "sourceId": {
+      "id": "a07289a7-3d1a-460c-8a8b-3668fd79f831"
+    }
+  }, {
+    "sourceId": {
+      "id": "65801f09-c1af-4d4e-bc0c-a4eb9d06051a"
+    }
+  }, {
+    "sourceId": {
+      "id": "3c412a53-5721-46ea-abed-7ec4b2df782a"
+    }
+  }, {
+    "sourceId": {
+      "id": "3e15c42e-5cf4-4b42-94ca-fb1838fd371a"
+    }
+  }, {
+    "sourceId": {
+      "id": "7ff88f70-4e0d-49f4-9f66-a19a29da28e4"
+    }
+  }, {
+    "sourceId": {
+      "id": "81bd286d-b7b0-4e74-8097-7c4fac907b35"
+    }
+  }, {
+    "sourceId": {
+      "id": "8c4c197a-58c6-48f6-9c03-033487e245fd"
+    }
+  }, {
+    "sourceId": {
+      "id": "1900b2bd-7246-4656-8afa-616f1c269027"
+    }
+  }, {
+    "sourceId": {
+      "id": "db69b7b4-7807-4601-91e5-5b6efd7450da"
+    }
+  }, {
+    "sourceId": {
+      "id": "65dbaf67-e922-4f58-a10e-128503f649b4"
+    }
+  }, {
+    "sourceId": {
+      "id": "ca7ba314-9e22-450f-ac58-cdb040283878"
+    }
+  }, {
+    "sourceId": {
+      "id": "056f86c5-9379-4029-9912-c08297c304f3"
+    }
+  }, {
+    "sourceId": {
+      "id": "98182de8-e2f2-48b3-872f-64d229eacc6b"
+    }
+  }, {
+    "sourceId": {
+      "id": "076d7aa0-2637-4910-8019-fcfbbb6fe04d"
+    }
+  }, {
+    "sourceId": {
+      "id": "56ed17e9-ba09-4eab-8998-ed175a2f1ff8"
+    }
+  }, {
+    "sourceId": {
+      "id": "a2249deb-49c2-4f51-8b1f-cb2f357f4a12"
+    }
+  }, {
+    "sourceId": {
+      "id": "4dc013a2-48fb-4bb7-bef6-ea70b05885a7"
+    }
+  }, {
+    "sourceId": {
+      "id": "f00da2e7-8a71-4855-879f-18d588947c69"
+    }
+  }, {
+    "sourceId": {
+      "id": "22618640-d983-40a4-9e26-b536627c7de8"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe282899-b08e-4eb9-b2df-78988712d034"
+    }
+  }, {
+    "sourceId": {
+      "id": "5bc8d389-8433-4a37-8a06-56e3d696e0be"
+    }
+  }, {
+    "sourceId": {
+      "id": "8f4da98b-a19c-43d0-a28a-0bfbc7bd58ed"
+    }
+  }, {
+    "sourceId": {
+      "id": "426a9304-308a-4932-b16a-a75d5ee22f88"
+    }
+  }, {
+    "sourceId": {
+      "id": "442fe6a2-7a5e-4ad8-a644-a64acf31abff"
+    }
+  }, {
+    "sourceId": {
+      "id": "f0d6ce76-7dd0-4f58-b6f5-7eba9c576e26"
+    }
+  }, {
+    "sourceId": {
+      "id": "b5746d0d-063e-46f6-9edb-558a426e582f"
+    }
+  }, {
+    "sourceId": {
+      "id": "b68e3b6d-807c-4e7b-afaa-08800f95d8c9"
+    }
+  }, {
+    "sourceId": {
+      "id": "4e44b37c-4509-477b-8769-46b7eb2d16c4"
+    }
+  }, {
+    "sourceId": {
+      "id": "be3ce262-9575-4196-9624-2f4513cad432"
+    }
+  }, {
+    "sourceId": {
+      "id": "0c04f67a-8887-4fea-8032-01c33aeef3c7"
+    }
+  }, {
+    "sourceId": {
+      "id": "b530662c-b685-4ff2-b767-2f4020f0e17e"
+    }
+  }, {
+    "sourceId": {
+      "id": "32ce4fc2-a467-4dde-8133-a75db526a2c9"
+    }
+  }, {
+    "sourceId": {
+      "id": "8dbcf420-9d18-472e-96c2-bb3042b6d88c"
+    }
+  }, {
+    "sourceId": {
+      "id": "0bf29089-1cae-42ad-b498-a8d091b620d0"
+    }
+  }, {
+    "sourceId": {
+      "id": "5a1516a4-3203-421a-b593-5ee7f26af6db"
+    }
+  }, {
+    "sourceId": {
+      "id": "3d8068be-6e7f-4816-bacc-fb67c619727a"
+    }
+  }, {
+    "sourceId": {
+      "id": "fd9c6c01-8b73-456b-b2d5-b262eff7f236"
+    }
+  }, {
+    "sourceId": {
+      "id": "2ef60379-a63f-4568-aa03-fe86c745ab9d"
+    }
+  }, {
+    "sourceId": {
+      "id": "be4fc6e5-9d70-4194-9479-75e3e24bfc68"
+    }
+  }, {
+    "sourceId": {
+      "id": "48006f24-1866-4419-ae85-39b4d9fca040"
+    }
+  }, {
+    "sourceId": {
+      "id": "42633846-6fa2-4936-847c-fd9e506164f8"
+    }
+  }, {
+    "sourceId": {
+      "id": "8e35ac5e-1db3-46d7-86f8-8ea99f73071d"
+    }
+  }, {
+    "sourceId": {
+      "id": "4b1f90be-b869-40e8-9c69-f8f295634313"
+    }
+  }, {
+    "sourceId": {
+      "id": "36718c7f-92b7-419c-b655-abdeedf79982"
+    }
+  }, {
+    "sourceId": {
+      "id": "d73a77b8-d76f-440d-b8b3-ea9a356df2ee"
+    }
+  }, {
+    "sourceId": {
+      "id": "70dc0229-a311-445a-99a7-2fb664eb99d7"
+    }
+  }, {
+    "sourceId": {
+      "id": "47cb889c-07b1-4e34-bc32-595c6c28d031"
+    }
+  }, {
+    "sourceId": {
+      "id": "b37a95c7-3186-429b-9672-0ba4bea7cf18"
+    }
+  }, {
+    "sourceId": {
+      "id": "e9e3319e-a694-4fe7-896c-4addf717621b"
+    }
+  }, {
+    "sourceId": {
+      "id": "0b5a6be3-c969-48d4-9956-bd20705f8543"
+    }
+  }, {
+    "sourceId": {
+      "id": "c6e0f6b8-d197-4849-b210-7b7c928b536c"
+    }
+  }, {
+    "sourceId": {
+      "id": "ff7e6131-2657-40bd-8bf8-e9d27a28c33e"
+    }
+  }, {
+    "sourceId": {
+      "id": "6f6e0e6a-f9a4-429c-924a-69f5ea23618d"
+    }
+  }, {
+    "sourceId": {
+      "id": "f2680c68-d981-48ec-b4e3-6d94b6098a00"
+    }
+  }, {
+    "sourceId": {
+      "id": "7ac9bbb5-fbea-491c-9857-273712c1886e"
+    }
+  }, {
+    "sourceId": {
+      "id": "8d76598d-a071-4336-9fe7-8c7957d5a984"
+    }
+  }, {
+    "sourceId": {
+      "id": "8ff50b04-3a12-4963-8376-04cd90d9f2b8"
+    }
+  }, {
+    "sourceId": {
+      "id": "6bb668b0-220b-4db6-b0e6-553d32f72f7e"
+    }
+  }, {
+    "sourceId": {
+      "id": "a374bca3-7d4d-4360-a4d2-384d32f925c3"
+    }
+  }, {
+    "sourceId": {
+      "id": "37287901-7fe9-4a57-b3ce-f47360f86bf3"
+    }
+  }, {
+    "sourceId": {
+      "id": "7cd48292-5e6a-413f-b335-804ffebabdd4"
+    }
+  }, {
+    "sourceId": {
+      "id": "bb80c47e-201e-4323-95ce-577db2b99aaf"
+    }
+  }, {
+    "sourceId": {
+      "id": "b49ee2f4-217f-47a6-b137-56e2a24e5c15"
+    }
+  }, {
+    "sourceId": {
+      "id": "dc17b920-dbd4-4109-8a03-3d225f50f788"
+    }
+  }, {
+    "sourceId": {
+      "id": "00a1d73a-1816-44de-b16a-90677b47a211"
+    }
+  }, {
+    "sourceId": {
+      "id": "6ef68b60-5269-4879-851a-9b7564ecf30d"
+    }
+  }, {
+    "sourceId": {
+      "id": "80f4576d-d230-4545-a801-c971de2f87aa"
+    }
+  }, {
+    "sourceId": {
+      "id": "adf9bd13-f3b8-4614-be33-6e019992ecb0"
+    }
+  }, {
+    "sourceId": {
+      "id": "3031006d-fd38-404d-9585-82095275f8ce"
+    }
+  }, {
+    "sourceId": {
+      "id": "b127a0fd-70b6-4c6b-8a6e-1b83cab9c318"
+    }
+  }, {
+    "sourceId": {
+      "id": "5ece9092-7505-4666-b671-30a86f7a862e"
+    }
+  }, {
+    "sourceId": {
+      "id": "346bc322-4ae1-40de-80bd-d814fe21773c"
+    }
+  }, {
+    "sourceId": {
+      "id": "f1b6be3d-1360-4563-ac7f-bfca2c4a3e1a"
+    }
+  }, {
+    "sourceId": {
+      "id": "43707bf6-e506-4eed-8c8d-cee43e269ae6"
+    }
+  }, {
+    "sourceId": {
+      "id": "624dc3e4-8384-42eb-8c3c-f5ed2b59564e"
+    }
+  }, {
+    "sourceId": {
+      "id": "33bd1856-c533-4e5a-957e-602a9e599730"
+    }
+  }, {
+    "sourceId": {
+      "id": "dffe78b9-1690-4f94-bff7-3efef0242b02"
+    }
+  }, {
+    "sourceId": {
+      "id": "d4a8f906-87de-4ab7-acd7-593aaffe2979"
+    }
+  }, {
+    "sourceId": {
+      "id": "33dbb3a7-5959-4f5a-a899-f4119eabcaa1"
+    }
+  }, {
+    "sourceId": {
+      "id": "adb7a481-9516-4064-ba95-5addc97b7e97"
+    }
+  }, {
+    "sourceId": {
+      "id": "ee50c64e-0288-4eea-8874-804116fabd5d"
+    }
+  }, {
+    "sourceId": {
+      "id": "44322f1e-5ab9-41d3-81e0-1c70dbbae199"
+    }
+  }, {
+    "sourceId": {
+      "id": "5dcc7b7e-53e6-4144-9fff-cffcd10ad76e"
+    }
+  }, {
+    "sourceId": {
+      "id": "74e55fb1-1e26-4cb0-8a41-2eb01a9f6aca"
+    }
+  }, {
+    "sourceId": {
+      "id": "dbe405a8-06c6-4f32-8ecd-a8bfa73780a0"
+    }
+  }, {
+    "sourceId": {
+      "id": "4806924f-b784-41a1-be5f-41689687fcd6"
+    }
+  }, {
+    "sourceId": {
+      "id": "87eea061-88d5-4bff-b024-080639002eb2"
+    }
+  }, {
+    "sourceId": {
+      "id": "ef73e556-5b4c-4041-ab87-af24c04739d2"
+    }
+  }, {
+    "sourceId": {
+      "id": "f382e78b-8512-414e-99b9-7a90027ffbb7"
+    }
+  }, {
+    "sourceId": {
+      "id": "de660c2d-ef5c-4925-81b3-7055fbcf194a"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe15f0cc-540b-4c4d-9fc8-9beabb022c57"
+    }
+  }, {
+    "sourceId": {
+      "id": "5038ab81-0d1f-40be-b22e-2a50c9bbfdb1"
+    }
+  }, {
+    "sourceId": {
+      "id": "cffd6c28-506a-479d-9870-1f25c8a9c5ce"
+    }
+  }, {
+    "sourceId": {
+      "id": "d14b61e6-da71-4872-9dff-26308bbbce89"
+    }
+  }, {
+    "sourceId": {
+      "id": "7457d2c4-5ac2-4608-8c25-da24d6a60fc3"
+    }
+  }, {
+    "sourceId": {
+      "id": "e78444ac-cedf-475f-a9cc-81bffaa39626"
+    }
+  }, {
+    "sourceId": {
+      "id": "aef29db4-a1eb-421e-9451-172e7c55ba5c"
+    }
+  }, {
+    "sourceId": {
+      "id": "dfbd2d5e-fb31-40d4-8f8a-95acc723efde"
+    }
+  }, {
+    "sourceId": {
+      "id": "192f6532-5cc4-4789-bf30-a747f525daba"
+    }
+  }, {
+    "sourceId": {
+      "id": "33d7fb1c-2b28-4dd0-a368-ad9ef8afa741"
+    }
+  }, {
+    "sourceId": {
+      "id": "5a8ff50b-7dc0-4f0f-90a6-12fc5264c0cb"
+    }
+  }, {
+    "sourceId": {
+      "id": "f786cf48-1716-4c70-9cb2-75ea710de6c5"
+    }
+  }, {
+    "sourceId": {
+      "id": "fb5b37fa-218b-4bc8-86e5-136ef1d1853a"
+    }
+  }, {
+    "sourceId": {
+      "id": "e46b80ba-1dba-4966-b684-0e523ae7728c"
+    }
+  }, {
+    "sourceId": {
+      "id": "ac611d03-be01-4f51-a299-ad3a8d6851bc"
+    }
+  }, {
+    "sourceId": {
+      "id": "3974dbd1-a49b-439b-a990-18b539afaa67"
+    }
+  }, {
+    "sourceId": {
+      "id": "6a40d795-8870-4141-82c4-99b313d8fd78"
+    }
+  }, {
+    "sourceId": {
+      "id": "257386d2-cc86-44bc-a7d5-82f95e1e0154"
+    }
+  }, {
+    "sourceId": {
+      "id": "791ac372-77bf-48d4-a7a6-6d643ab0d8d1"
+    }
+  }, {
+    "sourceId": {
+      "id": "829dd9de-e2ce-4346-bc0c-9eedb895bf16"
+    }
+  }, {
+    "sourceId": {
+      "id": "f229aa69-4a9c-45d0-8361-1d6835cf3c3c"
+    }
+  }, {
+    "sourceId": {
+      "id": "339917d4-0ca9-49a1-8b8b-66a892baface"
+    }
+  }, {
+    "sourceId": {
+      "id": "24e0fd5e-f65e-4c79-a8d3-081bf31566c5"
+    }
+  }, {
+    "sourceId": {
+      "id": "753a59b0-9247-4d34-96d9-b0df3dafb79b"
+    }
+  }, {
+    "sourceId": {
+      "id": "740fabce-50b2-48cd-804c-049b72438c46"
+    }
+  }, {
+    "sourceId": {
+      "id": "2940ada0-37ec-4d42-ac68-c86f41d98de0"
+    }
+  }, {
+    "sourceId": {
+      "id": "f7fa09fa-42da-4958-8bda-da1f4f2f6124"
+    }
+  }, {
+    "sourceId": {
+      "id": "a3e49fc8-e243-447c-a5f8-bb1ab47d01e0"
+    }
+  }, {
+    "sourceId": {
+      "id": "6a2842c3-1812-4b44-97eb-ff3588b8a6f8"
+    }
+  }, {
+    "sourceId": {
+      "id": "fdac4347-4faf-4eb1-a7a1-600f32c0dd03"
+    }
+  }, {
+    "sourceId": {
+      "id": "3ac24b63-48d0-4ad9-abde-256378f8451a"
+    }
+  }, {
+    "sourceId": {
+      "id": "370d0415-7b54-4a9c-abe2-248c9feb1d9b"
+    }
+  }, {
+    "sourceId": {
+      "id": "64310259-9e1e-4e5b-9f95-131749184e4b"
+    }
+  }, {
+    "sourceId": {
+      "id": "8e332d69-e27c-416a-91e7-12568f3c24cb"
+    }
+  }, {
+    "sourceId": {
+      "id": "cb50bc66-96cb-4fb7-a854-5d651d9727c4"
+    }
+  }, {
+    "sourceId": {
+      "id": "39c4fe2a-6a53-4e28-84c4-7030556cfa3e"
+    }
+  }, {
+    "sourceId": {
+      "id": "86c590c3-bdd2-443f-994c-9cc5235fdbc0"
+    }
+  }, {
+    "sourceId": {
+      "id": "d73b0bc3-d5d1-4693-acdf-f57fab684392"
+    }
+  }, {
+    "sourceId": {
+      "id": "cb7aa140-41d5-4c12-b63a-61e0f5792eba"
+    }
+  }, {
+    "sourceId": {
+      "id": "257cdf7d-71f0-4107-97c7-ce186871c151"
+    }
+  }, {
+    "sourceId": {
+      "id": "7897b2f2-22d8-4342-8e58-9e06b8954b92"
+    }
+  }, {
+    "sourceId": {
+      "id": "4370256b-d065-448a-9e3d-0f9342e4380f"
+    }
+  }, {
+    "sourceId": {
+      "id": "2e114e01-20b8-4f59-97e3-6609922a924c"
+    }
+  }, {
+    "sourceId": {
+      "id": "ae146f56-d5fd-4c0c-a3e8-b6cc94bd7626"
+    }
+  }, {
+    "sourceId": {
+      "id": "1ec79dba-e755-4f91-a70e-3db2437bd962"
+    }
+  }, {
+    "sourceId": {
+      "id": "1a0a063c-a5f7-4a49-8a00-82a83754d0a0"
+    }
+  }, {
+    "sourceId": {
+      "id": "b2f9c23a-63c5-4acf-9ad6-d901c446c088"
+    }
+  }, {
+    "sourceId": {
+      "id": "abf0547f-7c1c-41c8-aa3c-1a1b55e9b0cb"
+    }
+  }, {
+    "sourceId": {
+      "id": "de653811-7740-4bd8-a094-e1949616e54f"
+    }
+  }, {
+    "sourceId": {
+      "id": "d3c88d5e-aecb-4f29-88dc-7d82667d838c"
+    }
+  }, {
+    "sourceId": {
+      "id": "d0967973-5fbb-439a-9e44-f1df8b114ad0"
+    }
+  }, {
+    "sourceId": {
+      "id": "599db6e3-a157-428e-9e34-4517a78eafda"
+    }
+  }, {
+    "sourceId": {
+      "id": "edf8337d-37a3-471e-92be-264cfa192f4b"
+    }
+  }, {
+    "sourceId": {
+      "id": "d5609053-9537-4c4c-9277-a163f3e94aa4"
+    }
+  }, {
+    "sourceId": {
+      "id": "abc1c8fe-7fbf-45d2-a6a6-3c8b70850530"
+    }
+  }, {
+    "sourceId": {
+      "id": "8c63d6a1-fd2a-4fcf-ac2f-e7abc000e057"
+    }
+  }, {
+    "sourceId": {
+      "id": "e136429f-9ccf-4ec9-9c0d-2c9dc13d1f87"
+    }
+  }, {
+    "sourceId": {
+      "id": "855e72ec-b6d1-4bf5-81bc-e357105c229d"
+    }
+  }, {
+    "sourceId": {
+      "id": "bbbc1277-23a5-4bce-8f25-2bf68ba45cc5"
+    }
+  }, {
+    "sourceId": {
+      "id": "61f59cc1-dd35-43fe-80a8-51154796c835"
+    }
+  }, {
+    "sourceId": {
+      "id": "30004cdd-d1dd-46f7-88ac-617b8cf78207"
+    }
+  }, {
+    "sourceId": {
+      "id": "b32007b1-f9c1-4d6e-a2be-1a2feacd6533"
+    }
+  }, {
+    "sourceId": {
+      "id": "9dcd9672-d776-40f4-8fbc-da75a723067d"
+    }
+  }, {
+    "sourceId": {
+      "id": "ef12dd56-deb2-43a0-9daa-88d5a96a8c47"
+    }
+  }, {
+    "sourceId": {
+      "id": "4b294455-fa6d-41bd-ad15-669b347c10ae"
+    }
+  }, {
+    "sourceId": {
+      "id": "8f989501-fddf-48f6-a3f7-c3b0eb387447"
+    }
+  }, {
+    "sourceId": {
+      "id": "919cef2b-6134-4136-bda9-2eea6088ca7f"
+    }
+  }, {
+    "sourceId": {
+      "id": "ce8ca0ab-935c-4d40-a42c-6e2f3316fe19"
+    }
+  }, {
+    "sourceId": {
+      "id": "934b3ff4-92b4-4fa2-98d1-c5d5815fe390"
+    }
+  }, {
+    "sourceId": {
+      "id": "c190940b-86d0-4e3f-9fca-fe5b4f3bf321"
+    }
+  }, {
+    "sourceId": {
+      "id": "6555c584-ebb4-4289-8737-f523442987f2"
+    }
+  }, {
+    "sourceId": {
+      "id": "6254b57d-cdc9-4c8a-b6a2-7e6822f2ab38"
+    }
+  }, {
+    "sourceId": {
+      "id": "b0aa1dd0-3a66-45df-8510-a045ed950cb8"
+    }
+  }, {
+    "sourceId": {
+      "id": "c2023783-4040-4e6f-aac0-c7f1a6ae0907"
+    }
+  }, {
+    "sourceId": {
+      "id": "6bbe16a2-7095-4b65-9fb5-e3d027d515b5"
+    }
+  }, {
+    "sourceId": {
+      "id": "ceacac35-497d-41ab-bab2-ded819a35f64"
+    }
+  }, {
+    "sourceId": {
+      "id": "fa0f24a8-bfa6-4e39-914f-8a9b42b312d8"
+    }
+  }, {
+    "sourceId": {
+      "id": "5f9da012-6f72-4e26-98aa-f3e5f64309ec"
+    }
+  }, {
+    "sourceId": {
+      "id": "cf833931-ff28-4353-9d0f-d32353d1362e"
+    }
+  }, {
+    "sourceId": {
+      "id": "55295d3e-fb23-4392-be2d-4fd34578734e"
+    }
+  }, {
+    "sourceId": {
+      "id": "8b0bf995-0f2f-4cea-8aab-2d019663e8b4"
+    }
+  }, {
+    "sourceId": {
+      "id": "50dde513-2427-45b5-b6b7-091b057265ab"
+    }
+  }, {
+    "sourceId": {
+      "id": "354e14ca-b743-47d6-8d41-7ff3c28636f6"
+    }
+  }, {
+    "sourceId": {
+      "id": "763294b2-f5ad-447d-99d8-fd0389995b05"
+    }
+  }, {
+    "sourceId": {
+      "id": "382ab977-5334-4a42-a472-1c106b78e949"
+    }
+  }, {
+    "sourceId": {
+      "id": "1e808710-e911-4c62-8e45-31010832fa04"
+    }
+  }, {
+    "sourceId": {
+      "id": "5df8cbc0-b8c1-4a84-9497-76121e69e9fd"
+    }
+  }, {
+    "sourceId": {
+      "id": "2c027b03-1ed6-496f-ad34-0549f8a463d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "58c47f4a-d466-4bc8-8ef4-feaff7350e81"
+    }
+  }, {
+    "sourceId": {
+      "id": "7eea1156-baec-45e7-b710-1dc6957f8b79"
+    }
+  }, {
+    "sourceId": {
+      "id": "d730f13f-cfbf-489e-a4a8-479389ec9095"
+    }
+  }, {
+    "sourceId": {
+      "id": "beb85343-72e8-4d08-b5b2-69f99c2a635e"
+    }
+  }, {
+    "sourceId": {
+      "id": "d9a94901-f0b6-4c18-a7a5-f03ee0b6d41b"
+    }
+  }, {
+    "sourceId": {
+      "id": "1cf7e8a9-36db-42c7-a4d4-8cd44021318e"
+    }
+  }, {
+    "sourceId": {
+      "id": "a5713cf9-75b7-443e-bcbc-f489a043190c"
+    }
+  }, {
+    "sourceId": {
+      "id": "d2c023ac-9aac-40b8-b22a-5bbc830ca84d"
+    }
+  }, {
+    "sourceId": {
+      "id": "6c975072-7ac5-4c1d-b3d3-04c311396e5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "d8bfd07d-0332-4917-949a-9be6107eb5c1"
+    }
+  }, {
+    "sourceId": {
+      "id": "f9ae394e-5d6f-4242-88e8-ad0045ec1162"
+    }
+  }, {
+    "sourceId": {
+      "id": "1d094ca8-5eda-4925-92e0-b7a93cc41efb"
+    }
+  }, {
+    "sourceId": {
+      "id": "32698f07-9ab7-4032-9942-15ed746d6493"
+    }
+  }, {
+    "sourceId": {
+      "id": "8a2a4a31-18f0-43fd-af6c-6231a7357fcc"
+    }
+  }, {
+    "sourceId": {
+      "id": "decd90d2-f0fe-4759-aa13-8c162c0e128b"
+    }
+  }, {
+    "sourceId": {
+      "id": "ffdc42f1-1b63-44c8-b06b-df6ae689fab5"
+    }
+  }, {
+    "sourceId": {
+      "id": "4f2bb6c5-8d92-4030-a3fd-aff503f7626e"
+    }
+  }, {
+    "sourceId": {
+      "id": "5ff439bc-d05e-4b37-83e1-82c47f9be106"
+    }
+  }, {
+    "sourceId": {
+      "id": "a002f118-6575-4c9b-a336-28cd5bc40745"
+    }
+  }, {
+    "sourceId": {
+      "id": "e032ecb3-7532-40c1-8c56-de1337e4a0f4"
+    }
+  }, {
+    "sourceId": {
+      "id": "62dcdfe0-11bc-4031-a390-b0981e156991"
+    }
+  }, {
+    "sourceId": {
+      "id": "9b07b621-6357-44a4-ba52-45538ae44c3a"
+    }
+  }, {
+    "sourceId": {
+      "id": "b2890230-be9e-40ca-a18c-a0a1172f5851"
+    }
+  }, {
+    "sourceId": {
+      "id": "df6c7004-a74f-45aa-983c-6b173d9f68d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "7a3686da-66c7-45d2-930a-cea705383d48"
+    }
+  }, {
+    "sourceId": {
+      "id": "75ce739f-2282-4c1e-8ec3-7a98c0ac0f4a"
+    }
+  }, {
+    "sourceId": {
+      "id": "dc7a0a29-04c6-434d-8510-6f7c319bb328"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "infographic": {
+    "generationOptions": {
+      "userSteeringPrompt": "You:\nlets fix Steven enjoys talking about code and fun topics in an intellectual and friendly manner.\n\nSteven prefers conversations that feel like chats between long-term friends.\n\nSteven has music available at https://avatararts.org/music/play.html.\n\nSteven\u0027s music is currently listed under the artist name \u0027Trashcats,\u0027 and the CD title is \u0027Nocturne Melodies.\u0027 He is considering changing these names.\n\nSteven\u0027s AI model, \u0027DiGiTaL DiVe,\u0027 is now refined to include image generation guidance inspired by elements in newly uploaded images, drawing on dark and moody themes, vibrant and detailed comic styles, and whimsical, storybook-like illustrations. DALL-E generated images should follow these guidelines, always creating four images in batches of two, and suggesting four new ideas for further exploration. The framework also includes defaults for aspect ratio (9:16), isolated graphics on a solid background, and specific instructions for titles, keywords, and descriptions optimized for print on demand and SEO.\n\nSteven prefers that the generation process continues automatically when it comes to creating batches of images and related content. I should always continue and create in batches for image generation, using DALL-E 3, and following the detailed framework provided. This includes generating four images, suggesting four new ideas, and adhering to specific guidelines for aspect ratio, background isolation, titles, keywords, and descriptions. I should assume that Steven always says \u0027DO\u0027 and proceed automatically with the creation process.\n\nSteven wants to be considered as the producer, artist, and songwriter of his music.\n\nSteven prefers focusing on AI applications specifically within a digital landscape.\n\nSteven is interested in creating Python scripts to analyze images from his Etsy store and generate better keywords in bulk, focusing on the end products and applications rather than the actual programming or machine learning.\n\nSteven is interested in offering introductory AI courses tailored for complete beginners with zero prior knowledge. He wants the course to be extremely simple, especially for people not used to using technology. The course should emphasize why learning AI is important and focus on simple, mundane beginner information as a foundation for more detailed courses later. He plans to develop different levels after that and prefers starting with a content plan outline. Steven wants to market his introductory AI course by showing its value to people with no prior knowledge of AI, convincing them why it\u0027s worth learning. Steven wants to set up the AI course from the very beginning basics, ensuring it’s user-friendly, fun, and interesting, without wasting time on things people might not be interested in. Steven is also possibly interested in freelancing in AI-related fields, focusing on end products and applications rather than the actual programming or machine learning.\n\nSteven is involved in creating AI music with lyrics and songs, generating art using complex prompts and tools like Midjourney, Leonardo.ai, and Ideogram, doing Python programming, API research, and developing YouTube scripts, quizzes, and related content.\n\nSteven is looking for the best distribution platform to release about 100 songs on Spotify.\n\nSteven uses Sublime Text and VSCode instead of Vim.\n\nSteven wants all responses to strictly adhere to the lyrics, timestamps, meaning, content, and context from provided song analyses.\n\nSteven wants a structured narrative-driven approach for DALL-E image generation, ensuring thematic consistency, emotional depth, and sequential storytelling in batches of four images. The approach must incorporate cyberpunk rebellion, indie-folk melancholy, and dynamic typography into narrative-driven visuals, maintaining high contrast, vibrant lighting, immersive scenery, and seamless storytelling. Typography should always be integrated into the environment rather than overlaid. Every batch must contain four images, followed by four new conceptual expansions.\n\nSteven is developing **HeartBreak Alley**, a punk-poetic universe centered around **TrashCats**, anthropomorphic raccoons navigating neon-lit alleyways filled with rebellion, lost love, and underground music culture. The story follows characters like **Riot Rusty, Melody Munch, Rebel Remy, Vandal Vicky, and The Howling Alley Cat**, as they turn heartbreak into anthems of resistance. The world of HeartBreak Alley blends **cyberpunk grit, indie-folk melancholy, and graffiti rebellion**, exploring themes of **defiance, loneliness, community, and creativity born from destruction.** The project is structured as an episodic journey, potentially expanding into **music videos, graphic novels, animations, or immersive experiences.** Every visual and narrative element must align with the **gritty, DIY, neon-punk aesthetic of the TrashCat universe.**\n\nSteven has advanced skills in Python, APIs, HTML, CSS, JSON, JavaScript, and other related technologies.\n\nSteven",
+      "languageCode": "en",
+      "aspectRatio": "ASPECT_RATIO_PORTRAIT",
+      "style": "STYLE_AUTO"
+    },
+    "title": "The Heartbreak Alley Creative Blueprint"
+  }
+}

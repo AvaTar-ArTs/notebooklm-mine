@@ -1,0 +1,1598 @@
+<h1 id="python-repository-aeo-seo-optimization-guide">Python Repository AEO/SEO Optimization Guide</h1>
+<p><strong>Complete Analysis and Implementation Strategy for Top 1-5% Answer Engine Optimization</strong></p>
+<hr>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li>
+<p><a href="#executive-summary">Executive Summary</a></p>
+</li>
+<li>
+<p><a href="#repository-structure-analysis">Repository Structure Analysis</a></p>
+</li>
+<li>
+<p><a href="#redundancies-and-naming-issues">Redundancies and Naming Issues</a></p>
+</li>
+<li>
+<p><a href="#intelligent-content-tagging-strategy">Intelligent Content Tagging Strategy</a></p>
+</li>
+<li>
+<p><a href="#structured-data-and-seo-enhancements">Structured Data and SEO Enhancements</a></p>
+</li>
+<li>
+<p><a href="#documentation-and-code-refactoring">Documentation and Code Refactoring</a></p>
+</li>
+<li>
+<p><a href="#implementation-tools">Implementation Tools</a></p>
+</li>
+</ol>
+<ul>
+<li>
+<p><a href="#repo-organizer-script">Repo Organizer Script</a></p>
+</li>
+<li>
+<p><a href="#usage-guide">Usage Guide</a></p>
+</li>
+</ul>
+<ol start="8">
+<li><a href="#professional-profile--marketing-materials">Professional Profile &amp; Marketing Materials</a></li>
+</ol>
+<ul>
+<li>
+<p><a href="#profile-descriptions">Profile Descriptions</a></p>
+</li>
+<li>
+<p><a href="#gig-offerings">Gig Offerings</a></p>
+</li>
+<li>
+<p><a href="#portfolio-html-pages">Portfolio HTML Pages</a></p>
+</li>
+</ul>
+<ol start="9">
+<li>
+<p><a href="#seoaeo-keyword-strategy">SEO/AEO Keyword Strategy</a></p>
+</li>
+<li>
+<p><a href="#references">References</a></p>
+</li>
+</ol>
+<hr>
+<h2 id="executive-summary">Executive Summary</h2>
+<p>This document provides a comprehensive strategy for optimizing a Python automation repository for top 1-5% performance in Answer Engine Optimization (AEO) and Search Engine Optimization (SEO). The repository analyzed contains hundreds of Python scripts covering automation, AI integration, media processing, and more.</p>
+<p><strong>Key Objectives:</strong></p>
+<ul>
+<li>
+<p>Restructure repository for semantic clarity and content discovery</p>
+</li>
+<li>
+<p>Implement intelligent content tagging and categorization</p>
+</li>
+<li>
+<p>Add structured data markup (JSON-LD schema)</p>
+</li>
+<li>
+<p>Create comprehensive documentation</p>
+</li>
+<li>
+<p>Optimize for answer engines and search crawlers</p>
+</li>
+</ul>
+<hr>
+<h2 id="repository-structure-analysis">Repository Structure Analysis</h2>
+<h3 id="current-multi-depth-structure">Current Multi-Depth Structure</h3>
+<p>The <strong><code>pythons</code></strong> repository is a large collection of Python scripts organized into multiple nested folders. Key findings:</p>
+<h4 id="root-level-issues">Root-Level Issues</h4>
+<ul>
+<li>
+<p><strong>~395 scripts</strong> directly in root directory (e.g., <code>instagram-*.py</code>, <code>openai-*.py</code>, <code>organize-*.py</code>)</p>
+</li>
+<li>
+<p>Mix of configuration files (<code>mkdocs.yml</code>, <code>.gitignore</code>), JSON indexes, and Markdown notes</p>
+</li>
+<li>
+<p>Analysis output folders with timestamps (<code>MULTI_DEPTH_ANALYSIS_20251128_*</code>)</p>
+</li>
+<li>
+<p>Hidden config folders (<code>.claude/</code>, <code>.context7/</code>) adding clutter</p>
+</li>
+</ul>
+<h4 id="thematic-folders-partial-organization">Thematic Folders (Partial Organization)</h4>
+<ul>
+<li>
+<p><strong><code>transcribe/</code></strong> – Audio/video transcription tools with documentation</p>
+</li>
+<li>
+<p><strong><code>youtube/</code></strong> – YouTube automation and analysis scripts</p>
+</li>
+<li>
+<p><strong><code>clean/</code></strong> – File cleanup/sorting (vague naming)</p>
+</li>
+<li>
+<p><strong><code>Python Automation Arsenal/</code></strong> – Documentation hub (inconsistent naming)</p>
+</li>
+<li>
+<p><strong><code>docs/</code></strong> – MkDocs source (minimal content)</p>
+</li>
+<li>
+<p><strong><code>site/</code></strong> – Generated site (should be on gh-pages branch)</p>
+</li>
+</ul>
+<h4 id="documentation-organization">Documentation Organization</h4>
+<ul>
+<li>
+<p><strong><code>md/</code> folder</strong> contains analysis documents:</p>
+</li>
+<li>
+<p><code>SCRIPTS_BY_CATEGORY.md</code> (13 categories defined)</p>
+</li>
+<li>
+<p><code>PYTHONS_DIRECTORY_ANALYSIS.md</code></p>
+</li>
+<li>
+<p><code>START_HERE_FIRST.md</code></p>
+</li>
+<li>
+<p>Overlap between <code>md/</code> and <code>Python Automation Arsenal/</code> folders</p>
+</li>
+</ul>
+<h4 id="third-party-projects">Third-Party Projects</h4>
+<ul>
+<li>
+<p><code>Twitch-Streamer-GPT-main/</code></p>
+</li>
+<li>
+<p><code>YT-Comment-Bot-master/</code></p>
+</li>
+<li>
+<p><code>axolotl-main/</code> (very large, 7 levels deep)</p>
+</li>
+<li>
+<p><code>LLM_Course_Engineers_Handbook_Cover/</code></p>
+</li>
+</ul>
+<p><strong>Recommendation:</strong> Use git submodules or dependencies instead of vendoring full projects.</p>
+<h3 id="overall-assessment">Overall Assessment</h3>
+<p>The current structure <strong>lacks clear hierarchy for content discovery</strong>. Some thematic grouping exists, but many scripts remain at root. Analysis artifacts and duplicated docs further dilute clarity. Answer engines favor <strong>logical, well-organized paths</strong> that reflect content semantics.</p>
+<hr>
+<h2 id="redundancies-and-naming-issues">Redundancies and Naming Issues</h2>
+<h3 id="critical-issues-to-address">Critical Issues to Address</h3>
+<h4 id="1-duplicate-files">1. Duplicate Files</h4>
+<ul>
+<li>
+<p>Scripts appear in both root and subfolders (e.g., transcription scripts)</p>
+</li>
+<li>
+<p><strong>Impact:</strong> Confusion about current version, duplicate content for SEO</p>
+</li>
+<li>
+<p><strong>Solution:</strong> Remove duplicates, maintain single canonical location</p>
+</li>
+</ul>
+<h4 id="2-inconsistent-folder-names">2. Inconsistent Folder Names</h4>
+<ul>
+<li>
+<p><code>clean/</code> is vague → rename to <code>file_cleanup_tools</code> or <code>media_sorting</code></p>
+</li>
+<li>
+<p><code>Python Automation ArsenalREADME.md</code> → missing space/hyphen</p>
+</li>
+<li>
+<p><code>YT-Comment-Bot-master/</code> → standardize to <code>yt-comment-bot/</code></p>
+</li>
+</ul>
+<h4 id="3-ambiguous-script-names">3. Ambiguous Script Names</h4>
+<p>Examples: <code>massive.py</code>, <code>ultra.py</code>, <code>multi.py</code>, <code>loop.py</code>, <code>system.py</code>, <code>other.py</code>, <code>default.py</code></p>
+<ul>
+<li><strong>Solution:</strong> Rename to descriptive names (e.g., <code>massive_dataset_processor.py</code>)</li>
+</ul>
+<h4 id="4-version-naming-conflicts">4. Version Naming Conflicts</h4>
+<ul>
+<li>
+<p><code>api-key-inventory.py</code> and <code>api-key-inventory-v2.py</code> coexisting</p>
+</li>
+<li>
+<p><strong>Solution:</strong> Deprecate/remove old versions or move to <code>archive/</code></p>
+</li>
+</ul>
+<h4 id="5-scattered-thematic-scripts">5. Scattered Thematic Scripts</h4>
+<ul>
+<li>
+<p>Instagram automation scripts (<code>instagram-*.py</code>) not grouped</p>
+</li>
+<li>
+<p>Similar issue with <code>openai-*</code>, <code>leonardo-*</code>, <code>suno-*</code> prefixes</p>
+</li>
+<li>
+<p><strong>Solution:</strong> Create thematic folders matching <code>SCRIPTS_BY_CATEGORY.md</code> taxonomy</p>
+</li>
+</ul>
+<h4 id="6-duplicate-documentation">6. Duplicate Documentation</h4>
+<ul>
+<li>
+<p>Multiple README variants in different locations</p>
+</li>
+<li>
+<p><strong>Solution:</strong> Single source of truth in <code>docs/</code> directory</p>
+</li>
+</ul>
+<hr>
+<h2 id="intelligent-content-tagging-strategy">Intelligent Content Tagging Strategy</h2>
+<h3 id="1-restructure-into-topical-directories">1. Restructure into Topical Directories</h3>
+<p>Create folders based on the 13 categories from <code>SCRIPTS_BY_CATEGORY.md</code>:</p>
+<pre><code>
+api_integration/
+
+automation_bots/
+
+content_generation/
+
+data_processing/
+
+file_organization/
+
+media_image/
+
+media_audio_video/
+
+web_scraping/
+
+social_media/
+
+ai_tools/
+
+testing_debug/
+
+miscellaneous/
+
+</code></pre>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>
+<p>Cleaner URLs on documentation site</p>
+</li>
+<li>
+<p>Answer engines favor logical paths</p>
+</li>
+<li>
+<p>Signals topical relevance and builds authority</p>
+</li>
+</ul>
+<h3 id="2-add-descriptive-tags-in-documentation">2. Add Descriptive Tags in Documentation</h3>
+<p>Each script/tool should have explicit tags:</p>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+Tags: #Instagram, #automation, #social-media
+
+</code></pre>
+<p>Use front matter in MkDocs:</p>
+<pre><code class="language-yaml lang-yaml no-auto-prettify">
+---
+
+title: Instagram Auto-Follow Bot
+
+description: &#34;A Python script that automatically follows users on Instagram.&#34;
+
+categories: [&#34;Automation &amp; Bot Frameworks&#34;, &#34;Social Media&#34;, &#34;Instagram&#34;]
+
+tags: [&#34;Instagram&#34;, &#34;bot&#34;, &#34;automation&#34;]
+
+---
+
+</code></pre>
+<h3 id="3-leverage-category-documentation">3. Leverage Category Documentation</h3>
+<p>Transform <code>SCRIPTS_BY_CATEGORY.md</code> into:</p>
+<ul>
+<li>
+<p>Category hub pages in documentation</p>
+</li>
+<li>
+<p>Each category page lists tools with descriptions</p>
+</li>
+<li>
+<p>Creates topic authority hubs for SEO</p>
+</li>
+</ul>
+<h3 id="4-add-brief-script-descriptions">4. Add Brief Script Descriptions</h3>
+<p>For each script, add:</p>
+<ul>
+<li>
+<p>One-line description in file header/docstring</p>
+</li>
+<li>
+<p>Q&amp;A format in documentation (&#34;Q: What does this do? A: It automates...&#34;)</p>
+</li>
+<li>
+<p>Format content for answer engine consumption</p>
+</li>
+</ul>
+<h3 id="5-avoid-over-nesting">5. Avoid Over-Nesting</h3>
+<p>Keep hierarchy flat (2-3 levels max). Group related items but maintain navigability.</p>
+<hr>
+<h2 id="structured-data-and-seo-enhancements">Structured Data and SEO Enhancements</h2>
+<h3 id="schema-markup-implementation">Schema Markup Implementation</h3>
+<h4 id="faqpage-schema">FAQPage Schema</h4>
+<p>For FAQ sections:</p>
+<pre><code class="language-json lang-json no-auto-prettify">
+{
+
+&#34;@context&#34;: &#34;https://schema.org&#34;,
+
+&#34;@type&#34;: &#34;FAQPage&#34;,
+
+&#34;mainEntity&#34;: [
+
+{
+
+&#34;@type&#34;: &#34;Question&#34;,
+
+&#34;name&#34;: &#34;What does this script do?&#34;,
+
+&#34;acceptedAnswer&#34;: {
+
+&#34;@type&#34;: &#34;Answer&#34;,
+
+&#34;text&#34;: &#34;This script automates...&#34;
+
+}
+
+}
+
+]
+
+}
+
+</code></pre>
+<h4 id="howto-schema">HowTo Schema</h4>
+<p>For step-by-step guides:</p>
+<pre><code class="language-json lang-json no-auto-prettify">
+{
+
+&#34;@context&#34;: &#34;https://schema.org&#34;,
+
+&#34;@type&#34;: &#34;HowTo&#34;,
+
+&#34;name&#34;: &#34;How to use Instagram Auto-Follow Bot&#34;,
+
+&#34;step&#34;: [...]
+
+}
+
+</code></pre>
+<h4 id="softwaresourcecode-schema">SoftwareSourceCode Schema</h4>
+<p>For script documentation pages:</p>
+<pre><code class="language-json lang-json no-auto-prettify">
+{
+
+&#34;@context&#34;: &#34;https://schema.org&#34;,
+
+&#34;@type&#34;: &#34;SoftwareSourceCode&#34;,
+
+&#34;programmingLanguage&#34;: &#34;Python&#34;,
+
+&#34;name&#34;: &#34;Instagram Auto-Follow Bot&#34;,
+
+&#34;description&#34;: &#34;...&#34;,
+
+&#34;codeRepository&#34;: &#34;https://github.com/...&#34;
+
+}
+
+</code></pre>
+<h4 id="breadcrumblist-schema">BreadcrumbList Schema</h4>
+<p>For site navigation hierarchy</p>
+<h4 id="organization-author-schema">Organization/Author Schema</h4>
+<p>Reinforces credibility (E-E-A-T)</p>
+<h3 id="meta-tags-optimization">Meta Tags Optimization</h3>
+<p>Every page should have:</p>
+<ul>
+<li>
+<p><strong>Title tag</strong> (≤60 characters): <code>Instagram Auto-Follow Bot – Python Automation Arsenal</code></p>
+</li>
+<li>
+<p><strong>Meta description</strong> (150-160 characters): Include keywords and value proposition</p>
+</li>
+</ul>
+<h3 id="technical-seo">Technical SEO</h3>
+<ul>
+<li>
+<p>Ensure static HTML (answer engines struggle with JavaScript)</p>
+</li>
+<li>
+<p>Generate XML sitemap</p>
+</li>
+<li>
+<p>Fast load times</p>
+</li>
+<li>
+<p>Progressive enhancement for interactive features</p>
+</li>
+</ul>
+<h3 id="faq-q-a-hub">FAQ/Q&amp;A Hub</h3>
+<p>Create global FAQ page addressing:</p>
+<ul>
+<li>
+<p>&#34;What is Python Automation Arsenal?&#34;</p>
+</li>
+<li>
+<p>&#34;How do I install and use these scripts?&#34;</p>
+</li>
+<li>
+<p>&#34;Which script should I use for X task?&#34;</p>
+</li>
+</ul>
+<p>Mark up with FAQPage schema for rich results.</p>
+<hr>
+<h2 id="documentation-and-code-refactoring">Documentation and Code Refactoring</h2>
+<h3 id="root-readme">Root README</h3>
+<p>Create comprehensive <code>README.md</code> with:</p>
+<ul>
+<li>
+<p>Project description</p>
+</li>
+<li>
+<p>Main categories overview</p>
+</li>
+<li>
+<p>Links to docs site and &#34;Start Here&#34; guide</p>
+</li>
+<li>
+<p>Relevant keywords naturally integrated</p>
+</li>
+</ul>
+<h3 id="folder-level-readmes">Folder-Level READMEs</h3>
+<p>Each major subfolder should have <code>README.md</code>:</p>
+<ul>
+<li>
+<p>Purpose of module</p>
+</li>
+<li>
+<p>Setup instructions</p>
+</li>
+<li>
+<p>List of scripts with brief descriptions</p>
+</li>
+<li>
+<p>Installation requirements (API keys, dependencies)</p>
+</li>
+</ul>
+<h3 id="docstrings-integration">Docstrings Integration</h3>
+<ul>
+<li>
+<p>Add docstrings to Python scripts (Google/NumPy style)</p>
+</li>
+<li>
+<p>Enables auto-generated API docs (Sphinx/mkdocstrings)</p>
+</li>
+<li>
+<p>Improves code quality perception</p>
+</li>
+</ul>
+<h3 id="script-consolidation">Script Consolidation</h3>
+<ul>
+<li>
+<p>Identify similar scripts for merging</p>
+</li>
+<li>
+<p>Create configurable tools instead of multiple variants</p>
+</li>
+<li>
+<p>Reduces redundancy and improves maintainability</p>
+</li>
+</ul>
+<h3 id="archive-outdated-code">Archive Outdated Code</h3>
+<ul>
+<li>
+<p>Remove or move deprecated scripts to <code>archive/</code></p>
+</li>
+<li>
+<p>Clearly label legacy code</p>
+</li>
+<li>
+<p>Don&#39;t publish archive in docs navigation</p>
+</li>
+</ul>
+<h3 id="usage-examples-and-tutorials">Usage Examples and Tutorials</h3>
+<ul>
+<li>
+<p>Command-line examples with output</p>
+</li>
+<li>
+<p>Step-by-step configuration guides</p>
+</li>
+<li>
+<p>Tutorial pages for common workflows</p>
+</li>
+<li>
+<p>Target long-tail search queries</p>
+</li>
+</ul>
+<h3 id="consistent-formatting">Consistent Formatting</h3>
+<p>Standard structure for each script page:</p>
+<ul>
+<li>
+<p>Overview (what it does)</p>
+</li>
+<li>
+<p>Usage (how to run)</p>
+</li>
+<li>
+<p>Options/Configuration</p>
+</li>
+<li>
+<p>Examples</p>
+</li>
+<li>
+<p>Related Tools</p>
+</li>
+</ul>
+<hr>
+<h2 id="implementation-tools">Implementation Tools</h2>
+<h3 id="repo-organizer-script">Repo Organizer Script</h3>
+<p>A content-aware Python script that:</p>
+<ol>
+<li>
+<p>Scans repository for <code>.py</code> files</p>
+</li>
+<li>
+<p>Parses AST to infer purpose (imports, functions, docstrings)</p>
+</li>
+<li>
+<p>Categorizes into topic folders</p>
+</li>
+<li>
+<p>Proposes function-based renames</p>
+</li>
+<li>
+<p>Generates reports (Markdown + JSON)</p>
+</li>
+<li>
+<p>Optionally applies moves/renames with <code>git mv</code></p>
+</li>
+</ol>
+<p><strong>Key Features:</strong></p>
+<ul>
+<li>
+<p>Safe by default (dry-run mode)</p>
+</li>
+<li>
+<p>Deterministic naming</p>
+</li>
+<li>
+<p>Reports syntax errors (doesn&#39;t auto-fix risky issues)</p>
+</li>
+<li>
+<p>Safe file hygiene (BOM removal, line endings, whitespace)</p>
+</li>
+</ul>
+<h4 id="script-location">Script Location</h4>
+<p>The complete <code>repo_organizer.py</code> script is included below. Save it as <code>repo_organizer.py</code> in your repository root.</p>
+<pre><code class="language-python lang-python no-auto-prettify">
+#!/usr/bin/env python3
+
+&#34;&#34;&#34;
+
+repo_organizer.py
+
+Content-aware sorter/renamer for Python script collections.
+
+What it does:
+
+- Scans for .py files
+
+- Parses AST to infer &#34;what it is&#34;
+
+- Categorizes into topic folders
+
+- Proposes function-based renames
+
+- (Optional) applies moves/renames with git mv
+
+- Performs safe fixups (BOM, whitespace, line endings) if requested
+
+- Runs compile checks and emits a JSON + Markdown report
+
+Design goals:
+
+- Safe by default (dry-run)
+
+- Deterministic naming
+
+- Minimal &#34;magic&#34; error fixing (reports syntax issues rather than guessing)
+
+Usage:
+
+python repo_organizer.py /path/to/repo --dry-run
+
+python repo_organizer.py /path/to/repo --apply --fix-safe
+
+&#34;&#34;&#34;
+
+from __future__ import annotations
+
+import argparse
+
+import ast
+
+import hashlib
+
+import json
+
+import os
+
+import re
+
+import shutil
+
+import subprocess
+
+import sys
+
+from dataclasses import asdict, dataclass, field
+
+from datetime import datetime
+
+from pathlib import Path
+
+from typing import Dict, List, Optional, Set, Tuple
+
+# -------------------------
+
+# Heuristics / Taxonomy
+
+# -------------------------
+
+CATEGORY_RULES = [
+
+# Most specific first
+
+(&#34;media/transcribe&#34;, {&#34;whisper&#34;, &#34;transcrib&#34;, &#34;subtitle&#34;, &#34;srt&#34;, &#34;vtt&#34;}, {&#34;openai&#34;, &#34;whisper&#34;}),
+
+(&#34;social/youtube&#34;, {&#34;youtube&#34;, &#34;yt&#34;, &#34;ytmusic&#34;}, set()),
+
+(&#34;social/instagram&#34;, {&#34;instagram&#34;, &#34;insta&#34;, &#34;ig&#34;}, set()),
+
+(&#34;ai/openai&#34;, {&#34;openai&#34;, &#34;gpt&#34;, &#34;chatgpt&#34;}, {&#34;openai&#34;}),
+
+(&#34;ai/image&#34;, {&#34;leonardo&#34;, &#34;stable&#34;, &#34;diffusion&#34;, &#34;dalle&#34;, &#34;midjourney&#34;}, set()),
+
+(&#34;ai/audio&#34;, {&#34;suno&#34;, &#34;tts&#34;, &#34;voice&#34;, &#34;elevenlabs&#34;}, set()),
+
+(&#34;web/scraping&#34;, {&#34;scrape&#34;, &#34;crawler&#34;, &#34;selenium&#34;, &#34;playwright&#34;, &#34;beautifulsoup&#34;, &#34;requests&#34;, &#34;bs4&#34;}, set()),
+
+(&#34;files/organize&#34;, {&#34;organize&#34;, &#34;rename&#34;, &#34;dedupe&#34;, &#34;duplicate&#34;, &#34;sort&#34;, &#34;cleanup&#34;, &#34;archive&#34;}, set()),
+
+(&#34;media/video&#34;, {&#34;ffmpeg&#34;, &#34;mp4&#34;, &#34;mkv&#34;, &#34;video&#34;, &#34;frame&#34;}, set()),
+
+(&#34;media/audio&#34;, {&#34;wav&#34;, &#34;mp3&#34;, &#34;audio&#34;, &#34;spectrogram&#34;}, set()),
+
+(&#34;data/etl&#34;, {&#34;csv&#34;, &#34;json&#34;, &#34;parquet&#34;, &#34;etl&#34;, &#34;transform&#34;, &#34;pandas&#34;}, {&#34;pandas&#34;}),
+
+(&#34;system/devops&#34;, {&#34;docker&#34;, &#34;k8s&#34;, &#34;terraform&#34;, &#34;shell&#34;, &#34;ci&#34;, &#34;github&#34;}, set()),
+
+(&#34;misc&#34;, set(), set()),
+
+]
+
+# Words to avoid as filenames (too vague)
+
+VAGUE = {&#34;main&#34;, &#34;script&#34;, &#34;tool&#34;, &#34;utils&#34;, &#34;test&#34;, &#34;temp&#34;, &#34;draft&#34;, &#34;new&#34;, &#34;final&#34;, &#34;copy&#34;, &#34;old&#34;, &#34;v2&#34;, &#34;v3&#34;}
+
+STOPWORDS = {
+
+&#34;the&#34;, &#34;and&#34;, &#34;or&#34;, &#34;to&#34;, &#34;for&#34;, &#34;of&#34;, &#34;in&#34;, &#34;on&#34;, &#34;with&#34;, &#34;from&#34;, &#34;by&#34;, &#34;a&#34;, &#34;an&#34;, &#34;is&#34;, &#34;it&#34;, &#34;this&#34;
+
+}
+
+SAFE_NAME_RE = re.compile(r&#34;[^a-z0-9_]+&#34;)
+
+@dataclass
+
+class FileInsight:
+
+path: str
+
+relpath: str
+
+sha1: str
+
+size: int
+
+has_syntax_error: bool = False
+
+syntax_error: Optional[str] = None
+
+imports: List[str] = field(default_factory=list)
+
+defs: List[str] = field(default_factory=list) # function/class names
+
+has_main: bool = False
+
+top_doc: str = &#34;&#34;
+
+guessed_category: str = &#34;misc&#34;
+
+proposed_relpath: Optional[str] = None
+
+proposed_name: Optional[str] = None
+
+notes: List[str] = field(default_factory=list)
+
+# -------------------------
+
+# Utility
+
+# -------------------------
+
+def sha1_bytes(b: bytes) -&gt; str:
+
+return hashlib.sha1(b).hexdigest()
+
+def read_bytes(p: Path) -&gt; bytes:
+
+return p.read_bytes()
+
+def write_bytes(p: Path, b: bytes) -&gt; None:
+
+p.parent.mkdir(parents=True, exist_ok=True)
+
+p.write_bytes(b)
+
+def safe_fix_bytes(b: bytes) -&gt; Tuple[bytes, List[str]]:
+
+&#34;&#34;&#34;Safe, boring fixes:
+
+- Remove UTF-8 BOM
+
+- Normalize CRLF -&gt; LF
+
+- Strip trailing whitespace lines
+
+- Ensure file ends with newline
+
+&#34;&#34;&#34;
+
+notes = []
+
+# BOM
+
+if b.startswith(b&#34;\xef\xbb\xbf&#34;):
+
+b = b[3:]
+
+notes.append(&#34;removed_utf8_bom&#34;)
+
+# Normalize line endings
+
+if b&#34;\r\n&#34; in b:
+
+b = b.replace(b&#34;\r\n&#34;, b&#34;\n&#34;)
+
+notes.append(&#34;normalized_crlf_to_lf&#34;)
+
+# If file looks binary-ish, skip
+
+if b&#34;\x00&#34; in b:
+
+notes.append(&#34;binary_null_found_skipped_fixes&#34;)
+
+return b, notes
+
+try:
+
+text = b.decode(&#34;utf-8&#34;)
+
+except UnicodeDecodeError:
+
+notes.append(&#34;utf8_decode_failed_skipped_fixes&#34;)
+
+return b, notes
+
+# Strip trailing whitespace
+
+lines = [ln.rstrip() for ln in text.split(&#34;\n&#34;)]
+
+new_text = &#34;\n&#34;.join(lines)
+
+if new_text != text:
+
+notes.append(&#34;stripped_trailing_whitespace&#34;)
+
+# Ensure newline at EOF
+
+if not new_text.endswith(&#34;\n&#34;):
+
+new_text += &#34;\n&#34;
+
+notes.append(&#34;added_final_newline&#34;)
+
+return new_text.encode(&#34;utf-8&#34;), notes
+
+def run(cmd: List[str], cwd: Path) -&gt; Tuple[int, str]:
+
+try:
+
+proc = subprocess.run(cmd, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+return proc.returncode, proc.stdout
+
+except FileNotFoundError:
+
+return 127, f&#34;command_not_found: {&#39; &#39;.join(cmd)}&#34;
+
+def is_git_repo(root: Path) -&gt; bool:
+
+return (root / &#34;.git&#34;).exists()
+
+def git_mv_or_mv(root: Path, src: Path, dst: Path) -&gt; Tuple[bool, str]:
+
+dst.parent.mkdir(parents=True, exist_ok=True)
+
+if is_git_repo(root):
+
+code, out = run([&#34;git&#34;, &#34;mv&#34;, str(src), str(dst)], cwd=root)
+
+if code == 0:
+
+return True, &#34;git_mv&#34;
+
+shutil.move(str(src), str(dst))
+
+return True, &#34;mv&#34;
+
+def slugify(parts: List[str], max_len: int = 60) -&gt; str:
+
+# Clean and combine into snake_case
+
+words = []
+
+for p in parts:
+
+p = p.lower()
+
+p = SAFE_NAME_RE.sub(&#34;_&#34;, p)
+
+p = p.strip(&#34;_&#34;)
+
+for w in p.split(&#34;_&#34;):
+
+if not w or w in STOPWORDS:
+
+continue
+
+words.append(w)
+
+# Remove vague words while preserving some signal
+
+filtered = [w for w in words if w not in VAGUE]
+
+if not filtered:
+
+filtered = words[:]
+
+name = &#34;_&#34;.join(filtered)[:max_len].strip(&#34;_&#34;)
+
+name = re.sub(r&#34;_+&#34;, &#34;_&#34;, name)
+
+return name or &#34;script&#34;
+
+def summarize_doc(doc: str) -&gt; str:
+
+doc = (doc or &#34;&#34;).strip()
+
+doc = re.sub(r&#34;\s+&#34;, &#34; &#34;, doc)
+
+return doc[:180]
+
+def parse_ast_for_insight(path: Path) -&gt; Tuple[bool, Optional[str], List[str], List[str], bool, str]:
+
+&#34;&#34;&#34;
+
+Returns:
+
+has_syntax_error, syntax_error, imports, defs, has_main, top_doc
+
+&#34;&#34;&#34;
+
+raw = path.read_text(encoding=&#34;utf-8&#34;, errors=&#34;replace&#34;)
+
+try:
+
+tree = ast.parse(raw, filename=str(path))
+
+except SyntaxError as e:
+
+return True, f&#34;{e.msg} (line {e.lineno}:{e.offset})&#34;, [], [], False, &#34;&#34;
+
+imports: Set[str] = set()
+
+defs: List[str] = []
+
+has_main = False
+
+top_doc = ast.get_docstring(tree) or &#34;&#34;
+
+for node in ast.walk(tree):
+
+if isinstance(node, ast.Import):
+
+for n in node.names:
+
+imports.add(n.name.split(&#34;.&#34;)[0])
+
+elif isinstance(node, ast.ImportFrom):
+
+if node.module:
+
+imports.add(node.module.split(&#34;.&#34;)[0])
+
+elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+
+defs.append(node.name)
+
+elif isinstance(node, ast.Compare):
+
+# Detect if __name__ == &#34;__main__&#34;
+
+try:
+
+if (
+
+isinstance(node.left, ast.Name)
+
+and node.left.id == &#34;__name__&#34;
+
+and any(isinstance(op, ast.Eq) for op in node.ops)
+
+and any(isinstance(c, ast.Constant) and c.value == &#34;__main__&#34; for c in node.comparators)
+
+):
+
+has_main = True
+
+except Exception:
+
+pass
+
+return False, None, sorted(imports), defs[:50], has_main, summarize_doc(top_doc)
+
+def guess_category(filename: str, imports: List[str], defs: List[str], doc: str) -&gt; str:
+
+hay = &#34; &#34;.join([filename.lower(), &#34; &#34;.join(imports).lower(), &#34; &#34;.join(defs).lower(), (doc or &#34;&#34;).lower()])
+
+for cat, keywords, required_imports in CATEGORY_RULES:
+
+if required_imports and not (required_imports &amp; set(imports)):
+
+continue
+
+if keywords and any(k in hay for k in keywords):
+
+return cat
+
+return &#34;misc&#34;
+
+def propose_name(fi: FileInsight) -&gt; str:
+
+&#34;&#34;&#34;
+
+Naming strategy:
+
+- Prefer docstring keywords + key defs
+
+- Use filename tokens as fallback
+
+- Append short hash if collision risk
+
+&#34;&#34;&#34;
+
+base = Path(fi.relpath).stem
+
+doc_words = re.findall(r&#34;[A-Za-z0-9]+&#34;, (fi.top_doc or &#34;&#34;))
+
+doc_words = [w for w in doc_words if len(w) &gt; 2][:8]
+
+defs = [d for d in fi.defs if not d.startswith(&#34;_&#34;)][:5]
+
+imports = [i for i in fi.imports][:5]
+
+# Choose parts by signal strength
+
+parts = []
+
+if doc_words:
+
+parts.extend(doc_words[:4])
+
+if defs:
+
+parts.extend(defs[:2])
+
+if not parts:
+
+parts.extend(base.split(&#34;-&#34;))
+
+parts.extend(imports[:2])
+
+name = slugify(parts)
+
+return name
+
+def build_collision_map(proposals: List[Tuple[str, str]]) -&gt; Dict[str, int]:
+
+&#34;&#34;&#34;
+
+proposals: list of (original_relpath, proposed_relpath)
+
+&#34;&#34;&#34;
+
+counts: Dict[str, int] = {}
+
+for _, dst in proposals:
+
+counts[dst] = counts.get(dst, 0) + 1
+
+return counts
+
+# -------------------------
+
+# Main
+
+# -------------------------
+
+def main() -&gt; int:
+
+ap = argparse.ArgumentParser()
+
+ap.add_argument(&#34;root&#34;, help=&#34;Path to repository root&#34;)
+
+ap.add_argument(&#34;--apply&#34;, action=&#34;store_true&#34;, help=&#34;Apply moves/renames (default: dry-run)&#34;)
+
+ap.add_argument(&#34;--fix-safe&#34;, action=&#34;store_true&#34;, help=&#34;Apply safe fixups in-place before analysis (BOM, whitespace, LF)&#34;)
+
+ap.add_argument(&#34;--include&#34;, default=&#34;**/*.py&#34;, help=&#34;Glob pattern for files (default: **/*.py)&#34;)
+
+ap.add_argument(&#34;--exclude&#34;, action=&#34;append&#34;, default=[&#34;**/.git/**&#34;, &#34;**/site/**&#34;, &#34;**/__pycache__/**&#34;],
+
+help=&#34;Glob patterns to exclude (can pass multiple)&#34;)
+
+ap.add_argument(&#34;--report-dir&#34;, default=&#34;organizer_reports&#34;, help=&#34;Where to write reports&#34;)
+
+args = ap.parse_args()
+
+root = Path(args.root).resolve()
+
+if not root.exists():
+
+print(f&#34;ERROR: root not found: {root}&#34;, file=sys.stderr)
+
+return 2
+
+# Collect files
+
+all_files = list(root.glob(args.include))
+
+def excluded(p: Path) -&gt; bool:
+
+rel = p.relative_to(root).as_posix()
+
+for ex in args.exclude:
+
+if Path(rel).match(ex.replace(&#34;**/&#34;, &#34;&#34;)) or p.match(ex):
+
+return True
+
+return False
+
+py_files = [p for p in all_files if p.is_file() and p.suffix == &#34;.py&#34; and not excluded(p)]
+
+py_files.sort(key=lambda p: p.as_posix())
+
+insights: List[FileInsight] = []
+
+# Optional safe fix pass
+
+if args.fix_safe:
+
+for p in py_files:
+
+b = read_bytes(p)
+
+fixed, notes = safe_fix_bytes(b)
+
+if fixed != b:
+
+write_bytes(p, fixed)
+
+# Analyze
+
+for p in py_files:
+
+rel = p.relative_to(root).as_posix()
+
+b = read_bytes(p)
+
+fi = FileInsight(
+
+path=str(p),
+
+relpath=rel,
+
+sha1=sha1_bytes(b),
+
+size=len(b),
+
+)
+
+has_err, err, imports, defs, has_main, top_doc = parse_ast_for_insight(p)
+
+fi.has_syntax_error = has_err
+
+fi.syntax_error = err
+
+fi.imports = imports
+
+fi.defs = defs
+
+fi.has_main = has_main
+
+fi.top_doc = top_doc
+
+# Guess category and name
+
+fi.guessed_category = guess_category(Path(rel).name, imports, defs, top_doc)
+
+proposed = propose_name(fi)
+
+# If file already looks well-named, keep it
+
+current_stem = Path(rel).stem.lower()
+
+if len(current_stem) &gt;= 8 and current_stem.replace(&#34;-&#34;, &#34;_&#34;) == proposed:
+
+fi.notes.append(&#34;kept_existing_name_signal_match&#34;)
+
+proposed = current_stem.replace(&#34;-&#34;, &#34;_&#34;)
+
+fi.proposed_name = proposed
+
+# Place scripts into category folder, preserve extension
+
+dst_rel = f&#34;{fi.guessed_category}/{proposed}.py&#34;
+
+fi.proposed_relpath = dst_rel
+
+insights.append(fi)
+
+# Handle collisions: append short hash suffix if multiple want same destination
+
+proposals = [(i.relpath, i.proposed_relpath or &#34;&#34;) for i in insights]
+
+collisions = build_collision_map(proposals)
+
+for fi in insights:
+
+dst = fi.proposed_relpath or &#34;&#34;
+
+if collisions.get(dst, 0) &gt; 1:
+
+# Add stable suffix from content hash
+
+suffix = fi.sha1[:6]
+
+p = Path(dst)
+
+fi.proposed_relpath = str(p.with_name(f&#34;{p.stem}_{suffix}{p.suffix}&#34;))
+
+fi.notes.append(&#34;collision_suffix_added&#34;)
+
+# Produce report
+
+ts = datetime.now().strftime(&#34;%Y%m%d_%H%M%S&#34;)
+
+report_dir = root / args.report_dir / f&#34;run_{ts}&#34;
+
+report_dir.mkdir(parents=True, exist_ok=True)
+
+# Compile check summary using python -m py_compile per file
+
+compile_failures = []
+
+for fi in insights:
+
+if fi.has_syntax_error:
+
+compile_failures.append((fi.relpath, fi.syntax_error or &#34;syntax_error&#34;))
+
+continue
+
+code, out = run([sys.executable, &#34;-m&#34;, &#34;py_compile&#34;, fi.path], cwd=root)
+
+if code != 0:
+
+compile_failures.append((fi.relpath, out.strip()[:500]))
+
+out_json = report_dir / &#34;organizer_report.json&#34;
+
+out_md = report_dir / &#34;organizer_report.md&#34;
+
+out_plan = report_dir / &#34;move_plan.json&#34;
+
+json.dump([asdict(i) for i in insights], out_json.open(&#34;w&#34;, encoding=&#34;utf-8&#34;), indent=2)
+
+move_plan = []
+
+for fi in insights:
+
+if not fi.proposed_relpath:
+
+continue
+
+if fi.relpath == fi.proposed_relpath:
+
+continue
+
+move_plan.append({&#34;src&#34;: fi.relpath, &#34;dst&#34;: fi.proposed_relpath, &#34;sha1&#34;: fi.sha1, &#34;notes&#34;: fi.notes})
+
+json.dump(move_plan, out_plan.open(&#34;w&#34;, encoding=&#34;utf-8&#34;), indent=2)
+
+# Markdown report
+
+def md_escape(s: str) -&gt; str:
+
+return (s or &#34;&#34;).replace(&#34;|&#34;, &#34;\\|&#34;)
+
+with out_md.open(&#34;w&#34;, encoding=&#34;utf-8&#34;) as f:
+
+f.write(f&#34;# Repo Organizer Report ({ts})\n\n&#34;)
+
+f.write(f&#34;- Root: `{root}`\n&#34;)
+
+f.write(f&#34;- Files scanned: **{len(insights)}**\n&#34;)
+
+f.write(f&#34;- Moves proposed: **{len(move_plan)}**\n&#34;)
+
+f.write(f&#34;- Apply mode: **{args.apply}**\n&#34;)
+
+f.write(f&#34;- Safe fixes applied: **{args.fix_safe}**\n\n&#34;)
+
+if compile_failures:
+
+f.write(&#34;## Compile / Syntax Issues\n\n&#34;)
+
+f.write(&#34;| File | Error |\n|---|---|\n&#34;)
+
+for rel, err in compile_failures[:200]:
+
+f.write(f&#34;| `{md_escape(rel)}` | `{md_escape(err)}` |\n&#34;)
+
+if len(compile_failures) &gt; 200:
+
+f.write(f&#34;\n…and {len(compile_failures)-200} more.\n\n&#34;)
+
+# Top categories
+
+cat_counts: Dict[str, int] = {}
+
+for i in insights:
+
+cat_counts[i.guessed_category] = cat_counts.get(i.guessed_category, 0) + 1
+
+f.write(&#34;\n## Category Counts\n\n&#34;)
+
+for cat, cnt in sorted(cat_counts.items(), key=lambda x: (-x[1], x[0])):
+
+f.write(f&#34;- **{cat}**: {cnt}\n&#34;)
+
+f.write(&#34;\n## Proposed Moves (first 200)\n\n&#34;)
+
+f.write(&#34;| From | To | Notes |\n|---|---|---|\n&#34;)
+
+for item in move_plan[:200]:
+
+notes = &#34;, &#34;.join(item.get(&#34;notes&#34;) or [])
+
+f.write(f&#34;| `{md_escape(item[&#39;src&#39;])}` | `{md_escape(item[&#39;dst&#39;])}` | {md_escape(notes)} |\n&#34;)
+
+if len(move_plan) &gt; 200:
+
+f.write(f&#34;\n…and {len(move_plan)-200} more.\n\n&#34;)
+
+print(f&#34;Report written to:\n {out_md}\n {out_json}\n {out_plan}&#34;)
+
+# Apply moves/renames
+
+if args.apply:
+
+moved = 0
+
+for item in move_plan:
+
+src = root / item[&#34;src&#34;]
+
+dst = root / item[&#34;dst&#34;]
+
+if not src.exists():
+
+continue
+
+ok, how = git_mv_or_mv(root, src, dst)
+
+if ok:
+
+moved += 1
+
+print(f&#34;Applied moves: {moved}&#34;)
+
+return 0
+
+if __name__ == &#34;__main__&#34;:
+
+raise SystemExit(main())
+
+</code></pre>
+<h3 id="usage-guide">Usage Guide</h3>
+<h4 id="step-1-dry-run-safe-zero-risk">Step 1: Dry-Run (Safe, Zero Risk)</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">
+python repo_organizer.py /path/to/repo --fix-safe
+
+</code></pre>
+<p>This generates:</p>
+<pre><code>
+organizer_reports/run_YYYYMMDD_HHMMSS/
+
+├── organizer_report.md ← human-readable review
+
+├── organizer_report.json
+
+└── move_plan.json ← exact moves
+
+</code></pre>
+<h4 id="step-2-review-high-impact-areas">Step 2: Review High-Impact Areas</h4>
+<p>Check proposed moves for:</p>
+<ul>
+<li>
+<p><code>social/instagram/</code></p>
+</li>
+<li>
+<p><code>ai/openai/</code></p>
+</li>
+<li>
+<p><code>media/transcribe/</code></p>
+</li>
+<li>
+<p><code>files/organize/</code></p>
+</li>
+</ul>
+<h4 id="step-3-apply-changes-git-safe">Step 3: Apply Changes (Git-Safe)</h4>
+<p>Once satisfied:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">
+python repo_organizer.py /path/to/repo --apply --fix-safe
+
+</code></pre>
+<p>All changes are reversible with git if the repo is version-controlled.</p>
+<hr>
+<h2 id="professional-profile-marketing-materials">Professional Profile &amp; Marketing Materials</h2>
+<h3 id="profile-descriptions">Profile Descriptions</h3>
+<h4 id="short-profile-headline-bio">Short Profile (Headline/Bio)</h4>
+<p><strong>Python Automation &amp; AI Systems Engineer</strong></p>
+<p>I design intelligent automation systems that organize, analyze, and scale real-world workflows. Specializing in content-aware file systems, AI-assisted pipelines, data cleanup, scraping, and API integrations. I turn messy processes into reliable machines.</p>
+<h4 id="long-profile">Long Profile</h4>
+<p>I&#39;m a Python automation engineer focused on <strong>intelligent systems that understand content, not just filenames</strong>.</p>
+<p><strong>I build automation pipelines that:</strong></p>
+<ul>
+<li>
+<p>Analyze files, codebases, and data semantically</p>
+</li>
+<li>
+<p>Organize and rename assets based on <em>actual purpose and usage</em></p>
+</li>
+<li>
+<p>Integrate AI, APIs, and rule-based logic safely</p>
+</li>
+<li>
+<p>Scale from small projects to massive, messy repositories</p>
+</li>
+</ul>
+<p><strong>My work sits at the intersection of:</strong></p>
+<p>Python automation, AI-assisted analysis, file systems, data cleanup, scraping, and developer tooling.</p>
+<p><strong>I&#39;m especially strong at:</strong></p>
+<ul>
+<li>
+<p>Refactoring chaotic script collections into clean, navigable systems</p>
+</li>
+<li>
+<p>Building &#34;repo janitors&#34; and self-organizing tools</p>
+</li>
+<li>
+<p>Designing pipelines that produce <strong>reports, not surprises</strong></p>
+</li>
+<li>
+<p>Creating automation that&#39;s explainable, auditable, and reversible</p>
+</li>
+</ul>
+<p><strong>If you have:</strong></p>
+<ul>
+<li>
+<p>A bloated codebase</p>
+</li>
+<li>
+<p>A disorganized data archive</p>
+</li>
+<li>
+<p>Repetitive workflows burning time</p>
+</li>
+<li>
+<p>Or an automation idea you want done <em>right</em>…</p>
+</li>
+</ul>
+<p>…I build the system, document it, and leave you with something you actually control.</p>
+<h3 id="gig-offerings">Gig Offerings</h3>
+<h4 id="gig-1-intelligent-file-codebase-organizer">GIG 1 — Intelligent File &amp; Codebase Organizer</h4>
+<p><strong>&#34;I will build a content-aware system to organize and rename your files or scripts&#34;</strong></p>
+<p><strong>What this solves:</strong></p>
+<p>Clients have thousands of scripts, media files, or documents named badly, duplicated, or scattered. Traditional sorting fails because filenames lie. This uses <strong>content awareness</strong>.</p>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>
+<p>Python automation script</p>
+</li>
+<li>
+<p>Dry-run + apply modes</p>
+</li>
+<li>
+<p>Human-readable report (Markdown + JSON)</p>
+</li>
+<li>
+<p>Safe renames and moves</p>
+</li>
+<li>
+<p>Optional git-aware behavior</p>
+</li>
+</ul>
+<p><strong>Code Example:</strong></p>
+<pre><code class="language-python lang-python no-auto-prettify">
+import ast
+
+from pathlib import Path
+
+def analyze_script(path: Path):
+
+source = path.read_text(errors=&#34;replace&#34;)
+
+tree = ast.parse(source)
+
+imports = set()
+
+functions = []
+
+doc = ast.get_docstring(tree) or &#34;&#34;
+
+for node in ast.walk(tree):
+
+if isinstance(node, ast.Import):
+
+for n in node.names:
+
+imports.add(n.name.split(&#34;.&#34;)[0])
+
+elif isinstance(node, ast.FunctionDef):
+
+functions.append(node.name)
+
+return {
+
+&#34;imports&#34;: sorted(imports),
+
+&#34;functions&#34;: functions,
+
+&#34;doc_summary&#34;: doc[:120]
+
+}
+
+</code></pre>
+<h4 id="gig-2-ai-assisted-repo-refactor-cleanup">GIG 2 — AI-Assisted Repo Refactor &amp; Cleanup</h4>
+<p><strong>&#34;I will refactor and structure your Python repo without breaking it&#34;</strong></p>
+<p><strong>What this solves:</strong></p>
+<p>Large repos rot. Scripts duplicate. Versions pile up. Nobody knows what&#39;s safe to delete.</p>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>
+<p>Static analysis (AST, imports, dependencies)</p>
+</li>
+<li>
+<p>Duplicate detection (hash + semantic)</p>
+</li>
+<li>
+<p>Category taxonomy</p>
+</li>
+<li>
+<p>Refactor plan</p>
+</li>
+<li>
+<p>Optional execution with git history preserved</p>
+</li>
+</ul>
+<h4 id="gig-3-custom-automation-pipelines">GIG 3 — Custom Automation Pipelines</h4>
+<p><strong>&#34;I will automate your workflow end-to-end with Python&#34;</strong></p>
+<p><strong>Use cases:</strong></p>
+<ul>
+<li>
+<p>Data ingestion → cleanup → export</p>
+</li>
+<li>
+<p>Media processing pipelines</p>
+</li>
+<li>
+<p>API-driven automation</p>
+</li>
+<li>
+<p>Scheduled jobs</p>
+</li>
+<li>
+<p>CLI tools</p>
+</li>
+</ul>
+<h4 id="gig-4-documentation-handoff">GIG 4 — Documentation &amp; Handoff</h4>
+<p><strong>&#34;I don&#39;t just build scripts — I leave systems you can run&#34;</strong></p>
+<p><strong>What makes this different:</strong></p>
+<p>Many freelancers dump code and disappear. You provide:</p>
+<ul>
+<li>
+<p>README</p>
+</li>
+<li>
+<p>Usage examples</p>
+</li>
+<li>
+<p>Configuration templates</p>
+</li>
+<li>
+<p>Safety switches</p>
+</li>
+</ul>
+<hr>
+<h2 id="seo-aeo-keyword-strategy">SEO/AEO Keyword Strategy</h2>
+<h3 id="primary-keywords">Primary Keywords</h3>
+<ul>
+<li>
+<p><code>python automation toolkit</code></p>
+</li>
+<li>
+<p><code>seo content analyzer</code></p>
+</li>
+<li>
+<p><code>transcription script generator</code></p>
+</li>
+<li>
+<p><code>ai script organizer</code></p>
+</li>
+<li>
+<p><code>automated python SEO bot</code></p>
+</li>
+<li>
+<p><code>openai whisper transcription</code></p>
+</li>
+<li>
+<p><code>suno audio collector</code></p>
+</li>
+<li>
+<p><code>smart file sorter python</code></p>
+</li>
+<li>
+<p><code>instagram auto-like bot</code></p>
+</li>
+<li>
+<p><code>bulk renamer ai-enhanced</code></p>
+</li>
+</ul>
+<h3 id="format-recommendations">Format Recommendations</h3>
+<p>Use keywords in:</p>
+<ul>
+<li>
+<p>Script filenames (e.g., <code>seo_content_analyzer.py</code>)</p>
+</li>
+<li>
+<p>Headings in README.md (<code>## SEO Content Analyzer</code>)</p>
+</li>
+<li>
+<p>HTML page `` and <code>&lt;meta name=&#34;description&#34;&gt;</code><br>- JSON-LD blocks for rich answers (especially for AEO)<br><br>---<br><br>## References<br><br>1. Martin, O. <em>&#34;Understanding the Role of Structured Data in AEO.&#34;</em> Goodway Blog (June 23, 2025) – Emphasizes that structured data is now fundamental for answer engines to comprehend and surface content.<br><br>2. Lai, N. <em>&#34;How To Master Answer Engine Optimization.&#34;</em> Forrester Blog (Nov 14, 2025) – Discusses best practices for AEO, including logical content structure, addressing FAQs with concise answers, and using schema markup to aid crawlers.<br><br>---<br><br>## Next Steps for Implementation<br><br>Once the repo organizer runs cleanly, the next tier for <strong>AEO/SEO elite</strong> status:<br><br>1. Auto-generate `docs/` pages per script from AST + docstrings<br>2. Create category hub pages (&#34;Instagram Automation&#34;, &#34;Transcription Tools&#34;)<br>3. Inject FAQ blocks per category (Answer Engine gold)<br>4. Produce a machine-readable `scripts_index.json` for AI retrieval<br>5. Add schema-ready metadata for MkDocs / search agents<br><br>This transforms your repository from a &#34;huge script dump&#34; into a <strong>knowledge engine</strong> that answer engines and search crawlers can effectively index and surface.<br><br>---<br><br><em>Document compiled from comprehensive analysis and strategy sessions. Last updated: 2025</em></p>
+</li>
+</ul>

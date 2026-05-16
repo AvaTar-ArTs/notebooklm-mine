@@ -1,0 +1,1400 @@
+<h3 id="change-log">Change Log</h3>
+<p>All notable changes to this project will be documented in this file. This project adheres to Semantic Versioning.
+This change log follows the format documented in Keep a CHANGELOG.</p>
+<h4 id="v2-30-0-2023-04-30">v2.30.0 - 2023-04-30</h4>
+<p>Kudos to @kossnocorp and @Andarist for working on the release.</p>
+<h5 id="changes">Changes</h5>
+<ul>
+<li>Fixed increased build size after enabling compatibility with older browsers in the previous release. This was done by adding @babel/runtime as a dependency. See more details.</li>
+</ul>
+<h4 id="v2-29-3-2022-09-13">v2.29.3 - 2022-09-13</h4>
+<p>This release is prepared by our own @leshakoss.</p>
+<h5 id="fixed">Fixed</h5>
+<ul>
+<li>Fixed Ukrainian () locale grammar for .</li>
+<li>Improved browser compatibility by transforming the code with .</li>
+</ul>
+<h4 id="v2-29-2-2022-08-18">v2.29.2 - 2022-08-18</h4>
+<p>This release is brought to you by @nopears, @vadimpopa and @leshakoss.</p>
+<h5 id="fixed-2">Fixed</h5>
+<ul>
+<li>Fixed  locale abbreviated months matcher.</li>
+<li>Fixed  locale abbreviated months matcher.</li>
+<li>Fixed a breaking change in  by removing a recently introduced RangeError.</li>
+</ul>
+<h4 id="v2-29-1-2022-08-18">v2.29.1 - 2022-08-18</h4>
+<p>Thanks to @fturmel for working on the release.</p>
+<h5 id="fixed-3">Fixed</h5>
+<ul>
+<li>Fixed TypeScript and flow types for daysInYear constant.</li>
+</ul>
+<h4 id="v2-29-0-2022-07-22">v2.29.0 - 2022-07-22</h4>
+<p>On this release worked @tan75, @kossnocorp, @nopears, @Balastrong, @cpapazoglou, @dovca, @aliasgar55, @tomchentw, @JuanM04, @alexandresaura, @fturmel, @aezell, @andersravn, @TiagoPortfolio, @SukkaW, @Zebreus, @aviskarkc10, @maic66, @a-korzun, @Mejans, @davidspiess, @alexgul1, @matroskin062, @undecaf, @mprovenc, @jooola and @leshakoss.</p>
+<h5 id="added">Added</h5>
+<ul>
+<li>Added  function`.</li>
+<li>Added  and  functions that allow you to set default default locale,  and .</li>
+<li>Added  option to .</li>
+<li>Added Swiss Italian locale ().</li>
+<li>Added Occitan () locale. (#2061)</li>
+<li>Added Belarusian Classic () locale.</li>
+</ul>
+<h5 id="fixed-4">Fixed</h5>
+<ul>
+<li>Fixed Azerbaijani () locale for .</li>
+<li>Fixed Czech () locale for .</li>
+<li>Fixed TypeScript types for constants.</li>
+<li>Fixed long formatters in the South African English locale ().</li>
+<li>Fixed a typo in the Icelandic locale () for .</li>
+<li>Fixed weekday format for  in the Portuguese locale ().</li>
+<li>Fixed  being off by 1 day sometimes.</li>
+<li>Fixed ordinal number formatting in Italian locale ().</li>
+<li>Fixed issue parsing months in Croatian (), Georgian () and Serbian ( and ) locales.</li>
+</ul>
+<h5 id="changed">Changed</h5>
+<ul>
+<li>Replaced  links with full URLs in error messages.</li>
+<li><em>Internal</em> : removed &#34;v2.0.0 breaking changes&#34; section from individual function docs</li>
+</ul>
+<h4 id="v2-28-0-2021-12-28">v2.28.0 - 2021-12-28</h4>
+<p>Kudos to @tan75, @fturmel, @arcanar7, @jeffjose, @helmut-lang, @zrev2220, @jooola, @minitesh, @cowboy-bebug, @mesqueeb, @JuanM04, @zhirzh, @damon02 and @leshakoss for working on the release.</p>
+<h5 id="added-2">Added</h5>
+<ul>
+<li>Added West Frisian () locale.</li>
+<li>Added Uzbek Cyrillic locale ().</li>
+</ul>
+<h5 id="fixed-5">Fixed</h5>
+<ul>
+<li>add the missing accent mark for Saturday in Spanish locale () for .</li>
+<li>allowed  token to be used with  or  in .</li>
+</ul>
+<h4 id="v2-27-0-2021-11-30">v2.27.0 - 2021-11-30</h4>
+<p>Kudos to @tan75, @hg-pyun, @07akioni, @razvanmitre, @Haqverdi, @pgcalixto, @janziemba, @fturmel, @JuanM04, @zhirzh, @seanghay, @bulutfatih, @nodeadtree, @cHaLkdusT, @a-korzun, @fishmandev, @wingclover, @Zacharias3690, @kossnocorp and @leshakoss for working on the release.</p>
+<h5 id="fixed-6">Fixed</h5>
+<ul>
+<li>Fixed translation for quarters in  in Chinese Simplified locale ().</li>
+<li>Fixed  token in  for Romanian locale ().</li>
+<li>Fixed era and month formatters in Azerbaijani locale ().</li>
+<li>Fixed  patterns in Georgian locale ().</li>
+<li>Fixed regular expressions for  in Estonian locale ().</li>
+<li>Fixed the format of zeros in  in Czech locale ().</li>
+<li>Fixed ordinal formatting for years, weeks, hours, minutes and seconds in ,  and  locales.</li>
+<li>Fixed constants not having proper TypeScript and Flow types.</li>
+<li>Fixed translation for Monday in Turkish locale ().</li>
+<li>Fixed  not handling intervals less than a minute correctly.</li>
+<li>Fixed flow types for  and .</li>
+</ul>
+<h5 id="added-3">Added</h5>
+<ul>
+<li>Added Khmer locale ().</li>
+</ul>
+<h4 id="v2-26-0-2021-11-19">v2.26.0 - 2021-11-19</h4>
+<p>Thanks to @kossnocorp, @leshakoss, @tan75, @gaplo, @AbdAllahAbdElFattah13, @fturmel, @kentaro84207, @V-Gutierrez, @atefBB, @jhonatanmacazana, @zhirzh, @Haqverdi, @mandaputtra, @micnic and @rikkalo for working on the release.</p>
+<h5 id="fixed-7">Fixed</h5>
+<ul>
+<li>Fixed  format for  in Spanish locale.</li>
+<li>Fixed translation for October in Hindi locale.</li>
+<li>Fixed Azerbaijani locale to use correct era matchers for .</li>
+<li>Added the functions that use  and  that were missing from the  documentation page.</li>
+</ul>
+<h5 id="changed-2">Changed</h5>
+<ul>
+<li>Changed abbreviation for August from &#34;Ags&#34; to &#34;Agt&#34; in Indonesian locale.</li>
+</ul>
+<h5 id="added-4">Added</h5>
+<ul>
+<li>Added Irish English locale ().</li>
+<li>Added Arabic locale (). (#1670)</li>
+<li>Added Hong Kong Traditional Chinese locale (zh-HK). (#2684)</li>
+<li>Added Egyptian Arabic locale (ar-EG).</li>
+</ul>
+<h4 id="v2-25-0-2021-10-05">v2.25.0 - 2021-10-05</h4>
+<p>This release is brought to you by @kossnocorp, @gierschv, @fturmel, @redbmk, @mprovenc, @artyom-ivanov and @tan75.</p>
+<h5 id="added-5">Added</h5>
+<ul>
+<li>Added Japanese Hiragana locale ().</li>
+<li>Added standalone months support to  and  locales.</li>
+</ul>
+<h4 id="v2-24-0-2021-09-17">v2.24.0 - 2021-09-17</h4>
+<p>Kudos to Sasha Koss, Lucas Silva, Jan Ziemba, Anastasia Kobzar, Deepak Gupta, Jonas L, Kentaro Suzuki, Koussay Haj Kacem, fturmel, Tan75 and Adriaan Callaerts for working on the release.</p>
+<h5 id="fixed-8">Fixed</h5>
+<ul>
+<li>Fixed an edge case in the Slovak locale caused by unescaped character. (#2083)</li>
+</ul>
+<h5 id="changed-3">Changed</h5>
+<ul>
+<li>Used  instead of  for German  to make it consistent with other locales and formats. (#2505)</li>
+<li>Made Norwegian  consistent with other locales by using numeric representation instead of written. (#2469)</li>
+<li>Use the word &#34;sekunda&#34; instead of &#34;vteřina&#34; for second in the Czech locale.</li>
+<li>Made Flemish short date format corresponds to the Flemish government.</li>
+</ul>
+<h5 id="added-6">Added</h5>
+<ul>
+<li>Added  option to , , ,  and  with  as the default method. (#2555)</li>
+<li>Added new functions: , , , , , ,  and .</li>
+</ul>
+<h4 id="v2-23-0-2021-07-23">v2.23.0 - 2021-07-23</h4>
+<p>Thanks to Liam Tait, fturmel, Takuya Uehara, Branislav Lazic, Seyyed Morteza Moosavi, Felipe Armoni, Sasha Koss, Michael Mok, Tan75 and Maxim Topciu for working on the release.</p>
+<h5 id="changed-4">Changed</h5>
+<ul>
+<li>Improved  performance by roughly 50%.</li>
+<li>Added more ordinal formatting to the Japanese locale.</li>
+</ul>
+<h5 id="added-7">Added</h5>
+<ul>
+<li>Added a new  function that allows to bound a date to an interval.</li>
+<li>Added Bosnian locale (bs).</li>
+<li>Allowed passing  in the duration to add and sub functions.</li>
+</ul>
+<h4 id="v2-22-1-2021-05-28">v2.22.1 - 2021-05-28</h4>
+<p>Thanks to Sasha Koss for working on the release.</p>
+<h5 id="fixed-9">Fixed</h5>
+<ul>
+<li>Fixed constant typings. (#2491)</li>
+</ul>
+<h4 id="v2-22-0-2021-05-28">v2.22.0 - 2021-05-28</h4>
+<p>Sasha Koss, Lucas Silva, Lay, jwbth, fturmel, Tan75 and Anastasia Kobzar worked on this release.</p>
+<h5 id="fixed-10">Fixed</h5>
+<ul>
+<li>Fixed Taiwanese locale to use traditional Chinese and removed unnecessary spaces.</li>
+<li>Fixed Russian locale to use correct long formats.</li>
+</ul>
+<h5 id="added-8">Added</h5>
+<ul>
+<li>Added 18 new conversion functions:
+<ul>
+<li>daysToWeeks</li>
+<li>hoursToMilliseconds</li>
+<li>hoursToMinutes</li>
+<li>hoursToSeconds</li>
+<li>millisecondsToHours</li>
+<li>millisecondsToMinutes</li>
+<li>millisecondsToSeconds</li>
+<li>minutesToHours</li>
+<li>minutesToMilliseconds</li>
+<li>minutesToSeconds</li>
+<li>monthsToQuarters</li>
+<li>monthsToYears</li>
+<li>quartersToMonths</li>
+<li>quartersToYears</li>
+<li>secondsToHours</li>
+<li>secondsToMilliseconds</li>
+<li>secondsToMinutes</li>
+<li>weeksToDays</li>
+<li>yearsToMonths</li>
+<li>yearsToQuarters</li>
+</ul>
+</li>
+</ul>
+<h4 id="v2-21-3-2021-05-08">v2.21.3 - 2021-05-08</h4>
+<p>This release is brought to you by Maxim Topciu.</p>
+<h5 id="fixed-11">Fixed</h5>
+<ul>
+<li>Fixed IE11 support by babelifing the shorthand properties.</li>
+</ul>
+<h4 id="v2-21-2-2021-05-05">v2.21.2 - 2021-05-05</h4>
+<p>Kudos to Aleksei Korzun, Maxim Topciu, Jonas L, Mohammad ali Ali panah and Tan75 for working on the release.</p>
+<h5 id="fixed-12">Fixed</h5>
+<ul>
+<li>now returns  instead of  when an invalid argument is passed to the function.</li>
+<li>Fixed  in Persian locale.</li>
+</ul>
+<h4 id="v2-21-1-2021-04-15">v2.21.1 - 2021-04-15</h4>
+<p>Thanks to Sasha Koss for working on the release.</p>
+<h5 id="fixed-13">Fixed</h5>
+<ul>
+<li>Fixed a breaking change introduced by using modern default argument value syntax (see <a href="https://github.com/Hacker0x01/react-datepicker/issues/2870">https://github.com/Hacker0x01/react-datepicker/issues/2870</a>).</li>
+</ul>
+<h4 id="v2-21-0-2021-04-14">v2.21.0 - 2021-04-14</h4>
+<p>This release is brought to you by Aleksei Korzun, Tan75, Rubens Mariuzzo, Christoph Stenglein and Clément Tamisier.</p>
+<h5 id="fixed-14">Fixed</h5>
+<ul>
+<li>Made  return  instead of  when .</li>
+</ul>
+<h5 id="added-9">Added</h5>
+<ul>
+<li>Added Haitian Creole () locale.</li>
+<li>Added Austrian German () locale.</li>
+</ul>
+<h4 id="v2-20-3-2021-04-13">v2.20.3 - 2021-04-13</h4>
+<p>Kudos to fturmel for working on the release.</p>
+<h5 id="fixed-15">Fixed</h5>
+<ul>
+<li>Fixed broken tree-shaking caused by missing links to corresponding ESM. (#2207)</li>
+</ul>
+<h4 id="v2-20-2-2021-04-12">v2.20.2 - 2021-04-12</h4>
+<p>Kudos to Maxim Topciu for working on the release.</p>
+<h5 id="fixed-16">Fixed</h5>
+<ul>
+<li>Fixed IE11 incompatibility caused by the usage of spread syntax. (#2408)</li>
+</ul>
+<h4 id="v2-20-1-2021-04-09">v2.20.1 - 2021-04-09</h4>
+<p>This release is brought to you by Sasha Koss and Tan75.</p>
+<h5 id="fixed-17">Fixed</h5>
+<ul>
+<li>Fixed isDate Flow typings that we broke in v2.20.0.</li>
+</ul>
+<h4 id="v2-20-0-2021-04-08">v2.20.0 - 2021-04-08</h4>
+<p>This release is brought to you by Sasha Koss, Maxim Topciu, tu4mo, Tan75, Ardit Dine, Carl Rosell, Roman Mahotskyi, Mateusz Krzak, fgottschalk, Anastasia Kobzar, Bilguun Ochirbat, Lesha Koss, YuLe and guyroberts21.</p>
+<h5 id="fixed-18">Fixed</h5>
+<ul>
+<li>Made  and  always return  instead of . (#2388)</li>
+<li>Fixed nextDay, nextMonday and nextTuesday missing in exports and type definitions. (#2325)</li>
+<li>Fixed a DST bug in . (#2307)</li>
+</ul>
+<h5 id="added-10">Added</h5>
+<ul>
+<li>Added new  function.</li>
+<li>Added Albanian () locale</li>
+<li>Added Mongolian () locale</li>
+<li>Added , , ,  and .</li>
+</ul>
+<h4 id="v2-19-0-2021-03-05">v2.19.0 - 2021-03-05</h4>
+<p>Tan75 worked on this release.</p>
+<h5 id="fixed-19">Fixed</h5>
+<ul>
+<li>Assigned the correct  value () for the French locale. (#2148)</li>
+<li>Fixed torsdag abbreviation in the Swedish locale.</li>
+<li>Fixed a bug in  and  that occurs when dealing with the 28th of February. (#2255)</li>
+</ul>
+<h5 id="added-11">Added</h5>
+<ul>
+<li>Added new functions: ,  and  that allows getting the next day of the week, Monday or Tuesday respectively.</li>
+</ul>
+<h4 id="v2-18-0-2021-03-01">v2.18.0 - 2021-03-01</h4>
+<p>Thanks to Tan75 and Lesha Koss.</p>
+<h5 id="fixed-20">Fixed</h5>
+<ul>
+<li>Fixed documentation missing for . (#2258)</li>
+<li>Fixed date formats in the Latvian locale. (#2202)</li>
+</ul>
+<h5 id="added-12">Added</h5>
+<ul>
+<li>Added support of positive and negative offsets in . (#2149)</li>
+</ul>
+<h4 id="2-17-0-2021-02-05">[2.17.0] - 2021-02-05</h4>
+<p>Kudos to @shaykav, @davidgape89, @rikkalo, @tan75, @talgautb, @owenl131, @kylesezhi, @inigoiparragirre, @gius, @Endeauvirr and @frankyston.</p>
+<h5 id="fixed-21">Fixed</h5>
+<ul>
+<li>Fixed Russian locale parsing issue.</li>
+<li>Fixed  for edge cases, such as the end of February dates.</li>
+<li>Fixed suffixes for the Kazakh locale.</li>
+<li>Fixed  week translation in  and  locales.</li>
+<li>Made Japanese locale to use the correct value for the start of the week.</li>
+<li>Adjusted date formats in the Basque locale.</li>
+<li>Fixed the short and medium date formats in the Czech locale.</li>
+<li>Adjusted the Polish translations of .</li>
+<li>Fixed the week&#39;s abbreviations in the Brazilian Portuguese.</li>
+</ul>
+<h5 id="added-13">Added</h5>
+<ul>
+<li>Added  a lightweight formatting function that uses Intl API. Eventually, it will become the default formatting function, so it&#39;s highly recommended for new code.</li>
+<li>Added  locale.</li>
+<li>Added an ability to format lowercase am/pm with  and  tokens.</li>
+<li>Added ordinal formatting for Japanese year values.</li>
+</ul>
+<h4 id="2020-07-31">- 2020-07-31</h4>
+<p>Kudos to @aleksaps, @leedriscoll and @BanForFun for pull-requests!</p>
+<h5 id="fixed-22">Fixed</h5>
+<ul>
+<li>Fixed a typo in Scottish Gaelic (gd) locale.</li>
+<li>Fixed typos in Serbian Latin locale.</li>
+<li>Fixed greek grammar for Saturday on .</li>
+<li>Removed locale snapshots from the npm package making it lighter.</li>
+</ul>
+<h4 id="2020-08-27">- 2020-08-27</h4>
+<p>Kudos to @jvpelt, @piotrl, @yotamofek, @dwaxweiler, @leedriscoll and @bradevans for working on the release. Also thanks to @PascalHonegger, @pickfire, @TheJaredWilcurt, @SidKH and @nfantone for improving the documentation.</p>
+<h5 id="fixed-23">Fixed</h5>
+<ul>
+<li>Added correct translations for Welsh  and .</li>
+<li>Fixed  formatting timezone offset with minutes.</li>
+<li>Added missing locale type definition for</li>
+<li>Fixed Scottish Gaelic locale issues.</li>
+</ul>
+<h5 id="changed-5">Changed</h5>
+<ul>
+<li>Used shorter Hebrew alternative for &#34;about&#34;.</li>
+<li>Improved string arguments warning after upgrading to v2.</li>
+</ul>
+<h5 id="added-14">Added</h5>
+<ul>
+<li>Added Luxembourgish (lb) locale.</li>
+</ul>
+<h4 id="2020-07-17">- 2020-07-17</h4>
+<p>Thanks to @belgamo, @Matsuuu, @Imballinst, @arsnyder16, @pankajupadhyay29, @DCBN, @leedriscoll, @gottsohn, @mukuljainx and @dtriana for working on the release. Also kudos to @KidkArolis, @imgx64, @fjc0k, @wmonk, @djD-REK, @dandv, @psimk and @brimworks for improving the documentation.</p>
+<h5 id="fixed-24">Fixed</h5>
+<ul>
+<li>Fixed behavior of  when input date is a weekend day.</li>
+<li>Fixed  not returning  on incorrect string when there are spaces in it.</li>
+<li>Fixed  round-tripping dates with Wednesday.</li>
+<li>Fixed round-trip bug with / ordering in tokens like .</li>
+<li>Fixed issues with parsing values in Japanese.</li>
+<li>Fixed Hungarian breaking IE11.</li>
+<li>Fixed Spanish accents in Saturday and Wednesday.</li>
+</ul>
+<h5 id="changed-6">Changed</h5>
+<ul>
+<li>Improved the message of protected tokens error.</li>
+</ul>
+<h5 id="added-15">Added</h5>
+<ul>
+<li>Added Swiss-French  locale.</li>
+<li>Added Flemish  locale.</li>
+<li>Added Scottish Gaelic  locale.</li>
+<li>Added New Zealand English  locale.</li>
+<li>Added  function.</li>
+</ul>
+<h4 id="2020-05-18">- 2020-05-18</h4>
+<p>Kudos to @julamb, @JacobSoderblom, @justingrant, @dragunoff, @jmate0321, @gbhasha, @rasck, @AlbertoPdRF, @sebastianhaberey and @giogonzo for working on the release!</p>
+<h5 id="fixed-25">Fixed</h5>
+<ul>
+<li>Fixed DST issues with ,  and .</li>
+<li>Fixed &#34;quarter&#34; translation in the Bulgarian locale.</li>
+<li>Fixed  strings in the Hungarian locale.</li>
+<li>Fixed Danish month abbreviations.</li>
+<li>Fixed parsing of mei in the Dutch locale.</li>
+<li>Fixed missing preposition in  in the Spanish locale.</li>
+<li>Fixed  in the Italian locale.</li>
+</ul>
+<h5 id="added-16">Added</h5>
+<ul>
+<li>Added .</li>
+<li>Added Basque () locale.</li>
+<li>Added Indian English () locale.</li>
+<li>Added .</li>
+</ul>
+<h4 id="2020-05-06">- 2020-05-06</h4>
+<p>Thanks to @JorenVos, @developergouli, @rhlowe and @justingrant for working on the release!</p>
+<h5 id="fixed-26">Fixed</h5>
+<ul>
+<li>Fixed mei abbreviation in the Dutch locale.</li>
+<li>Fixed  DST behavior broken in 2.12.0.</li>
+</ul>
+<h5 id="added-17">Added</h5>
+<ul>
+<li>Added Kannada locale support.</li>
+<li>Added  function.</li>
+<li>Added  function.</li>
+</ul>
+<h4 id="2020-04-09">- 2020-04-09</h4>
+<p>Kudos to @leshakoss, @skyuplam, @so99ynoodles, @dkozickis, @belgamo, @akgondber, @dcousens and @BoomDev for working on the release!</p>
+<h5 id="fixed-27">Fixed</h5>
+<ul>
+<li>Fixed minulý štvrtok in Slovak locale.</li>
+<li>Fixed date ordinalNumber for ja/zh-CN/zh-TW and ko.</li>
+<li>Fixed quarters parsing.</li>
+<li>Fixed  with  != 0.</li>
+<li>Fixed differenceInDays across DST.</li>
+<li>Fixed required arguments exception message.</li>
+</ul>
+<h5 id="added-18">Added</h5>
+<ul>
+<li>Added new function .</li>
+</ul>
+<h4 id="2020-03-26">- 2020-03-26</h4>
+<h5 id="fixed-28">Fixed</h5>
+<ul>
+<li>Rebuilt TypeScript and flow types.</li>
+</ul>
+<h4 id="2020-03-13">- 2020-03-13</h4>
+<p>Kudos to @oakhan3, @Mukhammadali, @altrim, @leepowellcouk, @amatzon, @bryanMt, @kalekseev, @eugene-platov and @tjrobinson for working on the release.</p>
+<h5 id="fixed-29">Fixed</h5>
+<ul>
+<li>Fixed a bug in  causing incorrect results when the left date is a leap day.</li>
+<li>Fixed  to work correctly around time shift dates.</li>
+<li>Fixed  to work correctly with GMT-0752/GMT-0456 and similar timezones.</li>
+</ul>
+<h5 id="changed-7">Changed</h5>
+<ul>
+<li>Changed  typings to return  instead of .</li>
+<li>Improved Chinese locale:
+<ul>
+<li>Change date format to meet the national standard (GB/T 7408-2005).</li>
+<li>Improve ordinalNumber function behavior.</li>
+<li>Add prefix in formatRelative depending on if it&#39;s a current week or not.</li>
+</ul>
+</li>
+</ul>
+<h5 id="added-19">Added</h5>
+<ul>
+<li>Added Uzbek  locale.</li>
+<li>Updated Macedonian locale for v2.</li>
+<li>Added Maltese  locale.</li>
+</ul>
+<h4 id="2020-02-25">- 2020-02-25</h4>
+<h5 id="fixed-30">Fixed</h5>
+<ul>
+<li>Fixed  when formatting time with timezones with minute offsets &gt; 0. Kudos to @dcRUSTy.</li>
+</ul>
+<h5 id="fixed-31">Fixed</h5>
+<ul>
+<li>Fixed a bug in setDay when using weekStartsOn that is not 0</li>
+</ul>
+<h5 id="added-20">Added</h5>
+<ul>
+<li>Added  to .</li>
+<li>Added  support to  and .</li>
+<li>Added details message in .</li>
+</ul>
+<h4 id="2020-01-08">- 2020-01-08</h4>
+<p>Thanks to @mborgbrant, @saintplay, @mrenty, @kibertoad, @levibuzolic, @Anshuman71, @talgautb, @filipjuza, @tobyzerner, @emil9453, @fintara, @pascaliske, @rramiachraf, @marnusw and @Imballinst for working on the release.</p>
+<h5 id="fixed-32">Fixed</h5>
+<ul>
+<li>Fixed a bug with addBusinessDays returning the Tuesday when adding 1 day on weekends. Now it returns the Monday.</li>
+<li>Added missing timezone to .</li>
+<li>Removed dots from short day period names in the Kazakh locale.</li>
+<li>Fixed typo in formatDistance in the Czech locale.</li>
+<li>Fixed shortenings in the Bulgarian locale.</li>
+<li>Fixed regex for the May in the Portuguese locale.</li>
+</ul>
+<h5 id="added-21">Added</h5>
+<ul>
+<li>Added  and .</li>
+<li>Added  option to `areIntervalsOverlapping.</li>
+<li>Added  function that checks if the given date is exists.</li>
+<li>Added  function to add seconds, minutes, hours, weeks, years in single call.</li>
+<li>Added  function, the opposite of .</li>
+<li>Added  type used in  and .</li>
+<li>Added Azerbaijani (az) locale.</li>
+<li>Added Moroccan Arabic (ar-MA) locale.</li>
+</ul>
+<h5 id="changed-8">Changed</h5>
+<ul>
+<li>Reduced the total minified build size by 1Kb/4%.</li>
+<li>Made all properties in  type optional.</li>
+<li>Added missing properties to  type.</li>
+<li>Add the locale code to  type.</li>
+<li>Added support of space time separator to .</li>
+<li>Allowed up to 7 digits in milliseconds in .</li>
+</ul>
+<h4 id="2019-11-22">- 2019-11-22</h4>
+<p>Thanks to @Imballinst for the bug fix!</p>
+<h5 id="fixed-33">Fixed</h5>
+<ul>
+<li>Add colon between the hour and minutes for . See #1548.</li>
+</ul>
+<h4 id="2019-11-19">- 2019-11-19</h4>
+<p>Kudos to @NaridaL, @Zyten, @Imballinst, @leshakoss and @Neorth for working on the release.</p>
+<h5 id="fixed-34">Fixed</h5>
+<ul>
+<li>Remove the next week preposition in the Swedish locale.</li>
+</ul>
+<h5 id="added-22">Added</h5>
+<ul>
+<li>Added Malay (ms) locale.</li>
+<li>Added , , , and  functions.</li>
+</ul>
+<h4 id="2019-11-07">- 2019-11-07</h4>
+<p>Thanks to @mzgajner, @NaridaL, @Zyten, @leshakoss, @fintara, @kpr-hellofresh for contributing to the release.</p>
+<h5 id="fixed-35">Fixed</h5>
+<ul>
+<li>Fixed a mistake in the Slovenian locale.</li>
+<li>Fixed incorrect behavior of  in Firefox caused by differences in .</li>
+</ul>
+<h5 id="changed-9">Changed</h5>
+<ul>
+<li>Make object arguments types more elaborate in Flow type definitions.</li>
+<li>Get rid of deprecated Function in Flow type definitions.</li>
+<li>Allow  to accept strings without trailing &#39;Z&#39; symbol and with up to 6 digits in the milliseconds&#39; field.</li>
+</ul>
+<h5 id="added-23">Added</h5>
+<ul>
+<li>Added Bulgarian (bg) locale.</li>
+</ul>
+<h4 id="2019-10-22">- 2019-10-22</h4>
+<p>Kudos to @marnusw, @cdrikd and @rogyvoje for working on the release!</p>
+<h5 id="added-24">Added</h5>
+<ul>
+<li>Added  - lightweight function (just 411 B) that parses dates formatted with .</li>
+<li>Added the language code to each locale.</li>
+<li>Added  function.</li>
+<li>Added both Serbian - cyrillic (sr) and latin (sr-Latn) locales.</li>
+</ul>
+<h4 id="2019-10-18">- 2019-10-18</h4>
+<p>Thanks to @mitchellbutler for the bug fix!</p>
+<h5 id="fixed-36">Fixed</h5>
+<ul>
+<li>Fixed infinite loop in .</li>
+</ul>
+<h4 id="2019-10-16">- 2019-10-16</h4>
+<p>Kudos to @dkozickis, @drugoi, @kranthilakum, @102, @gpetrioli and @JulienMalige for making the release happen.</p>
+<h5 id="fixed-37">Fixed</h5>
+<ul>
+<li>Fixed compatibility with IE11 by removing  from the code.</li>
+<li>Fixed Greek locale patterns.</li>
+</ul>
+<h5 id="added-25">Added</h5>
+<ul>
+<li>Added Kazakh (kk) locale.</li>
+<li>Added Telugu (te) locale.</li>
+<li>Added Canadian French (fr-CA) locale.</li>
+<li>Added Australian English (en-AU) locale.</li>
+<li>Exported  and  types from Flow typings.</li>
+</ul>
+<h4 id="2019-09-28">- 2019-09-28</h4>
+<p>Thanks to @mrclayman for reporting the issue and @leshakoss for fixing it.</p>
+<h5 id="fixed-38">Fixed</h5>
+<ul>
+<li>Fixed am/pm mixup in the Czech locale.</li>
+</ul>
+<h4 id="2019-09-27">- 2019-09-27</h4>
+<p>This release is brought to you by these amazing people: @lovelovedokidoki, @alexigityan, @kalekseev and @andybangs. You rock!</p>
+<h5 id="fixed-39">Fixed</h5>
+<ul>
+<li>Fixed Vietnamese parsing patterns.</li>
+<li>Fixed Czech parsing regexes.</li>
+<li>Fixed offset for Eastern Hemisphere in .</li>
+</ul>
+<h5 id="added-26">Added</h5>
+<ul>
+<li>Added Armenian locale support.</li>
+</ul>
+<h4 id="2019-09-24">- 2019-09-24</h4>
+<p>Huge thanks to @lovelovedokidoki who improved 8 (!) locales in an unstoppable open-source rampage and @VesterDe for fixing Slovenian locale 👏</p>
+<h5 id="fixed-40">Fixed</h5>
+<ul>
+<li>Fixed the translation of &#34;yesterday&#34; in the Slovenian locale.</li>
+<li>Fixed French parsing issues with June and August.</li>
+<li>Improved Turkish parsing.</li>
+<li>Fixed &#34;March&#34; in Dutch parsing patterns.</li>
+<li>Fixed Hindi parsing patterns.</li>
+</ul>
+<h5 id="added-27">Added</h5>
+<ul>
+<li>Added Finnish matching patterns.</li>
+<li>Accept abbreviated March, June, July in Norwegian locales.</li>
+<li>Added parsing for Greek months with long formatting.</li>
+</ul>
+<h4 id="2019-09-12">- 2019-09-12</h4>
+<p>Kudos to date-fns contributors: @mzgajner, @sibiraj-s, @mukeshmandiwal, @SneakyFish5 and @CarterLi.</p>
+<h5 id="added-28">Added</h5>
+<ul>
+<li>Added new  function.</li>
+<li>Updated Slovenian (sl) locale for v2.</li>
+<li>Added Tamil (ta) locale.</li>
+<li>Added Hindi (hi) locale.</li>
+<li>Added support of  in ,  and .</li>
+</ul>
+<h4 id="2019-09-06">- 2019-09-06</h4>
+<p>Thanks to date-fns contributors: @ManadayM, @illuminist, @visualfanatic, @vsaarinen and at last but not the least @leshakoss!</p>
+<h5 id="fixed-41">Fixed</h5>
+<ul>
+<li>Set start of the week to Sunday for Thai locale.</li>
+<li>Fixed month matching in Polish locale.</li>
+<li>Fixed  skipping the first date in the supplied interval.</li>
+</ul>
+<h5 id="added-29">Added</h5>
+<ul>
+<li>Added Gujarati locale.</li>
+</ul>
+<h4 id="2019-08-23">- 2019-08-23</h4>
+<h5 id="fixed-42">Fixed</h5>
+<ul>
+<li>Fix getWeekOfMonth with options.weekStartsOn set to 1 not working for Sundays. Kudos to @waseemahmad31!</li>
+</ul>
+<h4 id="2019-08-20">- 2019-08-20</h4>
+<p>If you&#39;re upgrading from v2 alpha or beta, see the pre-release changelog.</p>
+<h5 id="fixed-43">Fixed</h5>
+<ul>
+<li>Fixed the toDate bug occurring when parsing ISO-8601 style dates (but not valid ISO format) with a trailing Z (e.g 2012-01Z), it returned Invalid Date for FireFox/IE11 #510</li>
+<li>Fixed differenceIn... functions returning negative zero in some cases: #692</li>
+<li>isDate now works properly with dates passed across iframes #754.</li>
+<li>Fixed a few bugs that appeared in timezones with offsets that include seconds (e.g. GMT+00:57:44). See PR #789.</li>
+<li>Fixed DST issue. See #972 and #992 for more details.</li>
+<li>Fixed DST issue in eachDayOfInterval that caused time in the days after DST change to have the shift as well.</li>
+<li>Fixed bug in Galician locale caused by incorrect usage of getHours instead of getUTCHours.</li>
+</ul>
+<h5 id="changed-10">Changed</h5>
+<ul>
+<li><strong>BREAKING</strong> : now functions don&#39;t accept string arguments, but only numbers or dates. When a string is passed, it will result in an unexpected result (Invalid Date, NaN, etc).</li>
+<li>From now on a string should be parsed using parseISO (ISO 8601) or parse.</li>
+<li>In v1 we&#39;ve used new Date() to parse strings, but it resulted in many hard-to-track bugs caused by inconsistencies in different browsers. To address that we&#39;ve implemented our ISO 8601 parser but that made library to significantly grow in size. To prevent inevitable bugs and keep the library tiny, we made this trade-off.</li>
+<li>See this post for more details.</li>
+<li><strong>BREAKING</strong> : new format string API for format function which is based on Unicode Technical Standard #35. See this post for more details.</li>
+<li>Characters are now escaped using single quote symbols (&#39;) instead of square brackets. format now throws RangeError if it encounters an unescaped latin character that isn&#39;t a valid formatting token.</li>
+<li>To use YY and YYYY tokens that represent week-numbering years, you should set useAdditionalWeekYearTokens option:</li>
+<li>To use D and DD tokens which represent days of the year, set useAdditionalDayOfYearTokens option:</li>
+<li><strong>BREAKING</strong> : function submodules now use camelCase naming schema:</li>
+<li><strong>BREAKING</strong> : min and max functions now accept an array of dates rather than spread arguments.</li>
+<li><strong>BREAKING</strong> : make the second argument of format required for the sake of explicitness.</li>
+<li><strong>BREAKING</strong>  renamed ISO week-numbering year helpers:
+<ul>
+<li>addISOYears → addISOWeekYears</li>
+<li>differenceInCalendarISOYears → differenceInCalendarISOWeekYears</li>
+<li>differenceInISOYears → differenceInISOWeekYears</li>
+<li>endOfISOYear → endOfISOWeekYear</li>
+<li>getISOYear → getISOWeekYear</li>
+<li>isSameISOYear → isSameISOWeekYear</li>
+<li>lastDayOfISOYear → lastDayOfISOWeekYear</li>
+<li>setISOYear → setISOWeekYear</li>
+<li>subISOYears → subISOWeekYears</li>
+</ul>
+</li>
+<li>i.e. &#34;ISO year&#34; renamed to &#34;ISO week year&#34;, which is short for ISO week-numbering year. It makes them consistent with locale-dependent week-numbering year helpers, e.g., startOfWeekYear.</li>
+<li><strong>BREAKING</strong> : functions renamed:
+<ul>
+<li>areRangesOverlapping → areIntervalsOverlapping</li>
+<li>eachDay → eachDayOfInterval</li>
+<li>getOverlappingDaysInRanges → getOverlappingDaysInIntervals</li>
+<li>isWithinRange → isWithinInterval</li>
+</ul>
+</li>
+<li>This change was made to mirror the use of the word &#34;interval&#34; in standard ISO 8601:2004 terminology:</li>
+<li>Also these functions now accept an object with start and end properties instead of two arguments as an interval. All these functions throw RangeError if the start of the interval is after its end or if any date in the interval is Invalid Date.</li>
+<li><strong>BREAKING</strong> : functions renamed:
+<ul>
+<li>distanceInWords → formatDistance</li>
+<li>distanceInWordsStrict → formatDistanceStrict</li>
+<li>distanceInWordsToNow → formatDistanceToNow</li>
+</ul>
+</li>
+<li>to make them consistent with format and formatRelative.</li>
+<li><strong>BREAKING</strong> : The order of arguments of distanceInWords and distanceInWordsStrict is swapped to make them consistent with differenceIn... functions.</li>
+<li><strong>BREAKING</strong> : partialMethod option in formatDistanceStrict is renamed to roundingMethod.</li>
+<li><strong>BREAKING</strong> : in formatDistanceStrict, if roundingMethod is not specified, it now defaults to round instead of floor.</li>
+<li><strong>BREAKING</strong> : unit option in formatDistanceStrict now accepts one of the strings: &#39;second&#39;, &#39;minute&#39;, &#39;hour&#39;, &#39;day&#39;, &#39;month&#39; or &#39;year&#39; instead of &#39;s&#39;, &#39;m&#39;, &#39;h&#39;, &#39;d&#39;, &#39;M&#39; or &#39;Y&#39;</li>
+<li><strong>BREAKING</strong> : parse that previously used to convert strings and numbers to dates now parses only strings in an arbitrary format specified as an argument. Use toDate to coerce numbers and parseISO to parse ISO 8601 strings.</li>
+<li><strong>BREAKING</strong> : toDate (previously parse) now doesn&#39;t accept string arguments but only numbers and dates. toDate called with an invalid argument will return Invalid Date.</li>
+<li><strong>BREAKING</strong> : new locale format. See docs/Locale. Locales renamed:
+<ul>
+<li>en → en-US</li>
+<li>zh_cn → zh-CN</li>
+<li>zh_tw → zh-TW</li>
+</ul>
+</li>
+<li><strong>BREAKING</strong> : now closestTo and closestIndexTo don&#39;t throw an exception when the second argument is not an array, and return Invalid Date instead.</li>
+<li><strong>BREAKING</strong> : now isValid doesn&#39;t throw an exception if the first argument is not an instance of Date. Instead, argument is converted beforehand using toDate.</li>
+<li>Examples:</li>
+<li>We introduce this change to make  <em>date-fns</em>  consistent with ECMAScript behavior that try to coerce arguments to the expected type (which is also the case with other  <em>date-fns</em>  functions).</li>
+<li><strong>BREAKING</strong> : functions now throw RangeError if optional values passed to options are not undefined or have expected values. This change is introduced for consistency with ECMAScript standard library which does the same.</li>
+<li><strong>BREAKING</strong> : format, formatDistance (previously distanceInWords) and formatDistanceStrict (previously distanceInWordsStrict) now throw RangeError if one of the passed arguments is invalid. It reflects behavior of toISOString and Intl API. See #1032.</li>
+<li><strong>BREAKING</strong> : all functions now implicitly convert arguments by following rules:</li>
+<li>Notes:
+<ul>
+<li>as before, arguments expected to be Date are converted to Date using  <em>date-fns&#39;</em>  toDate function;</li>
+<li>arguments expected to be numbers are converted to integer numbers using our custom toInteger implementation (see #765);</li>
+<li>arguments expected to be strings are converted to strings using JavaScript&#39;s String function;</li>
+<li>arguments expected to be booleans are converted to boolean using JavaScript&#39;s Boolean function.</li>
+</ul>
+</li>
+<li>null and undefined passed to optional arguments (i.e. properties of options argument) are ignored as if no argument was passed.</li>
+<li>If any resulting argument is invalid (i.e. NaN for numbers and Invalid Date for dates), an invalid value will be returned:
+<ul>
+<li>false for functions that return booleans (expect isValid);</li>
+<li>Invalid Date for functions that return dates;</li>
+<li>and NaN for functions that return numbers.</li>
+</ul>
+</li>
+<li>See tests and PRs #460 and #765 for exact behavior.</li>
+<li><strong>BREAKING</strong> : all functions now check if the passed number of arguments is less than the number of required arguments and will throw TypeError exception if so.</li>
+<li><strong>BREAKING</strong> : all functions that accept numbers as arguments, now coerce values using Number() and also round off decimals. Positive decimals are rounded using Math.floor, decimals less than zero are rounded using Math.ceil.</li>
+<li><strong>BREAKING</strong> : The Bower &amp; UMD/CDN package versions are no longer supported.</li>
+<li><strong>BREAKING</strong> : null now is not a valid date. isValid(null) returns false; toDate(null) returns an invalid date. Since toDate is used internally by all the functions, operations over null will also return an invalid date. See #537 for the reasoning.</li>
+<li>toDate (previously parse) and isValid functions now accept any type as the first argument.</li>
+<li>Exclude  from the npm package. Kudos to @hawkrives.</li>
+</ul>
+<h5 id="added-30">Added</h5>
+<ul>
+<li>FP functions like those in lodash, that support currying, and, as a consequence, functional-style function composing.</li>
+<li>Functions with options (format, parse, etc.) have two FP counterparts: one that has the options object as its first argument and one that hasn&#39;t. The name of the former has WithOptions added to the end of its name.</li>
+<li>In FP functions, the order of arguments is reversed.</li>
+<li>See FP Guide for more information.</li>
+<li>Added support for ECMAScript Modules.</li>
+<li>It allows usage with bundlers that support tree-shaking, like rollup.js and webpack:</li>
+<li>Also, ESM functions provide default export, they can be used with TypeScript to import functions in more idiomatic way:</li>
+<li>formatRelative function. See formatRelative</li>
+<li>Flow typings for index.js, fp/index.js, locale/index.js, and their ESM equivalents. See PR #558</li>
+<li>New locale-dependent week-numbering year helpers:
+<ul>
+<li>getWeek</li>
+<li>getWeekYear</li>
+<li>setWeek</li>
+<li>setWeekYear</li>
+<li>startOfWeekYear</li>
+</ul>
+</li>
+<li>Added eachWeekOfInterval, the weekly equivalent of eachDayOfInterval</li>
+<li>Added  function. Kudos to @Kingwl.</li>
+<li>New decade helpers. Thanks to @y-nk!
+<ul>
+<li>getDecade</li>
+<li>startOfDecade</li>
+<li>endOfDecade</li>
+<li>lastDayOfDecade</li>
+</ul>
+</li>
+<li>New  function. Kudos to @xkizer.</li>
+<li>Added new function fromUnixTime. Thansk to @xkizer.</li>
+<li>New interval, month, and year helpers to fetch a list of all Saturdays and Sundays (weekends) for a given date interval. eachWeekendOfInterval is the handler function while the other two are wrapper functions. Kudos to @laekettavong!
+<ul>
+<li>eachWeekendOfInterval</li>
+<li>eachWeekendOfMonth</li>
+<li>eachWeekendOfYear</li>
+</ul>
+</li>
+<li>Build-efficient lightFormat that only supports the popular subset of tokens. See #1050.</li>
+<li>parseISO function that parses ISO 8601 strings. See #1023.</li>
+<li>Add constants that can be imported directly from date-fns or the submodule date-fns/constants:
+<ul>
+<li>maxTime</li>
+<li>minTime</li>
+</ul>
+</li>
+<li>New locales:
+<ul>
+<li>Norwegian Nynorsk locale (nn) by @draperunner.</li>
+<li>Ukrainian locale (ua) by @korzhyk.</li>
+<li>Vietnamese locale (vi) by @trongthanh.</li>
+<li>Persian locale (fa-IR) by @mort3za.</li>
+<li>Latvian locale (lv) by @prudolfs.</li>
+<li>Bengali locale (bb) by @nutboltu and @touhidrahman.</li>
+<li>Hungarian (hu) and Lithuanian (lt) locales by @izifortune and pardoeryanair.</li>
+<li>Canadian English locale (en-CA) by @markowsiak.</li>
+<li>Great Britain English locale (en-GB) by @glintik.</li>
+<li>Uighur locale (ug) by @abduwaly.</li>
+</ul>
+</li>
+<li>Added new function  which calculates the difference in business days. Kudos to @ThorrStevens!</li>
+<li>Added new function , similar to addDays but ignoring weekends. Thanks to @ThorrStevens!</li>
+</ul>
+<h4 id="1-30-1-2018-12-10">[1.30.1] - 2018-12-10</h4>
+<h5 id="fixed-44">Fixed</h5>
+<ul>
+<li>Fixed DST issue. See #972 and #992 for more details. This fix was backported from v2.</li>
+<li>Fix a few bugs that appear in timezones with offsets that include seconds (e.g. GMT+00:57:44). See PR #789. This fix was backported from v2.</li>
+<li>Fixed misspelled January in the Thai locale. Thanks to @ratchapol-an!</li>
+</ul>
+<h5 id="added-31">Added</h5>
+<ul>
+<li>Added Serbian locale. Kudos to @mawi12345!</li>
+<li>Added Belarusian locale. Kudos to @mawi12345 again!</li>
+</ul>
+<h5 id="changed-11">Changed</h5>
+<ul>
+<li>Improved ja translation of distanceInWords. Thanks to @kudohamu!</li>
+</ul>
+<h4 id="1-30-0-2018-12-10">[1.30.0] - 2018-12-10</h4>
+<p>⚠️ The release got failed.</p>
+<h4 id="1-29-0-2017-10-11">[1.29.0] - 2017-10-11</h4>
+<h5 id="fixed-45">Fixed</h5>
+<ul>
+<li>Fixed Italian translations for formatDistance. (see the issue: #550; see the PR: #552) Thanks to @giofilo!</li>
+</ul>
+<h5 id="added-32">Added</h5>
+<ul>
+<li>Hungarian locale (hu) (thanks to László Horváth @horvathlg)</li>
+<li>Slovenian locale (sl) (thanks to Adam Stradovnik @Neoglyph)</li>
+<li>Added step to eachDay function. Thanks to @BDav24. See PR #487.</li>
+</ul>
+<h4 id="2017-05-19">- 2017-05-19</h4>
+<h5 id="fixed-46">Fixed</h5>
+<ul>
+<li>Fixed a.m./p.m. formatters in Chinese Simplified locale. Thanks to @fnlctrl. See PR #486</li>
+</ul>
+<h4 id="2017-04-26">- 2017-04-26</h4>
+<h5 id="fixed-47">Fixed</h5>
+<ul>
+<li>Fixed accents on weekdays in the Italian locale. See PR #481. Thanks to @albertorestifo</li>
+<li>Fixed typo in ddd format token in Spanish language locale. Kudos to @fjaguero. See PR #482</li>
+</ul>
+<h4 id="2017-04-14">- 2017-04-14</h4>
+<h5 id="fixed-48">Fixed</h5>
+<ul>
+<li>Fixed ordinal numbers for Danish language locale. Thanks to @kgram. See PR #474</li>
+</ul>
+<h4 id="2017-03-27">- 2017-03-27</h4>
+<h5 id="fixed-49">Fixed</h5>
+<ul>
+<li>Fixed dd and ddd formatters in Polish language locale. Kudos to @justrag. See PR: #467</li>
+</ul>
+<h4 id="2017-03-19">- 2017-03-19</h4>
+<h5 id="fixed-50">Fixed</h5>
+<ul>
+<li>Fixed DST border bug in addMilliseconds, addSeconds, addMinutes, addHours, subMilliseconds, subSeconds, subMinutes and subHours. See issue #465</li>
+<li>Minor fix for Indonesian locale. Thanks to @bentinata. See PR: #458</li>
+</ul>
+<h4 id="2017-02-27">- 2017-02-27</h4>
+<h5 id="added-33">Added</h5>
+<ul>
+<li>Romanian locale (ro) (thanks to Sergiu Munteanu @jsergiu)</li>
+</ul>
+<h5 id="fixed-51">Fixed</h5>
+<ul>
+<li>All functions now convert all their arguments to the respective types. See PR: #443</li>
+<li>Fixes for ordinals (1er, 2, 3, …) in French locale. Thanks to @fbonzon. See PR: #449</li>
+</ul>
+<h4 id="2017-02-01">- 2017-02-01</h4>
+<h5 id="fixed-52">Fixed</h5>
+<ul>
+<li>Various fixes for Dutch locale. See PR: #416. Thanks to Ruben Stolk @rubenstolk</li>
+</ul>
+<h4 id="2017-01-20">- 2017-01-20</h4>
+<h5 id="fixed-53">Fixed</h5>
+<ul>
+<li>Added generation of TypeScript locale sub-modules, allowing import of locales in TypeScript.</li>
+</ul>
+<h4 id="2017-01-19">- 2017-01-19</h4>
+<h5 id="added-34">Added</h5>
+<ul>
+<li>Macedonian locale (mk) (thanks to Petar Vlahu @vlahupetar)</li>
+</ul>
+<h4 id="2017-01-15">- 2017-01-15</h4>
+<h5 id="added-35">Added</h5>
+<ul>
+<li>getTime</li>
+</ul>
+<h5 id="fixed-54">Fixed</h5>
+<ul>
+<li>Various fixes for Japanese locale. See PR: 395. Thanks to Yamagishi Kazutoshi @ykzts</li>
+</ul>
+<h4 id="2017-01-11">- 2017-01-11</h4>
+<h5 id="added-36">Added</h5>
+<ul>
+<li>Bulgarian locale (bg) (thanks to Nikolay Stoynov @arvigeus)</li>
+<li>Czech locale (cs) (thanks to David Rus @davidrus)</li>
+</ul>
+<h4 id="2017-01-06">- 2017-01-06</h4>
+<h5 id="added-37">Added</h5>
+<ul>
+<li>Modern Standard Arabic locale (ar) (thanks to Abdallah Hassan @AbdallahAHO)</li>
+</ul>
+<h4 id="2017-01-05">- 2017-01-05</h4>
+<h5 id="added-38">Added</h5>
+<ul>
+<li>Auto generate TypeScript and flow typings from documentation on release. Thanks to @mattlewis92. See related PRs: #355, #370</li>
+<li>Croatian locale (hr) (thanks to Matija Marohnić @silvenon)</li>
+<li>Thai locale (th) (thanks to Athiwat Hirunworawongkun @athivvat)</li>
+<li>Finnish locale (fi) (thanks to Pyry-Samuli Lahti @Pyppe)</li>
+</ul>
+<h4 id="2016-12-28">- 2016-12-28</h4>
+<h5 id="added-39">Added</h5>
+<ul>
+<li>Icelandic locale (is) (thanks to Derek Blank @derekblank)</li>
+</ul>
+<h4 id="2016-12-18">- 2016-12-18</h4>
+<h5 id="fixed-55">Fixed</h5>
+<ul>
+<li>Fixed isBefore and isAfter documentation mistakes.</li>
+</ul>
+<h4 id="2016-12-16">- 2016-12-16</h4>
+<h5 id="added-40">Added</h5>
+<ul>
+<li>Filipino locale (fil) (thanks to Ian De La Cruz @RIanDeLaCruz)</li>
+<li>Danish locale (da) (kudos to Anders B. Hansen @Andersbiha)</li>
+</ul>
+<h4 id="2016-12-14">- 2016-12-14</h4>
+<h5 id="fixed-56">Fixed</h5>
+<ul>
+<li>Fixed documentation for getOverlappingDaysInRanges.</li>
+</ul>
+<h4 id="2016-12-13">- 2016-12-13</h4>
+<h5 id="added-41">Added</h5>
+<ul>
+<li>areRangesOverlapping and getOverlappingDaysInRanges Thanks to Joanna T @asia-t. See PR: #331</li>
+</ul>
+<h4 id="2016-12-13-2">- 2016-12-13</h4>
+<h5 id="added-42">Added</h5>
+<ul>
+<li>Greek locale (el) (kudos to Theodoros Orfanidis @teoulas)</li>
+<li>Slovak locale (sk) (kudos to Marek Suscak @mareksuscak)</li>
+<li>Added yarn support. Thanks to Uladzimir Havenchyk @havenchyk. See PR: #288</li>
+</ul>
+<h4 id="2016-12-12">- 2016-12-12</h4>
+<h5 id="added-43">Added</h5>
+<ul>
+<li>Turkish locale (tr) (kudos to Alpcan Aydın @alpcanaydin)</li>
+<li>Korean locale (ko) (thanks to Hong Chulju @angdev)</li>
+</ul>
+<h5 id="fixed-57">Fixed</h5>
+<ul>
+<li>SS and SSS formats in format are now correctly displayed with leading zeros. Thanks to Paul Dijou @pauldijou. See PR: #330</li>
+</ul>
+<h4 id="2016-12-10">- 2016-12-10</h4>
+<h5 id="added-44">Added</h5>
+<ul>
+<li>Polish locale (pl) (thanks to Mateusz Derks @ertrzyiks)</li>
+<li>Portuguese locale (pt) (thanks to Dário Freire @dfreire)</li>
+<li>Swedish locale (sv) (thanks to Johannes Ulén @ejulen)</li>
+<li>French locale (fr) (thanks to Jean Dupouy @izeau)</li>
+<li>Performance tests. See PR: #289</li>
+</ul>
+<h5 id="fixed-58">Fixed</h5>
+<ul>
+<li>Fixed TypeScript and flow typings for isValid. See PR: #310</li>
+<li>Fixed incorrect locale tests that could potentially lead to format bugs. Kudos to Mateusz Derks @ertrzyiks. See related PRs: #312, #320</li>
+<li>Minor language fixes in the documentation. Thanks to Vedad Šoše @vedadsose (#314) and Asia @asia-t (#318)</li>
+</ul>
+<h5 id="changed-12">Changed</h5>
+<ul>
+<li>format now returns String(&#39;Invalid Date&#39;) if the passed date is invalid. See PR: #323</li>
+<li>distanceInWords, distanceInWordsToNow, distanceInWordsStrict and format functions now check if the passed locale is valid, and fallback to English locale otherwise. See PR: #321</li>
+<li><em>Internal</em> : use a loop instead of Object.keys in buildFormattingTokensRegExp to improve compatibility with older browsers. See PR: #322</li>
+</ul>
+<h4 id="2016-12-08">- 2016-12-08</h4>
+<h5 id="added-45">Added</h5>
+<ul>
+<li>Italian locale (it) (thanks to Alberto Restifo @albertorestifo)</li>
+<li>For German buildDistanceInWordsLocale, add nominative case translations (for distances without a suffix). Kudos to Asia @asia-t. See related PR: #295</li>
+</ul>
+<h4 id="2016-12-07">- 2016-12-07</h4>
+<h5 id="fixed-59">Fixed</h5>
+<ul>
+<li>Fixed TypeScript imports from individual modules. Thanks to @mattlewis92. See related PR: #287</li>
+</ul>
+<h4 id="2016-12-07-2">- 2016-12-07</h4>
+<h5 id="added-46">Added</h5>
+<ul>
+<li>Indonesian locale (id) (thanks to Rahmat Budiharso @rbudiharso)</li>
+<li>Catalan locale (ca) (thanks to Guillermo Grau @guigrpa)</li>
+</ul>
+<h5 id="fixed-60">Fixed</h5>
+<ul>
+<li>Fixed some inaccuracies in Spanish locale. Kudos to @guigrpa. See related PR: #302</li>
+</ul>
+<h4 id="2016-12-06">- 2016-12-06</h4>
+<h5 id="fixed-61">Fixed</h5>
+<ul>
+<li>Fixed broken test for Norwegian Bokmål locale.</li>
+</ul>
+<h4 id="2016-12-06-2">- 2016-12-06</h4>
+<h5 id="added-47">Added</h5>
+<ul>
+<li>Norwegian Bokmål locale (nb) (thanks to Hans-Kristian Koren @Hanse)</li>
+</ul>
+<h4 id="2016-12-06-3">- 2016-12-06</h4>
+<h5 id="added-48">Added</h5>
+<ul>
+<li>Chinese Traditional locale (zh_tw) (thanks to tonypai @tpai).</li>
+<li>Dutch language locale (nl) (kudos to Jorik Tangelder @jtangelder)</li>
+</ul>
+<h4 id="2016-12-05">- 2016-12-05</h4>
+<h5 id="fixed-62">Fixed</h5>
+<ul>
+<li>Added distanceInWordsStrict to the list of supported functions in I18n doc.</li>
+</ul>
+<h4 id="2016-12-05-2">- 2016-12-05</h4>
+<h5 id="added-49">Added</h5>
+<ul>
+<li>Spanish language locale (es) (thanks to Juan Angosto @juanangosto).</li>
+</ul>
+<h5 id="fixed-63">Fixed</h5>
+<ul>
+<li>Fixed flow typings for some of the functions. See PR: #273</li>
+</ul>
+<h4 id="2016-11-28">- 2016-11-28</h4>
+<h5 id="fixed-64">Fixed</h5>
+<ul>
+<li>Bug in parse when it sometimes parses ISO week-numbering dates incorrectly. See PR: #262</li>
+<li>Bug in some functions which caused them to handle dates earlier than 100 AD incorrectly. See PR: #263</li>
+</ul>
+<h4 id="2016-11-24">- 2016-11-24</h4>
+<h5 id="fixed-65">Fixed</h5>
+<ul>
+<li>Include TypeScript typings with npm package.</li>
+</ul>
+<h4 id="2016-11-23">- 2016-11-23</h4>
+<h5 id="added-50">Added</h5>
+<ul>
+<li>distanceInWordsStrict. Kudos to @STRML. See related PR: #254</li>
+<li>TypeScript typings for all functions. Kudos to @mattlewis92. See related PR: #255</li>
+</ul>
+<h4 id="2016-11-01">- 2016-11-01</h4>
+<h5 id="added-51">Added</h5>
+<ul>
+<li>parse now can parse dates that are ISO 8601 centuries (e.g., 19 and +0019).</li>
+<li>In parse, added ability to specify the number of additional digits for extended year or century format (possible values are 0, 1 or 2; default is 2).</li>
+</ul>
+<h4 id="2016-10-25">- 2016-10-25</h4>
+<h5 id="added-52">Added</h5>
+<ul>
+<li>Got index.js imports to work with SystemJS.</li>
+</ul>
+<h4 id="2016-10-24">- 2016-10-24</h4>
+<h5 id="fixed-66">Fixed</h5>
+<ul>
+<li>Added Japanese and German language locales to the list in I18n doc.</li>
+</ul>
+<h4 id="2016-10-23">- 2016-10-23</h4>
+<h5 id="added-53">Added</h5>
+<ul>
+<li>Japanese language locale (ja) (thanks to Thomas Eilmsteiner @DeMuu again!)</li>
+<li>getISODay</li>
+<li>setISODay</li>
+</ul>
+<h4 id="2016-10-20">- 2016-10-20</h4>
+<h5 id="added-54">Added</h5>
+<ul>
+<li>German language locale (de) (thanks to Thomas Eilmsteiner @DeMuu).</li>
+</ul>
+<h4 id="2016-10-16">- 2016-10-16</h4>
+<h5 id="added-55">Added</h5>
+<ul>
+<li>Chinese Simplified locale (zh_cn) (kudos to Changyu @KingMario Geng).</li>
+</ul>
+<h4 id="2016-10-13">- 2016-10-13</h4>
+<h5 id="fixed-67">Fixed</h5>
+<ul>
+<li>Incorrectly generated docs for format.</li>
+<li>Fixed typo in I18n doc.</li>
+</ul>
+<h4 id="2016-10-12">- 2016-10-12</h4>
+<h5 id="fixed-68">Fixed</h5>
+<ul>
+<li>A change log entry for 1.5.0 is added.</li>
+</ul>
+<h4 id="2016-10-12-2">- 2016-10-12</h4>
+<h5 id="added-56">Added</h5>
+<ul>
+<li>The initial I18n support</li>
+</ul>
+<h4 id="2016-10-09">- 2016-10-09</h4>
+<h5 id="added-57">Added</h5>
+<ul>
+<li>Basic SystemJS support.</li>
+</ul>
+<h5 id="fixed-69">Fixed</h5>
+<ul>
+<li>Fixed incorrect behaviour of YYYY and YY for years prior to 1000: now format(new Date(&#39;0001-01-01&#39;), &#39;YYYY-MM-DD&#39;) returns 0001-01-01 instead of 1-01-01.</li>
+</ul>
+<h4 id="2016-05-26">- 2016-05-26</h4>
+<h5 id="added-58">Added</h5>
+<ul>
+<li>closestIndexTo</li>
+</ul>
+<h4 id="2016-05-23">- 2016-05-23</h4>
+<h5 id="added-59">Added</h5>
+<ul>
+<li>Added an ability to pass negative numbers to setDay.</li>
+</ul>
+<h4 id="2016-05-19">- 2016-05-19</h4>
+<h5 id="fixed-70">Fixed</h5>
+<ul>
+<li>Fixed Flow declarations for some of the functions.</li>
+</ul>
+<h4 id="2016-05-19-2">- 2016-05-19</h4>
+<h5 id="added-60">Added</h5>
+<ul>
+<li>Flow declarations for each function in the &#34;.js.flow&#34; style. Kudos to @JohnyDays. See related PRs:
+<ul>
+<li>#205</li>
+<li>#207</li>
+</ul>
+</li>
+</ul>
+<h4 id="2016-05-18">- 2016-05-18</h4>
+<h5 id="fixed-71">Fixed</h5>
+<ul>
+<li>format now returns the correct result for key E.</li>
+<li>Prevent startOf..., endOf... and lastDayOf... functions to return dates with an incorrect time when the date is modifying into another time zone.</li>
+<li>parse now parses years from 1 AD to 99 AD correctly.</li>
+<li>Fix a bug in getISOWeek appearing because of a changing time zone (e.g., when the given date is in DST and the start of the ISO year is not).</li>
+</ul>
+<h5 id="changed-13">Changed</h5>
+<ul>
+<li><strong>BREAKING</strong> : all functions are moved to the root of the library, so they are now accessible with require(&#39;date-fns/name_of_function&#39;) or import nameOfFunction from &#39;date-fns/name_of_function&#39;.</li>
+<li><strong>BREAKING</strong> : functions that had the last optional argument weekStartsAt (i.e. endOfWeek, isSameWeek, lastDayOfWeek, setDay, startOfWeek) now instead receive the object options with the property options.weekStartsOn as the last argument.</li>
+<li><strong>BREAKING</strong> : remove the function getTimeSinceMidnight that was used inside the other functions.</li>
+<li><strong>BREAKING</strong> : differenceInDays now returns the number of full days instead of calendar days.</li>
+<li><strong>BREAKING</strong> : eachDay and isWithinRange now throw an exception when the given range boundaries are invalid.</li>
+<li>Faster isLeapYear.</li>
+<li><em>Internal</em> : make the documentation more verbose.</li>
+<li><em>Internal</em> : convert the tests from Chai to power-assert allowing them to run against IE8.</li>
+</ul>
+<h5 id="added-61">Added</h5>
+<ul>
+<li>addISOYears</li>
+<li>closestTo</li>
+<li>differenceInCalendarDays</li>
+<li>differenceInCalendarISOWeeks</li>
+<li>differenceInCalendarISOYears</li>
+<li>differenceInCalendarMonths</li>
+<li>differenceInCalendarQuarters</li>
+<li>differenceInCalendarWeeks</li>
+<li>differenceInCalendarYears</li>
+<li>differenceInHours</li>
+<li>differenceInISOYears</li>
+<li>differenceInMilliseconds</li>
+<li>differenceInMinutes</li>
+<li>differenceInMonths</li>
+<li>differenceInQuarters</li>
+<li>differenceInSeconds</li>
+<li>differenceInWeeks</li>
+<li>differenceInYears</li>
+<li>distanceInWords</li>
+<li>distanceInWordsToNow</li>
+<li>endOfISOWeek</li>
+<li>endOfISOYear</li>
+<li>endOfToday</li>
+<li>endOfTomorrow</li>
+<li>endOfYesterday</li>
+<li>getDaysInYear</li>
+<li>isDate</li>
+<li>isFriday</li>
+<li>isMonday</li>
+<li>isSameISOWeek</li>
+<li>isSameISOYear</li>
+<li>isSaturday</li>
+<li>isSunday</li>
+<li>isThisHour</li>
+<li>isThisISOWeek</li>
+<li>isThisISOYear</li>
+<li>isThisMinute</li>
+<li>isThisMonth</li>
+<li>isThisQuarter</li>
+<li>isThisSecond</li>
+<li>isThisWeek</li>
+<li>isThisYear</li>
+<li>isThursday</li>
+<li>isTomorrow</li>
+<li>isTuesday</li>
+<li>isValid</li>
+<li>isWednesday</li>
+<li>isYesterday</li>
+<li>lastDayOfISOWeek</li>
+<li>lastDayOfISOYear</li>
+<li>startOfISOWeek</li>
+<li>startOfToday</li>
+<li>startOfTomorrow</li>
+<li>startOfYesterday</li>
+<li>subISOYears</li>
+<li>Add Qo, W, Wo, WW, GG, GGGG, Z, ZZ, X, x keys to format.</li>
+</ul>
+<h4 id="2015-09-29">- 2015-09-29</h4>
+<h5 id="fixed-72">Fixed</h5>
+<ul>
+<li>Fixed a lot of bugs appearing when date is modifying into other time zone (e.g., when adding months and original date is in DST but new date is not).</li>
+<li>Prevent instances of Date to lose milliseconds value when passed to. parse in IE10.</li>
+</ul>
+<h5 id="changed-14">Changed</h5>
+<ul>
+<li>setISOWeek now keeps time from original date.</li>
+<li><em>Internal</em> : reuse getDaysInMonth inside of addMonths.</li>
+</ul>
+<h5 id="added-62">Added</h5>
+<ul>
+<li>differenceInDays</li>
+<li>getTimeSinceMidnight</li>
+<li>format now has new format key aa, which returns a.m./p.m. as opposed to a that returns am/pm.</li>
+<li>Complete UMD package (for Bower and CDN).</li>
+</ul>
+<h4 id="2015-09-01">- 2015-09-01</h4>
+<h5 id="changed-15">Changed</h5>
+<ul>
+<li>Use parse to clean date arguments in all functions.</li>
+<li>parse now fallbacks to new Date when the argument is not an ISO formatted date.</li>
+<li><em>Internal</em> : reuse getDaysInMonth inside of setMonth.</li>
+</ul>
+<h5 id="added-63">Added</h5>
+<ul>
+<li>addQuarters</li>
+<li>addWeeks</li>
+<li>endOfQuarter</li>
+<li>getDate</li>
+<li>getDay</li>
+<li>getDaysInMonth</li>
+<li>getHours</li>
+<li>getISOWeeksInYear</li>
+<li>getMilliseconds</li>
+<li>getMinutes</li>
+<li>getMonth</li>
+<li>getSeconds</li>
+<li>getYear</li>
+<li>isLeapYear</li>
+<li>isSameHour</li>
+<li>isSameMinute</li>
+<li>isSameQuarter</li>
+<li>isSameSecond</li>
+<li>lastDayOfQuarter</li>
+<li>lastDayOfWeek</li>
+<li>max</li>
+<li>min</li>
+<li>setDate</li>
+<li>setDay</li>
+<li>setHours</li>
+<li>setMilliseconds</li>
+<li>setMinutes</li>
+<li>setSeconds</li>
+<li>startOfQuarter</li>
+<li>subQuarters</li>
+<li>subWeeks</li>
+</ul>
+<h4 id="2015-08-26">- 2015-08-26</h4>
+<h5 id="changed-16">Changed</h5>
+<ul>
+<li>format now returns a.m./p.m. instead of am/pm.</li>
+<li>setMonth now sets last day of month if original date was last day of longer month.</li>
+<li><em>Internal</em> : Fix code style according to ESLint.</li>
+<li><em>Internal</em> : Make tests run through all time zones.</li>
+</ul>
+<h5 id="added-64">Added</h5>
+<ul>
+<li>getQuarter</li>
+<li>setQuarter</li>
+<li>getDayOfYear</li>
+<li>setDayOfYear</li>
+<li>isPast</li>
+<li>addSeconds</li>
+<li>subSeconds</li>
+<li>startOfSecond</li>
+<li>endOfSecond</li>
+<li>startOfMinute</li>
+<li>endOfMinute</li>
+<li>addMilliseconds</li>
+<li>subMilliseconds</li>
+<li>endOfYear</li>
+<li>addYears</li>
+<li>subYears</li>
+<li>lastDayOfYear</li>
+<li>lastDayOfMonth</li>
+</ul>
+<h4 id="2015-08-21">- 2015-08-21</h4>
+<h5 id="fixed-73">Fixed</h5>
+<ul>
+<li>format now uses parse to avoid time zone bugs.</li>
+</ul>
+<h5 id="changed-17">Changed</h5>
+<ul>
+<li>setIsoWeek now sets time to the start of the day.</li>
+</ul>
+<h4 id="2015-07-29">- 2015-07-29</h4>
+<h5 id="fixed-74">Fixed</h5>
+<ul>
+<li>format now behaves correctly with 12:00 am.</li>
+<li>format now behaves correctly with ordinal numbers.</li>
+</ul>
+<h5 id="added-65">Added</h5>
+<ul>
+<li>compareAsc</li>
+<li>compareDesc</li>
+<li>addHours</li>
+<li>subHours</li>
+<li>isSameDay</li>
+<li>parse</li>
+<li>getISOYear</li>
+<li>setISOYear</li>
+<li>startOfISOYear</li>
+<li>getISOWeek</li>
+<li>setISOWeek</li>
+</ul>
+<h4 id="2015-01-14">- 2015-01-14</h4>
+<h5 id="fixed-75">Fixed</h5>
+<ul>
+<li>addMonths now correctly behaves with February (see #18).</li>
+</ul>
+<h4 id="2014-12-25">- 2014-12-25</h4>
+<h5 id="fixed-76">Fixed</h5>
+<ul>
+<li>format function now behaves correctly with pm/am.</li>
+</ul>
+<h4 id="2014-12-04">- 2014-12-04</h4>
+<h5 id="fixed-77">Fixed</h5>
+<ul>
+<li>Fix broken Bower support.</li>
+</ul>
+<h4 id="2014-11-05">- 2014-11-05</h4>
+<h5 id="added-66">Added</h5>
+<ul>
+<li>Bower package.</li>
+</ul>
+<h4 id="2014-10-22">- 2014-10-22</h4>
+<h5 id="added-67">Added</h5>
+<ul>
+<li>addMinutes</li>
+<li>subMinutes</li>
+<li>isEqual</li>
+<li>isBefore</li>
+<li>isAfter</li>
+</ul>
+<h4 id="2014-10-19">- 2014-10-19</h4>
+<h5 id="fixed-78">Fixed</h5>
+<ul>
+<li>Incorrect rounding in DDD formatter.</li>
+</ul>
+<h4 id="2014-10-15">- 2014-10-15</h4>
+<h5 id="added-68">Added</h5>
+<ul>
+<li>isSameYear</li>
+</ul>
+<h4 id="2014-10-15-2">- 2014-10-15</h4>
+<h5 id="added-69">Added</h5>
+<ul>
+<li>isWithinRange</li>
+</ul>
+<h4 id="2014-10-13">- 2014-10-13</h4>
+<h5 id="added-70">Added</h5>
+<ul>
+<li>format</li>
+<li>startOfYear</li>
+</ul>
+<h4 id="2014-10-10">- 2014-10-10</h4>
+<h5 id="changed-18">Changed</h5>
+<ul>
+<li><em>Internal</em> : simplify isWeekend</li>
+</ul>
+<h5 id="added-71">Added</h5>
+<ul>
+<li>isFuture</li>
+</ul>
+<h4 id="2014-10-09">- 2014-10-09</h4>
+<h5 id="changed-19">Changed</h5>
+<ul>
+<li><em>Internal</em> : reuse addDays inside of subDays.</li>
+</ul>
+<h5 id="added-72">Added</h5>
+<ul>
+<li>addMonths</li>
+<li>subMonths</li>
+<li>setMonth</li>
+<li>setYear</li>
+</ul>
+<h4 id="2014-10-08">- 2014-10-08</h4>
+<h5 id="added-73">Added</h5>
+<ul>
+<li>isSameWeek</li>
+</ul>
+<h4 id="2014-10-07">- 2014-10-07</h4>
+<h5 id="fixed-79">Fixed</h5>
+<ul>
+<li>Inconsistent behavior of endOfMonth.</li>
+</ul>
+<h5 id="added-74">Added</h5>
+<ul>
+<li>isFirstDayOfMonth</li>
+<li>isLastDayOfMonth</li>
+<li>isSameMonth</li>
+</ul>
+<h4 id="2014-10-07-2">- 2014-10-07</h4>
+<h5 id="added-75">Added</h5>
+<ul>
+<li>addDays</li>
+<li>subDays</li>
+</ul>
+<h4 id="2014-10-07-3">- 2014-10-07</h4>
+<h5 id="added-76">Added</h5>
+<ul>
+<li>startOfWeek</li>
+<li>endOfWeek</li>
+<li>eachDay</li>
+</ul>
+<h4 id="2014-10-06">- 2014-10-06</h4>
+<h5 id="changed-20">Changed</h5>
+<ul>
+<li>startOfDay now sets milliseconds as well.</li>
+</ul>
+<h5 id="added-77">Added</h5>
+<ul>
+<li>endOfDay</li>
+<li>startOfMonth</li>
+<li>endOfMonth</li>
+</ul>
+<h4 id="2014-10-06-2">- 2014-10-06</h4>
+<h5 id="added-78">Added</h5>
+<ul>
+<li>isToday</li>
+<li>isWeekend</li>
+</ul>
+<h4 id="0-1-0-2014-10-06">0.1.0 - 2014-10-06</h4>
+<h5 id="added-79">Added</h5>
+<ul>
+<li>startOfDay</li>
+</ul>

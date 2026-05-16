@@ -1,0 +1,63 @@
+<h3 id="frequently-asked-questions">Frequently Asked Questions</h3>
+<p>This section addresses common questions about the nocTurneMeLoDieS system.</p>
+<h4 id="general-questions">General Questions</h4>
+<h5 id="q-what-is-nocturnemelodies">Q: What is nocTurneMeLoDieS?</h5>
+<p>A: nocTurneMeLoDieS is a sophisticated music organization system designed to manage large collections of AI-generated music. It implements album-based organization where each song becomes its own album containing all its variations, remixes, and versions in a single directory.</p>
+<h5 id="q-why-should-i-use-this-system">Q: Why should I use this system?</h5>
+<p>A: The system solves the problem of scattered music files by grouping all variations of the same composition together. This makes it much easier to find and enjoy all versions of your favorite compositions while maintaining all existing functionality.</p>
+<h5 id="q-is-my-music-safe-during-organization">Q: Is my music safe during organization?</h5>
+<p>A: Yes, the system moves files rather than copying or deleting them. All original content is preserved in the new organized structure. The system also creates backup archives of the original organization.</p>
+<h4 id="organization-questions">Organization Questions</h4>
+<h5 id="q-how-does-the-album-organization-work">Q: How does the album organization work?</h5>
+<p>A: The system uses a normalization algorithm to identify when different file names represent the same song. It removes version indicators (remix, remastered, live, etc.), special characters, and numbers to find the core song title. Then it groups all variations into a single album directory.</p>
+<h5 id="q-what-if-i-have-songs-with-similar-names-but-different-content">Q: What if I have songs with similar names but different content?</h5>
+<p>A: The system uses multiple factors to determine if songs are the same, including title similarity, content analysis, and metadata. If songs are incorrectly grouped, you can manually adjust the organization or modify the normalization rules.</p>
+<h5 id="q-can-i-customize-the-organization-rules">Q: Can I customize the organization rules?</h5>
+<p>A: Yes, the system is designed to be configurable. You can modify the normalization rules in the normalize_song_title function to adjust how titles are processed.</p>
+<h4 id="ai-enhancement-questions">AI Enhancement Questions</h4>
+<h5 id="q-how-do-the-ai-features-work">Q: How do the AI features work?</h5>
+<p>A: The AI features analyze content metadata and use semantic analysis to understand themes, moods, and relationships between different pieces of content. This enables smart search and personalized recommendations.</p>
+<h5 id="q-what-kind-of-ai-features-are-available">Q: What kind of AI features are available?</h5>
+<p>A: The system includes:</p>
+<ul>
+<li>Semantic search using vector embeddings</li>
+<li>Content analysis and automatic tagging</li>
+<li>Dynamic playlist generation</li>
+<li>Mood and theme identification</li>
+<li>Content relationship mapping</li>
+</ul>
+<h5 id="q-do-i-need-an-internet-connection-for-ai-features">Q: Do I need an internet connection for AI features?</h5>
+<p>A: The core organization features work offline. Some advanced AI features may require internet connectivity for cloud-based processing, but the system is designed to work primarily offline.</p>
+<h4 id="technical-questions">Technical Questions</h4>
+<h5 id="q-what-are-the-system-requirements">Q: What are the system requirements?</h5>
+<p>A: The system requires:</p>
+<ul>
+<li>Python 3.7 or higher</li>
+<li>At least 2GB of free disk space for temporary operations</li>
+<li>Modern web browser for the interface</li>
+<li>No special hardware requirements</li>
+</ul>
+<h5 id="q-how-long-does-organization-take">Q: How long does organization take?</h5>
+<p>A: Processing time varies based on collection size:</p>
+<ul>
+<li>Small collections (&lt;100 files): A few minutes</li>
+<li>Medium collections (100-1000 files): 10-30 minutes</li>
+<li>Large collections (&gt;1000 files): 30+ minutes</li>
+<li>Very large collections: Several hours</li>
+</ul>
+<h5 id="q-can-i-interrupt-the-organization-process">Q: Can I interrupt the organization process?</h5>
+<p>A: Yes, you can safely interrupt the process. The system is designed to maintain consistency even if interrupted. On restart, it will continue from where it left off.</p>
+<h4 id="web-interface-questions">Web Interface Questions</h4>
+<h5 id="q-how-do-i-access-the-web-interface">Q: How do I access the web interface?</h5>
+<p>A: The web interface is located in the NOCTURNEMELODIES_WEB_STRUCTURE_V3 directory. Simply open the index.html file in your web browser or host it on a web server.</p>
+<h5 id="q-is-the-web-interface-mobile-friendly">Q: Is the web interface mobile-friendly?</h5>
+<p>A: Yes, the interface is fully responsive and optimized for mobile devices. It includes touch-friendly controls and performance optimizations for mobile networks.</p>
+<h5 id="q-can-i-customize-the-web-interface">Q: Can I customize the web interface?</h5>
+<p>A: Yes, the interface is built with standard web technologies (HTML, CSS, JavaScript) and can be customized to suit your preferences.</p>
+<h4 id="troubleshooting">Troubleshooting</h4>
+<h5 id="q-files-are-not-being-organized-correctly">Q: Files are not being organized correctly</h5>
+<p>A: Check if the file names contain unusual characters or formats. Verify that the normalization algorithm handles the naming convention. You may need to manually move misclassified files or update the normalization rules.</p>
+<h5 id="q-the-web-interface-is-not-loading-properly">Q: The web interface is not loading properly</h5>
+<p>A: Clear your browser cache and cookies. Try a different browser. Ensure JavaScript is enabled. Verify that all required files are present in the web directory.</p>
+<h5 id="q-ai-features-are-not-providing-relevant-results">Q: AI features are not providing relevant results</h5>
+<p>A: Ensure content analysis data is up to date. Check that metadata files are properly formatted. Verify that the content analysis scripts have run successfully. Try more specific search queries.</p>

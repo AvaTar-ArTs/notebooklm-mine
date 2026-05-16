@@ -1,0 +1,343 @@
+<h3 id="home-directory-consolidation-detailed-checklist">🏠 HOME DIRECTORY CONSOLIDATION - DETAILED CHECKLIST</h3>
+<p><strong>Generated:</strong>  2025-11-30 22:49:00  <strong>Status:</strong>  Ready for execution  <strong>Estimated Time:</strong>  2-3 hours (with verification)  <strong>Risk Level:</strong>  LOW (with backup strategy)</p>
+<hr>
+<h4 id="pre-execution-requirements">⚠️ PRE-EXECUTION REQUIREMENTS</h4>
+<h5 id="step-0-safety-preparation">Step 0: Safety Preparation</h5>
+<ul>
+<li><input type="checkbox" disabled> <strong>Create full backup</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify backup was created: ls -lh ~/home_backup_20251130.tar.gz</li>
+<li><input type="checkbox" disabled> Check backup size is reasonable (~500MB expected)</li>
+<li><input type="checkbox" disabled> Move backup to safe location: mv ~/home_backup_20251130.tar.gz ~/Documents/Backups/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Create rollback log</strong></li>
+<li><input type="checkbox" disabled> <strong>Verify disk space</strong>
+<ul>
+<li><input type="checkbox" disabled> Confirm at least 2GB free space available</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Close all applications</strong>  that might be accessing these directories</li>
+</ul>
+<hr>
+<h4 id="phase-1-high-priority-consolidations">🔥 PHASE 1: HIGH PRIORITY CONSOLIDATIONS</h4>
+<h5 id="1-1-documentation-consolidation-7-1-directory">1.1 Documentation Consolidation (7 → 1 directory)</h5>
+<p><strong>Directories to consolidate:</strong></p>
+<ul>
+<li>docs/ (140K)</li>
+<li>docs_docsify/ (16K)</li>
+<li>docs_mkdocs/ (16K)</li>
+<li>docs_pdoc/ (4K)</li>
+<li>docs_seo/ (15M)</li>
+<li>pydocs/ (17M)</li>
+<li>sphinx-docs/ (10M)</li>
+</ul>
+<h6 id="step-1-1-1-create-unified-structure">Step 1.1.1: Create unified structure</h6>
+<ul>
+<li><input type="checkbox" disabled> Create base directory:</li>
+<li><input type="checkbox" disabled> Create subdirectories:</li>
+<li><input type="checkbox" disabled> Verify structure:</li>
+</ul>
+<h6 id="step-1-1-2-copy-not-move-documentation-directories">Step 1.1.2: Copy (not move) documentation directories</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Copy master docs:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/docs_unified/master_index/</li>
+<li><input type="checkbox" disabled> Confirm files: diff -r ~/docs/ ~/docs_unified/master_index/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy SEO docs:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/docs_unified/seo/</li>
+<li><input type="checkbox" disabled> Check size: du -sh ~/docs_unified/seo/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy Python API docs:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/docs_unified/python_api/</li>
+<li><input type="checkbox" disabled> Check size: du -sh ~/docs_unified/python_api/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy Sphinx general docs:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/docs_unified/sphinx_general/</li>
+<li><input type="checkbox" disabled> Check size: du -sh ~/docs_unified/sphinx_general/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy implementation templates:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify all three: ls -la ~/docs_unified/_implementations/*/</li>
+</ul>
+</li>
+</ul>
+<h6 id="step-1-1-3-verification-checkpoint">Step 1.1.3: Verification checkpoint</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Verify total size matches:</strong></li>
+<li><input type="checkbox" disabled> <strong>Spot check critical files:</strong>
+<ul>
+<li><input type="checkbox" disabled> Check ~/docs_unified/master_index/catalog.json exists</li>
+<li><input type="checkbox" disabled> Check ~/docs_unified/seo/conf.py exists</li>
+<li><input type="checkbox" disabled> Check ~/docs_unified/python_api/ has content</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Log consolidation:</strong></li>
+</ul>
+<h6 id="step-1-1-4-archive-originals-do-not-delete-yet">Step 1.1.4: Archive originals (DO NOT DELETE YET)</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Rename originals with _OLD suffix:</strong></li>
+<li><input type="checkbox" disabled> <strong>Test unified docs work</strong>  (open some files, verify paths)</li>
+<li><input type="checkbox" disabled> <strong>Wait 24-48 hours</strong>  before final deletion</li>
+<li><input type="checkbox" disabled> <strong>After 48 hours, if satisfied:</strong></li>
+</ul>
+<hr>
+<h5 id="1-2-analysis-data-consolidation-3-1-directory">1.2 Analysis/Data Consolidation (3 → 1 directory)</h5>
+<p><strong>Directories to consolidate:</strong></p>
+<ul>
+<li>analysis_reports/ (1.3M)</li>
+<li>claude_export_all_2025-11-28-csv/ (1.8M)</li>
+<li>csv_outputs/ (73M)</li>
+</ul>
+<h6 id="step-1-2-1-create-unified-structure">Step 1.2.1: Create unified structure</h6>
+<ul>
+<li><input type="checkbox" disabled> Create base directory:</li>
+<li><input type="checkbox" disabled> Create subdirectories:</li>
+</ul>
+<h6 id="step-1-2-2-copy-analysis-directories">Step 1.2.2: Copy analysis directories</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Copy analysis reports:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/analysis/reports/</li>
+<li><input type="checkbox" disabled> Check files match: diff -r ~/analysis_reports/ ~/analysis/reports/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy Claude exports:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/analysis/ai_exports/claude_2025-11-28/</li>
+<li><input type="checkbox" disabled> Count files: find ~/analysis/ai_exports/claude_2025-11-28/ -type f | wc -l (should be 111)</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Copy CSV outputs:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/analysis/csvs/</li>
+<li><input type="checkbox" disabled> Count files: find ~/analysis/csvs/ -type f | wc -l (should be 630)</li>
+</ul>
+</li>
+</ul>
+<h6 id="step-1-2-3-verification-checkpoint">Step 1.2.3: Verification checkpoint</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Verify total size:</strong></li>
+<li><input type="checkbox" disabled> <strong>Verify file counts:</strong></li>
+<li><input type="checkbox" disabled> <strong>Log consolidation:</strong></li>
+</ul>
+<h6 id="step-1-2-4-archive-originals">Step 1.2.4: Archive originals</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Rename originals with _OLD suffix:</strong></li>
+<li><input type="checkbox" disabled> <strong>Test unified analysis works</strong>  (check file access)</li>
+<li><input type="checkbox" disabled> <strong>Wait 24-48 hours</strong>  before final deletion</li>
+<li><input type="checkbox" disabled> <strong>After 48 hours, if satisfied:</strong></li>
+</ul>
+<hr>
+<h5 id="1-3-empty-directory-cleanup">1.3 Empty Directory Cleanup</h5>
+<p><strong>Directories to delete:</strong></p>
+<ul>
+<li>ai-sites/ (0B)</li>
+<li>gemini/ (0B)</li>
+<li>tests/ (4K - likely empty/test files)</li>
+</ul>
+<h6 id="step-1-3-1-verify-directories-are-truly-empty">Step 1.3.1: Verify directories are truly empty</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Check ai-sites:</strong>
+<ul>
+<li><input type="checkbox" disabled> Confirm no files exist</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Check gemini:</strong>
+<ul>
+<li><input type="checkbox" disabled> Confirm no files exist</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Check tests:</strong>
+<ul>
+<li><input type="checkbox" disabled> Review any files - confirm they&#39;re not important</li>
+</ul>
+</li>
+</ul>
+<h6 id="step-1-3-2-delete-empty-directories">Step 1.3.2: Delete empty directories</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Delete ai-sites:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify deleted: ls -d ~/ai-sites 2&gt;/dev/null (should show &#34;No such file&#34;)</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Delete gemini:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify deleted: ls -d ~/gemini 2&gt;/dev/null</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Delete tests (if confirmed empty):</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify deleted: ls -d ~/tests 2&gt;/dev/null</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Log deletion:</strong></li>
+</ul>
+<hr>
+<h4 id="phase-2-medium-priority-consolidations">⚠️ PHASE 2: MEDIUM PRIORITY CONSOLIDATIONS</h4>
+<h5 id="2-1-quantumforgelabs-consolidation-2-1-directory">2.1 QuantumForgeLabs Consolidation (2 → 1 directory)</h5>
+<p><strong>Directories:</strong></p>
+<ul>
+<li>QuantumForgeLabs/ (496M) - main project</li>
+<li>QuantumForgeLabs_Website__Strategic_Analysis/ (1.9M) - website analysis</li>
+</ul>
+<h6 id="step-2-1-1-review-website-analysis-content">Step 2.1.1: Review website analysis content</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Examine website analysis:</strong>
+<ul>
+<li><input type="checkbox" disabled> List files: ___________________________________________</li>
+<li><input type="checkbox" disabled> Determine if these are active documents or archived analysis</li>
+</ul>
+</li>
+</ul>
+<h6 id="step-2-1-2-merge-into-main-project">Step 2.1.2: Merge into main project</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Copy website analysis into main project:</strong>
+<ul>
+<li><input type="checkbox" disabled> Verify: ls -la ~/QuantumForgeLabs/website_strategy_analysis/</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> <strong>Verify merge:</strong></li>
+<li><input type="checkbox" disabled> <strong>Archive original:</strong></li>
+<li><input type="checkbox" disabled> <strong>Log consolidation:</strong></li>
+<li><input type="checkbox" disabled> <strong>Wait 7 days, then delete:</strong></li>
+</ul>
+<hr>
+<h5 id="2-2-utilities-consolidation-optional-3-1-directory">2.2 Utilities Consolidation (Optional - 3 → 1 directory)</h5>
+<p><strong>Directories:</strong></p>
+<ul>
+<li>advanced_toolkit/ (11M) - strategy docs, implementation guides</li>
+<li>intelligence/ (17M) - cleanup scripts, analysis tools</li>
+<li>organize/ (72K) - organization utilities</li>
+</ul>
+<h6 id="step-2-2-1-decision-point">Step 2.2.1: Decision point</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Review each directory&#39;s purpose:</strong></li>
+<li><input type="checkbox" disabled> <strong>DECISION:</strong>
+<ul>
+<li><input type="checkbox" disabled> <strong>Option A:</strong>  Keep separate (they serve distinct purposes)</li>
+<li><input type="checkbox" disabled> <strong>Option B:</strong>  Merge into ~/toolkit/ (they&#39;re all utilities)</li>
+</ul>
+</li>
+</ul>
+<h6 id="step-2-2-2-if-merging-option-b-selected">Step 2.2.2: If merging (Option B selected)</h6>
+<ul>
+<li><input type="checkbox" disabled> <strong>Create toolkit structure:</strong></li>
+<li><input type="checkbox" disabled> <strong>Copy directories:</strong></li>
+<li><input type="checkbox" disabled> <strong>Verify all copied:</strong></li>
+<li><input type="checkbox" disabled> <strong>Archive originals:</strong></li>
+<li><input type="checkbox" disabled> <strong>Log consolidation:</strong></li>
+</ul>
+<hr>
+<h4 id="post-consolidation-verification">✅ POST-CONSOLIDATION VERIFICATION</h4>
+<h5 id="step-3-1-final-verification">Step 3.1: Final verification</h5>
+<ul>
+<li><input type="checkbox" disabled> <strong>Check directory count:</strong></li>
+<li>Expected: ~17-19 directories (down from 24)</li>
+<li><input type="checkbox" disabled> <strong>Check total space:</strong></li>
+<li><input type="checkbox" disabled> <strong>Verify no broken links:</strong></li>
+</ul>
+<h5 id="step-3-2-update-documentation">Step 3.2: Update documentation</h5>
+<ul>
+<li><input type="checkbox" disabled> <strong>Create README in consolidated directories:</strong></li>
+<li><input type="checkbox" disabled> <strong>Create README in analysis:</strong></li>
+</ul>
+<h5 id="step-3-3-final-cleanup-after-48-hours-minimum">Step 3.3: Final cleanup (After 48 hours minimum)</h5>
+<ul>
+<li><input type="checkbox" disabled> <strong>Review rollback log:</strong></li>
+<li><input type="checkbox" disabled> * <em>Confirm all</em>
+<ul>
+<li><input type="checkbox" disabled> Tested new locations work properly</li>
+<li><input type="checkbox" disabled> No missing files reported</li>
+<li><input type="checkbox" disabled> Applications/scripts updated with new paths (if any)</li>
+</ul>
+</li>
+<li><input type="checkbox" disabled> * <em>Delete all</em></li>
+<li><input type="checkbox" disabled> <strong>Delete backup (optional - keep for 30 days):</strong></li>
+</ul>
+<hr>
+<h4 id="success-criteria">🎯 SUCCESS CRITERIA</h4>
+<h5 id="before-after-comparison">Before/After Comparison</h5>
+<p><strong>BEFORE:</strong></p>
+<ul>
+<li>24 directories in ~/</li>
+<li>7 scattered documentation systems</li>
+<li>3 separate analysis/data locations</li>
+<li>2 empty directories
+<strong>AFTER:</strong></li>
+<li>~17-19 directories in ~/</li>
+<li>1 unified documentation system (~/docs_unified/)</li>
+<li>1 unified analysis location (~/analysis/)</li>
+<li>0 empty directories</li>
+<li>Optional: 1 unified toolkit (~/toolkit/)</li>
+</ul>
+<h5 id="quality-checks">Quality Checks</h5>
+<ul>
+<li><input type="checkbox" disabled> All files accessible in new locations</li>
+<li><input type="checkbox" disabled> No data loss (verified with checksums/diffs)</li>
+<li><input type="checkbox" disabled> Logical organization achieved</li>
+<li><input type="checkbox" disabled> Easy to find files now</li>
+<li><input type="checkbox" disabled> Backup exists and is verified</li>
+</ul>
+<hr>
+<h4 id="rollback-procedures">🚨 ROLLBACK PROCEDURES</h4>
+<h5 id="if-something-goes-wrong">If something goes wrong:</h5>
+<p><strong>If files are missing:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Restore from *_OLD directories (if still exist)
+rsync -av ~/docs_OLD/ ~/docs/
+rsync -av ~/docs_docsify_OLD/ ~/docs_docsify/
+# ... etc
+
+# Or restore from backup
+cd ~
+tar -xzf Documents/Backups/home_backup_20251130.tar.gz
+
+</code></pre>
+<p><strong>If directories need to be restored:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Rename _OLD back to original
+mv ~/docs_OLD ~/docs
+mv ~/analysis_reports_OLD ~/analysis_reports
+# ... etc
+
+</code></pre>
+<p><strong>If unified directories need to be removed:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">rm -rf ~/docs_unified
+rm -rf ~/analysis
+rm -rf ~/toolkit  # if created
+
+</code></pre>
+<hr>
+<h4 id="progress-tracking">📊 PROGRESS TRACKING</h4>
+<p><strong>Phase 1 Progress:</strong></p>
+<ul>
+<li><input type="checkbox" disabled> Documentation consolidation complete (1.1)</li>
+<li><input type="checkbox" disabled> Analysis consolidation complete (1.2)</li>
+<li><input type="checkbox" disabled> Empty directory cleanup complete (1.3)
+<strong>Phase 2 Progress:</strong></li>
+<li><input type="checkbox" disabled> QuantumForgeLabs consolidation (2.1)</li>
+<li><input type="checkbox" disabled> Utilities consolidation (2.2) - OPTIONAL
+<strong>Final Steps:</strong></li>
+<li><input type="checkbox" disabled> Post-consolidation verification complete (3.1)</li>
+<li><input type="checkbox" disabled> Documentation updated (3.2)</li>
+<li><input type="checkbox" disabled> Final cleanup after 48 hours (3.3)
+<strong>COMPLETION DATE:</strong>  _______________
+<strong>COMPLETED BY:</strong>  _______________</li>
+</ul>
+<hr>
+<h4 id="notes-issues">📝 NOTES &amp; ISSUES</h4>
+<p>Use this section to document any issues encountered:</p>
+<pre><code>Date: __________ Issue: __________________________________ Resolution: __________________
+Date: __________ Issue: __________________________________ Resolution: __________________
+Date: __________ Issue: __________________________________ Resolution: __________________
+
+</code></pre>
+<hr>
+<p><strong>CHECKLIST COMPLETE</strong>  ✅</p>

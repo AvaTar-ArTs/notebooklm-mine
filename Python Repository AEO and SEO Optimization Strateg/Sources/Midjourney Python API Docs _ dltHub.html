@@ -1,0 +1,214 @@
+<p>Midjourney Python API Docs | dltHub
+*  Product
+*  Solutions
+*  Developers
+*  Vision
+*  Docs
+Star 5,197
+Get in touch
+source
+Contents
+Scaffolding Type
+source
+← Back to catalog
+On This Page
+*  What data can I load from Midjourney?
+*  How do I authenticate with the Midjourney API?
+*  How do I set up and run the pipeline?
+*  Python pipeline example
+*  How do I query the loaded data?
+*  What destinations can I load Midjourney data to?
+*  Next steps
+Was this page helpful?
+Yes No
+← All Scaffoldings
+1. All Scaffoldings
+1. Midjourney</p>
+<h3 id="midjourney-python-api-docs-dlthub">Midjourney Python API Docs | dltHub</h3>
+<p>Build a Midjourney-to-database pipeline in Python using dlt with AI Workbench support for Claude Code, Cursor, and Codex.
+Last updated: Mar 13, 2026
+Midjourney API allows text-to-image generation, with services available for both self-hosting and third-party hosting. The official documentation is at <a href="https://docs.midjourney.com/">https://docs.midjourney.com/</a>. Note that automation is against Midjourney&#39;s terms of service. The REST API base URL is <a href="https://api.ttapi.io">https://api.ttapi.io</a> (example provider) or <a href="https://mjapi.io">https://mjapi.io</a> and All requests require an API key supplied in a header (Bearer or custom)..
+dlt is an open-source Python library that handles authentication, pagination, and schema evolution automatically. dlthub provides AI context files that enable code assistants to generate production-ready pipelines. Install with uv pip install &#34;dlt[workspace]&#34; and start loading Midjourney data in under 10 minutes.</p>
+<h4 id="what-data-can-i-load-from-midjourney">What data can I load from Midjourney?</h4>
+<p>Here are some of the endpoints you can load from Midjourney:
+| Resource | Endpoint | Method | Data selector | Description |
+| ------ | ------ | ------ | ------ | ------ |
+| tasks | /tasks | GET | data | List generation tasks/jobs for the account. |
+| status | /status | GET |  | Service health/status information. |
+| images | /images | GET | images | List stored images/assets. |
+| imagine | /imagine | GET | result | Retrieve generated image results (some providers expose a GET status endpoint). |
+| upscale | /upscale | GET | result | Get upscale operation results. |</p>
+<h4 id="how-do-i-authenticate-with-the-midjourney-api">How do I authenticate with the Midjourney API?</h4>
+<p>Authentication uses an API key provided by the chosen third‑party service, included in the request headers (typically Authorization: Bearer &lt;API_KEY&gt; or a custom header such as TT-API-KEY).
+<strong>1. Get your credentials</strong>
+1. Register on the chosen provider (e.g., mjapi.io, ttapi.io, piapi.ai, or mjapiapp). 2) Verify your email and log in. 3) Navigate to the dashboard or API section and create a new application or request an API key. 4) Copy the generated key and store it securely for use in the Authorization header or provider‑specific header.
+<strong>2. Add them to .dlt/secrets.toml</strong></p>
+<pre><code>Copy
+[sources.midjourney_api_source]
+api_key = &#34;your_api_key_here&#34;
+
+</code></pre>
+<p>dlt reads this automatically at runtime — never hardcode tokens in your pipeline script. For production environments, see setting up credentials with dlt for environment variable and vault-based options.</p>
+<h4 id="how-do-i-set-up-and-run-the-pipeline">How do I set up and run the pipeline?</h4>
+<p><strong>Set up a virtual environment and install dlt:</strong></p>
+<pre><code>Copy
+uv venv &amp;&amp; source .venv/bin/activate
+uv pip install &#34;dlt[workspace]&#34;
+
+</code></pre>
+<p><strong>1. Install the dlt AI Workbench:</strong></p>
+<pre><code>Copy
+dlt ai init --agent &lt;your-agent&gt; # &lt;agent&gt;: claude | cursor | codex
+
+</code></pre>
+<p>This installs project rules, a secrets management skill, appropriate ignore files, and configures the dlt MCP server for your agent. Learn more →
+<strong>2. Install the rest-api-pipeline toolkit:</strong></p>
+<pre><code>Copy
+dlt ai toolkit rest-api-pipeline install
+
+</code></pre>
+<p>This loads the skills and context about dlt the agent uses to build the pipeline iteratively, efficiently, and safely. The agent uses MCP tools to inspect credentials — it never needs to read your secrets.toml directly. Learn more →
+<strong>3. Start LLM-assisted coding:</strong></p>
+<pre><code>Use /find-source to load data from the Midjourney API into DuckDB.
+
+</code></pre>
+<p>The  <strong>rest-api-pipeline</strong>  toolkit takes over from here — it reads relevant API documentation, presents you with options for which endpoints to load, and follows a structured workflow to scaffold, debug, and validate the pipeline step by step.
+<strong>4. Run the pipeline:</strong></p>
+<pre><code>Copy
+python midjourney_api_pipeline.py
+
+</code></pre>
+<p>If everything is configured correctly, you&#39;ll see output like this:</p>
+<pre><code>Copy
+Pipeline midjourney_api_pipeline load step completed in 0.26 seconds
+1 load package(s) were loaded to destination duckdb and into dataset midjourney_api_data
+The duckdb destination used duckdb:/midjourney_api.duckdb location to store data
+Load package 1749667187.541553 is LOADED and contains no failed jobs
+
+</code></pre>
+<p><strong>Inspect your pipeline and data:</strong></p>
+<pre><code>Copy
+dlt pipeline midjourney_api_pipeline show
+
+</code></pre>
+<p>This opens the Pipeline Dashboard where you can verify pipeline state, load metrics, schema (tables, columns, types), and query the loaded data directly.</p>
+<h4 id="python-pipeline-example">Python pipeline example</h4>
+<p>This example loads tasks and imagine from the Midjourney API into DuckDB. It mirrors the endpoint and data selector configuration from the table above:</p>
+<pre><code>Copy
+import dlt
+from dlt.sources.rest_api import RESTAPIConfig, rest_api_resources
+
+@dlt.source
+def midjourney_api_source(api_key=dlt.secrets.value):
+    config: RESTAPIConfig = {
+        &#34;client&#34;: {
+            &#34;base_url&#34;: &#34;https://api.ttapi.io (example provider) or https://mjapi.io&#34;,
+            &#34;auth&#34;: {
+                &#34;type&#34;: &#34;api_key&#34;,
+                &#34;api_key&#34;: api_key,
+            },
+        },
+        &#34;resources&#34;: [
+            {&#34;name&#34;: &#34;tasks&#34;, &#34;endpoint&#34;: {&#34;path&#34;: &#34;tasks&#34;, &#34;data_selector&#34;: &#34;data&#34;}},
+            {&#34;name&#34;: &#34;imagine&#34;, &#34;endpoint&#34;: {&#34;path&#34;: &#34;imagine&#34;, &#34;data_selector&#34;: &#34;result&#34;}}
+        ],
+    }
+    yield from rest_api_resources(config)
+
+
+def get_data() -&gt; None:
+    pipeline = dlt.pipeline(
+        pipeline_name=&#34;midjourney_api_pipeline&#34;,
+        destination=&#34;duckdb&#34;,
+        dataset_name=&#34;midjourney_api_data&#34;,
+    )
+    load_info = pipeline.run(midjourney_api_source())
+    print(load_info)
+
+</code></pre>
+<p>To add more endpoints, append entries from the resource table to the &#34;resources&#34; list using the same name , path , and data_selector pattern.</p>
+<h4 id="how-do-i-query-the-loaded-data">How do I query the loaded data?</h4>
+<p>Once the pipeline runs, dlt creates one table per resource. You can query with Python or SQL.
+<strong>Python (pandas DataFrame):</strong></p>
+<pre><code>Copy
+import dlt
+
+data = dlt.pipeline(&#34;midjourney_api_pipeline&#34;).dataset()
+sessions_df = data.tasks.df()
+print(sessions_df.head())
+
+</code></pre>
+<p><strong>SQL (DuckDB example):</strong></p>
+<pre><code>Copy
+SELECT * FROM midjourney_api_data.tasks LIMIT 10;
+
+</code></pre>
+<p><strong>In a marimo or Jupyter notebook:</strong></p>
+<pre><code>Copy
+import dlt
+
+data = dlt.pipeline(&#34;midjourney_api_pipeline&#34;).dataset()
+data.tasks.df().head()
+
+</code></pre>
+<p>See how to explore your data in marimo Notebooks and how to query your data in Python with dataset.</p>
+<h4 id="what-destinations-can-i-load-midjourney-data-to">What destinations can I load Midjourney data to?</h4>
+<p>dlt supports loading into any of these destinations — only the destination parameter changes:
+| Destination | Example value |
+| ------ | ------ |
+| DuckDB (local, default) | &#34;duckdb&#34; |
+| PostgreSQL | &#34;postgres&#34; |
+| BigQuery | &#34;bigquery&#34; |
+| Snowflake | &#34;snowflake&#34; |
+| Redshift | &#34;redshift&#34; |
+| Databricks | &#34;databricks&#34; |
+| Filesystem (S3, GCS, Azure) | &#34;filesystem&#34; |</p>
+<p>Change the destination in dlt.pipeline(destination=&#34;snowflake&#34;) and add credentials in .dlt/secrets.toml . See the full destinations list.</p>
+<h4 id="next-steps">Next steps</h4>
+<p>Continue your data engineering journey with the other toolkits of the dltHub AI Workbench:
+*   <strong>data-exploration</strong>  — Build custom notebooks, charts, and dashboards for deeper analysis with marimo notebooks.
+*   <strong>dlthub-runtime</strong>  — Deploy, schedule, and monitor your pipeline in production.</p>
+<pre><code>Copy
+dlt ai toolkit data-exploration install
+dlt ai toolkit dlthub-runtime install
+
+</code></pre>
+<pre><code>*  How to deploy a pipeline
+*  How to explore your data in marimo Notebooks
+*  How to query your data in Python with dataset
+*  Join the dlt community on Slack
+</code></pre>
+<p>Was this page helpful?
+Yes No
+Community Hub</p>
+<h5 id="need-more-dlt-context-for-midjourney">Need more dlt context for Midjourney?</h5>
+<p>Request dlt skills, commands, AGENT.md files, and AI-native context.
+Request more context Submit context</p>
+<h5 id="browse-dlthub-context-for-dlt-pipelines-from-any-rest-api-by-alphabet">Browse dltHub context for dlt pipelines from any REST API by alphabet</h5>
+<p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+<h5 id="product">Product</h5>
+<pre><code>*  dlt Open Source
+*  dltHub
+*  Support
+</code></pre>
+<h5 id="solutions">Solutions</h5>
+<pre><code>*  Data Consultancies
+*  Small Data Teams
+*  Case Studies
+</code></pre>
+<h5 id="developers">Developers</h5>
+<pre><code>*  Docs
+*  API Reference
+*  Blog
+*  Consulting Partners
+*  Technology Partners
+</code></pre>
+<h5 id="company">Company</h5>
+<pre><code>*  About Us
+*  Why dlt?
+*  Careers
+*  Contact
+</code></pre>
+<p>© 2026 dltHub.
+Copyright © 2026 dltHub, Inc. dltHub AI Workbench License
+Imprint Privacy Policy Cookies</p>

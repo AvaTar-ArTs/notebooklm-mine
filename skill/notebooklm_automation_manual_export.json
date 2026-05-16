@@ -1,0 +1,88 @@
+{
+  "notebook": {
+    "id": "notebooklm-automation-manual",
+    "name": "NotebookLM Automation Manual",
+    "url": "https://notebooklm.google.com/notebook/45004306-c9e8-4ce7-8f85-31bd0deea318?authuser=1",
+    "added_date": "2026-01-14T01:38:39",
+    "status": "active"
+  },
+  "description": "Comprehensive manual and strategic blueprint for Google's NotebookLM as an AI content and automation powerhouse. Covers the Content Multiplier Framework, Deep Research, Data Tables, Video Overviews, Custom Personas, and the Goldie Source-to-Asset Framework for business operations, SEO, marketing, and education.",
+  "topics": [
+    "notebooklm",
+    "ai-automation",
+    "content-creation",
+    "business-operations",
+    "seo",
+    "marketing",
+    "education",
+    "gemini",
+    "digital-empire"
+  ],
+  "content_overview": {
+    "positioning": "Groundbreaking AI content and automation powerhouse that moves beyond simple chat functions to act as a full-scale automation engine",
+    "core_capability": "Transforms uploaded source materials (PDFs, videos, images, transcripts) into structured business systems and diverse content formats",
+    "key_frameworks": [
+      {
+        "name": "Goldie 6-in-1 Content Multiplier",
+        "description": "One document input generates six distinct assets: video narration, slide decks with visuals, social media infographics, deep research reports, flashcards, and quizzes"
+      },
+      {
+        "name": "Goldie Source-to-Asset Framework",
+        "steps": ["Source (collection)", "Stack (organization)", "Shape (formatting)", "Style (customization)", "Share (distribution)"]
+      }
+    ],
+    "major_features": [
+      {
+        "name": "Deep Research & Discover",
+        "description": "Agent-style feature that scours the web to gather and synthesize hundreds of sources into comprehensive, cited reports"
+      },
+      {
+        "name": "Data Tables",
+        "description": "Convert unstructured notes and messy meeting transcripts into structured, exportable tables"
+      },
+      {
+        "name": "Video Overviews (Nano Banana Pro)",
+        "description": "Integration of Google's Gemini 3 image model to generate narrated videos in six unique artistic styles"
+      },
+      {
+        "name": "Custom Personas",
+        "description": "10,000 character limit for creating hyper-specialized AI assistants that remain grounded in provided sources without hallucinating"
+      },
+      {
+        "name": "Technical Enhancements",
+        "description": "Native LaTeX rendering and Studio panel for multiple audio versions in various languages and tones"
+      }
+    ],
+    "use_cases": [
+      {
+        "category": "Business Operations",
+        "examples": ["Automating client onboarding sequences", "Creating training materials from calls", "Reverse-engineering competitor sales pages"]
+      },
+      {
+        "category": "SEO & Marketing",
+        "examples": ["Generating SEO-optimized blog posts", "Landing pages via Gemini Canvas", "Analyzing top-performing YouTube videos to generate content hooks"]
+      },
+      {
+        "category": "Education",
+        "examples": ["Building interactive study guides", "Exam prep content", "Personal tutors for students and educators"]
+      }
+    ],
+    "ecosystem_integration": {
+      "role": "Central control room for the Steven Chaplinski Digital Empire",
+      "connections": ["AvatarArts.org (creative outputs)", "QuantumForgeLabs.org (technical infrastructure)"]
+    },
+    "plan_details": {
+      "tier": "Ultra",
+      "features": ["Up to 600 sources per notebook", "Watermark-free assets", "Priority access to Gemini's most advanced reasoning models"]
+    },
+    "implementation": "30-day implementation roadmap from initial setup to shipping client-ready assets"
+  },
+  "query_examples": [
+    "What is the Goldie 6-in-1 Content Multiplier Framework?",
+    "How do I use Deep Research for competitor analysis?",
+    "What are the best practices for creating Custom Personas?",
+    "How can I convert meeting transcripts into structured data tables?",
+    "What's the 30-day implementation roadmap?"
+  ],
+  "access_command": "python scripts/run.py ask_question.py --question 'Your question here' --notebook-id notebooklm-automation-manual"
+}

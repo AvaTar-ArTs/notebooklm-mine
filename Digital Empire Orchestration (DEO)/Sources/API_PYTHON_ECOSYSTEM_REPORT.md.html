@@ -1,0 +1,481 @@
+<h3 id="api-python-ecosystem-inventory">API &amp; Python Ecosystem Inventory</h3>
+<p><strong>Generated:</strong>  2025-11-06  <strong>Scanned:</strong>  Home directory (~/)  <strong>Total Python Scripts:</strong>  1,020</p>
+<hr>
+<h4 id="api-keys-configuration">🔑 API KEYS CONFIGURATION</h4>
+<h5 id="location-env-d">Location: ~/.env.d/</h5>
+<p><strong>Summary:</strong></p>
+<ul>
+<li><strong>Total API Keys:</strong>  50+ active</li>
+<li><strong>Categories:</strong>  17 organized .env files</li>
+<li><strong>Security:</strong>  ✅ All files have 600 permissions</li>
+<li><strong>Loading Pattern:</strong>  222 Python scripts use .env.d loader</li>
+</ul>
+<h5 id="api-categories">API Categories</h5>
+<h6 id="llm-ai-apis-llm-apis-env">🤖 LLM/AI APIs (llm-apis.env)</h6>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Key Variable</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td>OPENAI_API_KEY</td>
+<td>✅ Active (gpt-5 model configured)</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>ANTHROPIC_API_KEY</td>
+<td>✅ Active (Claude)</td>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td>GEMINI_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>GROQ_API_KEY</td>
+<td>✅ Active (fast inference)</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>DEEPSEEK_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td>MISTRAL_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>Perplexity</td>
+<td>PERPLEXITY_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>Cohere</td>
+<td>COHERE_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>OPENROUTER_API_KEY</td>
+<td>✅ Active (multi-model router)</td>
+</tr>
+<tr>
+<td>Together AI</td>
+<td>TOGETHER_API_KEY</td>
+<td>✅ Active</td>
+</tr>
+<tr>
+<td>Cerebras</td>
+<td>CEREBRAS_API_KEY</td>
+<td>✅ Active (ultra-fast)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong>  11 LLM providers configured</p>
+<h6 id="audio-music-apis-audio-music-env">🎵 Audio/Music APIs (audio-music.env)</h6>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Key Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ElevenLabs</td>
+<td>ELEVENLABS_API_KEY</td>
+<td>Voice synthesis/TTS</td>
+</tr>
+<tr>
+<td>AssemblyAI</td>
+<td>ASSEMBLYAI_API_KEY</td>
+<td>Speech-to-text transcription</td>
+</tr>
+<tr>
+<td>Deepgram</td>
+<td>DEEPGRAM_API_KEY</td>
+<td>Speech-to-text</td>
+</tr>
+<tr>
+<td>Rev.ai</td>
+<td>REVAI_API_KEY</td>
+<td>Transcription</td>
+</tr>
+<tr>
+<td>Suno</td>
+<td>SUNO_COOKIE</td>
+<td>Music generation (cookie-based auth)</td>
+</tr>
+<tr>
+<td>Murf</td>
+<td>MURF_API_KEY</td>
+<td>Text-to-speech</td>
+</tr>
+<tr>
+<td>Resemble</td>
+<td>RESEMBLE_API_KEY</td>
+<td>Voice cloning</td>
+</tr>
+<tr>
+<td>Udio</td>
+<td>UDIO_API_KEY</td>
+<td>Music generation (Suno alternative)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong>  8 audio/music providers</p>
+<h6 id="art-vision-apis-art-vision-env">🎨 Art/Vision APIs (art-vision.env)</h6>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Key Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leonardo AI</td>
+<td>LEONARDO_API_KEY</td>
+<td>AI art generation</td>
+</tr>
+<tr>
+<td>Replicate</td>
+<td>REPLICATE_API_KEY</td>
+<td>Multi-model platform</td>
+</tr>
+<tr>
+<td>Stability AI</td>
+<td>STABILITY_API_KEY</td>
+<td>Stable Diffusion</td>
+</tr>
+<tr>
+<td>Runway</td>
+<td>RUNWAY_API_KEY</td>
+<td>Video generation</td>
+</tr>
+<tr>
+<td>FAL</td>
+<td>FAL_API_KEY</td>
+<td>Fast AI Lab</td>
+</tr>
+<tr>
+<td>Remove.bg</td>
+<td>REMOVEBG_API_KEY</td>
+<td>Background removal</td>
+</tr>
+<tr>
+<td>Imagga</td>
+<td>IMAGGA_API_KEY</td>
+<td>Image recognition</td>
+</tr>
+<tr>
+<td>VanceAI</td>
+<td>VANCEAI_API_KEY</td>
+<td>AI enhancement</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total:</strong>  8 image/video providers</p>
+<h6 id="cloud-storage">☁️ Cloud &amp; Storage</h6>
+<ul>
+<li>Cloudflare R2</li>
+<li>Azure OpenAI</li>
+<li>Google Cloud (SDK installed)</li>
+<li>AWS (credentials in ~/.boto)</li>
+</ul>
+<h6 id="automation">🔄 Automation</h6>
+<ul>
+<li>E2B - Code execution</li>
+<li>n8n - Workflow automation</li>
+<li>Make - Automation platform</li>
+<li>Zapier - Integration platform</li>
+</ul>
+<h6 id="vector-databases-vector-memory-env">🧠 Vector Databases (vector-memory.env)</h6>
+<ul>
+<li>ChromaDB</li>
+<li>Pinecone</li>
+<li>Qdrant</li>
+<li>LangSmith (monitoring)</li>
+<li>Mem0 (memory layer)</li>
+<li>LlamaIndex (data framework)</li>
+</ul>
+<h6 id="other-categories">📊 Other Categories</h6>
+<ul>
+<li>SEO &amp; Analytics</li>
+<li>Monitoring (BetterUptime)</li>
+<li>Notifications</li>
+<li>Documents/PDF processing</li>
+<li>Web scraping (ScrapingBee, ScrapingBot)</li>
+</ul>
+<hr>
+<h4 id="python-scripts-ecosystem">🐍 PYTHON SCRIPTS ECOSYSTEM</h4>
+<h5 id="distribution-by-location">Distribution by Location</h5>
+<pre><code>~/Documents/pythons/              # Main scripts directory
+├── transcribe/                   # 15+ audio transcription scripts
+├── youtube/                      # 10+ YouTube automation scripts
+├── _library/                     # Shared utilities
+├── _backups/                     # ENV fixes backup (20251105)
+└── [root]                        # 180+ active scripts
+
+</code></pre>
+<h5 id="key-script-categories">Key Script Categories</h5>
+<h6 id="1-audio-music-processing-30-scripts">1.  <strong>Audio/Music Processing (30+ scripts)</strong></h6>
+<p><strong>Transcription:</strong></p>
+<ul>
+<li>transcribe/whisper-transcript.py - Whisper-based transcription</li>
+<li>transcribe/openai-transcribe-audio.py - OpenAI Whisper API</li>
+<li>transcribe/deepgram-test.py - Deepgram transcription</li>
+<li>transcribe/verbose-transcriber.py - Detailed transcription</li>
+<li>transcribe/audio-analyzer.py - Audio content analysis
+<strong>Music Analysis:</strong></li>
+<li>openai-song-lyrics-analyzer.py - Analyze song lyrics (OpenAI GPT)</li>
+<li>song-process.py - Process song metadata</li>
+<li>mp3-batch-timestamp.py - Batch timestamp MP3s
+<strong>TTS/Voice:</strong></li>
+<li>thinketh-tts-main.py - Main TTS pipeline</li>
+<li>thinketh-tts-universal.py - Universal TTS</li>
+<li>thinketh-tts-transcription.py - TTS with transcription</li>
+<li>generate-emotional-audio.py - Emotional voice generation</li>
+</ul>
+<h6 id="2-image-art-generation-40-scripts">2.  <strong>Image/Art Generation (40+ scripts)</strong></h6>
+<p><strong>Leonardo AI:</strong></p>
+<ul>
+<li>leonardo-autonomous-content-agency.py - Autonomous content creation</li>
+<li>leonardo-brand-builder.py - Brand asset generation</li>
+<li>leonardo-newsletter-empire.py - Newsletter graphics</li>
+<li>leonardo-cyberpunk-hacker-generator.py - Themed generation</li>
+<li>leonardo-upscaled.py - Image upscaling</li>
+<li>leonardo-convert-loop.py - Batch conversion
+<strong>OpenAI Vision:</strong></li>
+<li>openai-vision-image-reader.py - Image analysis with GPT-4V</li>
+<li>openai-gpt4o-image-metadata.py - Extract image metadata</li>
+<li>openai-image-enrichment.py - Enhance image descriptions</li>
+<li>openai-batch-image-seo-pipeline.py - SEO metadata generation
+<strong>DALL-E:</strong></li>
+<li>dalle-prompt.py - DALL-E image generation</li>
+<li>createimages.py - Batch image creation
+<strong>Utilities:</strong></li>
+<li>batch-image.py - Batch image processing</li>
+<li>resize.py - Image resizing</li>
+<li>goapi-midjourney-imagine.py - Midjourney via GOAPI</li>
+</ul>
+<h6 id="3-content-creation-analysis-50-scripts">3.  <strong>Content Creation &amp; Analysis (50+ scripts)</strong></h6>
+<p><strong>Research &amp; Analysis:</strong></p>
+<ul>
+<li>research-assistant.py - AI research assistant</li>
+<li>DEEP-CONTENT-ANALYSIS.py - Deep content analysis</li>
+<li>ai-deep-analyzer.py - Advanced AI analysis</li>
+<li>analyze-files-comprehensive.py - Comprehensive file analysis
+<strong>Business Intelligence:</strong></li>
+<li>business-intelligence.py - BI automation</li>
+<li>revenue-engine.py - Revenue analysis</li>
+<li>market-research-platform.py - Market research</li>
+<li>domination-engine.py - Competitive analysis
+<strong>Document Processing:</strong></li>
+<li>ai-docs-generator.py - AI documentation generator</li>
+<li>intelligent-docs-builder.py - Smart docs builder</li>
+<li>docs-reorganizer.py - Document reorganization</li>
+</ul>
+<h6 id="4-youtube-automation-10-scripts">4.  <strong>YouTube Automation (10+ scripts)</strong></h6>
+<ul>
+<li>youtube/youtube-upload-file.py - Video upload</li>
+<li>youtube/youtube-upload-video.py - Video upload (alt)</li>
+<li>youtube/youtube-content-maker.py - Content generation</li>
+<li>youtube/youtube-generate-content.py - Generate video content</li>
+<li>youtube/youtube-load.py - Load YouTube data</li>
+<li>youtube/ygpt-utils-textgenerator.py - GPT text generation</li>
+</ul>
+<h6 id="5-file-organization-30-scripts">5.  <strong>File Organization (30+ scripts)</strong></h6>
+<p><strong>Smart Renamers:</strong></p>
+<ul>
+<li>intelligent-renamer-1.py - AI-powered renaming</li>
+<li>smart-content-renamer-v3.py - Content-aware renaming</li>
+<li>rename-by-purpose.py - Purpose-based renaming</li>
+<li>python-namer.py - Python script naming</li>
+<li>simple-smart-renamer.py - Simple AI renamer
+<strong>Organizers:</strong></li>
+<li>organize-files-intelligent.py - Intelligent file organization</li>
+<li>organize-directory.py - Directory organization</li>
+<li>album-sorting.py - Music album sorting</li>
+<li>simple-flat-organizer.py - Flat directory organizer
+<strong>Categorizers:</strong></li>
+<li>enhanced-categorization.py - Enhanced categorization</li>
+<li>categorizer.py - File categorization</li>
+<li>classify.py - Content classification</li>
+</ul>
+<h6 id="6-automation-orchestration-20-scripts">6.  <strong>Automation &amp; Orchestration (20+ scripts)</strong></h6>
+<p><strong>Claude/Anthropic:</strong></p>
+<ul>
+<li>claude-code-review-system.py - Code review automation</li>
+<li>claude-chief.py - Chief orchestrator</li>
+<li>claude-deep.py - Deep analysis</li>
+<li>chatgpt.py - ChatGPT interaction
+<strong>Multi-Agent:</strong></li>
+<li>intelligent-code-orchestrator.py - Code orchestration</li>
+<li>advanced-content-pipeline.py - Content pipeline</li>
+<li>groq-cli.py - Groq CLI interface
+<strong>Cloud Services:</strong></li>
+<li>cloud-services-aws-streamlit.py - AWS + Streamlit</li>
+<li>aws-sqs-image-queue.py - AWS SQS queue management</li>
+</ul>
+<hr>
+<h4 id="standard-loading-pattern">🔄 STANDARD LOADING PATTERN</h4>
+<h5 id="common-api-key-loading-222-scripts-use-this">Common API Key Loading (222 scripts use this)</h5>
+<pre><code class="language-python lang-python no-auto-prettify"># Standard pattern found in most scripts:
+from pathlib import Path as PathLib
+from dotenv import load_dotenv
+
+env_dir = PathLib.home() / &#34;.env.d&#34;
+if env_dir.exists():
+    for env_file in env_dir.glob(&#34;*.env&#34;):
+        load_dotenv(env_file)
+
+</code></pre>
+<p><strong>Files using this pattern:</strong>  222+  <strong>Advantage:</strong>  Loads all .env.d files automatically, no manual import needed</p>
+<hr>
+<h4 id="statistics">📊 STATISTICS</h4>
+<h5 id="python-scripts">Python Scripts</h5>
+<ul>
+<li><strong>Total Scripts:</strong>  1,020</li>
+<li><strong>Active Development:</strong>  ~180 in main directory</li>
+<li><strong>Backup/Archive:</strong>  ~840 in _backups/</li>
+<li><strong>API Integration:</strong>  211 scripts use OpenAI/Anthropic/Groq/DeepSeek</li>
+<li><strong>Using .env.d:</strong>  222 scripts (27% adoption of standard)</li>
+</ul>
+<h5 id="api-usage-by-script-type">API Usage by Script Type</h5>
+<ul>
+<li><strong>Transcription/Audio:</strong>  30+ scripts</li>
+<li><strong>Image Generation:</strong>  40+ scripts</li>
+<li><strong>Content Analysis:</strong>  50+ scripts</li>
+<li><strong>File Organization:</strong>  30+ scripts</li>
+<li><strong>YouTube:</strong>  10+ scripts</li>
+<li><strong>Business/Analytics:</strong>  20+ scripts</li>
+</ul>
+<h5 id="api-key-coverage">API Key Coverage</h5>
+<ul>
+<li><strong>LLM Providers:</strong>  11</li>
+<li><strong>Audio/Music:</strong>  8</li>
+<li><strong>Image/Vision:</strong>  8</li>
+<li><strong>Cloud/Storage:</strong>  4+</li>
+<li><strong>Automation:</strong>  4+</li>
+<li><strong>Vector DBs:</strong>  6</li>
+<li><strong>Other Services:</strong>  15+
+<strong>Total Unique API Integrations:</strong>  50+</li>
+</ul>
+<hr>
+<h4 id="key-integrations">🎯 KEY INTEGRATIONS</h4>
+<h5 id="most-used-apis-by-script-count">Most Used APIs (by script count)</h5>
+<ol>
+<li><strong>OpenAI</strong>  - ~150+ scripts
+<ul>
+<li>GPT models for text generation</li>
+<li>GPT-4V for vision</li>
+<li>DALL-E for images</li>
+<li>Whisper for transcription</li>
+</ul>
+</li>
+<li><strong>Leonardo AI</strong>  - ~20+ scripts
+<ul>
+<li>Image generation</li>
+<li>Upscaling</li>
+<li>Style transfer</li>
+</ul>
+</li>
+<li><strong>ElevenLabs</strong>  - ~15+ scripts
+<ul>
+<li>Voice synthesis</li>
+<li>TTS pipelines</li>
+</ul>
+</li>
+<li><strong>AssemblyAI/Deepgram</strong>  - ~10+ scripts
+<ul>
+<li>Audio transcription</li>
+<li>Speech-to-text</li>
+</ul>
+</li>
+<li><strong>Anthropic (Claude)</strong>  - ~10+ scripts
+<ul>
+<li>Code review</li>
+<li>Deep analysis</li>
+<li>Content generation</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4 id="security-status">🔐 SECURITY STATUS</h4>
+<p>✅  <strong>Good Practices:</strong></p>
+<ul>
+<li>All .env files have 600 permissions (owner-only)</li>
+<li>API keys in dedicated ~/.env.d/ directory (not in repo)</li>
+<li>Standardized loading pattern across scripts</li>
+<li>Backup system in place (dated backups)
+⚠️  <strong>Concerns Found (from audit):</strong></li>
+<li>GOAPI and old STABILITY keys exposed in git history →  <strong>REVOKE</strong></li>
+<li>Some scripts have hardcoded key references (rare)</li>
+<li>HuggingFace API commented out due to auth issues</li>
+</ul>
+<hr>
+<h4 id="key-directories">📁 KEY DIRECTORIES</h4>
+<pre><code>~/.env.d/                        # API keys (17 category files)
+~/Documents/pythons/             # Main Python scripts (1000+)
+~/advanced_toolkit/              # Advanced file intelligence (60+ scripts)
+~/workspace/music-empire/        # Music business tools
+~/workspace/csvs-consolidated/   # Data consolidation (4M lines)
+~/Music/nocTurneMeLoDieS/        # Music library with metadata
+
+</code></pre>
+<hr>
+<h4 id="common-workflows">🚀 COMMON WORKFLOWS</h4>
+<h5 id="1-music-processing-pipeline">1. Music Processing Pipeline</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Transcribe audio
+python3 ~/Documents/pythons/transcribe/openai-transcribe-audio.py input.mp3
+
+# Analyze lyrics
+python3 ~/Documents/pythons/openai-song-lyrics-analyzer.py transcript.txt analysis.txt
+
+# Organize by album
+python3 ~/Music/nocTurneMeLoDieS/SCRIPTS/organize_into_albums.py
+
+</code></pre>
+<h5 id="2-content-creation-pipeline">2. Content Creation Pipeline</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Generate image
+python3 ~/Documents/pythons/leonardo-autonomous-content-agency.py
+
+# Analyze image
+python3 ~/Documents/pythons/openai-vision-image-reader.py image.png
+
+# Generate metadata
+python3 ~/Documents/pythons/openai-batch-image-seo-pipeline.py
+
+</code></pre>
+<h5 id="3-file-organization">3. File Organization</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Intelligent rename
+python3 ~/Documents/pythons/smart-content-renamer-v3.py
+
+# Organize by category
+python3 ~/Documents/pythons/organize-files-intelligent.py
+
+# Deep analysis
+python3 ~/Documents/pythons/ai-deep-analyzer.py
+
+</code></pre>
+<hr>
+<h4 id="notes">📝 NOTES</h4>
+<ul>
+<li>Most scripts support both dry-run and execution modes</li>
+<li>Standard error handling with try/except patterns</li>
+<li>Logging to files for audit trails</li>
+<li>Batch processing capabilities in most tools</li>
+<li>Interactive prompts before destructive operations</li>
+</ul>
+<hr>
+<p><strong>Last Updated:</strong>  2025-11-06  <strong>Inventory Source:</strong>  Home directory scan + .env.d audit  <strong>Scripts Cataloged:</strong>  1,020  <strong>API Keys Found:</strong>  50+</p>

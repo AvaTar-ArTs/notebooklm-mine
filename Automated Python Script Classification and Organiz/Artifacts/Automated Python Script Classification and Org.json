@@ -1,0 +1,154 @@
+{
+  "title": "Automated Python Script Classification and Organization",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "150040d7-e31c-4ca5-bbb1-43e201eb4356"
+    }
+  }, {
+    "sourceId": {
+      "id": "1a9925aa-df05-488b-9984-e27e3ce31a73"
+    }
+  }, {
+    "sourceId": {
+      "id": "29a80200-6b6e-4294-bcc5-5c9a67947979"
+    }
+  }, {
+    "sourceId": {
+      "id": "a4aa7d0c-74aa-4983-9d4d-3df8b50db8f8"
+    }
+  }, {
+    "sourceId": {
+      "id": "11a7c07d-1ea2-4692-b293-77b467ecbb32"
+    }
+  }, {
+    "sourceId": {
+      "id": "e438c584-4c8c-430b-b63a-4a1fecd0af0d"
+    }
+  }, {
+    "sourceId": {
+      "id": "9c85ed38-0216-40c8-981c-73372c2ceb49"
+    }
+  }, {
+    "sourceId": {
+      "id": "3da7ccf4-d63a-4159-98be-c02c6a5df5f1"
+    }
+  }, {
+    "sourceId": {
+      "id": "97e4de36-9229-4e63-8c8d-0596e00609b9"
+    }
+  }, {
+    "sourceId": {
+      "id": "36fc343d-f822-4304-b45c-f094632d6faa"
+    }
+  }, {
+    "sourceId": {
+      "id": "85a2aab9-19c4-4a85-ad9f-3fa29581928f"
+    }
+  }, {
+    "sourceId": {
+      "id": "30c57471-7bb4-488d-b34e-ef7296c99734"
+    }
+  }, {
+    "sourceId": {
+      "id": "9aaac73c-394d-49fd-9a0f-be5b4a510f37"
+    }
+  }, {
+    "sourceId": {
+      "id": "861f1c9c-b79a-437f-970e-32b5a1aab057"
+    }
+  }, {
+    "sourceId": {
+      "id": "9843e92c-5df1-47fd-b922-0ee5eef2615d"
+    }
+  }, {
+    "sourceId": {
+      "id": "8fcf50fa-0499-4f52-a5fd-fde58398c8fb"
+    }
+  }, {
+    "sourceId": {
+      "id": "1f3d2e73-a03a-4147-9040-0658cfe8ae21"
+    }
+  }, {
+    "sourceId": {
+      "id": "a6eb1003-f937-4e7c-89f8-9c20901d5224"
+    }
+  }, {
+    "sourceId": {
+      "id": "ad97b233-d88a-4a2f-be10-d1a1f7d16f3b"
+    }
+  }, {
+    "sourceId": {
+      "id": "51abedd8-c794-4680-97f4-a08c55034a35"
+    }
+  }, {
+    "sourceId": {
+      "id": "a75cc998-9ecc-4c1b-b546-9a31f30e5286"
+    }
+  }, {
+    "sourceId": {
+      "id": "fdfd9d01-71dc-4829-81c8-4db142c5eb84"
+    }
+  }, {
+    "sourceId": {
+      "id": "65ce5636-37d7-4e5e-8893-515aba39d86d"
+    }
+  }, {
+    "sourceId": {
+      "id": "e99603bd-ab00-4032-91b4-a437ddfda03f"
+    }
+  }, {
+    "sourceId": {
+      "id": "85cc6c59-9c94-4871-85cb-d24bf5f0e14b"
+    }
+  }, {
+    "sourceId": {
+      "id": "4277757d-099f-44a0-84c3-9aa23de11d40"
+    }
+  }, {
+    "sourceId": {
+      "id": "7fab8788-8503-452f-93f5-4efb20369f84"
+    }
+  }, {
+    "sourceId": {
+      "id": "77a54c23-365c-4ed0-8074-c1c6cd95f908"
+    }
+  }, {
+    "sourceId": {
+      "id": "20b32608-c527-4c96-ac4c-4cc1f9d0c10d"
+    }
+  }, {
+    "sourceId": {
+      "id": "fd8f2fb2-7530-4f87-a80b-eb0e09a17f5c"
+    }
+  }, {
+    "sourceId": {
+      "id": "193484bf-92c1-4b87-b2ec-68705c8f4b15"
+    }
+  }, {
+    "sourceId": {
+      "id": "dda6af96-f9df-4985-91ac-fac72cb7d352"
+    }
+  }, {
+    "sourceId": {
+      "id": "a8c6d058-065d-4484-9474-3573e984e9ac"
+    }
+  }, {
+    "sourceId": {
+      "id": "1abb9a4f-43ef-47a8-af94-3afe662c95d2"
+    }
+  }, {
+    "sourceId": {
+      "id": "08c4f7e3-1b0b-4f9b-ba47-43b47903b1bb"
+    }
+  }, {
+    "sourceId": {
+      "id": "c16a28b0-881f-461c-ac8a-10ecdd675a8b"
+    }
+  }, {
+    "sourceId": {
+      "id": "c56a595f-5252-4831-b562-5fe227b1b423"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY"
+}

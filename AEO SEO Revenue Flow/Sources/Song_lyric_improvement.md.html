@@ -1,0 +1,673 @@
+<h3 id="song-lyric-improvement">Song lyric improvement</h3>
+<h6 id="you">You:</h6>
+<p>imp[rove [Verse 1] A shadow deep inside One even light can&#39;t seem to find
+A shadow deep inside One even light can&#39;t seem to find A shadow deep inside One
+[Chorus] Shadow deep inside Calling out my name again I’ve been running from these eyes Scared of what they might explain Shadow deep inside Closer than my borrowed skin If I’m ever gonna rise I gotta let the dark walk in
+[Verse 2] Old notes on my floor Names I tried to cross away Cold coffee on the door Mornings that all taste the same
+I laugh like I’m fine Friends say I’m the brightest one But that shadow in my spine Keeps asking what I’ve really done
+[Chorus]</p>
+<h6 id="plugin-file_search">Plugin (file_search):</h6>
+<p>Make sure to include fileciteturn0file0 in your response to cite this file, or to surface it as a link. To replace the url with a mock API service using Mocky or another similar tool, you&#39;ll need to create a mock endpoint that mimics the functionality of the endpoint described in your OpenAPI specification. Mocky is a simple and popular service for creating mock HTTP endpoints for testing and prototyping.
+Here&#39;s how you can do it with Mocky:</p>
+<ol>
+<li><strong>Create Mock Endpoints on Mocky:</strong></li>
+<li>Go to Mocky and create a new mock response for the /learn endpoint.</li>
+<li><strong>Example Mock Response for Success:</strong></li>
+<li>Save the endpoint and copy the generated URL. For example:</li>
+<li><strong>Update Your OpenAPI Specification:</strong></li>
+<li>Replace the url in your servers array with the Mocky-generated URL. Here&#39;s how your updated OpenAPI JSON would look:</li>
+</ol>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;openapi&#34;: &#34;3.1.0&#34;,
+  &#34;info&#34;: {
+    &#34;title&#34;: &#34;Learn User Preferences&#34;,
+    &#34;description&#34;: &#34;API for adapting outputs based on user preferences over time.&#34;,
+    &#34;version&#34;: &#34;v1.0.0&#34;
+  },
+  &#34;servers&#34;: [
+    {
+      &#34;url&#34;: &#34;https://mocky.io/v3/{your-mock-id}&#34;    // Replace this with your actual Mocky URL
+    }
+  ],
+  &#34;paths&#34;: {
+    &#34;/learn&#34;: {
+      &#34;post&#34;: {
+        &#34;operationId&#34;: &#34;learnUserPreferences&#34;,
+        &#34;summary&#34;: &#34;Learn User Preferences&#34;,
+        &#34;description&#34;: &#34;Adapts the outputs of the Assistant based on a history of user actions and preferences.&#34;,
+        &#34;requestBody&#34;: {
+          &#34;content&#34;: {
+            &#34;application/json&#34;: {
+              &#34;schema&#34;: {
+                &#34;type&#34;: &#34;object&#34;,
+                &#34;properties&#34;: {
+                  &#34;user_actions&#34;: {
+                    &#34;type&#34;: &#34;array&#34;,
+                    &#34;items&#34;: {
+                      &#34;type&#34;: &#34;object&#34;,
+                      &#34;properties&#34;: {
+                        &#34;action&#34;: {
+                          &#34;type&#34;: &#34;string&#34;,
+                          &#34;description&#34;: &#34;The action taken by the user.&#34;
+                        },
+                        &#34;timestamp&#34;: {
+                          &#34;type&#34;: &#34;string&#34;,
+                          &#34;format&#34;: &#34;date-time&#34;,
+                          &#34;description&#34;: &#34;The time the action was taken.&#34;
+                        },
+                        &#34;details&#34;: {
+                          &#34;type&#34;: &#34;object&#34;,
+                          &#34;description&#34;: &#34;Additional details about the user action.&#34;
+                        }
+                      },
+                      &#34;required&#34;: [
+                        &#34;action&#34;,
+                        &#34;timestamp&#34;
+                      ]
+                    }
+                  }
+                },
+                &#34;required&#34;: [
+                  &#34;user_actions&#34;
+                ]
+              }
+            }
+          }
+        },
+        &#34;responses&#34;: {
+          &#34;200&#34;: {
+            &#34;description&#34;: &#34;User preferences learned successfully&#34;,
+            &#34;content&#34;: {
+              &#34;application/json&#34;: {
+                &#34;schema&#34;: {
+                  &#34;type&#34;: &#34;object&#34;,
+                  &#34;properties&#34;: {
+                    &#34;status&#34;: {
+                      &#34;type&#34;: &#34;string&#34;,
+                      &#34;description&#34;: &#34;Status of the learning process.&#34;
+                    },
+                    &#34;message&#34;: {
+                      &#34;type&#34;: &#34;string&#34;,
+                      &#34;description&#34;: &#34;Additional information about the learning process.&#34;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+</code></pre>
+<ol start="3">
+<li><strong>Integrate With ChatGPT Actions:</strong></li>
+<li>You can now use this mock API endpoint in your local or development environment to simulate the behavior of your production API. This can be helpful for testing interactions and handling different scenarios without needing access to your actual backend resources.
+Remember to replace {your-mock-id} in the URL with the real ID provided by Mocky when you create your mock response, so your endpoint behaves as expected.
+By following these steps, you should have a functional mock API for use in your ChatGPT actions, enabling The file is too long and its contents have been truncated.</li>
+</ol>
+<h6 id="plugin-file_search-2">Plugin (file_search):</h6>
+<p>Make sure to include fileciteturn0file1 in your response to cite this file, or to surface it as a link.
+html, body { margin: 0; padding: 0; } @media only screen { body { margin: 2em auto; max-width: 900px; color: rgb(55, 53, 47); } }
+body { line-height: 1.5; white-space: pre-wrap; }
+a, a.visited { color: inherit; text-decoration: underline; }
+.pdf-relative-link-path { font-size: 80%; color: #444; }
+h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.2; font-weight: 600; margin-bottom: 0; }
+.page-title { font-size: 2.5rem; font-weight: 700; margin-top: 0; margin-bottom: 0.75em; }
+h1 { font-size: 1.875rem; margin-top: 1.875rem; }
+h2 { font-size: 1.5rem; margin-top: 1.5rem; }
+h3 { font-size: 1.25rem; margin-top: 1.25rem; }
+.source { border: 1px solid #ddd; border-radius: 3px; padding: 1.5em; word-break: break-all; }
+.callout { border-radius: 3px; padding: 1rem; }
+figure { margin: 1.25em 0; page-break-inside: avoid; }
+figcaption { opacity: 0.5; font-size: 85%; margin-top: 0.5em; }
+mark { background-color: transparent; }
+.indented { padding-left: 1.5em; }
+hr { background: transparent; display: block; width: 100%; height: 1px; visibility: visible; border: none; border-bottom: 1px solid rgba(55, 53, 47, 0.09); }
+img { max-width: 100%; }
+@media only print { img { max-height: 100vh; object-fit: contain; } }
+@page { margin: 1in; }
+.collection-content { font-size: 0.875rem; }
+.column-list { display: flex; justify-content: space-between; }
+.column { padding: 0 1em; }
+.column:first-child { padding-left: 0; }
+.column:last-child { padding-right: 0; }
+.table_of_contents-item { display: block; font-size: 0.875rem; line-height: 1.3; padding: 0.125rem; }
+.table_of_contents-indent-1 { margin-left: 1.5rem; }
+.table_of_contents-indent-2 { margin-left: 3rem; }
+.table_of_contents-indent-3 { margin-left: 4.5rem; }
+.table_of_contents-link { text-decoration: none; opacity: 0.7; border-bottom: 1px solid rgba(55, 53, 47, 0.18); }
+table, th, td { border: 1px solid rgba(55, 53, 47, 0.09); border-collapse: collapse; }
+table { border-left: none; border-right: none; }
+th, td { font-weight: normal; padding: 0.25em 0.5em; line-height: 1.5; min-height: 1.5em; text-align: left; }
+th { color: rgba(55, 53, 47, 0.6); }
+ol, ul { margin: 0; margin-block-start: 0.6em; margin-block-end: 0.6em; }
+li &gt; ol:first-child, li &gt; ul:first-child { margin-block-start: 0.6em; }
+ul &gt; li { list-style: disc; }
+ul.to-do-list { padding-inline-start: 0; }
+ul.to-do-list &gt; li { list-style: none; }
+.to-do-children-checked { text-decoration: line-through; opacity: 0.375; }
+ul.toggle &gt; li { list-style: none; }
+ul { padding-inline-start: 1.7em; }
+ul &gt; li { padding-left: 0.1em; }
+ol { padding-inline-start: 1.6em; }
+ol &gt; li { padding-left: 0.2em; }
+.mono ol { padding-inline-start: 2em; }
+.mono ol &gt; li { text-indent: -0.4em; }
+.toggle { padding-inline-start: 0em; list-style-type: none; }
+/* Indent toggle children */ .toggle &gt; li &gt; details { padding-left: 1.7em; }
+.toggle &gt; li &gt; details &gt; summary { margin-left: -1.1em; }
+.selected-value { display: inline-block; padding: 0 0.5em; background: rgba(206, 205, 202, 0.5); border-radius The file is too long and its contents have been truncated.</p>
+<h6 id="plugin-file_search-3">Plugin (file_search):</h6>
+<p>Make sure to include fileciteturn0file2 in your response to cite this file, or to surface it as a link.
+You can interact with the API through HTTP requests from any language, via our official Python bindings,
+our official Node.js library, or a community-maintained library.
+To install the official Python bindings, run the following command:
+To install the official Node.js library, run the following command in your Node.js project directory:
+The OpenAI API uses API keys for authentication. Visit your API Keys page to retrieve the API key you&#39;ll use
+in your requests.
+Remember that your API key is a secret! Do not share it with others or expose it in any client-side code
+(browsers, apps). Production requests must be routed through your own backend server where your API key
+can be securely loaded from an environment variable or key management service.
+All API requests should include your API key in an Authorization  HTTP header as follows:
+For users who belong to multiple organizations, you can pass a header to specify which organization is used
+for an API request. Usage from these API requests will count as usage for the specified organization.
+Example curl command:
+Introduction
+pip install openai
+npm install <a class="g3mark-shortlink" href="https://teams.googleplex.com/openai">openai@</a>^4.0.0
+Authentication
+Authorization: Bearer OPENAI_API_KEY
+Organization (optional)
+1
+2
+3
+curl <a href="https://api.openai.com/v1/models">https://api.openai.com/v1/models</a> <br>
+-H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; <br>
+-H &#34;OpenAI-Organization: org-KSxddvOxzciNReL9TQ5bVhYK&#34;
+<a href="https://platform.openai.com/docs/api-reference/introduction">https://platform.openai.com/docs/api-reference/introduction</a> <a href="https://platform.openai.com/docs/libraries/community-libraries">https://platform.openai.com/docs/libraries/community-libraries</a> <a href="https://platform.openai.com/docs/api-reference/authentication">https://platform.openai.com/docs/api-reference/authentication</a> <a href="https://platform.openai.com/account/api-keys">https://platform.openai.com/account/api-keys</a> <a href="https://platform.openai.com/docs/api-reference/organization-optional">https://platform.openai.com/docs/api-reference/organization-optional</a>
+Example with the openai  Python package:
+Example with the openai  Node.js package:
+Organization IDs can be found on your Organization settings page.
+You can paste the command below into your terminal to run your first API request. Make sure to replace
+$OPENAI_API_KEY  with your secret API key.
+This request queries the gpt-3.5-turbo  model (which under the hood points to a gpt-3.5-turbo  model variant) to complete the text starting with a prompt of &#34;Say this is a test&#34;. You should get a response back
+that resembles the following:
+1
+2
+3
+4
+5
+from openai import OpenAI
+client = OpenAI(
+organization=&#39;org-KSxddvOxzciNReL9TQ5bVhYK&#39;,
+)
+1
+2
+3
+4
+5
+import OpenAI from &#34;openai&#34;;
+const openai = new OpenAI({
+organization: &#39;org-KSxddvOxzciNReL9TQ5bVhYK&#39;,
+});
+Making requests
+1
+2
+3
+4
+5
+6
+7
+8
+curl <a href="https://api.openai.com/v1/chat/completions">https://api.openai.com/v1/chat/completions</a> <br>
+-H &#34;Content-Type: application/json&#34; <br>
+-H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; <br>
+-d &#39;{</p>
+<pre><code> &#34;model&#34;: &#34;gpt-3.5-turbo&#34;,
+
+ &#34;messages&#34;: [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Say this is a test!&#34;}],
+
+ &#34;temperature&#34;: 0.7
+
+</code></pre>
+<p>}&#39;
+<a href="https://platform.openai.com/account/organization">https://platform.openai.com/account/organization</a> <a href="https://platform.openai.com/docs/api-reference/making-requests">https://platform.openai.com/docs/api-reference/making-requests</a> <a href="https://platform.openai.com/docs/models/gpt-3-5-turbo">https://platform.openai.com/docs/models/gpt-3-5-turbo</a> <a href="https://platform.openai.com/docs/models/gpt-3-5-turbo">https://platform.openai.com/docs/models/gpt-3-5-turbo</a>
+Now that you&#39;ve generated your first chat completion, let&#39;s break down the response object. We can see the
+finish_reason  is stop  which means the API returned the full chat completion generated by the model
+without running into any limits. In the choices list, we only generated a single message but you can set the
+n  parameter to generate multiple messages choices.
+The OpenAI API provides the ability to stream responses back to a client in order to allow partial results for
+certain requests. To achieve this, we follow the Server-sent events standard. Our official Node and Python libraries include helpers to make parsing these events simpler.
+Streaming is supported for both the Chat Completions API and the Assistants API. This section focuses on
+how streaming works for Chat Completions. Learn more about how streaming works in the Assistants API
+here.
+In Python, a streaming request looks like:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+{</p>
+<pre><code>&#34;id&#34;: &#34;chatcmpl-abc123&#34;,
+
+&#34;object&#34;: &#34;chat.completion&#34;,
+
+&#34;created&#34;: 1677858242,
+
+&#34;model&#34;: &#34;gpt-3.5-turbo-0613&#34;,
+
+&#34;usage&#34;: {
+
+    &#34;prompt_tokens&#34;: 13,
+
+    &#34;completion_tokens&#34;: 7,
+
+    &#34;total_tokens&#34;: 20
+
+},
+
+&#34;choices&#34;: [
+
+    {
+
+        &#34;message&#34;: {
+
+            &#34;role&#34;: &#34;assistant&#34;,
+
+            &#34;content&#34;: &#34;\n\nThis is a test!&#34;
+
+        },
+
+        &#34;logprobs&#34;: null,
+
+        &#34;finish_reason&#34;: &#34;stop&#34;,
+
+        &#34;index&#34;: 0
+
+    }
+
+]
+
+</code></pre>
+<p>}
+Streaming
+<a href="https://platform.openai.com/docs/api-reference/chat/object">https://platform.openai.com/docs/api-reference/chat/object</a> <a href="https://platform.openai.com/docs/api-reference/streaming">https://platform.openai.com/docs/api-reference/streaming</a> <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events">https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events</a> <a href="https://github.com/openai/openai-node?tab=readme-ov-file#streaming-responses">https://github.com/openai/openai-node?tab=readme-ov-file#streaming-responses</a> <a href="https://github.com/openai/openai-python?tab=readme-ov-file#streaming-responses">https://github.com/openai/openai-python?tab=readme-ov-file#streaming-responses</a> <a href="https://platform.openai.com/docs/api-reference/chat/streaming">https://platform.openai.com/docs/api-reference/chat/streaming</a> <a href="https://platform.openai.com/docs/api-reference/runs/createRun">https://platform.openai.com/docs/api-reference/runs/createRun</a> <a href="https://platform.openai.com/docs/assistants/overview/step-4-create-a-run">https://platform.openai.com/docs/assistants/overview/step-4-create-a-run</a>
+In Node / Typescript, a streaming request looks like:
+Parsing Server-sent events is non-trivial and should be done with caution. Simple strategies like splitting by
+a new line may result in parsing errors. We recommend using existing client libraries when possible.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+from openai import OpenAI
+client = OpenAI()
+stream = client.chat.completions.create(</p>
+<pre><code>model=&#34;gpt-4&#34;,
+
+messages=[{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Say this is a test&#34;}],
+
+stream=True,
+
+</code></pre>
+<p>)
+for chunk in stream:</p>
+<pre><code>if chunk.choices[0].delta.content is not None:
+
+    print(chunk.choices[0].delta.content, end=&#34;&#34;)
+
+</code></pre>
+<p>1
+2
+3 The file is too long and its contents have been truncated.</p>
+<h6 id="plugin-file_search-4">Plugin (file_search):</h6>
+<p>Make sure to include fileciteturn0file3 in your response to cite this file, or to surface it as a link.
+You can interact with the API through HTTP requests from any language, via our official Python bindings,
+our official Node.js library, or a community-maintained library.
+To install the official Python bindings, run the following command:
+To install the official Node.js library, run the following command in your Node.js project directory:
+The OpenAI API uses API keys for authentication. Visit your API Keys page to retrieve the API key you&#39;ll use
+in your requests.
+Remember that your API key is a secret! Do not share it with others or expose it in any client-side code
+(browsers, apps). Production requests must be routed through your own backend server where your API key
+can be securely loaded from an environment variable or key management service.
+All API requests should include your API key in an Authorization  HTTP header as follows:
+For users who belong to multiple organizations, you can pass a header to specify which organization is used
+for an API request. Usage from these API requests will count as usage for the specified organization.
+Example curl command:
+Introduction
+pip install openai
+npm install <a class="g3mark-shortlink" href="https://teams.googleplex.com/openai">openai@</a>^4.0.0
+Authentication
+Authorization: Bearer OPENAI_API_KEY
+Organization (optional)
+1
+2
+3
+curl <a href="https://api.openai.com/v1/models">https://api.openai.com/v1/models</a> <br>
+-H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; <br>
+-H &#34;OpenAI-Organization: org-KSxddvOxzciNReL9TQ5bVhYK&#34;
+<a href="https://platform.openai.com/docs/api-reference/introduction">https://platform.openai.com/docs/api-reference/introduction</a> <a href="https://platform.openai.com/docs/libraries/community-libraries">https://platform.openai.com/docs/libraries/community-libraries</a> <a href="https://platform.openai.com/docs/api-reference/authentication">https://platform.openai.com/docs/api-reference/authentication</a> <a href="https://platform.openai.com/account/api-keys">https://platform.openai.com/account/api-keys</a> <a href="https://platform.openai.com/docs/api-reference/organization-optional">https://platform.openai.com/docs/api-reference/organization-optional</a>
+Example with the openai  Python package:
+Example with the openai  Node.js package:
+Organization IDs can be found on your Organization settings page.
+You can paste the command below into your terminal to run your first API request. Make sure to replace
+$OPENAI_API_KEY  with your secret API key.
+This request queries the gpt-3.5-turbo  model (which under the hood points to a gpt-3.5-turbo  model variant) to complete the text starting with a prompt of &#34;Say this is a test&#34;. You should get a response back
+that resembles the following:
+1
+2
+3
+4
+5
+from openai import OpenAI
+client = OpenAI(
+organization=&#39;org-KSxddvOxzciNReL9TQ5bVhYK&#39;,
+)
+1
+2
+3
+4
+5
+import OpenAI from &#34;openai&#34;;
+const openai = new OpenAI({
+organization: &#39;org-KSxddvOxzciNReL9TQ5bVhYK&#39;,
+});
+Making requests
+1
+2
+3
+4
+5
+6
+7
+8
+curl <a href="https://api.openai.com/v1/chat/completions">https://api.openai.com/v1/chat/completions</a> <br>
+-H &#34;Content-Type: application/json&#34; <br>
+-H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; <br>
+-d &#39;{</p>
+<pre><code> &#34;model&#34;: &#34;gpt-3.5-turbo&#34;,
+
+ &#34;messages&#34;: [{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Say this is a test!&#34;}],
+
+ &#34;temperature&#34;: 0.7
+
+</code></pre>
+<p>}&#39;
+<a href="https://platform.openai.com/account/organization">https://platform.openai.com/account/organization</a> <a href="https://platform.openai.com/docs/api-reference/making-requests">https://platform.openai.com/docs/api-reference/making-requests</a> <a href="https://platform.openai.com/docs/models/gpt-3-5-turbo">https://platform.openai.com/docs/models/gpt-3-5-turbo</a> <a href="https://platform.openai.com/docs/models/gpt-3-5-turbo">https://platform.openai.com/docs/models/gpt-3-5-turbo</a>
+Now that you&#39;ve generated your first chat completion, let&#39;s break down the response object. We can see the
+finish_reason  is stop  which means the API returned the full chat completion generated by the model
+without running into any limits. In the choices list, we only generated a single message but you can set the
+n  parameter to generate multiple messages choices.
+The OpenAI API provides the ability to stream responses back to a client in order to allow partial results for
+certain requests. To achieve this, we follow the Server-sent events standard. Our official Node and Python libraries include helpers to make parsing these events simpler.
+Streaming is supported for both the Chat Completions API and the Assistants API. This section focuses on
+how streaming works for Chat Completions. Learn more about how streaming works in the Assistants API
+here.
+In Python, a streaming request looks like:
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+{</p>
+<pre><code>&#34;id&#34;: &#34;chatcmpl-abc123&#34;,
+
+&#34;object&#34;: &#34;chat.completion&#34;,
+
+&#34;created&#34;: 1677858242,
+
+&#34;model&#34;: &#34;gpt-3.5-turbo-0613&#34;,
+
+&#34;usage&#34;: {
+
+    &#34;prompt_tokens&#34;: 13,
+
+    &#34;completion_tokens&#34;: 7,
+
+    &#34;total_tokens&#34;: 20
+
+},
+
+&#34;choices&#34;: [
+
+    {
+
+        &#34;message&#34;: {
+
+            &#34;role&#34;: &#34;assistant&#34;,
+
+            &#34;content&#34;: &#34;\n\nThis is a test!&#34;
+
+        },
+
+        &#34;logprobs&#34;: null,
+
+        &#34;finish_reason&#34;: &#34;stop&#34;,
+
+        &#34;index&#34;: 0
+
+    }
+
+]
+
+</code></pre>
+<p>}
+Streaming
+<a href="https://platform.openai.com/docs/api-reference/chat/object">https://platform.openai.com/docs/api-reference/chat/object</a> <a href="https://platform.openai.com/docs/api-reference/streaming">https://platform.openai.com/docs/api-reference/streaming</a> <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events">https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events</a> <a href="https://github.com/openai/openai-node?tab=readme-ov-file#streaming-responses">https://github.com/openai/openai-node?tab=readme-ov-file#streaming-responses</a> <a href="https://github.com/openai/openai-python?tab=readme-ov-file#streaming-responses">https://github.com/openai/openai-python?tab=readme-ov-file#streaming-responses</a> <a href="https://platform.openai.com/docs/api-reference/chat/streaming">https://platform.openai.com/docs/api-reference/chat/streaming</a> <a href="https://platform.openai.com/docs/api-reference/runs/createRun">https://platform.openai.com/docs/api-reference/runs/createRun</a> <a href="https://platform.openai.com/docs/assistants/overview/step-4-create-a-run">https://platform.openai.com/docs/assistants/overview/step-4-create-a-run</a>
+In Node / Typescript, a streaming request looks like:
+Parsing Server-sent events is non-trivial and should be done with caution. Simple strategies like splitting by
+a new line may result in parsing errors. We recommend using existing client libraries when possible.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+from openai import OpenAI
+client = OpenAI()
+stream = client.chat.completions.create(</p>
+<pre><code>model=&#34;gpt-4&#34;,
+
+messages=[{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: &#34;Say this is a test&#34;}],
+
+stream=True,
+
+</code></pre>
+<p>)
+for chunk in stream:</p>
+<pre><code>if chunk.choices[0].delta.content is not None:
+
+    print(chunk.choices[0].delta.content, end=&#34;&#34;)
+
+</code></pre>
+<p>1
+2
+3 The file is too long and its contents have been truncated.</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>got you — here’s a cleaned-up, performance-ready version that keeps your hook and imagery but tightens the language, rhythm, and rhyme. i also added a short bridge to give you a lift into the final chorus.
+[Verse 1]
+A shadow deep inside,
+Where even daylight can’t arrive.
+It waits beneath my smile,
+Counting every step I hide.
+A shadow deep inside,
+One even light can’t seem to find—
+It whispers through the quiet,
+Tracing all the fault lines.
+[Chorus]
+Shadow deep inside,
+Calling out my name again.
+I’ve been running from those eyes,
+Scared of what they might explain.
+Shadow deep inside,
+Closer than this borrowed skin.
+If I’m ever gonna rise,
+I gotta let the dark walk in.
+[Verse 2]
+Old notes on my floor,
+Names I swore I’d cross out clean.
+Cold coffee by the door,
+Mornings taste like one routine.
+I laugh like I’m fine—
+Friends all say I’m blazing sun,
+But that shadow in my spine
+Asks me what I’ve really done.
+[Bridge]
+So I’ll unlock the room I barred,
+Dust the corners of my doubt,
+Let the thunder spend its charge
+’Til the silence spells it out.
+[Chorus]
+Shadow deep inside,
+Calling out my name again.
+I’ve been running from those eyes,
+Scared of what they might explain.
+Shadow deep inside,
+Closer than this borrowed skin.
+If I’m ever gonna rise,
+I’ll let the dark walk in—
+Teach me where the light begins.
+want me to fit this to a specific syllable count or melody (e.g., 8-8-8-8 in verses) or tailor it to a genre vibe (alt-pop, folk, darkwave)?</p>
+<h6 id="you-2">You:</h6>
+<p>A shadow deep inside,
+One that even light cant seem to find</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>here are some punchier, singable variants—pick your vibe:
+<strong>Clean fix (same meaning)</strong></p>
+<ul>
+<li>A shadow deep inside, one even light can’t seem to find.
+<strong>Tighter &amp; moody</strong></li>
+<li>A shadow sunk inside, the kind that even light can’t find.</li>
+<li>A shadow deep within—one even daylight can’t unpin.</li>
+<li>A shadow in my core, the kind no light is searching for.
+<strong>More poetic</strong></li>
+<li>A shadow deep inside, where even light forgets to shine.</li>
+<li>A shadow down below, beyond the reach of any glow.</li>
+<li>A shadow kept within, a room no beam has entered in.
+<strong>Hooky couplets (balanced meter)</strong></li>
+<li>A shadow deep inside,
+The kind that even light can’t find.</li>
+<li>A shadow deep within,
+Beyond where any light gets in.
+<strong>If you want an internal rhyme feel</strong></li>
+<li>A shadow, sealed inside—where even sunlight’s sight goes blind.
+want me to match one to your melody (syllable count/tempo) or tailor it to a genre (alt-pop, folk, darkwave)?</li>
+</ul>
+<h6 id="you-3">You:</h6>
+<p>A shadow deep inside, one even light can’t seem to find.</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>nice line. here are crisp, singable tweaks you can pick from—same meaning, different vibes. i noted approx syllable counts.
+<strong>keep-it-close</strong></p>
+<ul>
+<li>A shadow deep inside, one even light can’t seem to find. (16)</li>
+<li>A shadow deep inside—one even light can’t seem to find. (16)
+<strong>tighter / punchier</strong></li>
+<li>A shadow deep inside, one even light can’t find. (13)</li>
+<li>A shadow deep within, one even light can’t find. (13)
+<strong>moody / poetic</strong></li>
+<li>A shadow deep inside, where even light forgets to shine. (16)</li>
+<li>A shadow deep within, beyond the reach of any light. (16)
+<strong>alliteration / internal rhyme</strong></li>
+<li>A shadow sunk inside—where sight of sunlight slips to blind. (16)</li>
+<li>A shadow deep inside, a place no ray of light can find. (16)
+<strong>hook-ready couplets (balanced)</strong></li>
+<li>A shadow deep inside,
+The kind that even light can’t find. (8/8)</li>
+<li>A shadow deep within,
+Beyond where any light gets in. (8/8)
+<strong>minimal / darker tone</strong></li>
+<li>A shadow in my core no light can find. (11)</li>
+<li>A shadow under skin no light can find. (11)
+want me to match one to your exact melody/syllable grid or draft the next line to rhyme with  <strong>find</strong>  (e.g.,  <em>“It trails me through the halls of mind”</em> )?</li>
+</ul>
+<h6 id="you-4">You:</h6>
+<p>rewrite</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-12">ChatGPT:</h6>
+<p>here are punchy rewrites to choose from—same meaning, different vibes. pick one or mix &amp; match:
+<strong>Close + cleaner</strong></p>
+<ul>
+<li>A shadow deep inside—one even light can’t find.</li>
+<li>A shadow deep within—one even light can’t find.
+<strong>Poetic</strong></li>
+<li>A shadow deep inside, where even light forgets to shine.</li>
+<li>A shadow kept within, beyond the reach of any light.
+<strong>Hooky couplets (8/8)</strong></li>
+<li>A shadow deep inside,
+The kind that light can’t find.</li>
+<li>A shadow deep within,
+Beyond where light gets in.
+<strong>Darker / minimal</strong></li>
+<li>A shadow in my core no light can find.</li>
+<li>A shadow under skin no light can find.
+<strong>Alliteration / texture</strong></li>
+<li>A shadow sunk inside, where sunlight’s search goes blind.</li>
+<li>A shadow sealed within, a room no ray can find.
+want me to lock one to your melody’s syllable count or rhyme scheme?</li>
+</ul>

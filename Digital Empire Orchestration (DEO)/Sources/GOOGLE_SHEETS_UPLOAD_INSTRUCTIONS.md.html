@@ -1,0 +1,84 @@
+<h3 id="google-sheets-csv-upload-instructions">Google Sheets CSV Upload Instructions</h3>
+<h4 id="quick-manual-upload-recommended">Quick Manual Upload (Recommended)</h4>
+<p>Since automated upload requires OAuth authentication setup, here&#39;s the easiest way to upload your CSV:</p>
+<h5 id="method-1-direct-import-easiest">Method 1: Direct Import (Easiest)</h5>
+<ol>
+<li><strong>Open your Google Sheet:</strong></li>
+<li><strong>Go to:</strong>  File → Import</li>
+<li><strong>Click the &#34;Upload&#34; tab</strong></li>
+<li><strong>Select your CSV file:</strong></li>
+<li><strong>Choose import location:</strong>
+<ul>
+<li><strong>&#34;Replace spreadsheet&#34;</strong>  - Replaces all existing data</li>
+<li><strong>&#34;Insert new sheet&#34;</strong>  - Adds as a new sheet (recommended if you have existing data)</li>
+</ul>
+</li>
+<li><strong>Click &#34;Import data&#34;</strong></li>
+</ol>
+<h5 id="method-2-drag-and-drop">Method 2: Drag and Drop</h5>
+<ol>
+<li>Open the Google Sheet</li>
+<li>Simply drag the CSV file (/Users/steven/directory_listing.csv) into the browser window</li>
+<li>Google Sheets will automatically detect it and prompt you to import</li>
+</ol>
+<hr>
+<h4 id="automated-upload-setup-optional">Automated Upload Setup (Optional)</h4>
+<p>If you want to automate future uploads, you can set up OAuth credentials:</p>
+<h5 id="step-1-create-google-cloud-project">Step 1: Create Google Cloud Project</h5>
+<ol>
+<li>Go to: <a href="https://console.cloud.google.com/">https://console.cloud.google.com/</a></li>
+<li>Create a new project (or select existing)</li>
+<li>Enable &#34;Google Sheets API&#34;</li>
+</ol>
+<h5 id="step-2-create-oauth-credentials">Step 2: Create OAuth Credentials</h5>
+<ol>
+<li>Go to: <a href="https://console.cloud.google.com/apis/credentials">https://console.cloud.google.com/apis/credentials</a></li>
+<li>Click &#34;Create Credentials&#34; → &#34;OAuth client ID&#34;</li>
+<li>Application type: &#34;Desktop app&#34;</li>
+<li>Download the JSON file</li>
+<li>Save it as: ~/.config/gspread/credentials.json</li>
+</ol>
+<h5 id="step-3-run-upload-script">Step 3: Run Upload Script</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">python3 /Users/steven/upload_to_google_sheets.py
+
+</code></pre>
+<p>The first time, it will open a browser for authentication. After that, it will use saved credentials.</p>
+<hr>
+<h4 id="csv-file-information">CSV File Information</h4>
+<ul>
+<li><strong>File:</strong>  /Users/steven/directory_listing.csv</li>
+<li><strong>Size:</strong>  61 MB</li>
+<li><strong>Rows:</strong>  191,095 (including header)</li>
+<li><strong>Columns:</strong>  9
+<ul>
+<li>directory</li>
+<li>relative_path</li>
+<li>full_path</li>
+<li>filename</li>
+<li>size_bytes</li>
+<li>size_human</li>
+<li>file_type</li>
+<li>modified</li>
+<li>is_directory</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="notes">Notes</h4>
+<ul>
+<li>Google Sheets has a limit of 10 million cells</li>
+<li>Your CSV has ~1.7 million cells (191,095 rows × 9 columns), so it&#39;s well within limits</li>
+<li>Large imports may take a few minutes to process</li>
+<li>The spreadsheet will be automatically formatted with the header row</li>
+</ul>
+<hr>
+<h4 id="troubleshooting">Troubleshooting</h4>
+<p><strong>If import fails:</strong></p>
+<ul>
+<li>Try splitting the CSV into smaller chunks</li>
+<li>Check that the CSV file is valid (open it in a text editor to verify)</li>
+<li>Make sure you have edit access to the spreadsheet
+<strong>If you get permission errors:</strong></li>
+<li>Make sure the spreadsheet is shared with your Google account</li>
+<li>Check that you have &#34;Editor&#34; permissions</li>
+</ul>

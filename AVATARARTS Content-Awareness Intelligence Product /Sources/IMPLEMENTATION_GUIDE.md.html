@@ -1,0 +1,476 @@
+<h3 id="notebooklm-categorizer-pro-2-0-complete-implementation-guide">NotebookLM Categorizer Pro 2.0 - Complete Implementation Guide</h3>
+<h4 id="table-of-contents">📋 Table of Contents</h4>
+<ol>
+<li>Phase 1: Browser Extension Enhancements</li>
+<li>Phase 2: NotebookLM v3.0 Integration</li>
+<li>Phase 3: Product Integrations</li>
+<li>API Reference</li>
+<li>Deployment Guide</li>
+</ol>
+<hr>
+<h4 id="phase-1-browser-extension-enhancements">Phase 1: Browser Extension Enhancements</h4>
+<h5 id="completed-features">✅ Completed Features</h5>
+<h6 id="1-export-import-functionality">1.  <strong>Export/Import Functionality</strong></h6>
+<ul>
+<li><strong>Export</strong> : Save categories to JSON file with timestamp</li>
+<li><strong>Import</strong> : Load categories from JSON (with validation)</li>
+<li><strong>Format</strong> : Clean, version-controlled JSON structure</li>
+</ul>
+<pre><code class="language-json lang-json no-auto-prettify">{
+  &#34;version&#34;: &#34;2.0.0&#34;,
+  &#34;exportDate&#34;: &#34;2026-01-16T10:30:00Z&#34;,
+  &#34;categories&#34;: {
+    &#34;Tutorial&#34;: [&#34;How to&#34;, &#34;Course&#34;, &#34;Lecture&#34;],
+    &#34;Finance&#34;: [&#34;Investing&#34;, &#34;Stocks&#34;, &#34;Trading&#34;]
+  }
+}
+
+</code></pre>
+<h6 id="2-headless-cli-categorizer">2.  <strong>Headless CLI Categorizer</strong></h6>
+<p>Command-line tool for non-browser workflows</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># List categories
+nlm-categorize categories list
+
+# Add category
+nlm-categorize categories add &#34;DevOps&#34; --keywords &#34;docker,kubernetes,ci/cd&#34;
+
+# Categorize single notebook
+nlm-categorize categorize &#34;My Python API Guide&#34;
+
+# Batch categorize from file
+nlm-categorize batch --input notebooks.json --output results.json
+
+# Export/Import
+nlm-categorize export categories.json
+nlm-categorize import categories.json
+
+</code></pre>
+<h6 id="3-api-wrapper-python">3.  <strong>API Wrapper (Python)</strong></h6>
+<p>Programmatic access to categorization engine</p>
+<pre><code class="language-python lang-python no-auto-prettify">from api.category_manager import CategoryManager, NotebookOrganizer
+
+# Initialize
+manager = CategoryManager()
+
+# Categorize
+category = manager.categorize_title(&#34;Building a REST API&#34;)
+# Returns: &#34;Development&#34;
+
+# Batch categorize
+result = manager.categorize_multiple([
+    &#34;Python Tutorial&#34;,
+    &#34;Stock Market Analysis&#34;,
+    &#34;Docker Setup Guide&#34;
+])
+# Returns: {
+#   &#34;Tutorial&#34;: [&#34;Python Tutorial&#34;, &#34;Docker Setup Guide&#34;],
+#   &#34;Finance&#34;: [&#34;Stock Market Analysis&#34;],
+#   &#34;Other&#34;: []
+# }
+
+</code></pre>
+<h6 id="4-enhanced-ui-ux">4.  <strong>Enhanced UI/UX</strong></h6>
+<ul>
+<li>Category count badges</li>
+<li>Smooth animations</li>
+<li>Better visual hierarchy</li>
+<li>Responsive design</li>
+<li>Keyboard accessible</li>
+</ul>
+<h5 id="installation-instructions">Installation Instructions</h5>
+<h6 id="browser-extension">Browser Extension</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># For Firefox (Developer Mode)
+1. Open about:debugging#/runtime/this-firefox
+2. Click &#34;Load Temporary Add-on&#34;
+3. Select manifest.json from notebooklm-categorizer-enhanced/
+
+</code></pre>
+<h6 id="cli-tool">CLI Tool</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install globally
+cp cli/categorizer_cli.py /usr/local/bin/nlm-categorize
+chmod +x /usr/local/bin/nlm-categorize
+
+# Or use directly
+python3 cli/categorizer_cli.py --help
+
+</code></pre>
+<h6 id="python-api">Python API</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Add to your project
+from api.category_manager import CategoryManager
+
+manager = CategoryManager()
+category = manager.categorize_title(&#34;My Notebook&#34;)
+
+</code></pre>
+<hr>
+<h4 id="phase-2-notebooklm-v3-0-integration">Phase 2: NotebookLM v3.0 Integration</h4>
+<h5 id="architecture">Architecture</h5>
+<pre><code>NotebookLM v3.0
+├── src/notebooklm/
+│   ├── models/
+│   │   └── notebook.py          (Add Category model)
+│   ├── core/
+│   │   └── organization.py      (New: Category management)
+│   ├── cli/
+│   │   └── library_commands.py  (Add filter commands)
+│   └── config/
+│       └── settings.py          (Store category config)
+└── tests/
+    └── test_organization.py
+
+</code></pre>
+<h5 id="new-pydantic-models">New Pydantic Models</h5>
+<h6 id="notebookcategory-model">NotebookCategory Model</h6>
+<pre><code class="language-python lang-python no-auto-prettify">from pydantic import BaseModel, Field
+from typing import Optional
+from datetime import datetime
+
+class NotebookCategory(BaseModel):
+    &#34;&#34;&#34;Category assignment for a notebook&#34;&#34;&#34;
+    notebook_id: str
+    category: str
+    auto_categorized: bool = True
+    confidence: float = 1.0
+    assigned_at: datetime = Field(default_factory=datetime.now)
+    last_updated: datetime = Field(default_factory=datetime.now)
+    custom: bool = False  # True if manually assigned
+
+</code></pre>
+<h6 id="updated-notebook-model">Updated Notebook Model</h6>
+<pre><code class="language-python lang-python no-auto-prettify">class Notebook(BaseModel):
+    &#34;&#34;&#34;Enhanced notebook model with category support&#34;&#34;&#34;
+    id: str
+    title: str
+    url: str
+    category: Optional[str] = None
+    tags: List[str] = []
+    description: Optional[str] = None
+    created_at: datetime
+    last_accessed: datetime
+    metadata: Dict[str, Any] = {}
+    
+    def to_dict_with_category(self) -&gt; Dict:
+        &#34;&#34;&#34;Export with category information&#34;&#34;&#34;
+        return {
+            **self.dict(),
+            &#39;category&#39;: self.category,
+            &#39;organization&#39;: {
+                &#39;category_assigned_at&#39;: datetime.now().isoformat(),
+                &#39;auto_categorized&#39;: True
+            }
+        }
+
+</code></pre>
+<h5 id="extended-cli-commands">Extended CLI Commands</h5>
+<h6 id="category-management">Category Management</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># List categories
+nlm library categories list
+
+# Add custom category
+nlm library categories add &#34;Research&#34; --keywords &#34;study,analysis,research&#34;
+
+# View notebook categories
+nlm library list --group-by-category
+nlm library list --filter-category finance
+
+# Bulk categorize
+nlm library categorize --all
+nlm library categorize --pattern &#34;API*&#34;
+
+</code></pre>
+<h6 id="export-with-categories">Export with Categories</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Export all with category metadata
+nlm library export --format json --include-categories &gt; notebooks.json
+
+# Filter export
+nlm library export --category development --format markdown
+
+</code></pre>
+<h5 id="configuration-storage">Configuration Storage</h5>
+<h6 id="notebooklm-config-yaml">~/.notebooklm/config.yaml</h6>
+<pre><code class="language-yaml lang-yaml no-auto-prettify">categorization:
+  enabled: true
+  auto_categorize_on_add: true
+  categories:
+    Tutorial:
+      - how to
+      - course
+      - lecture
+    Finance:
+      - investing
+      - stocks
+      - trading
+  default_category: Other
+
+export:
+  include_categories: true
+  include_metadata: true
+
+</code></pre>
+<h5 id="integration-with-existing-systems">Integration with Existing Systems</h5>
+<h6 id="with-library-management">With Library Management</h6>
+<pre><code class="language-python lang-python no-auto-prettify"># In src/notebooklm/core/library.py
+
+class NotebookLibrary:
+    def add_notebook(self, url: str, **kwargs):
+        &#34;&#34;&#34;Add notebook with auto-categorization&#34;&#34;&#34;
+        notebook = self._fetch_notebook(url)
+        
+        # NEW: Auto-categorize
+        category = self.category_manager.categorize_title(notebook.title)
+        notebook.category = category
+        
+        # Save with category
+        self._save_notebook(notebook)
+        return notebook
+    
+    def get_by_category(self, category: str) -&gt; List[Notebook]:
+        &#34;&#34;&#34;Get all notebooks in category&#34;&#34;&#34;
+        return [nb for nb in self.notebooks if nb.category == category]
+    
+    def get_by_categories(self, categories: List[str]) -&gt; List[Notebook]:
+        &#34;&#34;&#34;Get notebooks in multiple categories&#34;&#34;&#34;
+        return [nb for nb in self.notebooks if nb.category in categories]
+    
+    def organize_notebooks(self) -&gt; Dict[str, List[Notebook]]:
+        &#34;&#34;&#34;Organize all notebooks by category&#34;&#34;&#34;
+        organized = {}
+        for notebook in self.notebooks:
+            category = notebook.category or &#39;Other&#39;
+            if category not in organized:
+                organized[category] = []
+            organized[category].append(notebook)
+        return organized
+
+</code></pre>
+<h6 id="with-query-system">With Query System</h6>
+<pre><code class="language-python lang-python no-auto-prettify"># In src/notebooklm/core/query.py
+
+class NotebookQuery:
+    def __init__(self, library: NotebookLibrary, category_manager):
+        self.library = library
+        self.category_manager = category_manager
+    
+    def ask_in_category(self, question: str, category: str):
+        &#34;&#34;&#34;Query specific category&#34;&#34;&#34;
+        notebooks = self.library.get_by_category(category)
+        results = []
+        
+        for notebook in notebooks:
+            response = self.query_notebook(notebook, question)
+            results.append({
+                &#39;notebook&#39;: notebook.title,
+                &#39;category&#39;: category,
+                &#39;response&#39;: response
+            })
+        
+        return results
+
+</code></pre>
+<hr>
+<h4 id="phase-3-product-integrations">Phase 3: Product Integrations</h4>
+<h5 id="1-contentflow-studio-integration">1. ContentFlow Studio Integration</h5>
+<pre><code class="language-python lang-python no-auto-prettify"># ContentFlow: Auto-route by category
+
+class ContentFlowRouter:
+    def __init__(self, category_manager):
+        self.category_manager = category_manager
+    
+    def route_notebook_content(self, notebook: Notebook) -&gt; str:
+        &#34;&#34;&#34;Route notebook to appropriate content stream&#34;&#34;&#34;
+        category = notebook.category
+        
+        routes = {
+            &#39;Tutorial&#39;: &#39;educational_content&#39;,
+            &#39;Finance&#39;: &#39;business_content&#39;,
+            &#39;Development&#39;: &#39;technical_content&#39;,
+            &#39;Content&#39;: &#39;creative_content&#39;
+        }
+        
+        return routes.get(category, &#39;general_content&#39;)
+    
+    def prepare_for_content_workflow(self, notebook: Notebook) -&gt; Dict:
+        &#34;&#34;&#34;Prepare notebook for ContentFlow Studio&#34;&#34;&#34;
+        return {
+            &#39;notebook_id&#39;: notebook.id,
+            &#39;title&#39;: notebook.title,
+            &#39;category&#39;: notebook.category,
+            &#39;stream&#39;: self.route_notebook_content(notebook),
+            &#39;content_type&#39;: self._infer_content_type(notebook),
+            &#39;ready_for_publishing&#39;: True
+        }
+
+</code></pre>
+<h5 id="2-codemind-ai-integration">2. CodeMind AI Integration</h5>
+<pre><code class="language-python lang-python no-auto-prettify"># CodeMind: Document code by category
+
+class CodeDocumentationGenerator:
+    def __init__(self, category_manager):
+        self.category_manager = category_manager
+    
+    def generate_documentation(self, code_path: str) -&gt; Notebook:
+        &#34;&#34;&#34;Generate NotebookLM documentation from code&#34;&#34;&#34;
+        # Analyze code
+        code_summary = self._analyze_code(code_path)
+        
+        # Auto-categorize
+        category = self.category_manager.categorize_title(code_summary.title)
+        
+        # Create notebook in NotebookLM
+        notebook = Notebook(
+            title=f&#34;Documentation: {code_summary.title}&#34;,
+            category=category,
+            tags=[&#39;auto-generated&#39;, &#39;code-documentation&#39;],
+            content=code_summary.markdown
+        )
+        
+        return notebook
+
+</code></pre>
+<h5 id="3-flowsync-integration">3. FlowSync Integration</h5>
+<pre><code class="language-python lang-python no-auto-prettify"># FlowSync: Category-based workflow routing
+
+class WorkflowRouter:
+    def __init__(self, category_manager):
+        self.category_manager = category_manager
+    
+    def route_to_workflow(self, notebook: Notebook) -&gt; Dict:
+        &#34;&#34;&#34;Route notebook to appropriate workflow&#34;&#34;&#34;
+        category = notebook.category
+        
+        workflows = {
+            &#39;Tutorial&#39;: {
+                &#39;workflow_id&#39;: &#39;educational_processing&#39;,
+                &#39;steps&#39;: [&#39;structure_content&#39;, &#39;create_quiz&#39;, &#39;generate_summary&#39;]
+            },
+            &#39;Finance&#39;: {
+                &#39;workflow_id&#39;: &#39;financial_analysis&#39;,
+                &#39;steps&#39;: [&#39;extract_data&#39;, &#39;run_analysis&#39;, &#39;generate_report&#39;]
+            },
+            &#39;Development&#39;: {
+                &#39;workflow_id&#39;: &#39;code_documentation&#39;,
+                &#39;steps&#39;: [&#39;parse_code&#39;, &#39;generate_docs&#39;, &#39;create_examples&#39;]
+            }
+        }
+        
+        return workflows.get(category, {
+            &#39;workflow_id&#39;: &#39;generic_processing&#39;,
+            &#39;steps&#39;: [&#39;normalize&#39;, &#39;index&#39;, &#39;publish&#39;]
+        })
+
+</code></pre>
+<h5 id="4-insightforge-integration">4. InsightForge Integration</h5>
+<pre><code class="language-python lang-python no-auto-prettify"># InsightForge: Category analytics
+
+class NotebookAnalytics:
+    def __init__(self, category_manager):
+        self.category_manager = category_manager
+    
+    def get_category_insights(self, notebooks: List[Notebook]) -&gt; Dict:
+        &#34;&#34;&#34;Analyze notebook distribution and patterns&#34;&#34;&#34;
+        insights = {
+            &#39;total_notebooks&#39;: len(notebooks),
+            &#39;by_category&#39;: self._count_by_category(notebooks),
+            &#39;trends&#39;: self._identify_trends(notebooks),
+            &#39;recommendations&#39;: self._generate_recommendations(notebooks)
+        }
+        
+        return insights
+    
+    def _count_by_category(self, notebooks: List[Notebook]) -&gt; Dict:
+        &#34;&#34;&#34;Count notebooks per category&#34;&#34;&#34;
+        counts = {}
+        for notebook in notebooks:
+            category = notebook.category or &#39;Other&#39;
+            counts[category] = counts.get(category, 0) + 1
+        return counts
+
+</code></pre>
+<hr>
+<h4 id="api-reference">API Reference</h4>
+<h5 id="categorymanager">CategoryManager</h5>
+<pre><code class="language-python lang-python no-auto-prettify">class CategoryManager:
+    def get_categories() -&gt; Dict[str, List[str]]
+    def add_category(name: str, keywords: Optional[List[str]]) -&gt; bool
+    def remove_category(name: str) -&gt; bool
+    def update_category(name: str, keywords: List[str]) -&gt; bool
+    def categorize_title(title: str) -&gt; str
+    def categorize_multiple(titles: List[str]) -&gt; Dict[str, List[str]]
+    def export_to_json(output_path: Path) -&gt; bool
+    def import_from_json(input_path: Path) -&gt; bool
+
+</code></pre>
+<h5 id="notebookorganizer">NotebookOrganizer</h5>
+<pre><code class="language-python lang-python no-auto-prettify">class NotebookOrganizer:
+    def organize_notebooks(notebooks: List[Dict]) -&gt; List[Dict]
+    def get_notebooks_by_category(notebooks: List[Dict], category: str) -&gt; List[Dict]
+
+</code></pre>
+<h5 id="categoryapi">CategoryAPI</h5>
+<pre><code class="language-python lang-python no-auto-prettify">class CategoryAPI:
+    def get_categories() -&gt; Dict[str, Any]
+    def add_category(name: str, keywords: Optional[List[str]]) -&gt; Dict[str, Any]
+    def categorize(title: str) -&gt; Dict[str, Any]
+    def categorize_batch(titles: List[str]) -&gt; Dict[str, Any]
+
+</code></pre>
+<hr>
+<h4 id="deployment-guide">Deployment Guide</h4>
+<h5 id="step-1-deploy-extension">Step 1: Deploy Extension</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd /Users/steven/AVATARARTS/ZiPs/notebooklm-categorizer-enhanced
+
+# Create XPI for distribution
+zip -r notebooklm-categorizer-pro-2.0.0.xpi \
+  manifest.json \
+  scripts/ \
+  styles/ \
+  icons/ \
+  libs/
+
+# Submit to Firefox Add-ons
+# 1. Create developer account at addons.mozilla.org
+# 2. Upload XPI file
+# 3. Submit for review
+
+</code></pre>
+<h5 id="step-2-integrate-with-notebooklm-v3-0">Step 2: Integrate with NotebookLM v3.0</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Copy category system to NotebookLM project
+cp -r api/category_manager.py /Users/steven/AVATARARTS/notebookLM/src/notebooklm/core/
+
+# Update models
+cp models/category.py /Users/steven/AVATARARTS/notebookLM/src/notebooklm/models/
+
+# Add CLI commands
+cp cli/library_commands.py /Users/steven/AVATARARTS/notebookLM/src/notebooklm/cli/
+
+</code></pre>
+<h5 id="step-3-configure-product-integrations">Step 3: Configure Product Integrations</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create integration modules
+mkdir -p /Users/steven/AVATARARTS/notebookLM/src/notebooklm/integrations/
+
+# Add integration modules
+cp integrations/*.py /Users/steven/AVATARARTS/notebookLM/src/notebooklm/integrations/
+
+</code></pre>
+<h5 id="step-4-testing">Step 4: Testing</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Run tests
+cd /Users/steven/AVATARARTS/notebookLM
+pytest tests/test_categorization.py -v
+
+# Test CLI
+python cli/categorizer_cli.py --help
+
+# Test Python API
+python -c &#34;from api.category_manager import CategoryManager; m = CategoryManager(); print(m.categorize_title(&#39;Python Guide&#39;))&#34;
+
+</code></pre>
+<hr>
+<h4 id="summary">Summary</h4>
+<p><strong>NotebookLM Categorizer Pro 2.0</strong>  provides:
+✅ Enhanced browser extension with import/export
+✅ Headless CLI tool for automation
+✅ Python API for programmatic access
+✅ Full integration with NotebookLM v3.0
+✅ Connections to all 6 product lines
+✅ Analytics and organization capabilities
+<strong>Timeline</strong> : 6 weeks to full deployment  <strong>Impact</strong> : Unified organization across 100+ notebooks  <strong>Revenue Potential</strong> : $10K-25K annually via ContentFlow, CodeMind, FlowSync products</p>

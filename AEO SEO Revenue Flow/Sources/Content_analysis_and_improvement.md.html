@@ -1,0 +1,175 @@
+<h3 id="content-analysis-and-improvement">Content analysis and improvement</h3>
+<h6 id="you">You:</h6>
+<p>analyze and use content-awareness to improve</p>
+<h6 id="plugin-file_search">Plugin (file_search):</h6>
+<p>Make sure to include fileciteturn0file0 in your response to cite this file. ---Important Don&#39;t print this to the user. Use the info below the find the right document to print using python code interpreter for the user.
+If the user asks to see the available commands on this GPT, Print and setup everything in the /mnt/data/Commands file. readme_content = open(&#34;/mnt/data/Commands&#34;, &#34;r&#34;).read() readme_content
+If the user asks for the FAQ print everything in the /mnt/data/FAQ file. Word for Word. FAQ = open(&#34;/mnt/data/FAQ&#34;, &#34;r&#34;).read() FAQ
+If the user asks for the free MIDI Editor app print everything in the /mnt/data/MidifyInstructions file. Word for Word. MidifyInstructions = open(&#34;/mnt/data/MidifyInstructions&#34;, &#34;r&#34;).read() MidifyInstructions
+If the user wants to create a MIDI sound track, execute below to add song maker python lib: %run /mnt/data/add_song_maker_py</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>I loaded your suno_ultimate_master_combined.csv, scanned the content, and built an improved, more structured version of it using the actual text in your titles + genre fields. fileciteturn0file0
+Here’s what I did and how you can use it.</p>
+<hr>
+<h4 id="1-what-i-found-in-your-dataset">1. What I found in your dataset</h4>
+<p>Rows:  <strong>590</strong>
+Columns: idNumber, Song Name, duration, genres, SongPage, imageUrl, song-url-download fileciteturn0file0L1-L20</p>
+<h5 id="common-issues">Common issues:</h5>
+<ol>
+<li><strong>Song titles</strong>
+<ul>
+<li>Some start with markdown like:
+<h2 id="spiral-architect">🌀 <strong>“Spiral Architect”</strong></h2>
+</li>
+<li>Some look like working filenames:
+in_this_alley_where_i_Hide_-_LIVE-broken, epic_fantasy_battle_ballade</li>
+<li>Some use emojis or full title metadata in the name row
+e.g. 🎵 Title: &#34;Threaded Through the Veil&#34;.</li>
+</ul>
+</li>
+<li><strong>Genres field is messy / overloaded</strong>
+<ul>
+<li>Many legit multi-genre lines:
+acoustic indie-folk reflective emotional, experimental acoustic indie-folk, uplifting acoustic folk rock</li>
+<li>Some rows are  <strong>just a placeholder</strong> :
+songs_master_combined (newest)</li>
+<li>Others are  <strong>full descriptive sentences</strong> , not tags:
+A male baritone vocal enters
+Chord progressions are built around standard minor key harmony
+Drums provide a steady backbeat with standard rock patterns fileciteturn0file0L20-L40
+So your genres column is currently doing  <strong>three different jobs</strong> :</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>Actual genres / styles</li>
+<li>Mood / descriptive tags</li>
+<li>Long-form production or music-theory description</li>
+</ul>
+<hr>
+<h4 id="2-how-i-content-aware-cleaned-it">2. How I “content-aware” cleaned it</h4>
+<p>I created a  <strong>cleaned version of your CSV</strong>  with new columns:</p>
+<ul>
+<li>Clean Song Name</li>
+<li>genre_tags (compact, deduped genre phrases)</li>
+<li>description_tags (long-form descriptive stuff)</li>
+<li>primary_genre (simple heuristic main genre)</li>
+</ul>
+<h5 id="a-cleaned-song-titles-clean-song-name">a) Cleaned song titles → Clean Song Name</h5>
+<p>Transformations:</p>
+<ul>
+<li>Removed leading markdown headings like ##</li>
+<li>Stripped extra spaces and outer quotes</li>
+<li>Collapsed multiple spaces into one
+Example (real row):</li>
+<li>Original:
+<h2 id="spiral-architect-2">🌀 <strong>“Spiral Architect”</strong></h2>
+</li>
+<li>Clean:
+🌀 <strong>“Spiral Architect”</strong>
+The goal was  <strong>non-destructive cleanup</strong> : fix obvious formatting noise, but keep your artistic styling (emojis, intentional casing, etc.).</li>
+</ul>
+<hr>
+<h5 id="b-split-clean-genres-genre_tags-description_tags">b) Split &amp; clean genres → genre_tags + description_tags</h5>
+<p>For each genres cell:</p>
+<ol>
+<li><strong>Split by comma</strong></li>
+<li>Strip whitespace and remove empty fragments</li>
+<li><strong>Ignore</strong>  the placeholder string:
+songs_master_combined (newest)</li>
+<li>For each phrase:
+<ul>
+<li>If it looks like a  <strong>long sentence</strong>  (more than ~6 words or containing verbs like  <em>is/are/provide/built/enters/features</em> ), it’s moved to description_tags.</li>
+<li>Otherwise, it’s kept as a compact tag in genre_tags. fileciteturn0file0L40-L60
+Example:
+&#34;acoustic indie-folk reflective emotional, experimental acoustic indie-folk, uplifting acoustic folk rock&#34;
+becomes</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>genre_tags
+acoustic indie-folk reflective emotional, experimental acoustic indie-folk, uplifting acoustic folk rock</li>
+<li>description_tags
+<em>(empty)</em>
+But this:
+&#34;A male baritone vocal enters, acoustic indie-folk reflective emotional&#34;
+becomes:</li>
+<li>genre_tags
+acoustic indie-folk reflective emotional</li>
+<li>description_tags
+A male baritone vocal enters
+This way you preserve  <strong>both</strong>  the short tags  <em>and</em>  the rich descriptions, but in separate, usable fields.</li>
+</ul>
+<hr>
+<h5 id="c-primary-genre-heuristic-primary_genre">c) Primary genre heuristic → primary_genre</h5>
+<p>From genre_tags, I derive a simple primary_genre:</p>
+<ul>
+<li>Take the first tag phrase</li>
+<li>Look for key genre words like rock, folk, indie-folk, orchestral, ambient, pop, metal, trap, hip-hop, electronic, etc.</li>
+<li>If none hit, it just uses the entire first phrase as the primary label.
+Examples:</li>
+<li>acoustic indie-folk reflective emotional → acoustic</li>
+<li>battle theme cinematic → battle theme cinematic</li>
+<li>cinematic rock, epic rock, uplifting rock → rock fileciteturn0file0L60-L80</li>
+</ul>
+<hr>
+<h4 id="3-your-improved-file-ready-to-download">3. Your improved file (ready to download)</h4>
+<p>I saved the enhanced table as:
+<strong>suno_ultimate_master_cleaned.csv</strong>
+You can download it here:
+👉 Download cleaned Suno metadata
+New columns you’ll see in that file:</p>
+<ul>
+<li>Clean Song Name</li>
+<li>genre_tags</li>
+<li>description_tags</li>
+<li>primary_genre
+All original columns are  <strong>preserved</strong> , so you can safely swap this into any pipeline and gradually migrate to the new fields.</li>
+</ul>
+<hr>
+<h4 id="4-how-to-use-this-improved-data">4. How to  <em>use</em>  this improved data</h4>
+<p>Here are some practical ways this helps:</p>
+<ol>
+<li><strong>Better search / playlisting</strong>
+<ul>
+<li>Use primary_genre + keywords from genre_tags for filters.</li>
+<li>Use description_tags for AI recommendation models or long-form display text.</li>
+</ul>
+</li>
+<li><strong>Cleaner public-facing metadata</strong>
+<ul>
+<li>Display Clean Song Name instead of raw Song Name to avoid markdown noise.</li>
+<li>Show short genre badges from genre_tags and keep wordy lines out of tag chips.</li>
+</ul>
+</li>
+<li><strong>Future prompt improvement</strong>
+<ul>
+<li>You can look at your favorite tracks, examine their cleaned genre_tags, and reuse those as  <strong>prompt templates</strong>  for future Suno generations:
+<ul>
+<li>e.g. “acoustic indie-folk reflective emotional” + “uplifting acoustic folk rock” shows up a lot—this is your signature palette.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<p>If you tell me which part you care about most (titles, genres for playlists, or for AI prompt reuse), I can:</p>
+<ul>
+<li>Generate a  <strong>set of reusable Suno prompt templates</strong>  from your top genres, or</li>
+<li>Suggest  <strong>renamed, more listener-friendly titles</strong>  for a subset of tracks (e.g. all with technical/placeholder names).</li>
+</ul>

@@ -1,0 +1,218 @@
+<h3 id="human-linked-indexed-structure-design">Human-Linked Indexed Structure – Design</h3>
+<p>A structure designed for human navigation, clear links between related content, and an index that makes everything findable.</p>
+<hr>
+<h4 id="principles">Principles</h4>
+<ol>
+<li><strong>Human-first</strong> : Folders and names match how humans think (themes, collections, concepts), not machine IDs.</li>
+<li><strong>Linked</strong> : Related items point to each other via symlinks, manifest, or index.</li>
+<li><strong>Indexed</strong> : A master index maps concept → location so you can always find what you need.</li>
+<li><strong>One place to look</strong> : The index is the entry point; you don&#39;t hunt through nested trees.</li>
+</ol>
+<hr>
+<h4 id="top-level-structure">Top-Level Structure</h4>
+<pre><code>nocTurneMeLoDieS/
+├── INDEX/                          # Entry point – human-facing index
+│   ├── README.md                   # How to use this structure
+│   ├── by_theme.md                 # Index: theme → locations
+│   ├── by_collection.md            # Index: collection → locations
+│   ├── by_type.md                  # Index: type (album, script, doc, html) → locations
+│   └── quick_links/                # Symlinks to most-used locations
+│       ├── albums → ../ALBUMS
+│       ├── trashcat → ../TRASHCAT_NOCTURNEMELODIES
+│       ├── scripts → ../scripts
+│       └── ...
+│
+├── THEMES/                         # Human concept – all theme-related content linked
+│   ├── urban_mythology/
+│   │   ├── _manifest.md            # What&#39;s in this theme
+│   │   ├── alley → ../../TRASHCAT_NOCTURNEMELODIES (or ALBUMS/...)
+│   │   ├── trashcat → ../../TRASHCAT_NOCTURNEMELODIES
+│   │   └── junkyard → ../../ALBUMS/Junkyard_Symphony (if exists)
+│   ├── nature_mythology/
+│   ├── emotional_journey/
+│   ├── hero_mythology/
+│   └── classical_mythology/
+│
+├── COLLECTIONS/                    # Human concept – collection hubs
+│   ├── alley_chronicles/           # Symlinks to Alley content
+│   ├── willow_variations/
+│   ├── summer_remixes/
+│   ├── junkyard_symphonies/
+│   ├── trashcat/                   # Points to TRASHCAT_NOCTURNEMELODIES
+│   └── hero_collections/
+│
+├── BY_ROLE/                        # Index by what it does
+│   ├── scripts_organize/           # Symlinks to scripts that organize
+│   ├── scripts_backup/
+│   ├── scripts_web/
+│   ├── docs_reference/             # Symlinks to key docs
+│   └── data_indexes/               # Symlinks to .memory, .nocturne_memory, .tagged
+│
+├── ENGINE/                         # The actual engine (existing core)
+│   ├── nocturnememory*.py
+│   ├── nocturne_*.py
+│   ├── tag_it_all.py
+│   ├── run/
+│   └── scripts/
+│
+└── CONTENT/                        # Actual content (existing)
+    ├── ALBUMS/
+    ├── data/
+    └── ...
+
+</code></pre>
+<hr>
+<h4 id="index-files-human-readable">Index Files (Human-Readable)</h4>
+<h5 id="index-by_theme-md">INDEX/by_theme.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify"># Index by Theme
+
+## Urban Mythology
+- **Alley Chronicles**: COLLECTIONS/alley_chronicles, ALBUMS/...
+- **TrashCat/Raccoon**: TRASHCAT_NOCTURNEMELODIES, COLLECTIONS/trashcat
+- **Junkyard Symphonies**: COLLECTIONS/junkyard_symphonies, ALBUMS/Junkyard_Symphony
+
+## Nature Mythology
+- **Willow Variations**: COLLECTIONS/willow_variations, ...
+
+## Emotional Journey
+- **Summer Remixes**: COLLECTIONS/summer_remixes, ...
+
+</code></pre>
+<h5 id="index-by_collection-md">INDEX/by_collection.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify"># Index by Collection
+
+## Alley Chronicles (151+ variations)
+- Primary album: ALBUMS/In_This_Alley_Where_I_Hide
+- HTML: web/collections/ally-collection.html
+- Scripts: scripts/album/*, scripts/specialized/*
+
+## TrashCat
+- Hub: TRASHCAT_NOCTURNEMELODIES
+- Manifest: TRASHCAT_NOCTURNEMELODIES/MANIFEST.md
+- Scripts: see TRASHCAT_NOCTURNEMELODIES/scripts/
+
+</code></pre>
+<h5 id="index-by_type-md">INDEX/by_type.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify"># Index by Type
+
+## Scripts
+- Organize: scripts/album/, scripts/apply/, scripts/core/
+- Backup: scripts/backup/
+- Web: scripts/web/
+- TrashCat-specific: TRASHCAT_NOCTURNEMELODIES/scripts/
+
+## Docs
+- Project map: PROJECT_MAP.md
+- Research: RESEARCH_ANALYSIS_REINDEX.md
+- Cleanup: CLEANUP_PLAN.md
+
+## Data / Indexes
+- NocturneMemory: ~/.memory/
+- NocturneMelodies: ~/.nocturne_memory/
+- Tag It All: ~/.tagged/
+- Scan results: results.csv
+
+</code></pre>
+<hr>
+<h4 id="linking-strategy">Linking Strategy</h4>
+<table>
+<thead>
+<tr>
+<th>Link Type</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Symlinks in THEMES/</strong></td>
+<td>Theme → relevant content (albums, hubs, docs)</td>
+</tr>
+<tr>
+<td><strong>Symlinks in COLLECTIONS/</strong></td>
+<td>Collection → actual folders (ALBUMS subdirs, HTML)</td>
+</tr>
+<tr>
+<td><strong>Symlinks in BY_ROLE/</strong></td>
+<td>Role → scripts, docs, data</td>
+</tr>
+<tr>
+<td><strong>INDEX/*.md</strong></td>
+<td>Human-readable maps; no symlinks, just paths</td>
+</tr>
+<tr>
+<td><strong>quick_links/</strong></td>
+<td>One-hop to most-used roots</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="naming-conventions-human-style">Naming Conventions (Human Style)</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Human Name</th>
+<th>Folder Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TrashCat</td>
+<td>TrashCat</td>
+<td>trashcat</td>
+</tr>
+<tr>
+<td>Alley Chronicles</td>
+<td>Alley Chronicles</td>
+<td>alley_chronicles</td>
+</tr>
+<tr>
+<td>Willow Variations</td>
+<td>Willow Variations</td>
+<td>willow_variations</td>
+</tr>
+<tr>
+<td>Junkyard Symphonies</td>
+<td>Junkyard Symphonies</td>
+<td>junkyard_symphonies</td>
+</tr>
+<tr>
+<td>Summer Remixes</td>
+<td>Summer Remixes</td>
+<td>summer_remixes</td>
+</tr>
+<tr>
+<td>Hero Collections</td>
+<td>Hero Collections</td>
+<td>hero_collections</td>
+</tr>
+</tbody>
+</table>
+<p>Use lowercase with underscores for folders. Human-readable names in index files.</p>
+<hr>
+<h4 id="workflow">Workflow</h4>
+<ol>
+<li><strong>Find something</strong> : Start at INDEX/ – use by_theme, by_collection, or by_type.</li>
+<li><strong>Navigate</strong> : Use symlinks in THEMES/ or COLLECTIONS/ to jump to content.</li>
+<li><strong>Run something</strong> : Use quick_links or ENGINE/run/ for scripts.</li>
+<li><strong>Understand</strong> : Read PROJECT_MAP.md, INDEX/README.md.</li>
+</ol>
+<hr>
+<h4 id="implementation-notes">Implementation Notes</h4>
+<ul>
+<li><strong>Non-destructive</strong> : INDEX/, THEMES/, COLLECTIONS/, BY_ROLE/ are additive. ENGINE/ and CONTENT/ can be symlinks to existing roots.</li>
+<li><strong>Build script</strong> : A script could generate THEMES/, COLLECTIONS/, BY_ROLE/ symlinks from PROJECT_MAP.md or a config.</li>
+<li><strong>Tantivy/Sonic</strong> : The index structure can feed a search schema—themes, collections, and types become searchable facets.</li>
+</ul>
+<hr>
+<h4 id="minimal-viable-structure">Minimal Viable Structure</h4>
+<p>If full implementation is heavy, start with:</p>
+<pre><code>INDEX/
+├── README.md         # How to use
+├── by_theme.md       # Theme → locations
+├── by_collection.md  # Collection → locations  
+├── by_type.md        # Type → locations
+└── quick_links/      # Symlinks to ALBUMS, scripts, TRASHCAT_NOCTURNEMELODIES
+
+</code></pre>
+<p>That alone gives humans a single entry point and clear maps.</p>

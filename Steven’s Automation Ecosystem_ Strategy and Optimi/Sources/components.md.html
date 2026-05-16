@@ -1,0 +1,321 @@
+<h3 id="components">Components</h3>
+<p>The nocTurneMeLoDieS web interface is built using reusable, modular components that provide consistent functionality and appearance across all pages.</p>
+<h4 id="overview">Overview</h4>
+<p>Components are the building blocks of the web interface, each serving a specific function while maintaining visual and behavioral consistency. The component-based architecture enables efficient development and maintenance.</p>
+<h4 id="component-architecture">Component Architecture</h4>
+<h5 id="atomic-design-principles">Atomic Design Principles</h5>
+<p>The components follow atomic design principles:</p>
+<ul>
+<li><strong>Atoms</strong> : Basic building blocks (buttons, inputs, labels)</li>
+<li><strong>Molecules</strong> : Combinations of atoms (form fields, cards)</li>
+<li><strong>Organisms</strong> : Complex components (navigation bars, content sections)</li>
+<li><strong>Templates</strong> : Page-level structures</li>
+<li><strong>Pages</strong> : Specific implementations</li>
+</ul>
+<h5 id="component-structure">Component Structure</h5>
+<p>Each component typically includes:</p>
+<ul>
+<li><strong>HTML</strong> : Semantic markup structure</li>
+<li><strong>CSS</strong> : Styling and layout</li>
+<li><strong>JavaScript</strong> : Interactive functionality</li>
+<li><strong>Documentation</strong> : Usage guidelines and examples</li>
+</ul>
+<h4 id="core-components">Core Components</h4>
+<h5 id="1-card-component">1. Card Component</h5>
+<p>Displays content in a visually distinct container:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;card&#34;&gt;
+    &lt;div class=&#34;card-image&#34;&gt;
+        &lt;img src=&#34;album-cover.jpg&#34; alt=&#34;Album cover&#34;&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;card-content&#34;&gt;
+        &lt;h3 class=&#34;card-title&#34;&gt;Album Title&lt;/h3&gt;
+        &lt;p class=&#34;card-description&#34;&gt;Brief description of the album&lt;/p&gt;
+        &lt;div class=&#34;card-actions&#34;&gt;
+            &lt;button class=&#34;btn btn-primary&#34;&gt;Play&lt;/button&gt;
+            &lt;button class=&#34;btn btn-secondary&#34;&gt;Details&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="2-search-component">2. Search Component</h5>
+<p>Provides search functionality with suggestions:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;search-component&#34;&gt;
+    &lt;div class=&#34;search-input-wrapper&#34;&gt;
+        &lt;input type=&#34;text&#34; class=&#34;search-input&#34; placeholder=&#34;Search music...&#34;&gt;
+        &lt;button class=&#34;search-button&#34;&gt;🔍&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;search-suggestions&#34; style=&#34;display: none;&#34;&gt;
+        &lt;ul class=&#34;suggestion-list&#34;&gt;
+            &lt;li class=&#34;suggestion-item&#34;&gt;Suggested result 1&lt;/li&gt;
+            &lt;li class=&#34;suggestion-item&#34;&gt;Suggested result 2&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="3-navigation-component">3. Navigation Component</h5>
+<p>Provides site navigation:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;nav class=&#34;navigation-component&#34;&gt;
+    &lt;div class=&#34;nav-brand&#34;&gt;
+        &lt;a href=&#34;/&#34;&gt;NocturneMelodies&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;ul class=&#34;nav-menu&#34;&gt;
+        &lt;li&gt;&lt;a href=&#34;/discover&#34;&gt;Discover&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&#34;/albums&#34;&gt;Albums&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&#34;/artists&#34;&gt;Artists&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button class=&#34;nav-toggle&#34; aria-label=&#34;Toggle navigation&#34;&gt;
+        ☰
+    &lt;/button&gt;
+&lt;/nav&gt;
+
+</code></pre>
+<h4 id="content-components">Content Components</h4>
+<h5 id="1-album-grid">1. Album Grid</h5>
+<p>Displays albums in a responsive grid:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;album-grid&#34;&gt;
+    &lt;div class=&#34;album-card&#34;&gt;
+        &lt;img src=&#34;cover.jpg&#34; alt=&#34;Album cover&#34; class=&#34;album-cover&#34;&gt;
+        &lt;div class=&#34;album-info&#34;&gt;
+            &lt;h3 class=&#34;album-title&#34;&gt;Album Name&lt;/h3&gt;
+            &lt;p class=&#34;album-meta&#34;&gt;Artist • Year • # tracks&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- More album cards --&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="2-track-list">2. Track List</h5>
+<p>Displays tracks in a list format:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;ul class=&#34;track-list&#34;&gt;
+    &lt;li class=&#34;track-item&#34;&gt;
+        &lt;span class=&#34;track-number&#34;&gt;1&lt;/span&gt;
+        &lt;span class=&#34;track-title&#34;&gt;Track Title&lt;/span&gt;
+        &lt;span class=&#34;track-duration&#34;&gt;3:45&lt;/span&gt;
+        &lt;button class=&#34;play-button&#34;&gt;▶&lt;/button&gt;
+    &lt;/li&gt;
+    &lt;!-- More track items --&gt;
+&lt;/ul&gt;
+
+</code></pre>
+<h5 id="3-player-component">3. Player Component</h5>
+<p>Audio player with playback controls:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;player-component&#34;&gt;
+    &lt;div class=&#34;current-track&#34;&gt;
+        &lt;img src=&#34;current-cover.jpg&#34; alt=&#34;Current track&#34; class=&#34;track-art&#34;&gt;
+        &lt;div class=&#34;track-info&#34;&gt;
+            &lt;h4 class=&#34;track-title&#34;&gt;Current Track&lt;/h4&gt;
+            &lt;p class=&#34;track-artist&#34;&gt;Artist Name&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;player-controls&#34;&gt;
+        &lt;button class=&#34;control-btn prev-btn&#34;&gt;⏮&lt;/button&gt;
+        &lt;button class=&#34;control-btn play-btn&#34;&gt;▶&lt;/button&gt;
+        &lt;button class=&#34;control-btn next-btn&#34;&gt;⏭&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;progress-bar&#34;&gt;
+        &lt;div class=&#34;progress&#34; style=&#34;width: 30%;&#34;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h4 id="interactive-components">Interactive Components</h4>
+<h5 id="1-modal-component">1. Modal Component</h5>
+<p>Overlay dialog for focused interactions:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;modal&#34; id=&#34;details-modal&#34;&gt;
+    &lt;div class=&#34;modal-overlay&#34; data-modal-close&gt;&lt;/div&gt;
+    &lt;div class=&#34;modal-content&#34;&gt;
+        &lt;button class=&#34;modal-close&#34; data-modal-close&gt;×&lt;/button&gt;
+        &lt;div class=&#34;modal-body&#34;&gt;
+            &lt;!-- Modal content goes here --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="2-dropdown-component">2. Dropdown Component</h5>
+<p>Expandable menu for additional options:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;dropdown&#34;&gt;
+    &lt;button class=&#34;dropdown-toggle&#34; aria-expanded=&#34;false&#34;&gt;
+        Options ▼
+    &lt;/button&gt;
+    &lt;ul class=&#34;dropdown-menu&#34; role=&#34;menu&#34;&gt;
+        &lt;li&gt;&lt;a href=&#34;#&#34; role=&#34;menuitem&#34;&gt;Option 1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&#34;#&#34; role=&#34;menuitem&#34;&gt;Option 2&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&#34;#&#34; role=&#34;menuitem&#34;&gt;Option 3&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="3-tab-component">3. Tab Component</h5>
+<p>Switchable content panels:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;tab-component&#34;&gt;
+    &lt;div class=&#34;tab-list&#34;&gt;
+        &lt;button class=&#34;tab-btn active&#34; data-tab-target=&#34;info&#34;&gt;Info&lt;/button&gt;
+        &lt;button class=&#34;tab-btn&#34; data-tab-target=&#34;lyrics&#34;&gt;Lyrics&lt;/button&gt;
+        &lt;button class=&#34;tab-btn&#34; data-tab-target=&#34;reviews&#34;&gt;Reviews&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;tab-panels&#34;&gt;
+        &lt;div id=&#34;info&#34; class=&#34;tab-panel active&#34;&gt;
+            &lt;!-- Info content --&gt;
+        &lt;/div&gt;
+        &lt;div id=&#34;lyrics&#34; class=&#34;tab-panel&#34;&gt;
+            &lt;!-- Lyrics content --&gt;
+        &lt;/div&gt;
+        &lt;div id=&#34;reviews&#34; class=&#34;tab-panel&#34;&gt;
+            &lt;!-- Reviews content --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h4 id="ai-enhanced-components">AI-Enhanced Components</h4>
+<h5 id="1-recommendation-carousel">1. Recommendation Carousel</h5>
+<p>Displays AI-generated recommendations:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;recommendation-carousel&#34;&gt;
+    &lt;h3 class=&#34;carousel-title&#34;&gt;Recommended for You&lt;/h3&gt;
+    &lt;div class=&#34;carousel-container&#34;&gt;
+        &lt;button class=&#34;carousel-nav prev&#34;&gt;‹&lt;/button&gt;
+        &lt;div class=&#34;carousel-track&#34;&gt;
+            &lt;div class=&#34;carousel-slide&#34;&gt;
+                &lt;!-- Recommendation items --&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button class=&#34;carousel-nav next&#34;&gt;›&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h5 id="2-mood-selector">2. Mood Selector</h5>
+<p>Allows mood-based content filtering:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;mood-selector&#34;&gt;
+    &lt;h4&gt;How are you feeling?&lt;/h4&gt;
+    &lt;div class=&#34;mood-options&#34;&gt;
+        &lt;button class=&#34;mood-btn&#34; data-mood=&#34;energetic&#34;&gt;Energetic&lt;/button&gt;
+        &lt;button class=&#34;mood-btn&#34; data-mood=&#34;calm&#34;&gt;Calm&lt;/button&gt;
+        &lt;button class=&#34;mood-btn&#34; data-mood=&#34;focus&#34;&gt;Focus&lt;/button&gt;
+        &lt;button class=&#34;mood-btn&#34; data-mood=&#34;relax&#34;&gt;Relax&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h4 id="responsive-components">Responsive Components</h4>
+<h5 id="1-responsive-grid">1. Responsive Grid</h5>
+<p>Adapts layout based on screen size:</p>
+<pre><code class="language-css lang-css no-auto-prettify">.responsive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+@media (max-width: 768px) {
+    .responsive-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+        padding: 0.5rem;
+    }
+}
+
+</code></pre>
+<h5 id="2-collapsible-sections">2. Collapsible Sections</h5>
+<p>Condenses content on smaller screens:</p>
+<pre><code class="language-html lang-html no-auto-prettify">&lt;div class=&#34;collapsible-section&#34;&gt;
+    &lt;button class=&#34;section-header&#34; aria-expanded=&#34;true&#34;&gt;
+        Section Title
+        &lt;span class=&#34;toggle-icon&#34;&gt;▼&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&#34;section-content&#34;&gt;
+        &lt;!-- Section content --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+</code></pre>
+<h4 id="component-styling">Component Styling</h4>
+<h5 id="css-architecture">CSS Architecture</h5>
+<p>Components follow a consistent styling approach:</p>
+<pre><code class="language-css lang-css no-auto-prettify">/* Component container */
+.component-name {
+    /* Base styles */
+}
+
+/* Modifiers */
+.component-name--variant {
+    /* Variant styles */
+}
+
+/* States */
+.component-name.is-active {
+    /* Active state */
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+    .component-name {
+        /* Desktop styles */
+    }
+}
+
+</code></pre>
+<h5 id="design-tokens">Design Tokens</h5>
+<p>Shared values for consistency:</p>
+<pre><code class="language-css lang-css no-auto-prettify">:root {
+    /* Colors */
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --background-color: #ffffff;
+    --text-color: #333333;
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    
+    /* Typography */
+    --font-family: &#39;Arial&#39;, sans-serif;
+    --font-size-base: 16px;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+}
+
+</code></pre>
+<h4 id="component-javascript">Component JavaScript</h4>
+<h5 id="initialization-pattern">Initialization Pattern</h5>
+<p>Components are initialized consistently:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">class ComponentName {
+    constructor(element) {
+        this.element = element;
+        this.init();
+    }
+    
+    init() {
+        this.bindEvents();
+        this.setupInitialState();
+    }
+    
+    bindEvents() {
+        // Event binding
+    }
+    
+    setupInitialState() {
+        // Initial setup
+    }
+}
+
+// Initialize components
+document.querySelectorAll(&#39;.component-name&#39;).forEach(el =&gt; {
+    new ComponentName(el);
+});
+
+</code></pre>
+<h4 id="benefits">Benefits</h4>
+<ul>
+<li><strong>Consistency</strong> : Uniform appearance and behavior</li>
+<li><strong>Reusability</strong> : Components can be used multiple times</li>
+<li><strong>Maintainability</strong> : Changes affect all instances</li>
+<li><strong>Scalability</strong> : Easy to add new components</li>
+<li><strong>Performance</strong> : Optimized for loading and rendering</li>
+<li><strong>Accessibility</strong> : Built with accessibility in mind</li>
+</ul>

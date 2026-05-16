@@ -1,0 +1,64 @@
+<h3 id="create-youtube-shorts-code">Create YouTube Shorts Code</h3>
+<h6 id="you">You:</h6>
+<p>create code to replicate <a href="https://n8n.io/workflows/2856-automatic-youtube-shorts-generator/">https://n8n.io/workflows/2856-automatic-youtube-shorts-generator/</a></p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>Sweet. I put together a macOS-friendly, ready-to-run Python project that replicates the n8n template’s flow (news → script → TTS → visuals → render → optional YouTube upload).
+▶️  <strong>Download:</strong>  auto_youtube_shorts_generator.zip</p>
+<h3 id="what-this-mirrors-from-the-n8n-template">What this mirrors from the n8n template</h3>
+<p>Based on the template page, this pipeline:</p>
+<ol>
+<li>pulls trending Google News topics</li>
+<li>turns the article into a concise voiceover script with an LLM (DeepSeek or OpenAI)</li>
+<li>generates a voiceover via ElevenLabs + simple visuals (OpenAI Images or Pexels fallback)</li>
+<li>composes a 1080×1920 MP4 and (optionally) uploads to YouTube with title/description/tags. citeturn1view0</li>
+</ol>
+<h3 id="quick-start-macos">Quick start (macOS)</h3>
+<ol>
+<li>Install deps</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">brew install ffmpeg
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+
+</code></pre>
+<ol start="2">
+<li>Configure</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">cp .env.example .env
+# fill: OPENAI_API_KEY or DEEPSEEK_API_KEY, ELEVENLABS_API_KEY, (optional) PEXELS_API_KEY
+# set YT_UPLOAD=1 and provide YT_CLIENT_SECRET_PATH if you want auto-upload
+
+</code></pre>
+<ol start="3">
+<li>Run</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">python -m auto_shorts.main --topic &#34;technology&#34; --region &#34;US&#34;
+# outputs to ./output/&lt;timestamp&gt;/short.mp4
+
+</code></pre>
+<h3 id="what-s-inside">What’s inside</h3>
+<ul>
+<li>auto_shorts/main.py – orchestrates the entire run</li>
+<li>news.py – Google News RSS fetcher</li>
+<li>llm.py – script generation via DeepSeek or OpenAI (auto-selects based on keys)</li>
+<li>tts.py – ElevenLabs TTS</li>
+<li>visuals.py – OpenAI Images (default) or Pexels stock fallback</li>
+<li>render.py – ffmpeg slideshow builder (9:16, voiceover + optional music)</li>
+<li>youtube_upload.py – YouTube Data API v3 uploader (OAuth)</li>
+<li>requirements.txt, .env.example, README.md</li>
+</ul>
+<h3 id="notes-tweaks">Notes &amp; tweaks</h3>
+<ul>
+<li>Uses Google News  <strong>RSS</strong>  (no paid key required) for the “trending topics” piece.</li>
+<li>If you prefer strictly the same stack naming as the n8n page: you can set DEEPSEEK_API_KEY to use DeepSeek for scripting; otherwise it’ll use OpenAI. ElevenLabs handles TTS. citeturn1view0</li>
+<li>Visuals are simple backgrounds per script section; swap in your preferred generator or stock source in visuals.py.</li>
+<li>Rendering is done via ffmpeg (moviepy is included but unused by default).</li>
+<li>YouTube upload is optional—flip YT_UPLOAD=1 in .env and provide client_secret.json.
+Want me to tailor it for your exact stack (Colima n8n box, Raycast triggers, Google Sheets idea queue, etc.)? I can wire those in next.</li>
+</ul>

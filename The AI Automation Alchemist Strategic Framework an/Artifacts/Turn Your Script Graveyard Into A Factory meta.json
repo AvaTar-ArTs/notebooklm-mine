@@ -1,0 +1,48 @@
+{
+  "title": "Turn Your Script Graveyard Into A Factory",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "12b8c623-2def-4783-bc11-59395d795910"
+    }
+  }, {
+    "sourceId": {
+      "id": "12bc3a05-b838-4d2c-b484-a9eae7ef6b41"
+    }
+  }, {
+    "sourceId": {
+      "id": "25cc5add-5bf5-4b4e-b1ba-a81086682a21"
+    }
+  }, {
+    "sourceId": {
+      "id": "3f105701-e703-4522-b251-89ad30440c26"
+    }
+  }, {
+    "sourceId": {
+      "id": "52d01c4b-fe18-4039-a83d-062a18aea060"
+    }
+  }, {
+    "sourceId": {
+      "id": "612fddf5-5cb4-48f5-9a11-a56a1952ab0c"
+    }
+  }, {
+    "sourceId": {
+      "id": "670c57a8-0162-4d75-bbcf-809404ca0900"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe824e16-2963-43bb-8c65-94b3f19955aa"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "audioOverview": {
+    "generationOptions": {
+      "episodeFocus": "A high-energy, technical deep dive between two experts discussing the transition from a \u0027fragmented solo dev mess\u0027 to the \u0027Universal v2.0\u0027 architectural standard. Focus on the core philosophy of \u0027Stop Thinking, Start Shipping.\u0027 Cover the \u0027Hub-and-Spoke\u0027 architecture—specifically the LOGIC_HUB, PRODUCTION_HUB, and INTEL_HUB—and the \u0027Golden Logic\u0027 kernel involving avatar_utils for environment loading and reliability. The conversation should highlight the cost-effectiveness of paying a small \u0027token tax\u0027 to save massive amounts of \u0027time cost\u0027 by automating file routing. Conclude with the vision of a multi-million dollar automation firm built on these \u0027Universal\u0027 bones.",
+      "episodeLength": "EPISODE_LENGTH_MEDIUM",
+      "targetAudience": "TARGET_AUDIENCE_UNSPECIFIED",
+      "languageCode": "en",
+      "showFormat": "SHOW_FORMAT_UNSPECIFIED"
+    },
+    "isInteractive": true
+  }
+}

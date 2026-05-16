@@ -1,0 +1,87 @@
+.
+├── .git
+│   ├── ai
+│   │   ├── logs
+│   │   ├── rewrite_log
+│   │   └── working_logs
+│   ├── config
+│   ├── description
+│   ├── FETCH_HEAD
+│   ├── HEAD
+│   ├── hooks
+│   │   ├── applypatch-msg.sample
+│   │   ├── commit-msg.sample
+│   │   ├── fsmonitor-watchman.sample
+│   │   ├── post-update.sample
+│   │   ├── pre-applypatch.sample
+│   │   ├── pre-commit.sample
+│   │   ├── pre-merge-commit.sample
+│   │   ├── pre-push.sample
+│   │   ├── pre-rebase.sample
+│   │   ├── pre-receive.sample
+│   │   ├── prepare-commit-msg.sample
+│   │   ├── push-to-checkout.sample
+│   │   ├── sendemail-validate.sample
+│   │   └── update.sample
+│   ├── index
+│   ├── info
+│   │   └── exclude
+│   ├── logs
+│   │   ├── HEAD
+│   │   └── refs
+│   │       ├── heads
+│   │       │   └── master
+│   │       └── remotes
+│   │           ├── origin
+│   │           │   └── HEAD
+│   │           └── upstream
+│   │               ├── HEAD
+│   │               └── master
+│   ├── objects
+│   │   ├── info
+│   │   └── pack
+│   │       ├── pack-39b54f10feb07823d14517689e21a23262c1b03d.idx
+│   │       ├── pack-39b54f10feb07823d14517689e21a23262c1b03d.pack
+│   │       ├── pack-39b54f10feb07823d14517689e21a23262c1b03d.promisor
+│   │       ├── pack-39b54f10feb07823d14517689e21a23262c1b03d.rev
+│   │       ├── pack-c1bc44103740265be7af7e319d413758aaf245e4.idx
+│   │       ├── pack-c1bc44103740265be7af7e319d413758aaf245e4.pack
+│   │       ├── pack-c1bc44103740265be7af7e319d413758aaf245e4.promisor
+│   │       └── pack-c1bc44103740265be7af7e319d413758aaf245e4.rev
+│   ├── packed-refs
+│   ├── refs
+│   │   ├── heads
+│   │   │   └── master
+│   │   ├── remotes
+│   │   │   ├── origin
+│   │   │   │   └── HEAD
+│   │   │   └── upstream
+│   │   │       ├── HEAD
+│   │   │       └── master
+│   │   └── tags
+│   │       └── v1.3.0
+│   └── shallow
+├── .gitignore
+├── AUTHENTICATION.md
+├── CHANGELOG.md
+├── images
+│   └── example_notebookchat.png
+├── LICENSE
+├── README.md
+├── references
+│   ├── api_reference.md
+│   ├── troubleshooting.md
+│   └── usage_patterns.md
+├── requirements.txt
+├── scripts
+│   ├── __init__.py
+│   ├── ask_question.py
+│   ├── auth_manager.py
+│   ├── browser_session.py
+│   ├── browser_utils.py
+│   ├── cleanup_manager.py
+│   ├── config.py
+│   ├── notebook_manager.py
+│   ├── run.py
+│   └── setup_environment.py
+└── SKILL.md

@@ -1,0 +1,57 @@
+<h3 id="html-file-archival-instructions">HTML File Archival Instructions</h3>
+<p>This directory contains a script to help you archive your original HTML files to your external drive at /Volumes/2T-Xx.</p>
+<h4 id="before-running-the-archive-script">Before Running the Archive Script</h4>
+<ol>
+<li><strong>Verify the consolidated files work correctly</strong> :
+<ul>
+<li>Test that all your websites, applications, and links work with the consolidated HTML files</li>
+<li>Check that the mobile-optimized versions display correctly</li>
+<li>Ensure all functionality is preserved</li>
+</ul>
+</li>
+<li><strong>Ensure your external drive is connected</strong> :
+<ul>
+<li>Connect your external drive with volume name &#34;2T-Xx&#34;</li>
+<li>Verify it&#39;s mounted at /Volumes/2T-Xx</li>
+</ul>
+</li>
+<li><strong>Backup Important Data</strong> :
+<ul>
+<li>Make sure you have backups of important data before proceeding</li>
+</ul>
+</li>
+</ol>
+<h4 id="running-the-archive-script">Running the Archive Script</h4>
+<p>To run the archival script:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd /Users/steven/Music/nocTurneMeLoDieS
+./archive_original_html.sh
+
+</code></pre>
+<h4 id="what-the-script-does">What the Script Does</h4>
+<ol>
+<li>Creates a timestamped archive directory on your external drive</li>
+<li>Moves all original HTML files (excluding consolidated and mobile versions) to the archive</li>
+<li>Preserves all file metadata and permissions</li>
+<li>Shows progress during the transfer</li>
+</ol>
+<h4 id="after-archiving">After Archiving</h4>
+<p>Once you&#39;ve verified that everything works correctly with the consolidated files:</p>
+<ol>
+<li>You can safely remove the original scattered HTML files using:</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">find /Users/steven/Music/nocTurneMeLoDieS -name &#39;*.html&#39; -not -path &#39;*/CONSOLIDATED_HTML/*&#39; -not -name &#39;*_mobile.html&#39; -delete
+
+</code></pre>
+<h4 id="important-notes">Important Notes</h4>
+<ul>
+<li>The script creates a timestamped archive directory to prevent overwriting previous archives</li>
+<li>Original files are moved (not copied) to save space</li>
+<li>Consolidated and mobile-optimized files remain in place</li>
+<li>The consolidation mapping file is preserved for reference</li>
+</ul>
+<h4 id="recovery">Recovery</h4>
+<p>If you need to recover files from the archive:</p>
+<ul>
+<li>Files will be in /Volumes/2T-Xx/nocTurneMeLoDieS_HTML_Archive_[timestamp]/</li>
+<li>You can copy files back to their original locations if needed</li>
+</ul>

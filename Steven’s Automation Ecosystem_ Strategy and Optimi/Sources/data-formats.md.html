@@ -1,0 +1,367 @@
+<h3 id="data-formats">Data Formats</h3>
+<p>The nocTurneMeLoDieS system uses various data formats to store configuration, metadata, and processed information. This section details the structure and usage of these formats.</p>
+<h4 id="overview">Overview</h4>
+<p>The system utilizes multiple data formats to store different types of information:</p>
+<ul>
+<li>Configuration settings</li>
+<li>Content metadata</li>
+<li>Analysis results</li>
+<li>User preferences</li>
+<li>System logs
+Each format is chosen based on its suitability for specific use cases.</li>
+</ul>
+<h4 id="configuration-formats">Configuration Formats</h4>
+<h5 id="1-json-configuration">1. JSON Configuration</h5>
+<h6 id="book-json">book.json</h6>
+<p>Configuration file for the GitBook documentation system.
+<strong>Structure:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+    &#34;title&#34;: &#34;nocTurneMeLoDieS Documentation&#34;,
+    &#34;author&#34;: &#34;Steven&#34;,
+    &#34;description&#34;: &#34;Comprehensive documentation for the nocTurneMeLoDieS music organization and AI enhancement system&#34;,
+    &#34;language&#34;: &#34;en&#34;,
+    &#34;gitbook&#34;: &#34;3.2.3&#34;,
+    &#34;root&#34;: &#34;./&#34;,
+    &#34;structure&#34;: {
+        &#34;readme&#34;: &#34;introduction/README.md&#34;,
+        &#34;summary&#34;: &#34;SUMMARY.md&#34;
+    },
+    &#34;plugins&#34;: [
+        &#34;highlight&#34;,
+        &#34;search&#34;,
+        &#34;livereload&#34;,
+        &#34;fontsettings&#34;,
+        &#34;theme-default&#34;
+    ],
+    &#34;pluginsConfig&#34;: {
+        &#34;fontSettings&#34;: {
+            &#34;theme&#34;: &#34;white&#34;,
+            &#34;family&#34;: &#34;sans&#34;,
+            &#34;size&#34;: 2
+        }
+    }
+}
+
+</code></pre>
+<p><strong>Purpose:</strong>  Defines GitBook documentation settings and structure.</p>
+<h5 id="2-system-configuration-files">2. System Configuration Files</h5>
+<h6 id="ai_enhanced_organization-data-albums-json">AI_ENHANCED_ORGANIZATION/DATA/albums.json</h6>
+<p>Stores album information and metadata.
+<strong>Structure:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+    &#34;albums&#34;: [
+        {
+            &#34;id&#34;: &#34;album_unique_id&#34;,
+            &#34;title&#34;: &#34;Album Title&#34;,
+            &#34;artist&#34;: &#34;Artist Name&#34;,
+            &#34;year&#34;: 2026,
+            &#34;genre&#34;: [&#34;genre1&#34;, &#34;genre2&#34;],
+            &#34;mood&#34;: [&#34;mood1&#34;, &#34;mood2&#34;],
+            &#34;tracks&#34;: [
+                {
+                    &#34;id&#34;: &#34;track_unique_id&#34;,
+                    &#34;title&#34;: &#34;Track Title&#34;,
+                    &#34;duration&#34;: &#34;3:45&#34;,
+                    &#34;file_path&#34;: &#34;relative/path/to/file.mp3&#34;,
+                    &#34;file_size&#34;: 8472395,
+                    &#34;analysis&#34;: {
+                        &#34;mood&#34;: &#34;energetic&#34;,
+                        &#34;theme&#34;: &#34;nature&#34;,
+                        &#34;instruments&#34;: [&#34;guitar&#34;, &#34;piano&#34;]
+                    }
+                }
+            ],
+            &#34;cover_art&#34;: &#34;path/to/cover.jpg&#34;,
+            &#34;created_date&#34;: &#34;2026-01-30&#34;,
+            &#34;modified_date&#34;: &#34;2026-01-30&#34;
+        }
+    ],
+    &#34;metadata&#34;: {
+        &#34;generated_at&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+        &#34;total_albums&#34;: 665,
+        &#34;total_tracks&#34;: 1184
+    }
+}
+
+</code></pre>
+<p><strong>Purpose:</strong>  Stores comprehensive album and track information for AI analysis and organization.</p>
+<h4 id="data-exchange-formats">Data Exchange Formats</h4>
+<h5 id="1-csv-files">1. CSV Files</h5>
+<h6 id="ai_enhanced_organization-data-content_organization_suggestions-csv">AI_ENHANCED_ORGANIZATION/DATA/CONTENT_ORGANIZATION_SUGGESTIONS.csv</h6>
+<p>Contains organization suggestions and mappings.
+<strong>Structure:</strong></p>
+<pre><code class="language-csv lang-csv no-auto-prettify">source_file,normalized_title,suggested_album,confidence_score,action_taken,notes
+bite_in_the_night.mp3,Bite In The Night,Bite_In_The_Night,0.95,moved,&#34;Primary track&#34;
+Bite_In_The_Night_remix.mp3,Bite In The Night,Bite_In_The_Night,0.92,moved,&#34;Remix version&#34;
+willow_whispers_v2.mp3,Willow Whispers,Willow_Whispers,0.89,moved,&#34;Version 2&#34;
+
+</code></pre>
+<p><strong>Purpose:</strong>  Provides organization suggestions and tracking information.</p>
+<h6 id="ai_enhanced_organization-data-duplicate_files_analysis-csv">AI_ENHANCED_ORGANIZATION/DATA/duplicate_files_analysis.csv</h6>
+<p>Contains duplicate file analysis results.
+<strong>Structure:</strong></p>
+<pre><code class="language-csv lang-csv no-auto-prettify">duplicate_group_id,original_path,original_size,original_modified,duplicate_path,duplicate_size,duplicate_modified,content_hash
+abc123,/path/to/original.mp3,8472395,2026-01-25,/path/to/duplicate.mp3,8472395,2026-01-26,sha256_hash_value
+def456,/path/to/another.mp3,9234567,2026-01-20,/path/to/similar.mp3,9234567,2026-01-21,sha256_hash_value
+
+</code></pre>
+<p><strong>Purpose:</strong>  Tracks duplicate files identified by content hash.</p>
+<h6 id="ai_enhanced_organization-data-complete_music_collection_inventory-csv">AI_ENHANCED_ORGANIZATION/DATA/COMPLETE_MUSIC_COLLECTION_INVENTORY.csv</h6>
+<p>Complete inventory of the music collection.
+<strong>Structure:</strong></p>
+<pre><code class="language-csv lang-csv no-auto-prettify">file_path,file_name,file_extension,file_size,creation_date,modification_date,album_normalized,artist,genre_primary,genre_secondary,mood_primary,mood_secondary,duration_seconds,bpm,key,analysis_status
+/path/to/file.mp3,filename.mp3,mp3,8472395,2026-01-25,2026-01-30,Bite_In_The_Night,Artist Name,Rock,Alternative,Energetic,Uplifting,225,120,C Major,completed
+
+</code></pre>
+<p><strong>Purpose:</strong>  Comprehensive inventory of all music files with metadata.</p>
+<h5 id="2-suno-export-files">2. SUNO Export Files</h5>
+<h6 id="ai_enhanced_organization-data-suno-export-csv">AI_ENHANCED_ORGANIZATION/DATA/suno-export-*.csv</h6>
+<p>Exported data from SUNO AI music generation platform.
+<strong>Structure:</strong></p>
+<pre><code class="language-csv lang-csv no-auto-prettify">id,title,description,tags,audio_url,image_url,created,share_hash,short_url,download_url
+uuid-string,&#34;Song Title&#34;,&#34;Description text&#34;,&#34;tag1,tag2,tag3&#34;,https://audio-url,...,2026-01-25,...,...,...
+
+</code></pre>
+<p><strong>Purpose:</strong>  Contains metadata from SUNO-generated music files.</p>
+<h6 id="ai_enhanced_organization-data-suno-export-json">AI_ENHANCED_ORGANIZATION/DATA/suno-export-*.json</h6>
+<p>JSON format export from SUNO platform.
+<strong>Structure:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+    &#34;songs&#34;: [
+        {
+            &#34;id&#34;: &#34;uuid-string&#34;,
+            &#34;title&#34;: &#34;Song Title&#34;,
+            &#34;description&#34;: &#34;Description text&#34;,
+            &#34;tags&#34;: [&#34;tag1&#34;, &#34;tag2&#34;, &#34;tag3&#34;],
+            &#34;audio_url&#34;: &#34;https://audio-url&#34;,
+            &#34;image_url&#34;: &#34;https://image-url&#34;,
+            &#34;created&#34;: &#34;2026-01-25T10:30:00Z&#34;,
+            &#34;share_hash&#34;: &#34;share-hash&#34;,
+            &#34;short_url&#34;: &#34;https://short-url&#34;,
+            &#34;download_url&#34;: &#34;https://download-url&#34;
+        }
+    ],
+    &#34;metadata&#34;: {
+        &#34;export_date&#34;: &#34;2026-01-25T10:30:00Z&#34;,
+        &#34;total_songs&#34;: 150
+    }
+}
+
+</code></pre>
+<h4 id="metadata-formats">Metadata Formats</h4>
+<h5 id="1-analysis-results">1. Analysis Results</h5>
+<h6 id="music_organized-analysis-analysis_results-json">MUSIC_ORGANIZED/ANALYSIS/analysis_results.json</h6>
+<p>Stores content analysis results.
+<strong>Structure:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+    &#34;analysis&#34;: [
+        {
+            &#34;file_path&#34;: &#34;/path/to/file.mp3&#34;,
+            &#34;title&#34;: &#34;File Title&#34;,
+            &#34;analysis_timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+            &#34;mood&#34;: {
+                &#34;primary&#34;: &#34;energetic&#34;,
+                &#34;secondary&#34;: &#34;uplifting&#34;,
+                &#34;confidence&#34;: 0.85
+            },
+            &#34;theme&#34;: {
+                &#34;primary&#34;: &#34;nature&#34;,
+                &#34;secondary&#34;: &#34;adventure&#34;,
+                &#34;confidence&#34;: 0.78
+            },
+            &#34;genre&#34;: {
+                &#34;primary&#34;: &#34;electronic&#34;,
+                &#34;secondary&#34;: &#34;ambient&#34;,
+                &#34;confidence&#34;: 0.92
+            },
+            &#34;instruments&#34;: [
+                {&#34;name&#34;: &#34;piano&#34;, &#34;confidence&#34;: 0.95},
+                {&#34;name&#34;: &#34;strings&#34;, &#34;confidence&#34;: 0.87}
+            ],
+            &#34;audio_features&#34;: {
+                &#34;tempo&#34;: 120.5,
+                &#34;key&#34;: &#34;C&#34;,
+                &#34;mode&#34;: 1,
+                &#34;energy&#34;: 0.75,
+                &#34;danceability&#34;: 0.68,
+                &#34;valence&#34;: 0.82,
+                &#34;acousticness&#34;: 0.23,
+                &#34;instrumentalness&#34;: 0.15
+            }
+        }
+    ],
+    &#34;metadata&#34;: {
+        &#34;generated_at&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+        &#34;total_analyzed&#34;: 1184,
+        &#34;analysis_engine&#34;: &#34;v3.2&#34;
+    }
+}
+
+</code></pre>
+<p><strong>Purpose:</strong>  Stores detailed analysis results for AI-enhanced features.</p>
+<h5 id="2-organization-logs">2. Organization Logs</h5>
+<h6 id="music_organized-organization_log-json">MUSIC_ORGANIZED/ORGANIZATION_LOG.json</h6>
+<p>Tracks organization operations.
+<strong>Structure:</strong></p>
+<pre><code class="language-json lang-json no-auto-prettify">{
+    &#34;operations&#34;: [
+        {
+            &#34;timestamp&#34;: &#34;2026-01-30T10:30:00Z&#34;,
+            &#34;operation&#34;: &#34;file_moved&#34;,
+            &#34;source_path&#34;: &#34;/old/location/file.mp3&#34;,
+            &#34;destination_path&#34;: &#34;/new/location/file.mp3&#34;,
+            &#34;album_name&#34;: &#34;Album Name&#34;,
+            &#34;file_size&#34;: 8472395,
+            &#34;status&#34;: &#34;success&#34;,
+            &#34;notes&#34;: &#34;Moved to appropriate album directory&#34;
+        },
+        {
+            &#34;timestamp&#34;: &#34;2026-01-30T10:31:00Z&#34;,
+            &#34;operation&#34;: &#34;directory_created&#34;,
+            &#34;path&#34;: &#34;/new/album/directory&#34;,
+            &#34;album_name&#34;: &#34;New Album&#34;,
+            &#34;status&#34;: &#34;success&#34;,
+            &#34;notes&#34;: &#34;Created for organizing related tracks&#34;
+        }
+    ],
+    &#34;summary&#34;: {
+        &#34;total_operations&#34;: 1250,
+        &#34;successful_operations&#34;: 1248,
+        &#34;failed_operations&#34;: 2,
+        &#34;start_time&#34;: &#34;2026-01-30T09:00:00Z&#34;,
+        &#34;end_time&#34;: &#34;2026-01-30T11:30:00Z&#34;
+    }
+}
+
+</code></pre>
+<p><strong>Purpose:</strong>  Maintains a log of organization operations for auditing and debugging.</p>
+<h4 id="web-data-formats">Web Data Formats</h4>
+<h5 id="1-site-map">1. Site Map</h5>
+<h6 id="nocturnemelodies_web_structure_v3-sitemap-xml">NOCTURNEMELODIES_WEB_STRUCTURE_V3/sitemap.xml</h6>
+<p>XML sitemap for search engine optimization.
+<strong>Structure:</strong></p>
+<pre><code class="language-xml lang-xml no-auto-prettify">&lt;?xml version=&#34;1.0&#34; encoding=&#34;UTF-8&#34;?&gt;
+&lt;urlset xmlns=&#34;http://www.sitemaps.org/schemas/sitemap/0.9&#34;&gt;
+    &lt;url&gt;
+        &lt;loc&gt;https://nocTurneMeLoDieS.example.com/&lt;/loc&gt;
+        &lt;lastmod&gt;2026-01-30&lt;/lastmod&gt;
+        &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+        &lt;priority&gt;1.0&lt;/priority&gt;
+    &lt;/url&gt;
+    &lt;url&gt;
+        &lt;loc&gt;https://nocTurneMeLoDieS.example.com/music&lt;/loc&gt;
+        &lt;lastmod&gt;2026-01-30&lt;/lastmod&gt;
+        &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+        &lt;priority&gt;0.9&lt;/priority&gt;
+    &lt;/url&gt;
+    &lt;url&gt;
+        &lt;loc&gt;https://nocTurneMeLoDieS.example.com/albums&lt;/loc&gt;
+        &lt;lastmod&gt;2026-01-30&lt;/lastmod&gt;
+        &lt;changefreq&gt;daily&lt;/changefreq&gt;
+        &lt;priority&gt;0.8&lt;/priority&gt;
+    &lt;/url&gt;
+&lt;/urlset&gt;
+
+</code></pre>
+<p><strong>Purpose:</strong>  Helps search engines index the website content.</p>
+<h5 id="2-robots-txt">2. Robots.txt</h5>
+<h6 id="nocturnemelodies_web_structure_v3-robots-txt">NOCTURNEMELODIES_WEB_STRUCTURE_V3/robots.txt</h6>
+<p>Directives for web crawlers.
+<strong>Content:</strong></p>
+<pre><code>User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /temp/
+
+Sitemap: https://nocTurneMeLoDieS.example.com/sitemap.xml
+
+</code></pre>
+<p><strong>Purpose:</strong>  Controls how search engines crawl the website.</p>
+<h4 id="format-specifications">Format Specifications</h4>
+<h5 id="1-file-naming-conventions">1. File Naming Conventions</h5>
+<h6 id="album-directories">Album Directories</h6>
+<ul>
+<li>Format: Title_With_Underscores</li>
+<li>Example: In_This_Alley_Where_I_Hide</li>
+<li>Rules: Alphanumeric characters, underscores only, capitalized words</li>
+</ul>
+<h6 id="track-files">Track Files</h6>
+<ul>
+<li>Format: title_with_underscores_suffix.extension</li>
+<li>Example: in_this_alley_where_i_hide_remix.mp3</li>
+<li>Rules: Lowercase, underscores, descriptive suffixes</li>
+</ul>
+<h5 id="2-metadata-standards">2. Metadata Standards</h5>
+<h6 id="date-formats">Date Formats</h6>
+<ul>
+<li>ISO 8601: YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ</li>
+<li>Examples: 2026-01-30, 2026-01-30T10:30:00Z</li>
+</ul>
+<h6 id="numeric-formats">Numeric Formats</h6>
+<ul>
+<li>Decimal notation for measurements</li>
+<li>Percentage values as decimals (0.0 to 1.0)</li>
+<li>Integer IDs for unique identifiers</li>
+</ul>
+<h5 id="3-text-encoding">3. Text Encoding</h5>
+<ul>
+<li>UTF-8 encoding for all text files</li>
+<li>Unix line endings (\n) for cross-platform compatibility</li>
+<li>No byte order mark (BOM) in text files</li>
+</ul>
+<h4 id="data-validation">Data Validation</h4>
+<h5 id="1-schema-validation">1. Schema Validation</h5>
+<p>JSON files follow specific schemas:</p>
+<ul>
+<li>Required fields must be present</li>
+<li>Data types must match expectations</li>
+<li>Values must be within acceptable ranges</li>
+</ul>
+<h5 id="2-content-validation">2. Content Validation</h5>
+<ul>
+<li>File paths must be valid</li>
+<li>URLs must be properly formatted</li>
+<li>Checksums must match file contents</li>
+</ul>
+<h4 id="migration-and-compatibility">Migration and Compatibility</h4>
+<h5 id="1-versioning">1. Versioning</h5>
+<p>Data formats include version information:</p>
+<ul>
+<li>Schema version in metadata</li>
+<li>Backward compatibility maintained</li>
+<li>Migration tools provided for updates</li>
+</ul>
+<h5 id="2-conversion-tools">2. Conversion Tools</h5>
+<p>Scripts available to convert between formats:</p>
+<ul>
+<li>CSV to JSON conversion</li>
+<li>Legacy format support</li>
+<li>Export to standard formats</li>
+</ul>
+<h4 id="performance-considerations">Performance Considerations</h4>
+<h5 id="1-file-size-limits">1. File Size Limits</h5>
+<ul>
+<li>CSV files limited to 100MB for performance</li>
+<li>JSON files optimized for size</li>
+<li>Large datasets split into multiple files</li>
+</ul>
+<h5 id="2-indexing">2. Indexing</h5>
+<ul>
+<li>Key fields indexed for fast lookup</li>
+<li>Search-optimized structures</li>
+<li>Caching of frequently accessed data</li>
+</ul>
+<h4 id="security">Security</h4>
+<h5 id="1-data-protection">1. Data Protection</h5>
+<ul>
+<li>Sensitive information excluded from logs</li>
+<li>Encrypted storage for credentials</li>
+<li>Access controls on configuration files</li>
+</ul>
+<h5 id="2-input-validation">2. Input Validation</h5>
+<ul>
+<li>All data validated before processing</li>
+<li>Sanitization of file paths</li>
+<li>Verification of file formats
+These data formats enable the nocTurneMeLoDieS system to store, process, and exchange information efficiently while maintaining data integrity and compatibility across different components of the system.</li>
+</ul>

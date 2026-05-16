@@ -1,0 +1,64 @@
+<h3 id="format-merge-csv">Format merge CSV</h3>
+<h6 id="you">You:</h6>
+<p>can you format or merge into a csv</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>Yep! I pulled your four spreadsheets, normalized the columns, merged them, and saved two CSVs:</p>
+<ul>
+<li>Download merged CSV (all rows)</li>
+<li>Download de-duplicated CSV (by platform+keyword)
+What I did:</li>
+<li>Auto-detected headers (those sheets had banner rows), then mapped fields:  <strong>Popular/Product/Title → keyword</strong> ,  <strong>Views → search_volume</strong> ,  <strong>Score/Trend Score → trend_score</strong> , plus  <strong>tags/category/price</strong>  where present.</li>
+<li>Standardized types and cleaned text; then sorted by search_volume, trend_score, and rank before deduping.
+I also showed you a preview table in the workspace.
+Want me to split the comma-separated  <strong>tags</strong>  into arrays/columns, or add a “cleaned_keyword” and platform-wise top list next?</li>
+</ul>
+<h6 id="you-2">You:</h6>
+<p>now create a series in full detail based on category etc</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-12">ChatGPT:</h6>
+<p>Done. I built a full  <strong>category-based series</strong> —summaries, pivots, per-category detail files, and quick charts—straight from your merged dataset.</p>
+<h5 id="grab-the-package">Grab the package</h5>
+<ul>
+<li>Download the full ZIP</li>
+</ul>
+<h5 id="what-s-inside">What’s inside</h5>
+<ul>
+<li>category_summary.csv — metrics per category: keyword count, platforms covered, avg/median search volume, avg trend, max price, and a priority score (to focus your design/content sprints).</li>
+<li>category_platform_pivot.csv — pivot of unique keyword counts by platform (Etsy / Redbubble / TeePublic) for each category.</li>
+<li>category_top_keywords.csv — top 10 keywords per category (scored by search volume + trend).</li>
+<li>One CSV  <strong>per category</strong>  (e.g., Mug.csv, …) with full details: platform, keyword, search_volume, trend_score, competition, rank, listings, price, tags, notes, source_file, sheet — sorted for actionability.</li>
+<li>Charts:
+<ul>
+<li>top_categories_by_keywords.png</li>
+<li>top_categories_by_avg_search_volume.png (if volume data existed)</li>
+</ul>
+</li>
+</ul>
+<h5 id="quick-next-steps-tell-me-which-you-want-and-i-ll-generate">Quick next steps (tell me which you want and I’ll generate):</h5>
+<ol>
+<li><strong>Split tags</strong>  into separate rows (explode) or columns for better filtering.</li>
+<li><strong>Opportunity filter</strong>  per category (e.g., high volume + low competition) and export “Top 50” lists.</li>
+<li><strong>Product mapping</strong> : auto-map categories → best POD products (mugs, shirts, stickers, etc.) with suggested price bands.</li>
+<li><strong>SEO bundles</strong>  per category: titles, bullet descriptions, 13 Etsy tags, and 5–7 Redbubble tags per top keyword.</li>
+<li><strong>Trend watchlists</strong> : weekly CSVs per category with deltas vs today (I can scaffold the files now).
+If you want, I can also create  <strong>platform-specific series</strong>  (e.g., Redbubble/</li>
+</ol>

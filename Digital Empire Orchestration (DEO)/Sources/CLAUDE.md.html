@@ -1,0 +1,160 @@
+<h3 id="claude-md">CLAUDE.md</h3>
+<p>This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.</p>
+<h4 id="overview">Overview</h4>
+<p>This is Steven&#39;s home directory containing multiple interconnected projects and systems:</p>
+<ul>
+<li><strong>Workspace</strong>  (~/workspace/) - 8 major AI business projects (75-85% complete)</li>
+<li><strong>Harbor</strong>  (~/.harbor/) - Containerized LLM toolkit with Boost proxy and Tauri app</li>
+<li><strong>Environment Management</strong>  (~/.env.d/) - Centralized API key and configuration system</li>
+<li><strong>Analysis Tools</strong>  - Python scripts for home directory analysis and organization</li>
+</ul>
+<h4 id="key-directories">Key Directories</h4>
+<h5 id="workspace-projects-priority-order">Workspace Projects (Priority Order)</h5>
+<pre><code>~/workspace/
+├── passive-income-empire/       (85%) - Multi-stream automation platform
+├── retention-suite-complete/    (80%) - Enterprise SaaS for user retention
+├── cleanconnect-complete/       (75%) - Airbnb cleaning marketplace
+├── heavenlyhands-complete/      (70%) - Premium cleaning services
+├── avatararts-complete/         (65%) - AI avatar/art platform
+├── quantumforge-complete/       (40%) - Media processing lab
+├── education/                   (40%) - AI learning platform
+└── marketplace/                 (40%) - NFT/POD content marketplace
+
+</code></pre>
+<h5 id="harbor-llm-toolkit">Harbor LLM Toolkit</h5>
+<pre><code>~/.harbor/
+├── app/              - Tauri desktop application
+├── boost/            - LLM proxy with OpenAI-compatible API
+├── docs/             - Comprehensive documentation
+└── .scripts/         - Development and management scripts
+
+</code></pre>
+<h5 id="environment-management">Environment Management</h5>
+<pre><code>~/.env.d/
+├── API_AUDIT_REPORT.md          - Security audit documentation
+├── MASTER_CONSOLIDATED.txt      - Consolidated environment variables
+├── loader.sh                    - Environment variable loader
+└── *.env, *.env.bak            - API keys and configurations
+
+</code></pre>
+<h4 id="development-commands">Development Commands</h4>
+<h5 id="workspace-projects">Workspace Projects</h5>
+<p><strong>Passive Income Empire</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/workspace/passive-income-empire
+./setup_environment.sh     # First-time setup
+./launch_empire.sh         # Launch all systems
+python revenue_dashboard.py # View revenue metrics
+
+</code></pre>
+<p><strong>CleanConnect Pro</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/workspace/cleanconnect-complete
+yarn dev          # Start both frontend + backend
+yarn dev:api      # Backend only
+yarn dev:frontend # Frontend only
+yarn build        # Production build
+yarn test         # Run all tests
+
+</code></pre>
+<p><strong>AvatarArts</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/workspace/avatararts-complete
+python gallery_init.py     # Initialize gallery
+python DaLL-E/sort.py      # Sort AI-generated images
+
+</code></pre>
+<h5 id="harbor-development">Harbor Development</h5>
+<p><strong>Harbor App (Tauri)</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/.harbor/app
+bun install                # Install dependencies
+bun tauri dev             # Development mode
+bun tauri build           # Production build
+
+</code></pre>
+<p><strong>Harbor Boost</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">harbor build boost        # Pre-build the image
+harbor up boost           # Start the service
+harbor url boost          # Get service URL
+harbor open boost         # Open in browser
+
+</code></pre>
+<h4 id="environment-setup">Environment Setup</h4>
+<h5 id="api-key-management">API Key Management</h5>
+<p>All API keys are managed through the centralized ~/.env.d/ system:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Load specific environment groups
+source ~/.env.d/loader.sh llm-apis
+source ~/.env.d/loader.sh audio-music
+source ~/.env.d/loader.sh vector-memory
+
+# Check available keys
+ls ~/.env.d/*.env
+
+</code></pre>
+<h5 id="python-environment">Python Environment</h5>
+<ul>
+<li>Primary Python version: 3.12 (via Homebrew)</li>
+<li>Formatting: black with 120 character line length</li>
+<li>Analysis tools use standard Python libraries</li>
+</ul>
+<h5 id="node-js-projects">Node.js Projects</h5>
+<ul>
+<li>React 18 + Vite + TypeScript + Tailwind CSS</li>
+<li>Express.js backend with PostgreSQL</li>
+<li>Socket.io for real-time features</li>
+</ul>
+<h4 id="architecture-patterns">Architecture Patterns</h4>
+<h5 id="common-tech-stack">Common Tech Stack</h5>
+<ul>
+<li><strong>Backend</strong> : Python (primary), Node.js/Express</li>
+<li><strong>Frontend</strong> : React 18 + Vite + TypeScript + Tailwind</li>
+<li><strong>Database</strong> : PostgreSQL, SQLite</li>
+<li><strong>Real-time</strong> : Socket.io, WebSockets</li>
+<li><strong>AI</strong> : OpenAI, Claude, voice agents throughout</li>
+</ul>
+<h5 id="project-structure">Project Structure</h5>
+<ul>
+<li>Each workspace project has its own CLAUDE.md with specific instructions</li>
+<li>Shared utilities in ~/workspace/scripts/</li>
+<li>Documentation in ~/workspace/docs/</li>
+<li>Archive in ~/workspace/archive/</li>
+</ul>
+<h5 id="harbor-integration">Harbor Integration</h5>
+<ul>
+<li>Harbor Boost acts as OpenAI-compatible proxy for LLM services</li>
+<li>Custom modules in ~/.harbor/boost/src/custom_modules/</li>
+<li>Tauri app provides GUI for service management</li>
+</ul>
+<h4 id="security-notes">Security Notes</h4>
+<ul>
+<li>API keys are stored in ~/.env.d/ with restricted permissions</li>
+<li>Backup files (.env.bak) may contain old keys - rotate periodically</li>
+<li>Use chmod 700 ~/.env.d and chmod 600 ~/.env.d/<em>.env</em> for security</li>
+</ul>
+<h4 id="analysis-tools">Analysis Tools</h4>
+<p>Several Python scripts exist for home directory analysis:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">python3 analyze_home_fast.py          # Fast priority directory scan
+python3 analyze_home_directory.py     # Full deep analysis
+python3 view_analysis_results.py      # View analysis results
+./quick_scan_key_files.sh             # Quick bash scan
+
+</code></pre>
+<h4 id="music-empire">Music Empire</h4>
+<p>Specialized music production system:</p>
+<ul>
+<li>1,286 original tracks (783 unique, 43 hours)</li>
+<li>DistroKid integration ready</li>
+<li>9 Python automation scripts in music-empire/</li>
+</ul>
+<h4 id="conventions">Conventions</h4>
+<ul>
+<li>Use existing patterns in each project&#39;s CLAUDE.md</li>
+<li>Python: black formatting, 120 char lines</li>
+<li>Dashboards use HTML + visualizations in analysis_visualizations/</li>
+<li>Revenue tracking in *_dashboard.py files</li>
+<li>Project-specific documentation in each project&#39;s documentation/ folder</li>
+</ul>
+<h4 id="getting-started">Getting Started</h4>
+<ol>
+<li><strong>Review project priorities</strong>  in ~/workspace/00_README.md</li>
+<li><strong>Check individual project</strong>  CLAUDE.md files for specific instructions</li>
+<li><strong>Load environment</strong>  with source ~/.env.d/loader.sh llm-apis</li>
+<li><strong>Follow project-specific</strong>  setup and development commands</li>
+</ol>

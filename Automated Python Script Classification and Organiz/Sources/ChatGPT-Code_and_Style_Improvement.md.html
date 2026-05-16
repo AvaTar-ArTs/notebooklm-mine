@@ -1,0 +1,496 @@
+<h3 id="code-and-style-improvement">Code and Style Improvement</h3>
+<h6 id="you">You:</h6>
+<p>lets improve this both in style and code</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>How would you like the script improved? Are you looking for performance optimizations, code readability improvements, better styling, or additional features?</p>
+<h6 id="you-2">You:</h6>
+<p>id like the deepseek code yo output similar to this</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>I will analyze the structure and features of the ChatGPT Exporter script and modify your DeepSeek Export script to align with its style and functionality. This includes enhancing the UI, improving code efficiency, and ensuring a cleaner structure. I&#39;ll update you once the improved script is ready.</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<h4 id="code-optimization">Code Optimization</h4>
+<p>The script is refactored for clarity and efficiency. We introduced constants for icon characters and reused selectors to avoid magic strings. The extraction logic now checks for the conversation container’s existence to prevent errors (resolving to an empty array if none is found). We also use modern syntax (e.g. let/const instead of var) and remove redundant operations for easier maintenance. Comments are translated to English for consistency.</p>
+<h4 id="ui-enhancements">UI Enhancements</h4>
+<p>The UI creation function inserts a fixed-position container with  <strong>Copy</strong>  and  <strong>Export</strong>  buttons, styled similar to the ChatGPT Exporter. We use dataset attributes (data-tooltip) for tooltips instead of the native title, preventing default browser tooltips and giving us full control over styling. The buttons now show a loading indicator (⏳) and get disabled during processing, providing immediate feedback to the user. After the operation, they re-enable and revert to the normal icons.</p>
+<h4 id="feature-alignment">Feature Alignment</h4>
+<p>Core features now mirror the ChatGPT Exporter’s behavior. The  <strong>Copy</strong>  button copies the entire conversation in Markdown to the clipboard and briefly shows a “Copied to clipboard!” confirmation (using a toast message) just like ChatGPT Exporter【17†L43-L46】. The  <strong>Export</strong>  button downloads a Markdown file of the conversation with the chat title as filename. Error handling is improved with user-friendly messages (in English) and console logs for debugging. The Markdown formatting of the exported content has been adjusted to a cleaner style (User prompts are in blockquotes prefixed with  <strong>“User:”</strong> , and AI answers follow, with any AI “thinking” steps labeled as  <strong>“Assistant (thinking):”</strong> ).</p>
+<h4 id="improved-css-styling">Improved CSS Styling</h4>
+<p>We updated the CSS for a more polished look. The export buttons have increased opacity (visible at 60% opacity when idle, and fully opaque on hover) so they’re easier to notice. Hovering over a button shows a custom tooltip with a dark background and white text, similar to the ChatGPT Exporter’s style. We added a CSS rule for disabled buttons (dimmed and non-interactive) to reinforce the loading state. Toast notifications for success and error use green and red backgrounds respectively (with smooth fade-in/out via keyframes) to match common UI patterns.</p>
+<h4 id="updated-dom-handling">Updated DOM Handling</h4>
+<p>The script now more reliably inserts and removes the UI elements as you navigate DeepSeek. It listens for page load, URL changes, and DOM mutations to call createUI() at the right times. The isHomePage() check ensures the buttons only appear when a chat is open. We also streamline element creation with document.createElement and a single append to the DOM, reducing reflows. This organized approach makes the script easier to maintain and less intrusive to the page.</p>
+<h4 id="enhanced-deepseek-export-script">Enhanced DeepSeek Export Script</h4>
+<p>Below is the improved user script with all the changes integrated. You can install or update this as a Tampermonkey/Greasemonkey script. The code is well-structured with clear sections for configuration, UI, extraction, formatting, and utilities:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">// ==UserScript==
+// @name         AvaTarArTs
+// @name:en      DeepSeek Chat Export
+// @namespace    http://tampermonkey.net/
+// @version      1.25.0305
+// @description  Deepseek Export
+// @description:en  The tool for exporting and copying dialogues in Deepseek
+// @author       AvaTarArTs
+// @license      MIT
+// @match        https://chat.deepseek.com/* 
+// @grant        GM_addStyle
+// @grant        GM_setClipboard
+// @run-at       document-body
+// ==/UserScript==
+
+(function() {
+    &#39;use strict&#39;;
+
+    // Configuration constants
+    const BUTTON_ID = &#39;DS_MarkdownExport&#39;;
+    const ICON_COPY = &#39;📋&#39;;
+    const ICON_EXPORT = &#39;💾&#39;;
+    const ICON_LOADING = &#39;⏳&#39;;
+    let isProcessing = false;
+
+    // Inject CSS styles for the export UI and toast notifications
+    GM_addStyle(`
+        #${BUTTON_ID}-container {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            z-index: 2147483647 !important;
+            display: flex !important;
+            gap: 8px !important;
+        }
+        #${BUTTON_ID}, #${BUTTON_ID}-copy {
+            padding: 6px 8px !important;
+            cursor: pointer !important;
+            transition: all 0.2s ease !important;
+            opacity: 0.6 !important;
+            background: none !important;
+            border: none !important;
+            font-size: 20px !important;
+            position: relative !important;
+        }
+        #${BUTTON_ID}:hover, #${BUTTON_ID}-copy:hover {
+            opacity: 1 !important;
+            transform: scale(1.1) !important;
+        }
+        #${BUTTON_ID}[disabled], #${BUTTON_ID}-copy[disabled] {
+            cursor: not-allowed !important;
+            opacity: 0.5 !important;
+        }
+        #${BUTTON_ID}:hover::after, #${BUTTON_ID}-copy:hover::after {
+            content: attr(data-tooltip) !important;
+            position: absolute !important;
+            top: 100% !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            background: rgba(0, 0, 0, 0.8) !important;
+            color: #fff !important;
+            padding: 4px 8px !important;
+            border-radius: 4px !important;
+            font-size: 12px !important;
+            white-space: nowrap !important;
+            z-index: 1000 !important;
+        }
+        .ds-toast {
+            position: fixed !important;
+            top: 20px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            color: #fff !important;
+            padding: 8px 16px !important;
+            border-radius: 4px !important;
+            font-size: 14px !important;
+            z-index: 2147483647 !important;
+            animation: toast-in-out 2s ease !important;
+        }
+        .ds-toast.error {
+            background: rgba(255, 0, 0, 0.8) !important;
+        }
+        .ds-toast.success {
+            background: rgba(0, 128, 0, 0.8) !important;
+        }
+        @keyframes toast-in-out {
+            0%   { opacity: 0; transform: translate(-50%, -20px); }
+            20%  { opacity: 1; transform: translate(-50%, 0); }
+            80%  { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, 20px); }
+        }
+    `);
+
+    // Selectors for DeepSeek chat elements
+    const SELECTORS = {
+        MESSAGE: &#39;dad65929&#39;,       // conversation container
+        USER_PROMPT: &#39;fa81&#39;,       // user prompt message block
+        AI_ANSWER: &#39;f9bf7997&#39;,     // AI answer message block
+        AI_THINKING: &#39;e1675d8b&#39;,   // AI &#34;thinking&#34; section within answer
+        AI_RESPONSE: &#39;ds-markdown&#39;,// AI answer content section
+        TITLE: &#39;d8ed659a&#39;          // conversation title element
+    };
+
+    // Create the Copy and Export buttons in the UI
+    function createUI() {
+        // Avoid duplicating the UI
+        if (document.getElementById(`${BUTTON_ID}-container`)) return;
+
+        // If on the home page (no chat), remove any leftover UI and skip
+        if (isHomePage()) {
+            const existing = document.getElementById(`${BUTTON_ID}-container`);
+            if (existing) existing.remove();
+            return;
+        }
+
+        // Build container for the buttons
+        const container = document.createElement(&#39;div&#39;);
+        container.id = `${BUTTON_ID}-container`;
+
+        // Copy button setup
+        const copyBtn = document.createElement(&#39;button&#39;);
+        copyBtn.id = `${BUTTON_ID}-copy`;
+        copyBtn.textContent = ICON_COPY;
+        copyBtn.setAttribute(&#39;data-tooltip&#39;, &#39;Copy&#39;);
+        copyBtn.onclick = () =&gt; handleExport(&#39;clipboard&#39;);
+
+        // Export button setup
+        const exportBtn = document.createElement(&#39;button&#39;);
+        exportBtn.id = BUTTON_ID;
+        exportBtn.textContent = ICON_EXPORT;
+        exportBtn.setAttribute(&#39;data-tooltip&#39;, &#39;Export&#39;);
+        exportBtn.onclick = () =&gt; handleExport(&#39;file&#39;);
+
+        // Append buttons to container and add to document
+        container.append(copyBtn, exportBtn);
+        document.body.appendChild(container);
+    }
+
+    // Check if the current page is the home screen (no conversation loaded)
+    function isHomePage() {
+        if (window.location.pathname === &#39;/&#39; || window.location.href === &#39;https://chat.deepseek.com/&#39;) {
+            return true;
+        }
+        // If no conversation content is present, treat as home page
+        return !document.querySelector(`.${SELECTORS.MESSAGE}`);
+    }
+
+    // Handle export actions (mode: &#39;file&#39; for download, &#39;clipboard&#39; for copy)
+    async function handleExport(mode) {
+        if (isProcessing) return;
+        isProcessing = true;
+
+        // Disable buttons and show loading state
+        const copyBtn = document.getElementById(`${BUTTON_ID}-copy`);
+        const exportBtn = document.getElementById(BUTTON_ID);
+        if (copyBtn &amp;&amp; exportBtn) {
+            copyBtn.disabled = true;
+            exportBtn.disabled = true;
+            copyBtn.textContent = ICON_LOADING;
+            exportBtn.textContent = ICON_LOADING;
+        }
+
+        try {
+            const conversations = await extractConversations();
+            if (!conversations.length) {
+                showToast(&#39;No conversation content detected&#39;, true);
+                return;
+            }
+            const content = formatMarkdown(conversations);
+            if (mode === &#39;file&#39;) {
+                downloadMarkdown(content);
+            } else {
+                GM_setClipboard(content, &#39;text&#39;);
+                showToast(&#39;Copied to clipboard!&#39;, false);
+            }
+        } catch (error) {
+            console.error(&#39;[Export Error]&#39;, error);
+            showToast(`Error: ${error.message}`, true);
+        } finally {
+            // Re-enable buttons and restore icons
+            if (copyBtn &amp;&amp; exportBtn) {
+                copyBtn.disabled = false;
+                exportBtn.disabled = false;
+                copyBtn.textContent = ICON_COPY;
+                exportBtn.textContent = ICON_EXPORT;
+            }
+            isProcessing = false;
+        }
+    }
+
+    // Extract all conversation messages from the page into an array
+    function extractConversations() {
+        return new Promise(resolve =&gt; {
+            requestAnimationFrame(() =&gt; {
+                const conversations = [];
+                const container = document.querySelector(`.${SELECTORS.MESSAGE}`);
+                if (!container) {
+                    resolve(conversations);
+                    return;
+                }
+                const blocks = container.childNodes;
+                blocks.forEach(block =&gt; {
+                    try {
+                        if (block.classList.contains(SELECTORS.USER_PROMPT)) {
+                            // User message
+                            conversations.push({
+                                type: &#39;user&#39;,
+                                content: cleanContent(block, &#39;prompt&#39;)
+                            });
+                        } else if (block.classList.contains(SELECTORS.AI_ANSWER)) {
+                            // AI answer (which may include a &#34;thinking&#34; sub-section)
+                            const thinkingNode = block.querySelector(`.${SELECTORS.AI_THINKING}`);
+                            const responseNode = block.querySelector(`.${SELECTORS.AI_RESPONSE}`);
+                            conversations.push({
+                                type: &#39;ai&#39;,
+                                content: {
+                                    thinking: thinkingNode ? cleanContent(thinkingNode, &#39;thinking&#39;) : &#39;&#39;,
+                                    response: responseNode ? cleanContent(responseNode, &#39;response&#39;) : &#39;&#39;
+                                }
+                            });
+                        }
+                    } catch (err) {
+                        console.warn(&#39;[Conversation parse error]&#39;, err);
+                    }
+                });
+                resolve(conversations);
+            });
+        });
+    }
+
+    // Remove unnecessary elements and return clean text/HTML from a node
+    function cleanContent(node, type) {
+        const clone = node.cloneNode(true);
+        // Remove UI elements (buttons, icons, etc.)
+        clone.querySelectorAll(&#39;button, .ds-flex, .ds-icon, .ds-icon-button, .ds-button, svg&#39;)
+             .forEach(el =&gt; el.remove());
+        switch (type) {
+            case &#39;prompt&#39;: {
+                let text = clone.textContent.replace(/\n{2,}/g, &#39;\n&#39;).trim();
+                // Escape HTML special characters in user prompt
+                return text.replace(/[&lt;&gt;&amp;]/g, m =&gt; ({&#39;&lt;&#39;:&#39;&amp;lt;&#39;,&#39;&gt;&#39;:&#39;&amp;gt;&#39;,&#39;&amp;&#39;:&#39;&amp;amp;&#39;}[m]));
+            }
+            case &#39;thinking&#39;:
+                // Strip HTML tags and normalize whitespace in &#34;thinking&#34; text
+                return clone.innerHTML
+                    .replace(/&lt;\/p&gt;/gi, &#39;\n&#39;)
+                    .replace(/&lt;br\s*\/?&gt;/gi, &#39;\n&#39;)
+                    .replace(/&lt;\/?[^&gt;]+&gt;/g, &#39;&#39;)
+                    .replace(/\n+/g, &#39;\n&#39;)
+                    .trim();
+            case &#39;response&#39;:
+                // Return raw HTML for the answer (to be converted to Markdown later)
+                return clone.innerHTML;
+            default:
+                return clone.textContent.trim();
+        }
+    }
+
+    // Format the conversation array into a Markdown string
+    function formatMarkdown(conversations) {
+        const titleElement = document.querySelector(`.${SELECTORS.TITLE}`);
+        const title = titleElement ? titleElement.textContent.trim() : &#39;DeepSeek Chat&#39;;
+        let md = `# ${title}\n\n`;
+        conversations.forEach((conv, idx) =&gt; {
+            if (conv.type === &#39;user&#39;) {
+                if (idx &gt; 0) md += &#39;\n---\n&#39;;  // separator between turns
+                const lines = conv.content.split(&#39;\n&#39;);
+                md += `\n&gt; **User:** ${lines.join(&#39;\n&gt; &#39;)}\n\n`;
+            }
+            if (conv.type === &#39;ai&#39; &amp;&amp; conv.content) {
+                if (conv.content.thinking) {
+                    const thoughts = conv.content.thinking.split(&#39;\n&#39;);
+                    md += `\n&gt; **Assistant (thinking):** ${thoughts.join(&#39;\n&gt; &#39;)}\n`;
+                }
+                if (conv.content.response) {
+                    md += `\n${enhancedHtmlToMarkdown(conv.content.response)}\n`;
+                }
+            }
+        });
+        return md;
+    }
+
+    // Convert HTML content (especially from AI responses) into Markdown
+    function enhancedHtmlToMarkdown(html) {
+        const tempDiv = document.createElement(&#39;div&#39;);
+        tempDiv.innerHTML = html;
+        // Convert code blocks
+        tempDiv.querySelectorAll(&#39;.md-code-block&#39;).forEach(block =&gt; {
+            const lang = block.querySelector(&#39;.md-code-block-infostring&#39;)?.textContent.trim() || &#39;&#39;;
+            const codeText = block.querySelector(&#39;pre&#39;)?.textContent || &#39;&#39;;
+            block.replaceWith(`\n\n\`\`\`${lang}\n${codeText}\n\`\`\`\n\n`);
+        });
+        // Convert inline and block math
+        tempDiv.querySelectorAll(&#39;.math-inline&#39;).forEach(el =&gt; {
+            el.replaceWith(`$${el.textContent}$`);
+        });
+        tempDiv.querySelectorAll(&#39;.math-display&#39;).forEach(el =&gt; {
+            el.replaceWith(`\n$$\n${el.textContent}\n$$\n`);
+        });
+        // Recursively convert remaining HTML nodes to Markdown text
+        return Array.from(tempDiv.childNodes).map(node =&gt; convertNodeToMarkdown(node)).join(&#39;&#39;).trim();
+    }
+
+    // Recursively convert a DOM node to Markdown representation
+    function convertNodeToMarkdown(node, level = 0, processed = new WeakSet()) {
+        if (!node || processed.has(node)) return &#39;&#39;;
+        processed.add(node);
+        const name = node.nodeName.toUpperCase();
+        const handlers = {
+            &#39;P&#39;: n       =&gt; `${processInlineElements(n)}\n`,
+            &#39;STRONG&#39;: n  =&gt; `**${n.textContent}**`,
+            &#39;EM&#39;: n      =&gt; `*${n.textContent}*`,
+            &#39;HR&#39;: ()     =&gt; &#39;\n---\n&#39;,
+            &#39;BR&#39;: ()     =&gt; &#39;\n&#39;,
+            &#39;A&#39;: n       =&gt; processLinkElement(n),
+            &#39;IMG&#39;: n     =&gt; processImageElement(n),
+            &#39;BLOCKQUOTE&#39;: n =&gt; {
+                const content = Array.from(n.childNodes)
+                    .map(child =&gt; convertNodeToMarkdown(child, level, processed))
+                    .join(&#39;&#39;)
+                    .split(&#39;\n&#39;).filter(line =&gt; line.trim())
+                    .map(line =&gt; `&gt; ${line}`)
+                    .join(&#39;\n&#39;);
+                return `\n${content}\n`;
+            },
+            &#39;UL&#39;: n =&gt; processListItems(n, level, &#39;-&#39;),
+            &#39;OL&#39;: n =&gt; processListItems(n, level, null, n.getAttribute(&#39;start&#39;) || 1),
+            &#39;PRE&#39;: n =&gt; `\n\`\`\`\n${n.textContent.trim()}\n\`\`\`\n\n`,
+            &#39;CODE&#39;: n =&gt; `\`${n.textContent.trim()}\``,
+            &#39;H1&#39;: n   =&gt; `# ${processInlineElements(n)}\n`,
+            &#39;H2&#39;: n   =&gt; `## ${processInlineElements(n)}\n`,
+            &#39;H3&#39;: n   =&gt; `### ${processInlineElements(n)}\n`,
+            &#39;H4&#39;: n   =&gt; `#### ${processInlineElements(n)}\n`,
+            &#39;H5&#39;: n   =&gt; `##### ${processInlineElements(n)}\n`,
+            &#39;H6&#39;: n   =&gt; `###### ${processInlineElements(n)}\n`,
+            &#39;TABLE&#39;: n =&gt; processTable(n),
+            &#39;DIV&#39;: n   =&gt; Array.from(n.childNodes).map(child =&gt; convertNodeToMarkdown(child, level, processed)).join(&#39;&#39;),
+            &#39;#TEXT&#39;: n =&gt; n.textContent.trim()
+        };
+        return handlers[name] ? handlers[name](node) : handlers[&#39;DIV&#39;](node);
+    }
+
+    // Process inline formatting within a node (bold, italic, code, links, images)
+    function processInlineElements(node) {
+        return Array.from(node.childNodes).map(child =&gt; {
+            if (child.nodeType === Node.TEXT_NODE) {
+                return child.textContent.trim();
+            } 
+            if (child.nodeType === Node.ELEMENT_NODE) {
+                if (child.matches(&#39;strong&#39;)) return `**${child.textContent}**`;
+                if (child.matches(&#39;em&#39;))    return `*${child.textContent}*`;
+                if (child.matches(&#39;code&#39;))  return `\`${child.textContent}\``;
+                if (child.matches(&#39;a&#39;))     return processLinkElement(child);
+                if (child.matches(&#39;img&#39;))   return processImageElement(child);
+            }
+            return convertNodeToMarkdown(child);
+        }).join(&#39;&#39;);
+    }
+
+    // Convert an &lt;img&gt; element to Markdown image syntax
+    function processImageElement(img) {
+        const alt = img.getAttribute(&#39;alt&#39;) || &#39;&#39;;
+        const title = img.getAttribute(&#39;title&#39;) || &#39;&#39;;
+        const src = img.getAttribute(&#39;src&#39;) || &#39;&#39;;
+        return title ? `![${alt}](${src} &#34;${title}&#34;)` : `![${alt}](${src})`;
+    }
+
+    // Convert an &lt;a&gt; element to Markdown link syntax
+    function processLinkElement(anchor) {
+        const href = anchor.getAttribute(&#39;href&#39;) || &#39;&#39;;
+        const title = anchor.getAttribute(&#39;title&#39;) || &#39;&#39;;
+        const text = Array.from(anchor.childNodes).map(child =&gt; convertNodeToMarkdown(child)).join(&#39;&#39;);
+        return title ? `[${text}](${href} &#34;${title}&#34;)` : `[${text}](${href})`;
+    }
+
+    // Convert a list element (&lt;ul&gt; or &lt;ol&gt;) and its children to Markdown list format
+    function processListItems(listNode, level, marker, start = 1) {
+        let result = &#39;&#39;;
+        const indent = &#39;  &#39;.repeat(level);
+        Array.from(listNode.children).forEach((li, index) =&gt; {
+            const prefix = marker ? `${marker} ` : `${Number(start) + index}. `;
+            // Main content of list item (excluding nested lists)
+            const main = Array.from(li.childNodes)
+                .filter(child =&gt; child.nodeType === Node.ELEMENT_NODE &amp;&amp; !child.matches(&#39;ul, ol&#39;))
+                .map(child =&gt; convertNodeToMarkdown(child, level, new WeakSet()))
+                .join(&#39;&#39;).trim();
+            if (main) {
+                result += `${indent}${prefix}${main}\n`;
+            }
+            // Nested lists (if any)
+            const nested = li.querySelectorAll(&#39;:scope &gt; ul, :scope &gt; ol&#39;);
+            nested.forEach(subList =&gt; {
+                result += processListItems(subList, level + 1, subList.tagName === &#39;UL&#39; ? &#39;-&#39; : null, subList.getAttribute(&#39;start&#39;) || 1);
+            });
+        });
+        return result;
+    }
+
+    // Convert an HTML table into Markdown table format
+    function processTable(table) {
+        const rows = Array.from(table.querySelectorAll(&#39;tr&#39;));
+        if (!rows.length) return &#39;&#39;;
+        const headers = Array.from(rows[0].querySelectorAll(&#39;th, td&#39;)).map(cell =&gt; cell.textContent.trim());
+        let mdTable = `\n| ${headers.join(&#39; | &#39;)} |\n| ${headers.map(() =&gt; &#39;---&#39;).join(&#39; | &#39;)} |\n`;
+        for (let i = 1; i &lt; rows.length; i++) {
+            const cells = Array.from(rows[i].querySelectorAll(&#39;td&#39;)).map(cell =&gt; processInlineElements(cell));
+            mdTable += `| ${cells.join(&#39; | &#39;)} |\n`;
+        }
+        return mdTable + &#39;\n&#39;;
+    }
+
+    // Download the given markdown content as a .md file with the chat title as filename
+    function downloadMarkdown(content) {
+        const titleElement = document.querySelector(`.${SELECTORS.TITLE}`);
+        const title = titleElement ? titleElement.textContent.trim() : &#39;DeepSeek Chat&#39;;
+        const blob = new Blob([content], { type: &#39;text/markdown;charset=utf-8&#39; });
+        const link = document.createElement(&#39;a&#39;);
+        link.href = URL.createObjectURL(blob);
+        link.download = `${title}.md`;
+        document.body.appendChild(link);
+        link.click();
+        // Clean up the temporary link
+        setTimeout(() =&gt; {
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+        }, 1000);
+    }
+
+    // Show a transient toast message at the top (green for success, red for error)
+    function showToast(message, isError = false) {
+        const toast = document.createElement(&#39;div&#39;);
+        toast.className = `ds-toast ${isError ? &#39;error&#39; : &#39;success&#39;}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        toast.addEventListener(&#39;animationend&#39;, () =&gt; {
+            if (toast.parentNode) {
+                toast.parentNode.removeChild(toast);
+            }
+        });
+    }
+
+    // Watch for SPA navigation (URL changes) to rebuild the UI as needed
+    function setupUrlChangeListener() {
+        let lastUrl = window.location.href;
+        setInterval(() =&gt; {
+            if (window.location.href !== lastUrl) {
+                lastUrl = window.location.href;
+                const existing = document.getElementById(`${BUTTON_ID}-container`);
+                if (existing) existing.remove();
+                createUI();
+            }
+        }, 1000);
+        // Monkey-patch history.pushState to catch navigation events
+        const pushState = history.pushState;
+        history.pushState = function() {
+            pushState.apply(history, arguments);
+            const existing = document.getElementById(`${BUTTON_ID}-container`);
+            if (existing) existing.remove();
+            createUI();
+        };
+    }
+
+    // Monitor DOM changes to add the UI when a conversation loads
+    const observer = new MutationObserver(() =&gt; createUI());
+    observer.observe(document, { childList: true, subtree: true });
+
+    // Initialize on page load
+    window.addEventListener(&#39;load&#39;, () =&gt; {
+        createUI();
+        setupUrlChangeListener();
+    });
+})();
+
+</code></pre>

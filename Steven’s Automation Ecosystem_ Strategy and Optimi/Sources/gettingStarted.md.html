@@ -1,0 +1,67 @@
+<h3 id="getting-started">Getting Started</h3>
+<h4 id="table-of-contents">Table of Contents</h4>
+<ul>
+<li>Introduction</li>
+<li>Submodules</li>
+<li>Installation</li>
+</ul>
+<h4 id="introduction">Introduction</h4>
+<p><strong>date-fns</strong>  provides the most comprehensive, yet simple and consistent toolset for manipulating  <strong>JavaScript dates</strong>  in  <strong>a browser</strong>  &amp;  <strong>Node.js</strong> .
+<strong>date-fns</strong>  is like lodash for dates. It has  <strong>200+ functions</strong>  for all occasions.</p>
+<pre><code class="language-js lang-js no-auto-prettify">import { format, compareAsc } from &#39;date-fns&#39;
+
+format(new Date(2014, 1, 11), &#39;MM/dd/yyyy&#39;)
+//=&gt; &#39;02/11/2014&#39;
+
+const dates = [
+  new Date(1995, 6, 2),
+  new Date(1987, 1, 11),
+  new Date(1989, 6, 10),
+]
+dates.sort(compareAsc)
+//=&gt; [
+//   Wed Feb 11 1987 00:00:00,
+//   Mon Jul 10 1989 00:00:00,
+//   Sun Jul 02 1995 00:00:00
+// ]
+
+</code></pre>
+<h4 id="submodules">Submodules</h4>
+<p><strong>date-fns</strong>  includes some optional features as submodules in the npm package. Here is the list of them, in order of nesting:</p>
+<ul>
+<li>FP — functional programming-friendly variations of the functions. See FP Guide;</li>
+<li>UTC (in development) — variations of the functions which calculate dates in UTC±00:00 timezone.
+The later submodules are also included inside the former if you want to use multiple features from the list.
+To use submodule features, install the npm package and then import a function from a submodule:</li>
+</ul>
+<pre><code class="language-js lang-js no-auto-prettify">// The main submodule:
+import addDays from &#39;date-fns/addDays&#39;
+
+// FP variation:
+import addDays from &#39;date-fns/fp/addDays&#39;
+
+// UTC variation:
+import addDays from &#39;date-fns/utc/addDays&#39;
+
+// Both FP and UTC:
+import addDays from &#39;date-fns/fp/utc/addDays&#39;
+
+// With tree-shaking enabled:
+import { addDays, format } from &#39;date-fns/fp&#39;
+
+</code></pre>
+<h4 id="installation">Installation</h4>
+<p>The library is available as an npm package.
+To install the package, run:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">npm install date-fns --save
+# or
+yarn add date-fns
+
+</code></pre>
+<p>Start using:</p>
+<pre><code class="language-js lang-js no-auto-prettify">import { formatDistance, subDays } from &#39;date-fns&#39;
+
+formatDistance(subDays(new Date(), 3), new Date(), { addSuffix: true })
+//=&gt; &#34;3 days ago&#34;
+
+</code></pre>

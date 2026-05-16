@@ -1,0 +1,124 @@
+<h3 id="manual-file-categorization-guide">Manual File Categorization Guide</h3>
+<h4 id="files-that-need-manual-review">Files That Need Manual Review</h4>
+<p><strong>Date:</strong>  January 13, 2026
+<strong>Purpose:</strong>  Guide for manually categorizing unmatched files</p>
+<hr>
+<h4 id="unmatched-files-analysis">📋 Unmatched Files Analysis</h4>
+<h5 id="category-reports-08_reports">Category: Reports → 08_REPORTS/</h5>
+<p>These files are analysis/report documents:</p>
+<ul>
+<li>Handoff_Summary.md → 08_REPORTS/</li>
+<li>REORGANIZATION_SUMMARY.md → 08_REPORTS/</li>
+<li>SEO_AEO_Strategy_2026_Deep_Dive.md → 08_REPORTS/</li>
+<li>Revenue_Strategy_Handoff_Simple.md → 08_REPORTS/</li>
+<li>EXECUTIVE_SUMMARY.md → 08_REPORTS/</li>
+<li>MCP_TEST_RESULTS.md → 08_REPORTS/</li>
+<li>MCP_FIXES_APPLIED.md → 08_REPORTS/</li>
+<li>EXPORT_CHECKLIST.md → 08_REPORTS/</li>
+<li>QWEN_CURSOR_IMPROVEMENTS.md → 08_REPORTS/ (already matched, but listed)</li>
+</ul>
+<h5 id="category-documentation-02_documentation">Category: Documentation → 02_DOCUMENTATION/</h5>
+<p>These are documentation files:</p>
+<ul>
+<li>AI_CLI_TOOLS_RECOMMENDATIONS.md → 02_DOCUMENTATION/</li>
+<li>EXPORT_INSTRUCTIONS.md → 02_DOCUMENTATION/</li>
+<li>steven-bio.md → 02_DOCUMENTATION/</li>
+<li>2025-12-24 13-26-11-AEO_SEO_Content_Optimization.md → 02_DOCUMENTATION/ or 06_SEO_MARKETING/</li>
+</ul>
+<h5 id="category-web-files-04_websites">Category: Web Files → 04_WEBSITES/</h5>
+<p>These are website-related files:</p>
+<ul>
+<li>styles.css → 04_WEBSITES/ or keep in root if used by multiple sites</li>
+<li>enhanced_script.js → 04_WEBSITES/</li>
+<li>final_script.js → 04_WEBSITES/</li>
+<li>application.js → 04_WEBSITES/</li>
+<li>docs_system.html → 04_WEBSITES/</li>
+<li>AI_Alchemy_Portfolio.html → 04_WEBSITES/</li>
+</ul>
+<h5 id="category-data-files-05_data">Category: Data Files → 05_DATA/</h5>
+<p>These are data or image files:</p>
+<ul>
+<li>top-trending.png → 05_DATA/images/ or 06_SEO_MARKETING/images/</li>
+<li>reorganization_report_*.json → 05_DATA/ or 08_REPORTS/</li>
+<li>DEEP_ANALYSIS_*.json → 05_DATA/ or 08_REPORTS/</li>
+<li>intelligent_declutter_plan.json → 05_DATA/ or 08_REPORTS/</li>
+</ul>
+<h5 id="category-archives-03_archives">Category: Archives → 03_ARCHIVES/</h5>
+<p>Archive files:</p>
+<ul>
+<li>Revenue.zip → 03_ARCHIVES/</li>
+</ul>
+<h5 id="category-scripts-09_scripts-utilities">Category: Scripts → 09_SCRIPTS/utilities/</h5>
+<p>Utility scripts:</p>
+<ul>
+<li>final_summary.sh → 09_SCRIPTS/utilities/</li>
+</ul>
+<h5 id="category-keep-in-root">Category: Keep in Root</h5>
+<p>Files that should stay in root:</p>
+<ul>
+<li>REORGANIZATION_PLAN.md - Reference document</li>
+<li>README.md - Main project readme</li>
+</ul>
+<hr>
+<h4 id="quick-manual-move-commands">🔧 Quick Manual Move Commands</h4>
+<h5 id="move-reports">Move Reports</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/AVATARARTS
+mv Handoff_Summary.md 08_REPORTS/
+mv REORGANIZATION_SUMMARY.md 08_REPORTS/
+mv SEO_AEO_Strategy_2026_Deep_Dive.md 08_REPORTS/
+mv Revenue_Strategy_Handoff_Simple.md 08_REPORTS/
+mv EXECUTIVE_SUMMARY.md 08_REPORTS/
+mv MCP_TEST_RESULTS.md 08_REPORTS/
+mv MCP_FIXES_APPLIED.md 08_REPORTS/
+mv EXPORT_CHECKLIST.md 08_REPORTS/
+
+</code></pre>
+<h5 id="move-documentation">Move Documentation</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mv AI_CLI_TOOLS_RECOMMENDATIONS.md 02_DOCUMENTATION/
+mv EXPORT_INSTRUCTIONS.md 02_DOCUMENTATION/
+mv steven-bio.md 02_DOCUMENTATION/
+mv &#34;2025-12-24 13-26-11-AEO_SEO_Content_Optimization.md&#34; 02_DOCUMENTATION/
+
+</code></pre>
+<h5 id="move-web-files">Move Web Files</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mkdir -p 04_WEBSITES/assets
+mv styles.css 04_WEBSITES/assets/  # or keep in root if shared
+mv enhanced_script.js 04_WEBSITES/
+mv final_script.js 04_WEBSITES/
+mv application.js 04_WEBSITES/
+mv docs_system.html 04_WEBSITES/
+mv AI_Alchemy_Portfolio.html 04_WEBSITES/
+
+</code></pre>
+<h5 id="move-data-files">Move Data Files</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mkdir -p 05_DATA/images
+mv top-trending.png 05_DATA/images/  # or 06_SEO_MARKETING/images/
+mv reorganization_report_*.json 05_DATA/ 2&gt;/dev/null
+mv DEEP_ANALYSIS_*.json 05_DATA/ 2&gt;/dev/null
+mv intelligent_declutter_plan.json 05_DATA/
+
+</code></pre>
+<h5 id="move-archives">Move Archives</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mv Revenue.zip 03_ARCHIVES/
+
+</code></pre>
+<h5 id="move-scripts">Move Scripts</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">mv final_summary.sh 09_SCRIPTS/utilities/
+
+</code></pre>
+<hr>
+<h4 id="after-manual-moves">✅ After Manual Moves</h4>
+<ol>
+<li><strong>Verify Structure</strong></li>
+<li><strong>Check for Remaining Files</strong></li>
+<li><strong>Update Script</strong>
+<ul>
+<li>Add new patterns to reorganization script</li>
+<li>Re-run to catch any missed files</li>
+</ul>
+</li>
+<li><strong>Commit Changes</strong></li>
+</ol>
+<hr>
+<p><strong>Guide Created:</strong>  January 13, 2026
+<strong>Status:</strong>  Ready for Manual Execution</p>

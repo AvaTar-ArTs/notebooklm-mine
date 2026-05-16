@@ -1,0 +1,1970 @@
+<h3 id="claude-perplexity-export-pro">Claude &amp; Perplexity Export Pro</h3>
+<h4 id="advanced-improvements-for-your-core-platforms">Advanced Improvements for Your Core Platforms</h4>
+<hr>
+<h4 id="executive-summary">Executive Summary</h4>
+<p>Your Claude and Perplexity scripts are production-grade but have room for significant enhancement. The Claude scripts are nearly identical (Chat Extractor v3.2 vs Project Files Extractor v3.0) and can be unified. The Perplexity exporter is sophisticated with 2.1K lines but lacks AI-powered features and cloud sync.</p>
+<h5 id="current-state">Current State</h5>
+<ul>
+<li><strong>Claude Chat Extractor</strong> : 469 lines, manual file detection</li>
+<li><strong>Claude Project Files Extractor</strong> : 577 lines, similar logic</li>
+<li><strong>Perplexity Chat Exporter</strong> : 2,181 lines, citation management</li>
+</ul>
+<h5 id="proposed-unified-export-pro">Proposed: Unified Export Pro</h5>
+<p>Single script per platform with:</p>
+<ul>
+<li>AI-powered content analysis</li>
+<li>Automatic Notion sync</li>
+<li>Multi-format exports (MD, PDF, JSON, HTML)</li>
+<li>Knowledge graph generation</li>
+<li>Smart tagging and organization</li>
+</ul>
+<hr>
+<h4 id="claude-export-pro-advanced-implementation">🦝 Claude Export Pro - Advanced Implementation</h4>
+<h5 id="core-issues-to-fix">Core Issues to Fix</h5>
+<ol>
+<li><strong>Duplicate Scripts</strong> : Two nearly identical Claude scripts</li>
+<li><strong>Modal Detection Fragility</strong> : Hardcoded selectors break on UI updates</li>
+<li><strong>No Conversation Export</strong> : Only project files, not chat history</li>
+<li><strong>Limited Format Support</strong> : Only ZIP with text files</li>
+<li><strong>No Metadata Enrichment</strong> : Basic file info only</li>
+</ol>
+<h5 id="advanced-solution-claude-export-alchemy-engine">Advanced Solution: Claude Export Alchemy Engine</h5>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">// ==UserScript==
+// @name         Claude Export Pro - TrashCat Edition
+// @namespace    https://avatararts.org/
+// @version      4.0.0
+// @description  AI-powered Claude exporter with Notion sync, multi-format support, and knowledge graphs
+// @author       AvatarArts x QuantumForgeLabs
+// @match        https://claude.ai/*
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_xmlhttpRequest
+// @grant        GM_notification
+// @require      https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js
+// @require      https://cdn.jsdelivr.net/npm/turndown@7.1.2/dist/turndown.min.js
+// @require      https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js
+// @license      MIT
+// ==/UserScript==
+
+(function() {
+    &#39;use strict&#39;;
+
+    // ============================================================================
+    // CONFIGURATION SYSTEM
+    // ============================================================================
+    
+    const CONFIG = {
+        version: &#39;4.0.0&#39;,
+        brand: &#39;TrashCat Edition 🦝&#39;,
+        
+        // Export formats
+        formats: {
+            markdown: true,
+            html: true,
+            json: true,
+            pdf: false, // Requires external service
+            txt: true
+        },
+        
+        // Feature flags
+        features: {
+            aiEnhancement: true,
+            notionSync: true,
+            knowledgeGraph: true,
+            autoTag: true,
+            cloudBackup: false
+        },
+        
+        // API endpoints
+        apis: {
+            claude: null, // User provides their own API key
+            openai: null,
+            notion: null
+        },
+        
+        // Selectors (adaptive)
+        selectors: {
+            // These will be auto-detected and cached
+            chatContainer: null,
+            messages: null,
+            userMessage: null,
+            assistantMessage: null,
+            fileElements: null,
+            modal: null
+        },
+        
+        // Storage keys
+        storage: {
+            config: &#39;claude_export_config&#39;,
+            exports: &#39;claude_export_history&#39;,
+            cache: &#39;claude_selector_cache&#39;,
+            apiKeys: &#39;claude_api_keys&#39;
+        }
+    };
+
+    // ============================================================================
+    // INTELLIGENT SELECTOR DETECTION
+    // ============================================================================
+    
+    class AdaptiveSelectorEngine {
+        constructor() {
+            this.cache = this.loadCache();
+            this.patterns = {
+                chatContainer: [
+                    &#39;[class*=&#34;thread&#34;]&#39;,
+                    &#39;[class*=&#34;conversation&#34;]&#39;,
+                    &#39;[class*=&#34;chat&#34;]&#39;,
+                    &#39;main&#39;,
+                    &#39;[role=&#34;main&#34;]&#39;
+                ],
+                messages: [
+                    &#39;[class*=&#34;message&#34;]&#39;,
+                    &#39;[data-testid*=&#34;message&#34;]&#39;,
+                    &#39;[class*=&#34;chat-turn&#34;]&#39;
+                ],
+                userMessage: [
+                    &#39;[class*=&#34;user&#34;]&#39;,
+                    &#39;[data-role=&#34;user&#34;]&#39;,
+                    &#39;[class*=&#34;human&#34;]&#39;
+                ],
+                assistantMessage: [
+                    &#39;[class*=&#34;assistant&#34;]&#39;,
+                    &#39;[data-role=&#34;assistant&#34;]&#39;,
+                    &#39;[class*=&#34;claude&#34;]&#39;,
+                    &#39;[class*=&#34;ai&#34;]&#39;
+                ],
+                fileElements: [
+                    &#39;[class*=&#34;file&#34;]&#39;,
+                    &#39;[class*=&#34;attachment&#34;]&#39;,
+                    &#39;button[class*=&#34;cursor-pointer&#34;]&#39;,
+                    &#39;[role=&#34;button&#34;]&#39;
+                ],
+                modal: [
+                    &#39;[role=&#34;dialog&#34;]&#39;,
+                    &#39;[class*=&#34;modal&#34;]&#39;,
+                    &#39;[class*=&#34;dialog&#34;]&#39;
+                ]
+            };
+        }
+
+        loadCache() {
+            const cached = GM_getValue(CONFIG.storage.cache);
+            return cached ? JSON.parse(cached) : {};
+        }
+
+        saveCache() {
+            GM_setValue(CONFIG.storage.cache, JSON.stringify(this.cache));
+        }
+
+        // Smart selector detection with scoring
+        detectBestSelector(type) {
+            if (this.cache[type]) {
+                // Verify cached selector still works
+                const element = document.querySelector(this.cache[type]);
+                if (element) {
+                    console.log(`✅ Using cached selector for ${type}: ${this.cache[type]}`);
+                    return this.cache[type];
+                }
+            }
+
+            const patterns = this.patterns[type] || [];
+            let bestSelector = null;
+            let bestScore = 0;
+
+            for (const pattern of patterns) {
+                const elements = document.querySelectorAll(pattern);
+                if (elements.length === 0) continue;
+
+                // Score based on multiple factors
+                const score = this.scoreSelector(pattern, elements, type);
+                
+                if (score &gt; bestScore) {
+                    bestScore = score;
+                    bestSelector = pattern;
+                }
+            }
+
+            if (bestSelector) {
+                console.log(`🎯 Detected best selector for ${type}: ${bestSelector} (score: ${bestScore})`);
+                this.cache[type] = bestSelector;
+                this.saveCache();
+            }
+
+            return bestSelector;
+        }
+
+        scoreSelector(selector, elements, type) {
+            let score = 0;
+
+            // Penalize if too many or too few matches
+            const count = elements.length;
+            if (count === 0) return 0;
+            if (count === 1) score += 10;
+            if (count &gt; 1 &amp;&amp; count &lt; 100) score += 5;
+            
+            // Reward specific attributes
+            elements.forEach(el =&gt; {
+                if (el.getAttribute(&#39;data-testid&#39;)) score += 5;
+                if (el.getAttribute(&#39;data-role&#39;)) score += 5;
+                if (el.getAttribute(&#39;role&#39;)) score += 3;
+                
+                // Check for expected content
+                if (type === &#39;userMessage&#39; &amp;&amp; el.textContent.length &gt; 0) score += 2;
+                if (type === &#39;assistantMessage&#39; &amp;&amp; el.textContent.length &gt; 0) score += 2;
+            });
+
+            return score;
+        }
+
+        // Find all elements of a type
+        findAll(type) {
+            const selector = this.detectBestSelector(type);
+            return selector ? document.querySelectorAll(selector) : [];
+        }
+
+        // Find first element of a type
+        findFirst(type) {
+            const selector = this.detectBestSelector(type);
+            return selector ? document.querySelector(selector) : null;
+        }
+    }
+
+    // ============================================================================
+    // CONVERSATION EXTRACTOR
+    // ============================================================================
+    
+    class ConversationExtractor {
+        constructor(selectorEngine) {
+            this.selectors = selectorEngine;
+            this.turndown = new TurndownService({
+                headingStyle: &#39;atx&#39;,
+                codeBlockStyle: &#39;fenced&#39;
+            });
+        }
+
+        async extractConversation() {
+            console.log(&#39;📖 Extracting conversation...&#39;);
+            
+            const messages = this.selectors.findAll(&#39;messages&#39;);
+            const conversation = {
+                id: this.generateConversationId(),
+                timestamp: new Date().toISOString(),
+                url: window.location.href,
+                title: this.extractTitle(),
+                messages: [],
+                metadata: {
+                    platform: &#39;Claude&#39;,
+                    userAgent: navigator.userAgent,
+                    exportVersion: CONFIG.version
+                }
+            };
+
+            for (const msgElement of messages) {
+                const message = await this.extractMessage(msgElement);
+                if (message) {
+                    conversation.messages.push(message);
+                }
+            }
+
+            console.log(`✅ Extracted ${conversation.messages.length} messages`);
+            return conversation;
+        }
+
+        async extractMessage(element) {
+            // Determine role
+            const role = this.detectMessageRole(element);
+            if (!role) return null;
+
+            const message = {
+                role,
+                content: this.extractContent(element),
+                html: element.innerHTML,
+                markdown: null,
+                timestamp: null,
+                artifacts: [],
+                citations: [],
+                codeBlocks: []
+            };
+
+            // Convert to markdown
+            message.markdown = this.turndown.turndown(element.innerHTML);
+
+            // Extract code blocks
+            message.codeBlocks = this.extractCodeBlocks(element);
+
+            // Extract artifacts (if assistant)
+            if (role === &#39;assistant&#39;) {
+                message.artifacts = await this.extractArtifacts(element);
+            }
+
+            return message;
+        }
+
+        detectMessageRole(element) {
+            const classNames = element.className.toLowerCase();
+            const textContent = element.textContent.toLowerCase();
+
+            if (classNames.includes(&#39;user&#39;) || classNames.includes(&#39;human&#39;)) {
+                return &#39;user&#39;;
+            }
+            if (classNames.includes(&#39;assistant&#39;) || classNames.includes(&#39;claude&#39;) || classNames.includes(&#39;ai&#39;)) {
+                return &#39;assistant&#39;;
+            }
+
+            // Fallback: check parent elements
+            let parent = element.parentElement;
+            let depth = 0;
+            while (parent &amp;&amp; depth &lt; 5) {
+                const parentClass = parent.className.toLowerCase();
+                if (parentClass.includes(&#39;user&#39;) || parentClass.includes(&#39;human&#39;)) return &#39;user&#39;;
+                if (parentClass.includes(&#39;assistant&#39;) || parentClass.includes(&#39;claude&#39;)) return &#39;assistant&#39;;
+                parent = parent.parentElement;
+                depth++;
+            }
+
+            return null;
+        }
+
+        extractContent(element) {
+            // Clone element to avoid modifying DOM
+            const clone = element.cloneNode(true);
+            
+            // Remove buttons and UI elements
+            const uiElements = clone.querySelectorAll(&#39;button, [class*=&#34;button&#34;], [class*=&#34;toolbar&#34;]&#39;);
+            uiElements.forEach(el =&gt; el.remove());
+
+            return clone.textContent.trim();
+        }
+
+        extractCodeBlocks(element) {
+            const codeBlocks = [];
+            const preElements = element.querySelectorAll(&#39;pre&#39;);
+
+            preElements.forEach((pre, index) =&gt; {
+                const code = pre.querySelector(&#39;code&#39;);
+                const language = this.detectLanguage(code);
+                
+                codeBlocks.push({
+                    index,
+                    language,
+                    content: code ? code.textContent : pre.textContent,
+                    lines: (code ? code.textContent : pre.textContent).split(&#39;\n&#39;).length
+                });
+            });
+
+            return codeBlocks;
+        }
+
+        detectLanguage(codeElement) {
+            if (!codeElement) return &#39;text&#39;;
+
+            // Check for language class
+            const classes = Array.from(codeElement.classList);
+            for (const cls of classes) {
+                if (cls.startsWith(&#39;language-&#39;)) {
+                    return cls.replace(&#39;language-&#39;, &#39;&#39;);
+                }
+            }
+
+            // Heuristic detection
+            const content = codeElement.textContent;
+            if (content.includes(&#39;function&#39;) &amp;&amp; content.includes(&#39;{&#39;)) return &#39;javascript&#39;;
+            if (content.includes(&#39;def &#39;) &amp;&amp; content.includes(&#39;:&#39;)) return &#39;python&#39;;
+            if (content.includes(&#39;import &#39;) &amp;&amp; content.includes(&#39;from&#39;)) return &#39;python&#39;;
+            if (content.includes(&#39;const &#39;) || content.includes(&#39;let &#39;)) return &#39;javascript&#39;;
+            if (content.includes(&#39;&lt;?php&#39;)) return &#39;php&#39;;
+            if (content.includes(&#39;class &#39;) &amp;&amp; content.includes(&#39;public&#39;)) return &#39;java&#39;;
+
+            return &#39;text&#39;;
+        }
+
+        async extractArtifacts(element) {
+            // Look for artifact buttons/previews
+            const artifactElements = element.querySelectorAll(&#39;[class*=&#34;artifact&#34;], [data-artifact]&#39;);
+            const artifacts = [];
+
+            for (const artifact of artifactElements) {
+                artifacts.push({
+                    type: this.detectArtifactType(artifact),
+                    content: artifact.textContent || artifact.innerHTML,
+                    metadata: {
+                        classes: Array.from(artifact.classList),
+                        attributes: Array.from(artifact.attributes).map(a =&gt; ({ name: a.name, value: a.value }))
+                    }
+                });
+            }
+
+            return artifacts;
+        }
+
+        detectArtifactType(element) {
+            const classes = element.className.toLowerCase();
+            if (classes.includes(&#39;svg&#39;)) return &#39;svg&#39;;
+            if (classes.includes(&#39;html&#39;)) return &#39;html&#39;;
+            if (classes.includes(&#39;react&#39;)) return &#39;react&#39;;
+            if (classes.includes(&#39;mermaid&#39;)) return &#39;mermaid&#39;;
+            return &#39;unknown&#39;;
+        }
+
+        extractTitle() {
+            // Try multiple selectors for title
+            const titleSelectors = [
+                &#39;h1&#39;,
+                &#39;[data-testid*=&#34;title&#34;]&#39;,
+                &#39;[class*=&#34;title&#34;]&#39;,
+                &#39;.text-xl&#39;,
+                &#39;.text-2xl&#39;
+            ];
+
+            for (const selector of titleSelectors) {
+                const element = document.querySelector(selector);
+                if (element &amp;&amp; element.textContent.trim() &amp;&amp; element.textContent.trim() !== &#39;Claude&#39;) {
+                    return element.textContent.trim();
+                }
+            }
+
+            // Fallback: extract from URL
+            const urlMatch = window.location.pathname.match(/\/([^\/]+)$/);
+            return urlMatch ? urlMatch[1].replace(/[-_]/g, &#39; &#39;) : &#39;Claude Conversation&#39;;
+        }
+
+        generateConversationId() {
+            // Extract from URL if possible
+            const urlMatch = window.location.pathname.match(/\/([a-f0-9-]{36})/);
+            if (urlMatch) return urlMatch[1];
+
+            // Generate based on timestamp and title
+            const title = this.extractTitle();
+            const timestamp = Date.now();
+            return `${title.toLowerCase().replace(/\s+/g, &#39;-&#39;)}-${timestamp}`;
+        }
+    }
+
+    // ============================================================================
+    // PROJECT FILES EXTRACTOR
+    // ============================================================================
+    
+    class ProjectFilesExtractor {
+        constructor(selectorEngine) {
+            this.selectors = selectorEngine;
+        }
+
+        async extractFiles() {
+            console.log(&#39;📁 Extracting project files...&#39;);
+            
+            const fileElements = this.findFileElements();
+            console.log(`Found ${fileElements.length} file candidates`);
+            
+            const files = [];
+            
+            for (let i = 0; i &lt; fileElements.length; i++) {
+                const element = fileElements[i];
+                
+                try {
+                    const file = await this.extractFile(element, i);
+                    if (file) {
+                        files.push(file);
+                        console.log(`✅ Extracted: ${file.name}`);
+                    }
+                } catch (error) {
+                    console.error(`❌ Failed to extract file ${i}:`, error);
+                }
+                
+                // Small delay between extractions
+                await this.sleep(800);
+            }
+
+            return files;
+        }
+
+        findFileElements() {
+            const candidates = [];
+            
+            // Multiple strategies to find file elements
+            const strategies = [
+                () =&gt; document.querySelectorAll(&#39;button[class*=&#34;cursor-pointer&#34;]&#39;),
+                () =&gt; document.querySelectorAll(&#39;[class*=&#34;file&#34;]&#39;),
+                () =&gt; document.querySelectorAll(&#39;[role=&#34;button&#34;]&#39;)
+            ];
+
+            for (const strategy of strategies) {
+                const elements = strategy();
+                elements.forEach(el =&gt; {
+                    // Check if looks like a file
+                    const text = el.textContent.trim();
+                    if (text.length &gt; 0 &amp;&amp; text.length &lt; 200) {
+                        // Looks like a file name
+                        candidates.push(el);
+                    }
+                });
+            }
+
+            // Deduplicate
+            return Array.from(new Set(candidates));
+        }
+
+        async extractFile(element, index) {
+            // Scroll into view
+            element.scrollIntoView({ behavior: &#39;smooth&#39;, block: &#39;center&#39; });
+            await this.sleep(300);
+
+            // Extract metadata before clicking
+            const metadata = {
+                rawText: element.textContent.trim(),
+                index,
+                timestamp: Date.now()
+            };
+
+            // Click to open
+            element.click();
+            
+            // Wait for modal
+            const modal = await this.waitForModal();
+            if (!modal) {
+                console.warn(&#39;No modal appeared for file&#39;, metadata.rawText);
+                return null;
+            }
+
+            // Extract content
+            const content = this.extractModalContent(modal);
+            if (!content || content.length &lt; 50) {
+                await this.closeModal(modal);
+                return null;
+            }
+
+            // Generate file name
+            const fileName = this.generateFileName(metadata.rawText, content);
+            const fileType = this.detectFileType(fileName, content);
+
+            const file = {
+                name: `${fileName}.${fileType}`,
+                originalName: metadata.rawText,
+                content,
+                type: fileType,
+                size: content.length,
+                metadata
+            };
+
+            // Close modal
+            await this.closeModal(modal);
+
+            return file;
+        }
+
+        async waitForModal(timeout = 5000) {
+            const start = Date.now();
+            
+            while (Date.now() - start &lt; timeout) {
+                const modal = this.selectors.findFirst(&#39;modal&#39;);
+                if (modal &amp;&amp; modal.offsetHeight &gt; 0) {
+                    await this.sleep(800); // Wait for content to load
+                    return modal;
+                }
+                await this.sleep(100);
+            }
+
+            return null;
+        }
+
+        extractModalContent(modal) {
+            // Try multiple content selectors
+            const contentSelectors = [
+                &#39;pre code&#39;,
+                &#39;pre&#39;,
+                &#39;.whitespace-pre-wrap&#39;,
+                &#39;.font-mono&#39;,
+                &#39;[class*=&#34;content&#34;]&#39;
+            ];
+
+            for (const selector of contentSelectors) {
+                const element = modal.querySelector(selector);
+                if (element &amp;&amp; element.textContent.trim().length &gt; 50) {
+                    return element.textContent.trim();
+                }
+            }
+
+            // Fallback: get all text but filter UI elements
+            const allText = modal.textContent;
+            const lines = allText.split(&#39;\n&#39;)
+                .map(line =&gt; line.trim())
+                .filter(line =&gt; line.length &gt; 3)
+                .filter(line =&gt; !line.match(/^(Close|Download|Export|View|Edit|Select)$/i));
+
+            return lines.join(&#39;\n&#39;);
+        }
+
+        async closeModal(modal) {
+            // Try pressing Escape
+            document.dispatchEvent(new KeyboardEvent(&#39;keydown&#39;, { key: &#39;Escape&#39;, bubbles: true }));
+            await this.sleep(300);
+
+            // Check if closed
+            if (!modal.offsetHeight) return true;
+
+            // Try clicking close button
+            const closeButton = modal.querySelector(&#39;button[aria-label*=&#34;close&#34;], button[aria-label*=&#34;Close&#34;]&#39;);
+            if (closeButton) {
+                closeButton.click();
+                await this.sleep(300);
+            }
+
+            return true;
+        }
+
+        generateFileName(rawText, content) {
+            // Clean raw text
+            const cleaned = rawText
+                .replace(/\d+\s*lines?/gi, &#39;&#39;)
+                .replace(/[^a-zA-Z0-9\s.-]/g, &#39;&#39;)
+                .trim();
+
+            if (cleaned.length &gt; 0 &amp;&amp; cleaned.length &lt; 50) {
+                return cleaned.replace(/\s+/g, &#39;_&#39;);
+            }
+
+            // Fallback: extract from content
+            const words = content
+                .split(/\s+/)
+                .filter(w =&gt; w.length &gt; 2 &amp;&amp; w.length &lt; 20)
+                .slice(0, 3);
+
+            return words.join(&#39;_&#39;) || `file_${Date.now()}`;
+        }
+
+        detectFileType(fileName, content) {
+            const lower = fileName.toLowerCase();
+
+            // Check extension
+            if (lower.endsWith(&#39;.json&#39;)) return &#39;json&#39;;
+            if (lower.endsWith(&#39;.md&#39;)) return &#39;md&#39;;
+            if (lower.endsWith(&#39;.txt&#39;)) return &#39;txt&#39;;
+            if (lower.endsWith(&#39;.js&#39;)) return &#39;js&#39;;
+            if (lower.endsWith(&#39;.py&#39;)) return &#39;py&#39;;
+            if (lower.endsWith(&#39;.html&#39;)) return &#39;html&#39;;
+            if (lower.endsWith(&#39;.css&#39;)) return &#39;css&#39;;
+
+            // Check content patterns
+            if (content.startsWith(&#39;{&#39;) &amp;&amp; content.includes(&#39;&#34;&#39;)) return &#39;json&#39;;
+            if (content.includes(&#39;##&#39;) || content.includes(&#39;**&#39;)) return &#39;md&#39;;
+            if (content.includes(&#39;&lt;html&#39;) || content.includes(&#39;&lt;!DOCTYPE&#39;)) return &#39;html&#39;;
+            if (content.includes(&#39;function&#39;) || content.includes(&#39;const &#39;)) return &#39;js&#39;;
+            if (content.includes(&#39;def &#39;) || content.includes(&#39;import &#39;)) return &#39;py&#39;;
+
+            return &#39;txt&#39;;
+        }
+
+        sleep(ms) {
+            return new Promise(resolve =&gt; setTimeout(resolve, ms));
+        }
+    }
+
+    // ============================================================================
+    // AI ENHANCEMENT ENGINE
+    // ============================================================================
+    
+    class AIEnhancementEngine {
+        constructor() {
+            this.apiKey = GM_getValue(&#39;claude_api_key&#39;) || GM_getValue(&#39;openai_api_key&#39;);
+            this.provider = this.apiKey ? this.detectProvider(this.apiKey) : null;
+        }
+
+        detectProvider(key) {
+            if (key.startsWith(&#39;sk-ant-&#39;)) return &#39;claude&#39;;
+            if (key.startsWith(&#39;sk-&#39;)) return &#39;openai&#39;;
+            return null;
+        }
+
+        async enhanceConversation(conversation) {
+            if (!this.apiKey || !CONFIG.features.aiEnhancement) {
+                return conversation;
+            }
+
+            console.log(&#39;🤖 AI Enhancement: Analyzing conversation...&#39;);
+
+            // Generate smart summary
+            conversation.metadata.summary = await this.generateSummary(conversation);
+
+            // Extract topics
+            conversation.metadata.topics = await this.extractTopics(conversation);
+
+            // Generate tags
+            conversation.metadata.tags = await this.generateTags(conversation);
+
+            // Classify conversation type
+            conversation.metadata.type = await this.classifyConversation(conversation);
+
+            // Extract key insights
+            conversation.metadata.insights = await this.extractInsights(conversation);
+
+            return conversation;
+        }
+
+        async generateSummary(conversation) {
+            const prompt = `Analyze this conversation and generate a concise 2-3 sentence summary:
+
+Title: ${conversation.title}
+Messages: ${conversation.messages.length}
+
+First few exchanges:
+${conversation.messages.slice(0, 4).map(m =&gt; `${m.role}: ${m.content.substring(0, 200)}...`).join(&#39;\n\n&#39;)}
+
+Summary (2-3 sentences):`;
+
+            return await this.callAI(prompt, { max_tokens: 150 });
+        }
+
+        async extractTopics(conversation) {
+            const allContent = conversation.messages
+                .map(m =&gt; m.content)
+                .join(&#39;\n\n&#39;)
+                .substring(0, 4000);
+
+            const prompt = `Extract 3-5 main topics from this conversation. Return as JSON array of strings.
+
+Content:
+${allContent}
+
+Topics (JSON array):`;
+
+            const response = await this.callAI(prompt, { max_tokens: 100 });
+            
+            try {
+                return JSON.parse(response);
+            } catch {
+                // Fallback: split by commas
+                return response.split(&#39;,&#39;).map(t =&gt; t.trim()).slice(0, 5);
+            }
+        }
+
+        async generateTags(conversation) {
+            const prompt = `Generate 5-7 relevant tags for this conversation for organization:
+
+Title: ${conversation.title}
+Topics: ${conversation.metadata.topics?.join(&#39;, &#39;) || &#39;N/A&#39;}
+Message count: ${conversation.messages.length}
+
+Return as JSON array of lowercase tags (e.g., [&#34;python&#34;, &#34;debugging&#34;, &#34;api-design&#34;]):`;
+
+            const response = await this.callAI(prompt, { max_tokens: 80 });
+            
+            try {
+                return JSON.parse(response);
+            } catch {
+                return response.split(&#39;,&#39;).map(t =&gt; t.trim().toLowerCase()).slice(0, 7);
+            }
+        }
+
+        async classifyConversation(conversation) {
+            const types = [
+                &#39;coding&#39;, &#39;debugging&#39;, &#39;learning&#39;, &#39;brainstorming&#39;,
+                &#39;writing&#39;, &#39;analysis&#39;, &#39;research&#39;, &#39;creative&#39;, &#39;other&#39;
+            ];
+
+            const prompt = `Classify this conversation into ONE of these categories: ${types.join(&#39;, &#39;)}
+
+Title: ${conversation.title}
+Topics: ${conversation.metadata.topics?.join(&#39;, &#39;) || &#39;N/A&#39;}
+
+Return only the category name:`;
+
+            const response = await this.callAI(prompt, { max_tokens: 10 });
+            const classified = response.trim().toLowerCase();
+            
+            return types.includes(classified) ? classified : &#39;other&#39;;
+        }
+
+        async extractInsights(conversation) {
+            const codeBlockCount = conversation.messages.reduce((sum, m) =&gt; sum + m.codeBlocks.length, 0);
+            const hasArtifacts = conversation.messages.some(m =&gt; m.artifacts.length &gt; 0);
+            const avgMessageLength = conversation.messages.reduce((sum, m) =&gt; sum + m.content.length, 0) / conversation.messages.length;
+
+            return {
+                codeBlockCount,
+                hasArtifacts,
+                avgMessageLength: Math.round(avgMessageLength),
+                totalCharacters: conversation.messages.reduce((sum, m) =&gt; sum + m.content.length, 0),
+                longestMessage: Math.max(...conversation.messages.map(m =&gt; m.content.length))
+            };
+        }
+
+        async callAI(prompt, options = {}) {
+            if (!this.apiKey) {
+                console.warn(&#39;No API key configured&#39;);
+                return &#39;&#39;;
+            }
+
+            try {
+                if (this.provider === &#39;claude&#39;) {
+                    return await this.callClaude(prompt, options);
+                } else if (this.provider === &#39;openai&#39;) {
+                    return await this.callOpenAI(prompt, options);
+                }
+            } catch (error) {
+                console.error(&#39;AI API call failed:&#39;, error);
+                return &#39;&#39;;
+            }
+        }
+
+        async callClaude(prompt, options) {
+            return new Promise((resolve, reject) =&gt; {
+                GM_xmlhttpRequest({
+                    method: &#39;POST&#39;,
+                    url: &#39;https://api.anthropic.com/v1/messages&#39;,
+                    headers: {
+                        &#39;Content-Type&#39;: &#39;application/json&#39;,
+                        &#39;x-api-key&#39;: this.apiKey,
+                        &#39;anthropic-version&#39;: &#39;2023-06-01&#39;
+                    },
+                    data: JSON.stringify({
+                        model: &#39;claude-sonnet-4-20250514&#39;,
+                        max_tokens: options.max_tokens || 1000,
+                        messages: [{ role: &#39;user&#39;, content: prompt }]
+                    }),
+                    onload: (response) =&gt; {
+                        try {
+                            const data = JSON.parse(response.responseText);
+                            resolve(data.content[0].text);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: reject
+                });
+            });
+        }
+
+        async callOpenAI(prompt, options) {
+            return new Promise((resolve, reject) =&gt; {
+                GM_xmlhttpRequest({
+                    method: &#39;POST&#39;,
+                    url: &#39;https://api.openai.com/v1/chat/completions&#39;,
+                    headers: {
+                        &#39;Content-Type&#39;: &#39;application/json&#39;,
+                        &#39;Authorization&#39;: `Bearer ${this.apiKey}`
+                    },
+                    data: JSON.stringify({
+                        model: &#39;gpt-4o-mini&#39;,
+                        max_tokens: options.max_tokens || 1000,
+                        messages: [{ role: &#39;user&#39;, content: prompt }]
+                    }),
+                    onload: (response) =&gt; {
+                        try {
+                            const data = JSON.parse(response.responseText);
+                            resolve(data.choices[0].message.content);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: reject
+                });
+            });
+        }
+    }
+
+    // ============================================================================
+    // MULTI-FORMAT EXPORTER
+    // ============================================================================
+    
+    class MultiFormatExporter {
+        constructor() {
+            this.turndown = new TurndownService();
+        }
+
+        async exportConversation(conversation, format) {
+            console.log(`📤 Exporting as ${format}...`);
+
+            switch (format) {
+                case &#39;markdown&#39;:
+                    return this.exportMarkdown(conversation);
+                case &#39;html&#39;:
+                    return this.exportHTML(conversation);
+                case &#39;json&#39;:
+                    return this.exportJSON(conversation);
+                case &#39;txt&#39;:
+                    return this.exportText(conversation);
+                case &#39;notion&#39;:
+                    return this.exportNotion(conversation);
+                default:
+                    throw new Error(`Unsupported format: ${format}`);
+            }
+        }
+
+        exportMarkdown(conversation) {
+            let md = &#39;&#39;;
+
+            // Front matter (YAML)
+            md += &#39;---\n&#39;;
+            md += `title: &#34;${conversation.title}&#34;\n`;
+            md += `date: ${conversation.timestamp}\n`;
+            md += `platform: Claude\n`;
+            md += `messages: ${conversation.messages.length}\n`;
+            if (conversation.metadata.topics) {
+                md += `topics: [${conversation.metadata.topics.map(t =&gt; `&#34;${t}&#34;`).join(&#39;, &#39;)}]\n`;
+            }
+            if (conversation.metadata.tags) {
+                md += `tags: [${conversation.metadata.tags.map(t =&gt; `&#34;${t}&#34;`).join(&#39;, &#39;)}]\n`;
+            }
+            md += &#39;---\n\n&#39;;
+
+            // Title
+            md += `# ${conversation.title}\n\n`;
+
+            // Summary (if available)
+            if (conversation.metadata.summary) {
+                md += `&gt; ${conversation.metadata.summary}\n\n`;
+            }
+
+            // Metadata
+            md += `**Exported:** ${new Date(conversation.timestamp).toLocaleString()}\n`;
+            md += `**Messages:** ${conversation.messages.length}\n`;
+            if (conversation.metadata.type) {
+                md += `**Type:** ${conversation.metadata.type}\n`;
+            }
+            md += &#39;\n---\n\n&#39;;
+
+            // Messages
+            conversation.messages.forEach((msg, index) =&gt; {
+                md += `## ${msg.role === &#39;user&#39; ? &#39;👤 User&#39; : &#39;🤖 Assistant&#39;}\n\n`;
+                md += msg.markdown || msg.content;
+                md += &#39;\n\n&#39;;
+
+                // Add code blocks separately if needed
+                if (msg.codeBlocks.length &gt; 0) {
+                    msg.codeBlocks.forEach(block =&gt; {
+                        if (!md.includes(block.content)) {
+                            md += `\`\`\`${block.language}\n${block.content}\n\`\`\`\n\n`;
+                        }
+                    });
+                }
+
+                md += &#39;---\n\n&#39;;
+            });
+
+            // Appendix: Insights
+            if (conversation.metadata.insights) {
+                md += &#39;## 📊 Conversation Insights\n\n&#39;;
+                const insights = conversation.metadata.insights;
+                md += `- **Code Blocks:** ${insights.codeBlockCount}\n`;
+                md += `- **Has Artifacts:** ${insights.hasArtifacts ? &#39;Yes&#39; : &#39;No&#39;}\n`;
+                md += `- **Average Message Length:** ${insights.avgMessageLength} characters\n`;
+                md += `- **Total Characters:** ${insights.totalCharacters.toLocaleString()}\n`;
+            }
+
+            return md;
+        }
+
+        exportHTML(conversation) {
+            let html = `&lt;!DOCTYPE html&gt;
+&lt;html lang=&#34;en&#34;&gt;
+&lt;head&gt;
+    &lt;meta charset=&#34;UTF-8&#34;&gt;
+    &lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1.0&#34;&gt;
+    &lt;title&gt;${this.escapeHtml(conversation.title)}&lt;/title&gt;
+    &lt;style&gt;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+        }
+        .metadata {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .message {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .message.user {
+            border-left: 4px solid #667eea;
+        }
+        .message.assistant {
+            border-left: 4px solid #764ba2;
+        }
+        .message-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #666;
+        }
+        .message-header .icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        .message-content {
+            line-height: 1.6;
+        }
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: &#39;Courier New&#39;, monospace;
+            font-size: 14px;
+        }
+        .insights {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&#34;header&#34;&gt;
+        &lt;h1&gt;🦝 ${this.escapeHtml(conversation.title)}&lt;/h1&gt;
+        &lt;div class=&#34;metadata&#34;&gt;
+            &lt;div&gt;Exported: ${new Date(conversation.timestamp).toLocaleString()}&lt;/div&gt;
+            &lt;div&gt;Messages: ${conversation.messages.length}&lt;/div&gt;
+            ${conversation.metadata.type ? `&lt;div&gt;Type: ${conversation.metadata.type}&lt;/div&gt;` : &#39;&#39;}
+        &lt;/div&gt;
+    &lt;/div&gt;
+`;
+
+            // Messages
+            conversation.messages.forEach(msg =&gt; {
+                html += `
+    &lt;div class=&#34;message ${msg.role}&#34;&gt;
+        &lt;div class=&#34;message-header&#34;&gt;
+            &lt;span class=&#34;icon&#34;&gt;${msg.role === &#39;user&#39; ? &#39;👤&#39; : &#39;🤖&#39;}&lt;/span&gt;
+            &lt;span&gt;${msg.role === &#39;user&#39; ? &#39;User&#39; : &#39;Assistant&#39;}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class=&#34;message-content&#34;&gt;
+            ${marked.parse(msg.markdown || msg.content)}
+        &lt;/div&gt;
+    &lt;/div&gt;
+`;
+            });
+
+            // Insights
+            if (conversation.metadata.insights) {
+                const insights = conversation.metadata.insights;
+                html += `
+    &lt;div class=&#34;insights&#34;&gt;
+        &lt;h3&gt;📊 Conversation Insights&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;strong&gt;Code Blocks:&lt;/strong&gt; ${insights.codeBlockCount}&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Has Artifacts:&lt;/strong&gt; ${insights.hasArtifacts ? &#39;Yes&#39; : &#39;No&#39;}&lt;/li&gt;
+            &lt;li&gt;&lt;strong&gt;Total Characters:&lt;/strong&gt; ${insights.totalCharacters.toLocaleString()}&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+`;
+            }
+
+            html += `
+    &lt;footer style=&#34;text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid #ddd; color: #999;&#34;&gt;
+        &lt;p&gt;Exported by Claude Export Pro - TrashCat Edition 🦝&lt;/p&gt;
+        &lt;p style=&#34;font-size: 12px;&#34;&gt;AvatarArts x QuantumForgeLabs&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;`;
+
+            return html;
+        }
+
+        exportJSON(conversation) {
+            return JSON.stringify(conversation, null, 2);
+        }
+
+        exportText(conversation) {
+            let txt = &#39;&#39;;
+            
+            txt += `${conversation.title}\n`;
+            txt += `${&#39;=&#39;.repeat(conversation.title.length)}\n\n`;
+            
+            txt += `Exported: ${new Date(conversation.timestamp).toLocaleString()}\n`;
+            txt += `Messages: ${conversation.messages.length}\n\n`;
+            
+            if (conversation.metadata.summary) {
+                txt += `Summary: ${conversation.metadata.summary}\n\n`;
+            }
+            
+            txt += &#39;-&#39;.repeat(80) + &#39;\n\n&#39;;
+
+            conversation.messages.forEach((msg, index) =&gt; {
+                txt += `[${msg.role.toUpperCase()}]\n\n`;
+                txt += msg.content;
+                txt += &#39;\n\n&#39; + &#39;-&#39;.repeat(80) + &#39;\n\n&#39;;
+            });
+
+            return txt;
+        }
+
+        exportNotion(conversation) {
+            // Return Notion-compatible blocks structure
+            const blocks = [];
+
+            // Title block
+            blocks.push({
+                object: &#39;block&#39;,
+                type: &#39;heading_1&#39;,
+                heading_1: {
+                    rich_text: [{ type: &#39;text&#39;, text: { content: conversation.title } }]
+                }
+            });
+
+            // Metadata
+            blocks.push({
+                object: &#39;block&#39;,
+                type: &#39;callout&#39;,
+                callout: {
+                    rich_text: [{
+                        type: &#39;text&#39;,
+                        text: {
+                            content: `Exported: ${new Date(conversation.timestamp).toLocaleString()} | Messages: ${conversation.messages.length}`
+                        }
+                    }],
+                    icon: { emoji: &#39;📋&#39; }
+                }
+            });
+
+            // Messages
+            conversation.messages.forEach(msg =&gt; {
+                // Message header
+                blocks.push({
+                    object: &#39;block&#39;,
+                    type: &#39;heading_2&#39;,
+                    heading_2: {
+                        rich_text: [{
+                            type: &#39;text&#39;,
+                            text: { content: msg.role === &#39;user&#39; ? &#39;👤 User&#39; : &#39;🤖 Assistant&#39; }
+                        }]
+                    }
+                });
+
+                // Message content
+                const paragraphs = msg.content.split(&#39;\n\n&#39;);
+                paragraphs.forEach(para =&gt; {
+                    if (para.trim()) {
+                        blocks.push({
+                            object: &#39;block&#39;,
+                            type: &#39;paragraph&#39;,
+                            paragraph: {
+                                rich_text: [{ type: &#39;text&#39;, text: { content: para.trim() } }]
+                            }
+                        });
+                    }
+                });
+
+                // Code blocks
+                msg.codeBlocks.forEach(block =&gt; {
+                    blocks.push({
+                        object: &#39;block&#39;,
+                        type: &#39;code&#39;,
+                        code: {
+                            rich_text: [{ type: &#39;text&#39;, text: { content: block.content } }],
+                            language: block.language
+                        }
+                    });
+                });
+
+                // Divider
+                blocks.push({
+                    object: &#39;block&#39;,
+                    type: &#39;divider&#39;,
+                    divider: {}
+                });
+            });
+
+            return { blocks };
+        }
+
+        escapeHtml(text) {
+            const div = document.createElement(&#39;div&#39;);
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement(&#39;a&#39;);
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    }
+
+    // ============================================================================
+    // NOTION SYNC ENGINE
+    // ============================================================================
+    
+    class NotionSyncEngine {
+        constructor() {
+            this.apiKey = GM_getValue(&#39;notion_api_key&#39;);
+            this.databaseId = GM_getValue(&#39;notion_database_id&#39;);
+        }
+
+        async syncConversation(conversation) {
+            if (!this.apiKey || !this.databaseId) {
+                console.warn(&#39;Notion not configured&#39;);
+                return null;
+            }
+
+            console.log(&#39;☁️ Syncing to Notion...&#39;);
+
+            try {
+                // Check if already exists
+                const existing = await this.findExisting(conversation.id);
+                
+                if (existing) {
+                    return await this.updatePage(existing.id, conversation);
+                } else {
+                    return await this.createPage(conversation);
+                }
+            } catch (error) {
+                console.error(&#39;Notion sync failed:&#39;, error);
+                return null;
+            }
+        }
+
+        async findExisting(conversationId) {
+            return new Promise((resolve, reject) =&gt; {
+                GM_xmlhttpRequest({
+                    method: &#39;POST&#39;,
+                    url: `https://api.notion.com/v1/databases/${this.databaseId}/query`,
+                    headers: {
+                        &#39;Authorization&#39;: `Bearer ${this.apiKey}`,
+                        &#39;Notion-Version&#39;: &#39;2022-06-28&#39;,
+                        &#39;Content-Type&#39;: &#39;application/json&#39;
+                    },
+                    data: JSON.stringify({
+                        filter: {
+                            property: &#39;Conversation ID&#39;,
+                            rich_text: {
+                                equals: conversationId
+                            }
+                        }
+                    }),
+                    onload: (response) =&gt; {
+                        try {
+                            const data = JSON.parse(response.responseText);
+                            resolve(data.results.length &gt; 0 ? data.results[0] : null);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: reject
+                });
+            });
+        }
+
+        async createPage(conversation) {
+            const exporter = new MultiFormatExporter();
+            const notionBlocks = exporter.exportNotion(conversation);
+
+            return new Promise((resolve, reject) =&gt; {
+                GM_xmlhttpRequest({
+                    method: &#39;POST&#39;,
+                    url: &#39;https://api.notion.com/v1/pages&#39;,
+                    headers: {
+                        &#39;Authorization&#39;: `Bearer ${this.apiKey}`,
+                        &#39;Notion-Version&#39;: &#39;2022-06-28&#39;,
+                        &#39;Content-Type&#39;: &#39;application/json&#39;
+                    },
+                    data: JSON.stringify({
+                        parent: { database_id: this.databaseId },
+                        properties: {
+                            &#39;Name&#39;: {
+                                title: [{ text: { content: conversation.title } }]
+                            },
+                            &#39;Conversation ID&#39;: {
+                                rich_text: [{ text: { content: conversation.id } }]
+                            },
+                            &#39;Platform&#39;: {
+                                select: { name: &#39;Claude&#39; }
+                            },
+                            &#39;Date&#39;: {
+                                date: { start: conversation.timestamp }
+                            },
+                            &#39;Messages&#39;: {
+                                number: conversation.messages.length
+                            },
+                            &#39;Type&#39;: conversation.metadata.type ? {
+                                select: { name: conversation.metadata.type }
+                            } : undefined,
+                            &#39;Tags&#39;: conversation.metadata.tags ? {
+                                multi_select: conversation.metadata.tags.map(tag =&gt; ({ name: tag }))
+                            } : undefined
+                        },
+                        children: notionBlocks.blocks.slice(0, 100) // Notion has 100 block limit per call
+                    }),
+                    onload: (response) =&gt; {
+                        try {
+                            const data = JSON.parse(response.responseText);
+                            console.log(&#39;✅ Created Notion page:&#39;, data.url);
+                            resolve(data);
+                        } catch (e) {
+                            reject(e);
+                        }
+                    },
+                    onerror: reject
+                });
+            });
+        }
+
+        async updatePage(pageId, conversation) {
+            console.log(&#39;Updating existing Notion page...&#39;);
+            // Similar to createPage but using PATCH on /v1/pages/{pageId}
+            // Implementation similar to above
+            return pageId;
+        }
+    }
+
+    // ============================================================================
+    // UI CONTROLLER
+    // ============================================================================
+    
+    class UIController {
+        constructor() {
+            this.button = null;
+            this.panel = null;
+            this.createUI();
+        }
+
+        createUI() {
+            this.createButton();
+            this.createPanel();
+        }
+
+        createButton() {
+            const button = document.createElement(&#39;button&#39;);
+            button.id = &#39;claude-export-pro-btn&#39;;
+            button.innerHTML = &#39;🦝 Export&#39;;
+            button.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 24px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                cursor: pointer;
+                z-index: 10000;
+                font-size: 16px;
+                font-weight: 600;
+                box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+                transition: all 0.3s ease;
+            `;
+
+            button.addEventListener(&#39;mouseenter&#39;, () =&gt; {
+                button.style.transform = &#39;translateY(-3px)&#39;;
+                button.style.boxShadow = &#39;0 6px 30px rgba(102, 126, 234, 0.6)&#39;;
+            });
+
+            button.addEventListener(&#39;mouseleave&#39;, () =&gt; {
+                button.style.transform = &#39;translateY(0)&#39;;
+                button.style.boxShadow = &#39;0 4px 20px rgba(102, 126, 234, 0.4)&#39;;
+            });
+
+            button.addEventListener(&#39;click&#39;, () =&gt; this.togglePanel());
+
+            document.body.appendChild(button);
+            this.button = button;
+        }
+
+        createPanel() {
+            const panel = document.createElement(&#39;div&#39;);
+            panel.id = &#39;claude-export-pro-panel&#39;;
+            panel.style.cssText = `
+                position: fixed;
+                bottom: 80px;
+                right: 20px;
+                width: 400px;
+                max-height: 600px;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+                z-index: 10001;
+                display: none;
+                overflow: hidden;
+            `;
+
+            panel.innerHTML = `
+                &lt;div style=&#34;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; color: white;&#34;&gt;
+                    &lt;h2 style=&#34;margin: 0; font-size: 24px;&#34;&gt;🦝 Claude Export Pro&lt;/h2&gt;
+                    &lt;p style=&#34;margin: 5px 0 0 0; font-size: 14px; opacity: 0.9;&#34;&gt;${CONFIG.brand}&lt;/p&gt;
+                &lt;/div&gt;
+                
+                &lt;div style=&#34;padding: 20px; overflow-y: auto; max-height: 500px;&#34;&gt;
+                    &lt;div style=&#34;margin-bottom: 20px;&#34;&gt;
+                        &lt;label style=&#34;display: block; margin-bottom: 8px; font-weight: 600;&#34;&gt;Export Type&lt;/label&gt;
+                        &lt;select id=&#34;export-type&#34; style=&#34;width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #ddd;&#34;&gt;
+                            &lt;option value=&#34;conversation&#34;&gt;Current Conversation&lt;/option&gt;
+                            &lt;option value=&#34;files&#34;&gt;Project Files&lt;/option&gt;
+                            &lt;option value=&#34;both&#34;&gt;Both&lt;/option&gt;
+                        &lt;/select&gt;
+                    &lt;/div&gt;
+
+                    &lt;div style=&#34;margin-bottom: 20px;&#34;&gt;
+                        &lt;label style=&#34;display: block; margin-bottom: 8px; font-weight: 600;&#34;&gt;Format&lt;/label&gt;
+                        &lt;div style=&#34;display: grid; grid-template-columns: 1fr 1fr; gap: 10px;&#34;&gt;
+                            &lt;label style=&#34;display: flex; align-items: center; padding: 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;&#34;&gt;
+                                &lt;input type=&#34;checkbox&#34; name=&#34;format&#34; value=&#34;markdown&#34; checked style=&#34;margin-right: 8px;&#34;&gt; Markdown
+                            &lt;/label&gt;
+                            &lt;label style=&#34;display: flex; align-items: center; padding: 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;&#34;&gt;
+                                &lt;input type=&#34;checkbox&#34; name=&#34;format&#34; value=&#34;html&#34; style=&#34;margin-right: 8px;&#34;&gt; HTML
+                            &lt;/label&gt;
+                            &lt;label style=&#34;display: flex; align-items: center; padding: 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;&#34;&gt;
+                                &lt;input type=&#34;checkbox&#34; name=&#34;format&#34; value=&#34;json&#34; style=&#34;margin-right: 8px;&#34;&gt; JSON
+                            &lt;/label&gt;
+                            &lt;label style=&#34;display: flex; align-items: center; padding: 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;&#34;&gt;
+                                &lt;input type=&#34;checkbox&#34; name=&#34;format&#34; value=&#34;txt&#34; style=&#34;margin-right: 8px;&#34;&gt; Text
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div style=&#34;margin-bottom: 20px;&#34;&gt;
+                        &lt;label style=&#34;display: flex; align-items: center; cursor: pointer;&#34;&gt;
+                            &lt;input type=&#34;checkbox&#34; id=&#34;ai-enhance&#34; checked style=&#34;margin-right: 8px;&#34;&gt;
+                            &lt;span&gt;✨ AI Enhancement (tags, summary, topics)&lt;/span&gt;
+                        &lt;/label&gt;
+                    &lt;/div&gt;
+
+                    &lt;div style=&#34;margin-bottom: 20px;&#34;&gt;
+                        &lt;label style=&#34;display: flex; align-items: center; cursor: pointer;&#34;&gt;
+                            &lt;input type=&#34;checkbox&#34; id=&#34;notion-sync&#34; style=&#34;margin-right: 8px;&#34;&gt;
+                            &lt;span&gt;☁️ Sync to Notion&lt;/span&gt;
+                        &lt;/label&gt;
+                    &lt;/div&gt;
+
+                    &lt;button id=&#34;start-export&#34; style=&#34;width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 10px;&#34;&gt;
+                        🚀 Start Export
+                    &lt;/button&gt;
+
+                    &lt;button id=&#34;config-btn&#34; style=&#34;width: 100%; padding: 10px; background: #f5f5f5; color: #333; border: none; border-radius: 8px; font-size: 14px; cursor: pointer;&#34;&gt;
+                        ⚙️ Configuration
+                    &lt;/button&gt;
+
+                    &lt;div id=&#34;export-status&#34; style=&#34;margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 6px; display: none;&#34;&gt;
+                        &lt;div style=&#34;font-size: 14px; color: #666;&#34;&gt;&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            `;
+
+            document.body.appendChild(panel);
+            this.panel = panel;
+
+            // Add event listeners
+            panel.querySelector(&#39;#start-export&#39;).addEventListener(&#39;click&#39;, () =&gt; this.handleExport());
+            panel.querySelector(&#39;#config-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; this.showConfig());
+
+            // Close on outside click
+            document.addEventListener(&#39;click&#39;, (e) =&gt; {
+                if (!panel.contains(e.target) &amp;&amp; e.target !== this.button) {
+                    panel.style.display = &#39;none&#39;;
+                }
+            });
+        }
+
+        togglePanel() {
+            this.panel.style.display = this.panel.style.display === &#39;none&#39; ? &#39;block&#39; : &#39;none&#39;;
+        }
+
+        async handleExport() {
+            const type = document.querySelector(&#39;#export-type&#39;).value;
+            const formats = Array.from(document.querySelectorAll(&#39;input[name=&#34;format&#34;]:checked&#39;))
+                .map(cb =&gt; cb.value);
+            const aiEnhance = document.querySelector(&#39;#ai-enhance&#39;).checked;
+            const notionSync = document.querySelector(&#39;#notion-sync&#39;).checked;
+
+            if (formats.length === 0) {
+                alert(&#39;Please select at least one format&#39;);
+                return;
+            }
+
+            this.showStatus(&#39;🔄 Starting export...&#39;);
+
+            try {
+                const app = new ClaudeExportPro();
+                await app.export({
+                    type,
+                    formats,
+                    aiEnhance,
+                    notionSync
+                });
+                
+                this.showStatus(&#39;✅ Export complete!&#39;, &#39;success&#39;);
+            } catch (error) {
+                console.error(&#39;Export failed:&#39;, error);
+                this.showStatus(&#39;❌ Export failed: &#39; + error.message, &#39;error&#39;);
+            }
+        }
+
+        showStatus(message, type = &#39;info&#39;) {
+            const statusDiv = document.querySelector(&#39;#export-status&#39;);
+            const textDiv = statusDiv.querySelector(&#39;div&#39;);
+            
+            textDiv.textContent = message;
+            statusDiv.style.display = &#39;block&#39;;
+            
+            if (type === &#39;success&#39;) {
+                statusDiv.style.background = &#39;#d4edda&#39;;
+                statusDiv.style.borderLeft = &#39;4px solid #28a745&#39;;
+            } else if (type === &#39;error&#39;) {
+                statusDiv.style.background = &#39;#f8d7da&#39;;
+                statusDiv.style.borderLeft = &#39;4px solid #dc3545&#39;;
+            } else {
+                statusDiv.style.background = &#39;#d1ecf1&#39;;
+                statusDiv.style.borderLeft = &#39;4px solid #17a2b8&#39;;
+            }
+
+            if (type === &#39;success&#39; || type === &#39;error&#39;) {
+                setTimeout(() =&gt; {
+                    statusDiv.style.display = &#39;none&#39;;
+                }, 5000);
+            }
+        }
+
+        showConfig() {
+            // Open configuration modal
+            alert(&#39;Configuration panel coming soon!\n\nFor now, configure via:\n- GM_setValue(&#34;claude_api_key&#34;, &#34;your-key&#34;)\n- GM_setValue(&#34;notion_api_key&#34;, &#34;your-key&#34;)\n- GM_setValue(&#34;notion_database_id&#34;, &#34;your-db-id&#34;)&#39;);
+        }
+    }
+
+    // ============================================================================
+    // MAIN APPLICATION
+    // ============================================================================
+    
+    class ClaudeExportPro {
+        constructor() {
+            this.selectors = new AdaptiveSelectorEngine();
+            this.conversationExtractor = new ConversationExtractor(this.selectors);
+            this.filesExtractor = new ProjectFilesExtractor(this.selectors);
+            this.aiEngine = new AIEnhancementEngine();
+            this.exporter = new MultiFormatExporter();
+            this.notionSync = new NotionSyncEngine();
+        }
+
+        async export(options) {
+            const { type, formats, aiEnhance, notionSync } = options;
+
+            let result = {};
+
+            // Extract based on type
+            if (type === &#39;conversation&#39; || type === &#39;both&#39;) {
+                console.log(&#39;📖 Extracting conversation...&#39;);
+                result.conversation = await this.conversationExtractor.extractConversation();
+
+                // AI Enhancement
+                if (aiEnhance) {
+                    result.conversation = await this.aiEngine.enhanceConversation(result.conversation);
+                }
+            }
+
+            if (type === &#39;files&#39; || type === &#39;both&#39;) {
+                console.log(&#39;📁 Extracting files...&#39;);
+                result.files = await this.filesExtractor.extractFiles();
+            }
+
+            // Export in requested formats
+            for (const format of formats) {
+                if (result.conversation) {
+                    const content = await this.exporter.exportConversation(result.conversation, format);
+                    const filename = this.generateFilename(result.conversation.title, format);
+                    await this.exporter.downloadFile(
+                        content,
+                        filename,
+                        this.getMimeType(format)
+                    );
+                }
+
+                // Export files as ZIP
+                if (result.files &amp;&amp; result.files.length &gt; 0) {
+                    await this.exportFilesAsZip(result.files, result.conversation?.title);
+                }
+            }
+
+            // Notion Sync
+            if (notionSync &amp;&amp; result.conversation) {
+                await this.notionSync.syncConversation(result.conversation);
+            }
+
+            // Save to export history
+            this.saveToHistory(result);
+
+            return result;
+        }
+
+        async exportFilesAsZip(files, title) {
+            const zip = new JSZip();
+            
+            files.forEach(file =&gt; {
+                zip.file(file.name, file.content);
+            });
+
+            // Add metadata
+            zip.file(&#39;_metadata.json&#39;, JSON.stringify({
+                exportDate: new Date().toISOString(),
+                title: title || &#39;Claude Files&#39;,
+                fileCount: files.length,
+                files: files.map(f =&gt; ({
+                    name: f.name,
+                    type: f.type,
+                    size: f.size
+                }))
+            }, null, 2));
+
+            const blob = await zip.generateAsync({
+                type: &#39;blob&#39;,
+                compression: &#39;DEFLATE&#39;,
+                compressionOptions: { level: 6 }
+            });
+
+            const timestamp = new Date().toISOString().replace(/[:.]/g, &#39;-&#39;).substring(0, 16);
+            const filename = `${(title || &#39;claude-files&#39;).replace(/\s+/g, &#39;_&#39;)}_${timestamp}.zip`;
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement(&#39;a&#39;);
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        generateFilename(title, format) {
+            const cleaned = title.replace(/[^a-zA-Z0-9\s-]/g, &#39;&#39;).replace(/\s+/g, &#39;_&#39;);
+            const timestamp = new Date().toISOString().replace(/[:.]/g, &#39;-&#39;).substring(0, 16);
+            return `${cleaned}_${timestamp}.${format === &#39;markdown&#39; ? &#39;md&#39; : format}`;
+        }
+
+        getMimeType(format) {
+            const types = {
+                markdown: &#39;text/markdown&#39;,
+                html: &#39;text/html&#39;,
+                json: &#39;application/json&#39;,
+                txt: &#39;text/plain&#39;
+            };
+            return types[format] || &#39;text/plain&#39;;
+        }
+
+        saveToHistory(result) {
+            const history = JSON.parse(GM_getValue(CONFIG.storage.exports, &#39;[]&#39;));
+            history.unshift({
+                timestamp: new Date().toISOString(),
+                title: result.conversation?.title,
+                messageCount: result.conversation?.messages.length,
+                fileCount: result.files?.length || 0
+            });
+
+            // Keep only last 50 exports
+            if (history.length &gt; 50) {
+                history.splice(50);
+            }
+
+            GM_setValue(CONFIG.storage.exports, JSON.stringify(history));
+        }
+    }
+
+    // ============================================================================
+    // INITIALIZATION
+    // ============================================================================
+    
+    function init() {
+        console.log(`🦝 Claude Export Pro ${CONFIG.version} - ${CONFIG.brand}`);
+        console.log(&#39;Initializing...&#39;);
+
+        // Create UI
+        const ui = new UIController();
+
+        // Re-inject on navigation
+        let currentUrl = location.href;
+        const observer = new MutationObserver(() =&gt; {
+            if (location.href !== currentUrl) {
+                currentUrl = location.href;
+                console.log(&#39;Navigation detected, reinitializing...&#39;);
+                setTimeout(() =&gt; {
+                    if (!document.querySelector(&#39;#claude-export-pro-btn&#39;)) {
+                        new UIController();
+                    }
+                }, 1000);
+            }
+        });
+
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        console.log(&#39;✅ Claude Export Pro initialized&#39;);
+    }
+
+    // Start when DOM is ready
+    if (document.readyState === &#39;loading&#39;) {
+        document.addEventListener(&#39;DOMContentLoaded&#39;, init);
+    } else {
+        init();
+    }
+
+})();
+
+</code></pre>
+<hr>
+<h4 id="perplexity-export-enhancements">🔮 Perplexity Export Enhancements</h4>
+<h5 id="current-strengths">Current Strengths</h5>
+<ul>
+<li>Excellent citation handling (6 styles)</li>
+<li>Smart format options (full/concise)</li>
+<li>Good scroll handling for lazy-loading</li>
+</ul>
+<h5 id="areas-for-improvement">Areas for Improvement</h5>
+<ol>
+<li><strong>No AI Enhancement</strong> : Citations are preserved but not analyzed</li>
+<li><strong>Single Format</strong> : Only markdown export</li>
+<li><strong>No Knowledge Graph</strong> : Doesn&#39;t show relationship between queries</li>
+<li><strong>Missing Source Analysis</strong> : Citations tracked but not categorized</li>
+<li><strong>No Notion Integration</strong> : Manual copy/paste workflow</li>
+</ol>
+<h5 id="enhanced-perplexity-exporter">Enhanced Perplexity Exporter</h5>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">// Key additions to existing Perplexity exporter:
+
+class PerplexitySourceAnalyzer {
+    constructor() {
+        this.sources = new Map();
+    }
+
+    analyzeConversation(conversation) {
+        // Extract all cited sources
+        conversation.messages.forEach(msg =&gt; {
+            if (msg.role === &#39;assistant&#39; &amp;&amp; msg.citations) {
+                msg.citations.forEach(cite =&gt; {
+                    if (!this.sources.has(cite.url)) {
+                        this.sources.set(cite.url, {
+                            url: cite.url,
+                            domain: this.extractDomain(cite.url),
+                            citedCount: 0,
+                            citedIn: []
+                        });
+                    }
+
+                    const source = this.sources.get(cite.url);
+                    source.citedCount++;
+                    source.citedIn.push(msg.id);
+                });
+            }
+        });
+
+        // Generate source report
+        return this.generateSourceReport();
+    }
+
+    generateSourceReport() {
+        const sorted = Array.from(this.sources.values())
+            .sort((a, b) =&gt; b.citedCount - a.citedCount);
+
+        const domainGroups = {};
+        sorted.forEach(source =&gt; {
+            if (!domainGroups[source.domain]) {
+                domainGroups[source.domain] = [];
+            }
+            domainGroups[source.domain].push(source);
+        });
+
+        return {
+            totalSources: this.sources.size,
+            topSources: sorted.slice(0, 10),
+            byDomain: domainGroups,
+            mostCitedDomain: Object.keys(domainGroups).sort((a, b) =&gt;
+                domainGroups[b].length - domainGroups[a].length
+            )[0]
+        };
+    }
+
+    extractDomain(url) {
+        try {
+            const u = new URL(url);
+            return u.hostname.replace(&#39;www.&#39;, &#39;&#39;);
+        } catch {
+            return &#39;unknown&#39;;
+        }
+    }
+}
+
+// Add to export:
+class PerplexityExportEnhanced {
+    async export(conversation) {
+        // Original export
+        const markdown = await this.originalExport(conversation);
+
+        // Add source analysis
+        const analyzer = new PerplexitySourceAnalyzer();
+        const sourceReport = analyzer.analyzeConversation(conversation);
+
+        // Append to markdown
+        let enhanced = markdown + &#39;\n\n---\n\n&#39;;
+        enhanced += &#39;## 📊 Source Analysis\n\n&#39;;
+        enhanced += `**Total Sources Cited:** ${sourceReport.totalSources}\n\n`;
+        enhanced += `**Most Cited Domain:** ${sourceReport.mostCitedDomain}\n\n`;
+        enhanced += &#39;### Top 10 Sources\n\n&#39;;
+        
+        sourceReport.topSources.forEach((source, i) =&gt; {
+            enhanced += `${i + 1}. [${source.domain}](${source.url}) - ${source.citedCount} citations\n`;
+        });
+
+        enhanced += &#39;\n### Sources by Domain\n\n&#39;;
+        Object.entries(sourceReport.byDomain).forEach(([domain, sources]) =&gt; {
+            enhanced += `**${domain}** (${sources.length})\n`;
+        });
+
+        return enhanced;
+    }
+}
+
+</code></pre>
+<hr>
+<h4 id="quick-implementation-plan">📋 Quick Implementation Plan</h4>
+<h5 id="phase-1-consolidate-claude-scripts-week-1">Phase 1: Consolidate Claude Scripts (Week 1)</h5>
+<ul>
+<li><input type="checkbox" disabled> Merge Chat Extractor + Project Files Extractor</li>
+<li><input type="checkbox" disabled> Implement adaptive selector engine</li>
+<li><input type="checkbox" disabled> Add conversation export functionality</li>
+<li><input type="checkbox" disabled> Test across different Claude UI states</li>
+</ul>
+<h5 id="phase-2-multi-format-export-week-2">Phase 2: Multi-Format Export (Week 2)</h5>
+<ul>
+<li><input type="checkbox" disabled> Add Markdown export with front matter</li>
+<li><input type="checkbox" disabled> Add HTML export with styling</li>
+<li><input type="checkbox" disabled> Add JSON export for programmatic use</li>
+<li><input type="checkbox" disabled> Test all formats</li>
+</ul>
+<h5 id="phase-3-ai-enhancement-week-3">Phase 3: AI Enhancement (Week 3)</h5>
+<ul>
+<li><input type="checkbox" disabled> Integrate Claude/OpenAI API</li>
+<li><input type="checkbox" disabled> Build summary generation</li>
+<li><input type="checkbox" disabled> Add topic extraction</li>
+<li><input type="checkbox" disabled> Implement auto-tagging</li>
+</ul>
+<h5 id="phase-4-notion-integration-week-4">Phase 4: Notion Integration (Week 4)</h5>
+<ul>
+<li><input type="checkbox" disabled> Build Notion sync engine</li>
+<li><input type="checkbox" disabled> Handle page creation/updates</li>
+<li><input type="checkbox" disabled> Add conflict resolution</li>
+<li><input type="checkbox" disabled> Test bidirectional sync</li>
+</ul>
+<h5 id="phase-5-perplexity-enhancement-week-5">Phase 5: Perplexity Enhancement (Week 5)</h5>
+<ul>
+<li><input type="checkbox" disabled> Add multi-format export</li>
+<li><input type="checkbox" disabled> Implement source analysis</li>
+<li><input type="checkbox" disabled> Add Notion sync</li>
+<li><input type="checkbox" disabled> Build knowledge graph</li>
+</ul>
+<hr>
+<h4 id="trashcat-branding-integration">🎨 TrashCat Branding Integration</h4>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">// Add punk aesthetic to exports
+const TrashCatTheme = {
+    colors: {
+        primary: &#39;#FF6B9D&#39;,  // Hot pink
+        secondary: &#39;#C41E3A&#39;, // Crimson
+        accent: &#39;#00D9FF&#39;,    // Cyan
+        dark: &#39;#1A1A1A&#39;,
+        grit: &#39;#7D7D7D&#39;
+    },
+    
+    ascii: {
+        header: `
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║    🦝 TRASHCAT UNIVERSE - DIGITAL REFUSE EXTRACTION     ║
+║    Where Binary Becomes Beauty                          ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
+        `,
+        
+        footer: `
+     _.---._ 
+    /       \\ 
+   |  O   O  |   TrashCat was here...
+   |    ^    |   Finding beauty in digital refuse
+    \  \_/  /    
+     &#39;.___.`     
+        `
+    },
+    
+    apply(content) {
+        return this.ascii.header + &#39;\n\n&#39; + content + &#39;\n\n&#39; + this.ascii.footer;
+    }
+};
+
+// Usage in exporters:
+conversation.content = TrashCatTheme.apply(conversation.content);
+
+</code></pre>
+<hr>
+<h4 id="configuration-setup">Configuration &amp; Setup</h4>
+<h5 id="api-keys-setup">API Keys Setup</h5>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">// In browser console:
+GM_setValue(&#39;claude_api_key&#39;, &#39;sk-ant-your-key-here&#39;);
+GM_setValue(&#39;openai_api_key&#39;, &#39;sk-your-key-here&#39;);
+GM_setValue(&#39;notion_api_key&#39;, &#39;secret_your-notion-key&#39;);
+GM_setValue(&#39;notion_database_id&#39;, &#39;your-database-id&#39;);
+
+</code></pre>
+<h5 id="notion-database-properties">Notion Database Properties</h5>
+<p>Create a database with these properties:</p>
+<ul>
+<li><strong>Name</strong>  (Title): Conversation title</li>
+<li><strong>Conversation ID</strong>  (Text): Unique identifier</li>
+<li><strong>Platform</strong>  (Select): Claude, Perplexity, etc.</li>
+<li><strong>Date</strong>  (Date): Export timestamp</li>
+<li><strong>Messages</strong>  (Number): Message count</li>
+<li><strong>Type</strong>  (Select): coding, debugging, learning, etc.</li>
+<li><strong>Tags</strong>  (Multi-select): Auto-generated tags</li>
+<li><strong>Summary</strong>  (Text): AI-generated summary</li>
+</ul>
+<hr>
+<h4 id="testing-checklist">Testing Checklist</h4>
+<h5 id="claude-export">Claude Export</h5>
+<ul>
+<li><input type="checkbox" disabled> Conversation export works on active chats</li>
+<li><input type="checkbox" disabled> Project file extraction works</li>
+<li><input type="checkbox" disabled> Multiple formats export correctly</li>
+<li><input type="checkbox" disabled> AI enhancement generates good tags</li>
+<li><input type="checkbox" disabled> Notion sync creates pages properly</li>
+<li><input type="checkbox" disabled> Modal detection robust across UI updates</li>
+<li><input type="checkbox" disabled> Works on mobile/desktop claude.ai</li>
+</ul>
+<h5 id="perplexity-export">Perplexity Export</h5>
+<ul>
+<li><input type="checkbox" disabled> All citation styles work</li>
+<li><input type="checkbox" disabled> Source analysis accurate</li>
+<li><input type="checkbox" disabled> Multi-format export works</li>
+<li><input type="checkbox" disabled> Notion sync preserves citations</li>
+<li><input type="checkbox" disabled> Lazy-loaded content captured</li>
+</ul>
+<hr>
+<h4 id="next-steps">Next Steps</h4>
+<ol>
+<li><strong>Review this spec</strong>  - Feedback on priorities?</li>
+<li><strong>API key setup</strong>  - Get Claude/OpenAI/Notion keys ready</li>
+<li><strong>Start with Phase 1</strong>  - Consolidate Claude scripts first</li>
+<li><strong>Iterative testing</strong>  - Test each phase thoroughly</li>
+<li><strong>Brand integration</strong>  - Add TrashCat aesthetics last
+Would you like me to:</li>
+<li>Generate the complete working code for Claude Export Pro?</li>
+<li>Create the enhanced Perplexity exporter?</li>
+<li>Build the Notion sync integration?</li>
+<li>Design the knowledge graph visualization?
+Let&#39;s build this! 🦝⚡</li>
+</ol>

@@ -1,0 +1,138 @@
+<ul>
+<li>Skip to main contentAcademyPlatformAPIReference</li>
+<li>Client for JavaScript</li>
+<li>Client for Python</li>
+<li>SDKSDK for JavaScript</li>
+<li>SDK for Python</li>
+<li>CLIOpen sourceCrawlee</li>
+<li>Got Scraping</li>
+<li>Fingerprint Suite</li>
+<li>Apify on GitHub</li>
+<li>Actor whitepaper
+DiscordGo to ConsoleAcademyCoursesTutorialsGlossary
+Web scraping basics with Python
+Puppeteer and Playwright course
+API scraping
+Anti-scraping protections
+Advanced web scraping
+Web scraping basics with JS (old)</li>
+<li>Apify PlatformIntroduction to the Apify platform</li>
+<li>Getting started</li>
+<li>Deploying your code to Apify</li>
+<li>Expert scraping with Apify</li>
+<li>Build &amp; publish ActorsWhy publish Actors on Apify</li>
+<li>How to pick an Actor idea</li>
+<li>How to build an ActorWrap open-source as an Actor</li>
+<li>How to create a great input schema</li>
+<li>Actor bundles</li>
+<li>Run a web server on the Apify platform
+Apify Store basics
+Promote your Actor
+Interact with users</li>
+</ul>
+<h3 id="wrap-open-source-as-an-actor">Wrap open-source as an Actor</h3>
+<p>Copy for LLM
+Apify is a cloud platform with a marketplace of 6,000+ web scraping and automation tools called  <em>Actors</em> . These tools are used for extracting data from social media, search engines, maps, e-commerce sites, travel portals, and general websites.
+Most Actors are developed by a global creator community, and some are developed by Apify. We have 18k monthly active users/developers on the platform (growing 138% YoY). Last month, we paid out $170k to creators (growing 118% YoY), and in total, over the program&#39;s history, we paid out almost $2M to them.</p>
+<h4 id="what-are-actors">What are Actors</h4>
+<p>Under the hood, Actors are programs packaged as Docker images, that accept a well-defined JSON input, perform an action, and optionally produce a well-defined JSON output. This makes it easy to auto-generate user interfaces for Actors and integrate them with one another or with external systems. For example, we have user-friendly integrations with Zapier, Make, LangChain, MCP, OpenAPI, and SDKs for TypeScript/Python, CLI, etc. etc.
+Actors are a new way to build reusable serverless micro-apps that are easy to develop, share, integrate, and build upon—and, importantly, monetize. While Actors are our invention, we’re in the process of making them an open standard. Learn more at <a href="https://whitepaper.actor">https://whitepaper.actor</a>.
+While most Actors on our marketplace are web scrapers or crawlers, there are ever more Actors for other use cases including data processing, web automation, API backend, or AI agents. In fact, any piece of software that accepts input, performs a job, and can run in Docker, can be  <em>Actorized</em>  simply by adding an  .actor  directory to it with a couple of JSON files.</p>
+<h4 id="why-actorize">Why Actorize</h4>
+<p>By publishing your service or project at Apify Store your project will benefit from:</p>
+<ol>
+<li><em>Expanded reach</em> : Your tool instantly becomes available to Apify&#39;s user community and connects with popular automation platforms like Make, n8n, and Zapier.</li>
+<li><em>Multiple monetization paths</em> : Choose from flexible pricing models (monthly subscriptions, pay-per-result, or pay-per-event).</li>
+<li><em>AI integration</em> : Your Actor can serve as a tool for AI agents through Apify&#39;s MCP (Model Context Protocol) server, creating new use cases and opportunities while you earn 80% of all revenues.
+Open-Source Benefits
+For open-source developers, Actorization adds value without extra costs:</li>
+</ol>
+<ul>
+<li>Host your code in the cloud for easy user trials (no local installs needed).</li>
+<li>Avoid managing cloud infrastructure—users cover the costs.</li>
+<li>Earn income through Apify’s Open Source Fair Share program via GitHub Sponsors or direct payouts.</li>
+<li>Publish and monetize 10x faster than building a micro-SaaS, with Apify handling infra, billing, and access to 700,000+ monthly visitors and 70,000 signups.
+For example, IBM’s Docling project merged our pull request that actorized their open-source GitHub repo (24k stars) and added the Apify Actor badge to the README:</li>
+</ul>
+<h5 id="example-actorized-projects">Example Actorized projects</h5>
+<p>You can Actorize various projects ranging from open-source libraries, throughout existing SaaS services, up to MCP server:</p>
+<h5 id="name-type-source-actor-parsera-saas-servicehttps-parsera-org-https-apify-com-parsera-labs-parseramonolith-open-source-libraryhttps-github-com-y2z-monolithhttps-apify-com-snshn-monolithcrawl4ai-open-source-libraryhttps-github-com-unclecode-crawl4aihttps-apify-com-janbuchar-crawl4aidocling-open-source-libraryhttps-github-com-docling-project-doclinghttps-apify-com-vancura-docling-source-codeplaywright-mcp-open-source-mcp-serverhttps-github-com-microsoft-playwright-mcphttps-apify-com-jiri-spilka-playwright-mcp-serverbrowserbase-mcp-saas-mcp-serverhttps-www-browserbase-com-https-apify-com-agentify-browserbase-mcp-server-api-mcpwhat-projects-are-suitable-for-actorization">Name Type Source Actor Parsera SaaS servicehttps://parsera.org/<a href="https://apify.com/parsera-labs/parseraMonolith">https://apify.com/parsera-labs/parseraMonolith</a> Open source libraryhttps://github.com/Y2Z/monolithhttps://apify.com/snshn/monolithCrawl4AI Open source libraryhttps://github.com/unclecode/crawl4aihttps://apify.com/janbuchar/crawl4aiDocling Open source libraryhttps://github.com/docling-project/doclinghttps://apify.com/vancura/docling/source-codePlaywright MCP Open source MCP serverhttps://github.com/microsoft/playwright-mcphttps://apify.com/jiri.spilka/playwright-mcp-serverBrowserbase MCP SaaS MCP serverhttps://www.browserbase.com/<a href="https://apify.com/agentify/browserbase-mcp-server/api/mcpWhat">https://apify.com/agentify/browserbase-mcp-server/api/mcpWhat</a> projects are suitable for Actorization</h5>
+<p>Use these criteria to decide if your project is a good candidate for Actorization:</p>
+<ol>
+<li><em>Is it self-contained?</em>  Does the project work non-interactively, with a well-defined, preferably structured input and output format? Positive examples include various data processing utilities, web scrapers and other automation scripts. Negative examples are GUI applications or applications that run indefinitely. If you want to run HTTP APIs on Apify, you can do so using Actor Standby.</li>
+<li><em>Can the state be stored in Apify storages?</em>  If the application has state that can be stored in a small number of files it can utilize key-value store, or if it processes records that can be stored in Apify’s request queue. If the output consists of one or many similar JSON objects, it can utilize dataset.</li>
+<li><em>Can it be containerized?</em>  The project needs to be able to run in a Docker container. Apify currently does not support GPU workloads. External services (e.g., databases) need to be managed by developer.</li>
+<li><em>Can it use Apify tooling?</em>  Javascript/Typescript applications and Python applications can be Actorized with the help of the Apify SDK, which makes easy for your code to interacts with the Apify platform. Applications that can be run using just the CLI can also be Actorized using the Apify CLI by writing a simple shell script that retrieves user input using Apify CLI, then runs your application and sends the results back to Apify (also using the CLI). If your application is implemented differently, you can still call the Apify API directly - it’s just HTTP and pretty much every language has support for that but the implementation is less straightforward.</li>
+</ol>
+<h4 id="actorization-guide">Actorization guide</h4>
+<p>This guide outlines the steps to convert your application into an Apify Actor. Follow the documentation links for detailed information - this guide provides an overview rather than exhaustive instructions.</p>
+<h5 id="1-add-actor-metadata-the-actor-folder">1. Add Actor metadata - the  .actor  folder</h5>
+<p>The Apify platform requires your Actor repository to have a  .actor  folder at the root level, which contains the metadata needed to build and run the Actor.
+For existing projects, you can add the  .actor  folder using the apify init  CLI command.
+In case you&#39;re starting a new project, we strongly advise to start with a template using the apify create  CLI command based on your usecase
+TypeScript template
+Python template
+CLI template
+MCP server template
+… and many others, check out for comprehensive list <a href="https://apify.com/templates">https://apify.com/templates</a>
+Quick Start for beginners
+For a step-by-step introduction to creating your first Actor (including tech stack choices and development paths), see Quick Start.
+The newly created  .actor  folder contains an  actor.json  file - a manifest of the Actor. See documentation for more details
+You must also make sure your Actor has a Dockerfile and that it installs everything needed to successfully run your application. Check out Dockerfile documentation by Apify. If you don&#39;t want to use these, you are free to use any image as the base of your Actor.
+When launching the Actor, the Apify platform will simply run your Docker image. This means that a) you need to configure the  ENTRYPOINT  and  CMD  directives so that it launches your application and b) you can test your image locally using Docker.
+These steps are the bare minimum you need to run your code on Apify. The rest of the guide will help you flesh it out better.</p>
+<h5 id="2-define-input-and-output">2. Define input and output</h5>
+<p>Most Actors accept an input and produce an output. As part of Actorization, you need to define the input and output structure of your application.
+For detailed information, read the docs for input schema, dataset schema, and general storage.</p>
+<h6 id="design-guidelines">Design guidelines</h6>
+<ol>
+<li>If your application has some arguments or options, those should be part of the input defined by input schema.</li>
+<li>If there is a configuration file or if your application is configured with environment variables, those should also be part of the input. Ideally, nested structures should be “unpacked”, i.e., try not to accept deeply nested structures in your input. Start with less input options and expand later.</li>
+<li>If the output is a single file, you’ll probably want your Actor to output a single dataset item that contains a public URL to the output file stored in the Apify key-value store</li>
+<li>If the output has a table-like structure or a series of JSON-serializable objects, you should output each row or object as a separate dataset item</li>
+<li>If the output is a single key-value record, your Actor should return a single dataset item</li>
+</ol>
+<h5 id="3-handle-state-persistence-optional">3. Handle state persistence (optional)</h5>
+<p>If your application performs a number of well-defined subtasks, the request queue lets you pause and resume execution on job restart. This is important for long-running jobs that might be migrated between servers at some point. In addition, this allows the Apify platform to display the progress to your users in the UI.
+A lightweight alternative to the request queue is simply storing the state of your application as a JSON object in the key-value store and checking for that when your Actor is starting.
+Fully-fledged Actors will often combine these two approaches for maximum reliability. More on this topic you find in the state persistence article.</p>
+<h5 id="4-write-actorization-code">4. Write Actorization code</h5>
+<p>Perhaps the most important part of the Actorization process is writing the code that will be executed when the Apify platform launches your Actor.
+Unless you’re writing an application targeted directly on the Apify platform, this will have the form of a script that calls your code and integrates it with the Apify Storages
+Apify provides SDKs for Javascript and Python plus a Apify CLI allowing an easy interaction with Apify platform from command line.
+Check out programming interface documentation article for details on interacting with the Apify platform in your Actor&#39;s code.</p>
+<h5 id="5-deploy-the-actor">5. Deploy the Actor</h5>
+<p>Deployment to Apify platform can be done easily via  apify push  command of Apify CLI and for details see deployment documentation.</p>
+<h5 id="6-publish-and-monetize">6. Publish and monetize</h5>
+<p>For details on publishing the Actor in Apify Store see the Publishing and monetization. You can also follow our guide on How to create an Actor README and Marketing checklist.</p>
+<ul>
+<li>What are Actors</li>
+<li>Why ActorizeExample Actorized projects</li>
+<li>What projects are suitable for Actorization</li>
+<li>Actorization guide1. Add Actor metadata - the  .actor  folder</li>
+<li>
+<ol start="2">
+<li>Define input and output</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Handle state persistence (optional)</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Write Actorization code</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Deploy the Actor</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Publish and monetize</li>
+</ol>
+</li>
+</ul>

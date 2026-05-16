@@ -1,0 +1,179 @@
+<h3 id="project-blueprint">Project Blueprint</h3>
+<ul>
+<li>Root: /Users/steven/Dir2md</li>
+<li>Generated: 2025-12-04 11:25:07</li>
+<li>Preset: ai</li>
+<li>LLM mode: summary</li>
+<li>Estimated tokens (prompt): 3993</li>
+</ul>
+<h4 id="directory-tree">Directory Tree</h4>
+<pre><code>/Users/steven/Dir2md
+|-- .github
+|   `-- workflows
+|       |-- ci.yml
+|       `-- release.yml
+|-- demo
+|   |-- app.py
+|   |-- README.md
+|   `-- requirements.txt
+|-- docs
+|   |-- CLI_REFERENCE.md
+|   |-- dir2md-logo.png
+|   |-- FEATURES.md
+|   |-- INTEGRATION_PLAN.md
+|   |-- TROUBLESHOOTING.md
+|   |-- USAGE_EXAMPLES.md
+|   `-- Wiki.md
+|-- scripts
+|   `-- bench_dir2md.py
+|-- src
+|   |-- dir2md
+|   |   |-- __init__.py
+|   |   |-- cli.py
+|   |   |-- core.py
+|   |   |-- gitignore.py
+|   |   |-- manifest.py
+|   |   |-- markdown.py
+|   |   |-- masking.py
+|   |   |-- orchestrator.py
+|   |   |-- parallel.py
+|   |   |-- renderer.py
+|   |   |-- search.py
+|   |   |-- selector.py
+|   |   |-- simhash.py
+|   |   |-- spicy.py
+|   |   |-- summary.py
+|   |   |-- token.py
+|   |   `-- walker.py
+|   `-- dir2md.egg-info
+|       |-- dependency_links.txt
+|       |-- entry_points.txt
+|       |-- PKG-INFO
+|       |-- requires.txt
+|       |-- SOURCES.txt
+|       `-- top_level.txt
+|-- tests
+|   |-- test_cli_defaults.py
+|   |-- test_dir2md.py
+|   |-- test_masking.py
+|   |-- test_search.py
+|   |-- test_spicy.py
+|   `-- test_token.py
+|-- .gitattributes
+|-- .gitignore
+|-- app.py
+|-- CHANGELOG.md
+|-- CONTRIBUTING.md
+|-- Dockerfile
+|-- LICENSE
+|-- pyproject.toml
+|-- pytest.ini
+|-- README.md
+|-- requirements.txt
+`-- SECURITY.md
+
+</code></pre>
+<h4 id="file-contents">File Contents</h4>
+<h5 id="file-github-workflows-ci-yml">File: .github/workflows/ci.yml</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- name: CI
+- on:
+-   push:
+-     branches: [main]
+-   pull_request:
+-     types: [opened, synchronize, reopened]
+- jobs:
+-   lint-and-test:
+-     runs-on: ubuntu-latest
+-     steps:
+-       - uses: actions/checkout@v4
+-       - name: Set up Python
+-         uses: actions/setup-python@v5
+-         with:
+-           python-version: &#34;3.11&#34;
+-       - name: Install dependencies
+-         run: |
+-           python -m pip install --upgrade pip
+-           pip install -e . || pip install .
+-           pip install pytest ruff
+-       - name: Lint
+-         run: ruff check .
+-       - name: Test
+-         env:
+-           PYTHONPATH: src
+-         run: pytest -q
+
+</code></pre>
+<h5 id="file-github-workflows-release-yml">File: .github/workflows/release.yml</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- name: Release
+- on:
+-   workflow_dispatch:
+-     inputs:
+-       publish_target:
+-         description: &#34;Target repository: pypi or testpypi&#34;
+-         required: true
+-         default: &#34;testpypi&#34;
+-       version:
+-         description: &#34;Version tag (e.g. 1.1.0)&#34;
+-         required: true
+- jobs:
+-   build-and-publish:
+-     runs-on: ubuntu-latest
+-     steps:
+-       - uses: actions/checkout@v4
+-       - name: Set up Python
+-         uses: actions/setup-python@v5
+-         with:
+-           python-version: &#34;3.11&#34;
+-       - name: Install build tooling
+-         run: |
+-           python -m pip install --upgrade pip
+-           pip install build twine
+-       - name: Build wheel and sdist
+-         run: python -m build
+-       - name: Publish to TestPyPI
+-         if: ${{ github.event.inputs.publish_target == &#39;testpypi&#39; }}
+-         env:
+-           TWINE_USERNAME: __token__
+-           TWINE_PASSWORD: ${{ secrets.TEST_PYPI_API_TOKEN }}
+-         run: |
+-           twine upload --repository testpypi dist/*
+
+</code></pre>
+<h5 id="file-demo-app-py">File: demo/app.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: gradio, git, tempfile, shutil, Path, os, sys
+- functions: process_github_repo
+
+</code></pre>
+<h5 id="file-demo-readme-md">File: demo/README.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # dir2md + Spicy (Hugging Face Demo)
+- ## What the demo does
+- ## Quick start
+- ## Fresh highlights (1.1.0)
+- ## Notes
+
+</code></pre>
+<h5 id="file-demo-requirements-txt">File: demo/requirements.txt</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- gradio==5.45.0
+- pathspec&gt;=0.12.0
+- GitPython
+
+</code></pre>
+<h5 id="file-docs-cli_reference-md">File: docs/CLI_REFERENCE.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # CLI Reference
+- ## Basic Syntax
+- ## Core Options
+- ### Output Configuration
+- ### Presets
+- ### Token Budget Control
+- ### File Filtering
+- ### Security &amp; Masking
+- ### AI/LLM Optimization
+- ### Risk Analysis (Spicy)
+
+</code></pre>
+<h5 id="file-docs-dir2md-logo-png">File: docs/dir2md-logo.png</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- �PNG
+- 
+- 
+
+</code></pre>

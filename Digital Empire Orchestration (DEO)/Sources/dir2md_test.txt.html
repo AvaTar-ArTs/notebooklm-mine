@@ -1,0 +1,1112 @@
+<h1 id="project-blueprint">Project Blueprint</h1>
+<ul>
+<li>
+<p>Root: <code>/Users/steven/Dir2md</code></p>
+</li>
+<li>
+<p>Generated: <code>2025-12-04 11:25:07</code></p>
+</li>
+<li>
+<p>Preset: <code>ai</code></p>
+</li>
+<li>
+<p>LLM mode: <code>summary</code></p>
+</li>
+<li>
+<p>Estimated tokens (prompt): <code>3993</code></p>
+</li>
+</ul>
+<h2 id="directory-tree">Directory Tree</h2>
+<pre><code>
+/Users/steven/Dir2md
+
+|-- .github
+
+| `-- workflows
+
+| |-- ci.yml
+
+| `-- release.yml
+
+|-- demo
+
+| |-- app.py
+
+| |-- README.md
+
+| `-- requirements.txt
+
+|-- docs
+
+| |-- CLI_REFERENCE.md
+
+| |-- dir2md-logo.png
+
+| |-- FEATURES.md
+
+| |-- INTEGRATION_PLAN.md
+
+| |-- TROUBLESHOOTING.md
+
+| |-- USAGE_EXAMPLES.md
+
+| `-- Wiki.md
+
+|-- scripts
+
+| `-- bench_dir2md.py
+
+|-- src
+
+| |-- dir2md
+
+| | |-- __init__.py
+
+| | |-- cli.py
+
+| | |-- core.py
+
+| | |-- gitignore.py
+
+| | |-- manifest.py
+
+| | |-- markdown.py
+
+| | |-- masking.py
+
+| | |-- orchestrator.py
+
+| | |-- parallel.py
+
+| | |-- renderer.py
+
+| | |-- search.py
+
+| | |-- selector.py
+
+| | |-- simhash.py
+
+| | |-- spicy.py
+
+| | |-- summary.py
+
+| | |-- token.py
+
+| | `-- walker.py
+
+| `-- dir2md.egg-info
+
+| |-- dependency_links.txt
+
+| |-- entry_points.txt
+
+| |-- PKG-INFO
+
+| |-- requires.txt
+
+| |-- SOURCES.txt
+
+| `-- top_level.txt
+
+|-- tests
+
+| |-- test_cli_defaults.py
+
+| |-- test_dir2md.py
+
+| |-- test_masking.py
+
+| |-- test_search.py
+
+| |-- test_spicy.py
+
+| `-- test_token.py
+
+|-- .gitattributes
+
+|-- .gitignore
+
+|-- app.py
+
+|-- CHANGELOG.md
+
+|-- CONTRIBUTING.md
+
+|-- Dockerfile
+
+|-- LICENSE
+
+|-- pyproject.toml
+
+|-- pytest.ini
+
+|-- README.md
+
+|-- requirements.txt
+
+`-- SECURITY.md
+
+</code></pre>
+<h2 id="file-contents">File Contents</h2>
+<h3 id="file-github-workflows-ci-yml">File: <code>.github/workflows/ci.yml</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- name: CI
+
+- on:
+
+- push:
+
+- branches: [main]
+
+- pull_request:
+
+- types: [opened, synchronize, reopened]
+
+- jobs:
+
+- lint-and-test:
+
+- runs-on: ubuntu-latest
+
+- steps:
+
+- - uses: actions/checkout@v4
+
+- - name: Set up Python
+
+- uses: actions/setup-python@v5
+
+- with:
+
+- python-version: &#34;3.11&#34;
+
+- - name: Install dependencies
+
+- run: |
+
+- python -m pip install --upgrade pip
+
+- pip install -e . || pip install .
+
+- pip install pytest ruff
+
+- - name: Lint
+
+- run: ruff check .
+
+- - name: Test
+
+- env:
+
+- PYTHONPATH: src
+
+- run: pytest -q
+
+</code></pre>
+<h3 id="file-github-workflows-release-yml">File: <code>.github/workflows/release.yml</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- name: Release
+
+- on:
+
+- workflow_dispatch:
+
+- inputs:
+
+- publish_target:
+
+- description: &#34;Target repository: pypi or testpypi&#34;
+
+- required: true
+
+- default: &#34;testpypi&#34;
+
+- version:
+
+- description: &#34;Version tag (e.g. 1.1.0)&#34;
+
+- required: true
+
+- jobs:
+
+- build-and-publish:
+
+- runs-on: ubuntu-latest
+
+- steps:
+
+- - uses: actions/checkout@v4
+
+- - name: Set up Python
+
+- uses: actions/setup-python@v5
+
+- with:
+
+- python-version: &#34;3.11&#34;
+
+- - name: Install build tooling
+
+- run: |
+
+- python -m pip install --upgrade pip
+
+- pip install build twine
+
+- - name: Build wheel and sdist
+
+- run: python -m build
+
+- - name: Publish to TestPyPI
+
+- if: ${{ github.event.inputs.publish_target == &#39;testpypi&#39; }}
+
+- env:
+
+- TWINE_USERNAME: __token__
+
+- TWINE_PASSWORD: ${{ secrets.TEST_PYPI_API_TOKEN }}
+
+- run: |
+
+- twine upload --repository testpypi dist/*
+
+</code></pre>
+<h3 id="file-demo-app-py">File: <code>demo/app.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: gradio, git, tempfile, shutil, Path, os, sys
+
+- functions: process_github_repo
+
+</code></pre>
+<h3 id="file-demo-readme-md">File: <code>demo/README.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # dir2md + Spicy (Hugging Face Demo)
+
+- ## What the demo does
+
+- ## Quick start
+
+- ## Fresh highlights (1.1.0)
+
+- ## Notes
+
+</code></pre>
+<h3 id="file-demo-requirements-txt">File: <code>demo/requirements.txt</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- gradio==5.45.0
+
+- pathspec&gt;=0.12.0
+
+- GitPython
+
+</code></pre>
+<h3 id="file-docs-cli_reference-md">File: <code>docs/CLI_REFERENCE.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # CLI Reference
+
+- ## Basic Syntax
+
+- ## Core Options
+
+- ### Output Configuration
+
+- ### Presets
+
+- ### Token Budget Control
+
+- ### File Filtering
+
+- ### Security &amp; Masking
+
+- ### AI/LLM Optimization
+
+- ### Risk Analysis (Spicy)
+
+</code></pre>
+<h3 id="file-docs-dir2md-logo-png">File: <code>docs/dir2md-logo.png</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- �PNG
+
+- 
+
+- ���
+
+- IHDR�������������JcaBX���Jjumb���
+
+- jumdc2pa�������8�qc2pa���6�jumb���Gjumdc2ma�������8�qurn:c2pa:9a98d5bd-61ef-49b1-9af1-689614e96c5c����jumb���)jumdc2as�������8�qc2pa.assertions�����jumb���)jumdcbor�������8�qc2pa.actions.v2�����cbor�gactions��factionlc2pa.createdmsoftwareAgent�dnamefGPT-4o�qdigitalSourceTypexFhttp://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia�factionnc2pa.converted����jumb���(jumdcbor�������8�qc2pa.hash.data����{cbor�jexclusions��estart!flength7,dnamenjumbf manifestcalgfsha256dhashX ��s�ξ�&#39;z�S�9����W{�[0����&gt;�RcpadH�����������jumb���&#39;jumdc2cl�������8�qc2pa.claim.v2����cbor�jinstanceIDx,xmp:iid:30e612b3-6b1a-43a2-a484-cd2889168525tclaim_generator_info�dnamegChatGPTworg.contentauth.c2pa_rse0.0.0�isignaturexMself#jumbf=/c2pa/urn:c2pa:9a98d5bd-61ef-49b1-9af1-689614e96c5c/c2pa.signaturercreated_assertions��curlx*self#jumbf=c2pa.assertions/c2pa.actions.v2dhashX �N�*-�щ�b=IA2@���)��V$���a2&lt;��curlx)self#jumbf=c2pa.assertions/c2pa.hash.datadhashX �8G�U
+
+- D���@&#39;���ƽ�����Êf3�b��4hdc:titleiimage.pngcalgfsha256��2�jumb���(jumdc2cs�������8�qc2pa.signature���2�cbor҄Y��&amp;!�Y70�30��n�(��Ÿ�*6�
+
+- �A�b;0
+
+-  *�H��
+
+- 
+
+- �0J10U
+
+- WebClaimSigningCA1
+
+- 0
+
+- U
+
+- Lens10U
+
+- Truepic1
+
+- 0 UUS0
+
+- 
+
+- 250113203646Z
+
+- 260113203645Z0V1
+
+- 0 UUS10
+
+- U
+
+- OpenAI10U
+
+- ChatGPT1$0&#34;U
+
+- Truepic Lens CLI in ChatGPT0Y0*�H�=*�H�=B�V
+
+- x�*P}�����v{��ӣ#=զB3�L) B10K�5���.�ښ��
+
+- �ى_
+
+- �-�.�7裁�0��0
+
+- U
+
+- �0�0U
+
+- #0�ZkfӔ�A�}�
+
+- {]�sKK�0M+A0?0=+0�1http://va.truepic.com/ejbca/publicweb/status/ocsp0
+
+- U
+
+- %0++$0
+
+- U
+
+- �^.,5�mbEM3Cb��*0U
+
+- ��0
+
+</code></pre>
+<h3 id="file-docs-features-md">File: <code>docs/FEATURES.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Features Documentation
+
+- ## Core Capabilities
+
+- ### Smart Content Sampling
+
+- ### Security Masking
+
+- # Single pattern
+
+- # Pattern file
+
+- ### Duplicate Detection
+
+- ### Token Budget Management
+
+- ## Output Formats
+
+- ### Markdown (.md)
+
+</code></pre>
+<h3 id="file-docs-integration_plan-md">File: <code>docs/INTEGRATION_PLAN.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Documentation Integration Plan
+
+- ## Current Structure Analysis
+
+- ### Existing Documents
+
+- ## Recommended Integration Strategy
+
+- ### Option A: Wiki as Quick Start Hub (RECOMMENDED)
+
+- ### Option B: Rename Wiki to QUICK_START
+
+- ### Option C: Merge Wiki into README
+
+- ## Recommended Actions
+
+- ### Phase 1: Enhance Wiki.md with Navigation
+
+- ## Learn More
+
+</code></pre>
+<h3 id="file-docs-troubleshooting-md">File: <code>docs/TROUBLESHOOTING.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Troubleshooting Guide
+
+- ## Installation Issues
+
+- ### Package Not Found
+
+- # Error: No matching distribution found for dir2md
+
+- # Fix: Use GitHub installation
+
+- ### Dependency Conflicts
+
+- # Error: Cannot install conflicting dependencies
+
+- # Fix: Use virtual environment
+
+- ## Runtime Errors
+
+- ### File Encoding Issues
+
+</code></pre>
+<h3 id="file-docs-usage_examples-md">File: <code>docs/USAGE_EXAMPLES.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Usage Examples
+
+- ## Generate a dual blueprint (md + jsonl)
+
+- ## Ultra-light context (tree + manifest only)
+
+- ## Query-focused context for LLMs
+
+- ## Security-conscious run (masking on)
+
+- ## CI-friendly deterministic output path
+
+</code></pre>
+<h3 id="file-docs-wiki-md">File: <code>docs/Wiki.md</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Dir2md + Spicy: Turn Any Repo into LLM-Ready Context (and Catch Risks)
+
+- ## What it does (TL;DR)
+
+- ## Why developers should care
+
+- ## Key technical bits
+
+- ## Outputs
+
+- ## Defaults you get out of the box
+
+- ## Presets
+
+- ## Typical runs
+
+- # Default: md + jsonl, spicy on
+
+- # Ultra-light for PR comment (tree + manifest only)
+
+</code></pre>
+<h3 id="file-scripts-bench_dir2md-py">File: <code>scripts/bench_dir2md.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, time, json, argparse, Path, Config, generate_markdown_report
+
+- functions: run_case, main
+
+</code></pre>
+<h3 id="file-src-dir2md-__init__-py">File: <code>src/dir2md/__init__.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: apply_masking, Config, generate_markdown_report
+
+</code></pre>
+<h3 id="file-src-dir2md-cli-py">File: <code>src/dir2md/cli.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: argparse, hashlib, json, os, zipfile, Path, Any, Config, run_pipeline, __version__
+
+- functions: load_env_file, _print_status, positive_int, _load_pyproject_config, _load_patterns_from_file, _resolve_custom_mask_patterns, main
+
+</code></pre>
+<h3 id="file-src-dir2md-core-py">File: <code>src/dir2md/core.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, dataclass, field, Path, List, Optional, json, write_manifest, evaluate_spicy, collect_files, build_candidates, render_blocks, build_manifest, render_markdown, render_spicy_md
+
+- classes: Stats, Config
+
+- functions: _estimate_total_bytes, apply_preset, generate_markdown_report
+
+</code></pre>
+<h3 id="file-src-dir2md-gitignore-py">File: <code>src/dir2md/gitignore.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: Path, List, Optional, Callable
+
+- functions: _collect_gitignore_lines, build_gitignore_matcher
+
+</code></pre>
+<h3 id="file-src-dir2md-manifest-py">File: <code>src/dir2md/manifest.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: Path, json, hashlib
+
+- functions: sha256_bytes, write_manifest
+
+</code></pre>
+<h3 id="file-src-dir2md-markdown-py">File: <code>src/dir2md/markdown.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, datetime, Path, TYPE_CHECKING
+
+- functions: to_markdown
+
+</code></pre>
+<h3 id="file-src-dir2md-masking-py">File: <code>src/dir2md/masking.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- ﻿import re
+
+- from typing import Iterable
+
+- # Basic masking rules (available in OSS version)
+
+- BASIC_MASKING_RULES = {
+
+- &#34;AWS_ACCESS_KEY_ID&#34;: r&#34;AKIA[0-9A-Z]{16}&#34;,
+
+- &#34;BEARER_TOKEN&#34;: r&#34;[Bb]earer\s+[A-Za-z0-9\-\._~\+\/]+=*&#34;,
+
+- &#34;PRIVATE_KEY&#34;: r&#34;-----BEGIN ((EC|RSA|OPENSSH) )?PRIVATE KEY-----.*?-----END ((EC|RSA|OPENSSH) )?PRIVATE KEY-----&#34;,
+
+- &#34;GENERIC_API_KEY&#34;: r&#34;(?i)(api[_-]?key|x-api-key|access[_-]?token)\s*[:=]\s*[&#39;\&#34;]?[A-Za-z0-9_\-]{20,64}[&#39;\&#34;]?&#34;,
+
+- &#34;DATABASE_URL&#34;: r&#34;(?i)(postgres|mysql|mariadb|mongodb(\+srv)?|sqlserver|redis)://[^\s]+&#34;,
+
+- &#34;JWT_TOKEN&#34;: r&#34;[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}&#34;,
+
+- &#34;OAUTH_CLIENT_SECRET&#34;: r&#34;(?i)(client[_-]?secret)\s*[:=]\s*[&#39;\&#34;]?[A-Za-z0-9_\-]{8,64}[&#39;\&#34;]?&#34;,
+
+- }
+
+- # Advanced masking rules (now also available in OSS)
+
+- ADVANCED_MASKING_RULES = {
+
+- &#34;AWS_SECRET_ACCESS_KEY&#34;: r&#34;(?i)aws_secret_access_key\s*=\s*[&#39;\&#34;]?[A-Za-z0-9/+=]{40}[&#39;\&#34;]?&#34;,
+
+- &#34;GENERIC_API_KEY&#34;: r&#34;(?i)api[_-]?key\s*=\s*[&#39;\&#34;]?[A-Za-z0-9_.-]{32,45}[&#39;\&#34;]?&#34;,
+
+- &#34;SLACK_TOKEN&#34;: r&#34;xox[p|b|o|a]-[0-9]{12}-[0-9]{12}-[0-9]{12}-[a-z0-9]{32}&#34;,
+
+- &#34;GITHUB_TOKEN&#34;: r&#34;ghp_[0-9a-zA-Z]{36}&#34;,
+
+- &#34;GITHUB_PAT&#34;: r&#34;gh[pousr]_[0-9A-Za-z]{36}&#34;,
+
+- # Pro version would have many more patterns
+
+- &#34;AZURE_KEY&#34;: r&#34;[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}&#34;,
+
+- &#34;GCP_KEY&#34;: r&#34;(?i)google[_-]?api[_-]?key\s*=\s*[&#39;\&#34;]?[A-Za-z0-9_.-]{39}[&#39;\&#34;]?&#34;,
+
+- }
+
+- MASK_REPLACEMENT = &#34;[*** MASKED_SECRET ***]&#34;
+
+- PRO_MASK_REPLACEMENT = &#34;[*** MASKED_SECRET_PRO ***]&#34;
+
+- CUSTOM_MASK_REPLACEMENT = &#34;[*** MASKED_SECRET ***]&#34;
+
+- def get_active_masking_rules(mode: str = &#34;basic&#34;):
+
+- &#34;&#34;&#34;Get masking rules; advanced mode always allowed in OSS build.&#34;&#34;&#34;
+
+- rules = BASIC_MASKING_RULES.copy()
+
+- if mode == &#34;advanced&#34;:
+
+- rules.update(ADVANCED_MASKING_RULES)
+
+- return rules
+
+- def apply_masking(text: str, mode: str = &#34;basic&#34;, custom_patterns: Iterable[str] | None = None) -&gt; str:
+
+</code></pre>
+<h3 id="file-src-dir2md-orchestrator-py">File: <code>src/dir2md/orchestrator.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, Dict, List, Config, generate_markdown_report
+
+- functions: run_pipeline
+
+</code></pre>
+<h3 id="file-src-dir2md-parallel-py">File: <code>src/dir2md/parallel.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: ThreadPoolExecutor
+
+- functions: parallel_file_processing, check_cache
+
+</code></pre>
+<h3 id="file-src-dir2md-renderer-py">File: <code>src/dir2md/renderer.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, json, Path, Dict, List, Tuple, to_markdown, estimate_tokens, LEVEL_TO_CHILI
+
+- functions: render_blocks, render_json, render_jsonl, build_manifest, render_spicy_md, render_markdown
+
+</code></pre>
+<h3 id="file-src-dir2md-search-py">File: <code>src/dir2md/search.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: textwrap
+
+- functions: match_query_snippet
+
+</code></pre>
+<h3 id="file-src-dir2md-selector-py">File: <code>src/dir2md/selector.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, hashlib, Path, Dict, List, Tuple, apply_masking, simhash64, hamming, summarize, match_query_snippet
+
+- functions: build_candidates
+
+</code></pre>
+<h3 id="file-src-dir2md-simhash-py">File: <code>src/dir2md/simhash.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: Iterable, re, hashlib
+
+- functions: _tokens, _shingles, simhash64, hamming
+
+</code></pre>
+<h3 id="file-src-dir2md-spicy-py">File: <code>src/dir2md/spicy.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, dataclass, Dict, List, Tuple
+
+- classes: Finding
+
+- functions: _add, evaluate_spicy
+
+</code></pre>
+<h3 id="file-src-dir2md-summary-py">File: <code>src/dir2md/summary.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: Path, ast
+
+- functions: summarize, _first_lines
+
+</code></pre>
+<h3 id="file-src-dir2md-token-py">File: <code>src/dir2md/token.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations
+
+- functions: estimate_tokens
+
+</code></pre>
+<h3 id="file-src-dir2md-walker-py">File: <code>src/dir2md/walker.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: annotations, Path, Callable, List, PathSpec, build_gitignore_matcher
+
+- functions: _expand_glob_patterns, _pattern_allows_root_file, _compile_pathspec, _matches_spec, collect_files
+
+</code></pre>
+<h3 id="file-src-dir2md-egg-info-dependency_links-txt">File: <code>src/dir2md.egg-info/dependency_links.txt</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+</code></pre>
+<h3 id="file-src-dir2md-egg-info-pkg-info">File: <code>src/dir2md.egg-info/PKG-INFO</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- Metadata-Version: 2.4
+
+- Name: dir2md
+
+- Version: 1.1.0
+
+- Summary: Generate a Markdown blueprint: directory tree + optional file contents (token-optimized, ICEBERG preset)
+
+- Author-email: Flamehaven
+
+- License: MIT
+
+- Project-URL: Homepage, https://github.com/Flamehaven/dir2md
+
+- Project-URL: Repository, https://github.com/Flamehaven/dir2md
+
+- Project-URL: Documentation, https://github.com/Flamehaven/dir2md#readme
+
+- Requires-Python: &gt;=3.9
+
+- Description-Content-Type: text/markdown
+
+- License-File: LICENSE
+
+- Requires-Dist: pathspec&gt;=0.12.0
+
+- Requires-Dist: tomli&gt;=2.0.0; python_version &lt; &#34;3.11&#34;
+
+- Dynamic: license-file
+
+- # Dir2md +Spicy
+
+-
+
+- [image: Dir2md Logo]
+
+-
+
+-
+
+- [image: License: MIT] &lt;https://opensource.org/licenses/MIT&gt;
+
+- [image: Python 3.9+] &lt;https://www.python.org/downloads/&gt;
+
+- [image: CI/CD] &lt;.github/workflows/release.yml&gt;
+
+-
+
+-
+
+- *Transform your codebase into LLM-optimized markdown blueprints*
+
+-
+
+- Dir2md converts directory structures into AI-friendly markdown with intelligent content sampling, security masking, and token-budget control—perfect for AI-assisted development.
+
+- ## Quick Start
+
+- **New to Dir2md?** Check out **[Wiki.md](docs/Wiki.md)** for a friendly introduction with examples.
+
+- ### Try Online
+
+- [**Dir2md Demo on Hugging Face Spaces**](https://huggingface.co/spaces/Flamehaven/dir2md-demo) — No installation required
+
+</code></pre>
+<h3 id="file-src-dir2md-egg-info-requires-txt">File: <code>src/dir2md.egg-info/requires.txt</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- pathspec&gt;=0.12.0
+
+- [:python_version &lt; &#34;3.11&#34;]
+
+- tomli&gt;=2.0.0
+
+</code></pre>
+<h3 id="file-src-dir2md-egg-info-sources-txt">File: <code>src/dir2md.egg-info/SOURCES.txt</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- LICENSE
+
+- README.md
+
+- pyproject.toml
+
+- src/dir2md/__init__.py
+
+- src/dir2md/cli.py
+
+- src/dir2md/core.py
+
+- src/dir2md/gitignore.py
+
+- src/dir2md/manifest.py
+
+- src/dir2md/markdown.py
+
+- src/dir2md/masking.py
+
+- src/dir2md/orchestrator.py
+
+- src/dir2md/parallel.py
+
+- src/dir2md/renderer.py
+
+- src/dir2md/search.py
+
+- src/dir2md/selector.py
+
+- src/dir2md/simhash.py
+
+- src/dir2md/spicy.py
+
+- src/dir2md/summary.py
+
+- src/dir2md/token.py
+
+- src/dir2md/walker.py
+
+- src/dir2md.egg-info/PKG-INFO
+
+- src/dir2md.egg-info/SOURCES.txt
+
+- src/dir2md.egg-info/dependency_links.txt
+
+- src/dir2md.egg-info/entry_points.txt
+
+- src/dir2md.egg-info/requires.txt
+
+- src/dir2md.egg-info/top_level.txt
+
+- tests/test_cli_defaults.py
+
+- tests/test_dir2md.py
+
+- tests/test_masking.py
+
+- tests/test_search.py
+
+- tests/test_spicy.py
+
+- tests/test_token.py
+
+</code></pre>
+<h3 id="file-tests-test_dir2md-py">File: <code>tests/test_dir2md.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- ﻿from __future__ import annotations
+
+- import hashlib
+
+- import json
+
+- from pathlib import Path
+
+- from dir2md.core import Config, generate_markdown_report
+
+- from dir2md.cli import _resolve_custom_mask_patterns
+
+- from dir2md.masking import apply_masking
+
+- def _make_repo(tmp: Path) -&gt; Path:
+
+- (tmp/&#34;src&#34;).mkdir(parents=True, exist_ok=True)
+
+- # Make this file long enough to trigger truncation
+
+- long_content = &#34;\n&#34;.join([f&#34; print(&#39;line {i}&#39;)&#34; for i in range(100)])
+
+- (tmp/&#34;src&#34;/&#34;a.py&#34;).write_text(f&#34;&#34;&#34;
+
+- import os
+
+- class A: pass
+
+- def foo():
+
+- {long_content}
+
+- return 42
+
+- &#34;&#34;&#34;, encoding=&#34;utf-8&#34;)
+
+- (tmp/&#34;src&#34;/&#34;b.py&#34;).write_text(&#34;&#34;&#34;
+
+- import sys
+
+- def bar():
+
+- return 43
+
+- &#34;&#34;&#34;, encoding=&#34;utf-8&#34;)
+
+- # Similar file (for deduplication testing)
+
+- (tmp/&#34;src&#34;/&#34;b_copy.py&#34;).write_text((tmp/&#34;src&#34;/&#34;b.py&#34;).read_text(encoding=&#34;utf-8&#34;), encoding=&#34;utf-8&#34;)
+
+- (tmp/&#34;README.md&#34;).write_text(&#34;# Title\n\nSome text\n&#34;, encoding=&#34;utf-8&#34;)
+
+- return tmp
+
+- def test_budget_and_modes(tmp_path: Path):
+
+- root = _make_repo(tmp_path)
+
+- cfg = Config(
+
+- root=root, output=root/&#34;OUT.md&#34;, include_globs=[], exclude_globs=[], omit_globs=[],
+
+- respect_gitignore=False, follow_symlinks=False, max_bytes=200_000, max_lines=2000,
+
+- include_contents=True, only_ext=None, add_stats=True, add_toc=False,
+
+</code></pre>
+<h3 id="file-tests-test_masking-py">File: <code>tests/test_masking.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: apply_masking
+
+- functions: test_masking_basic_masks_aws_key, test_masking_off_keeps_content
+
+</code></pre>
+<h3 id="file-tests-test_search-py">File: <code>tests/test_search.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: match_query_snippet
+
+- functions: test_match_query_snippet_hits, test_match_query_snippet_miss
+
+</code></pre>
+<h3 id="file-tests-test_spicy-py">File: <code>tests/test_spicy.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: evaluate_spicy, Config, Stats, Path
+
+- functions: dummy_cfg, test_spicy_warn_masking_off
+
+</code></pre>
+<h3 id="file-tests-test_token-py">File: <code>tests/test_token.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: estimate_tokens
+
+- functions: test_estimate_tokens_basics
+
+</code></pre>
+<h3 id="file-gitattributes">File: <code>.gitattributes</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- *.7z filter=lfs diff=lfs merge=lfs -text
+
+- *.arrow filter=lfs diff=lfs merge=lfs -text
+
+- *.bin filter=lfs diff=lfs merge=lfs -text
+
+- *.bz2 filter=lfs diff=lfs merge=lfs -text
+
+- *.ckpt filter=lfs diff=lfs merge=lfs -text
+
+- *.ftz filter=lfs diff=lfs merge=lfs -text
+
+- *.gz filter=lfs diff=lfs merge=lfs -text
+
+- *.h5 filter=lfs diff=lfs merge=lfs -text
+
+- *.joblib filter=lfs diff=lfs merge=lfs -text
+
+- *.lfs.* filter=lfs diff=lfs merge=lfs -text
+
+- *.mlmodel filter=lfs diff=lfs merge=lfs -text
+
+- *.model filter=lfs diff=lfs merge=lfs -text
+
+- *.msgpack filter=lfs diff=lfs merge=lfs -text
+
+- *.npy filter=lfs diff=lfs merge=lfs -text
+
+- *.npz filter=lfs diff=lfs merge=lfs -text
+
+- *.onnx filter=lfs diff=lfs merge=lfs -text
+
+- *.ot filter=lfs diff=lfs merge=lfs -text
+
+- *.parquet filter=lfs diff=lfs merge=lfs -text
+
+- *.pb filter=lfs diff=lfs merge=lfs -text
+
+- *.pickle filter=lfs diff=lfs merge=lfs -text
+
+- *.pkl filter=lfs diff=lfs merge=lfs -text
+
+- *.pt filter=lfs diff=lfs merge=lfs -text
+
+- *.pth filter=lfs diff=lfs merge=lfs -text
+
+- *.rar filter=lfs diff=lfs merge=lfs -text
+
+- *.safetensors filter=lfs diff=lfs merge=lfs -text
+
+- saved_model/**/* filter=lfs diff=lfs merge=lfs -text
+
+- *.tar.* filter=lfs diff=lfs merge=lfs -text
+
+- *.tar filter=lfs diff=lfs merge=lfs -text
+
+- *.tflite filter=lfs diff=lfs merge=lfs -text
+
+- *.tgz filter=lfs diff=lfs merge=lfs -text
+
+- *.wasm filter=lfs diff=lfs merge=lfs -text
+
+- *.xz filter=lfs diff=lfs merge=lfs -text
+
+- *.zip filter=lfs diff=lfs merge=lfs -text
+
+- *.zst filter=lfs diff=lfs merge=lfs -text
+
+- *tfevents* filter=lfs diff=lfs merge=lfs -text
+
+</code></pre>
+<h3 id="file-gitignore">File: <code>.gitignore</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- # Python
+
+- __pycache__/
+
+- *.py[cod]
+
+- *.egg-info/
+
+- .env
+
+- .env.*
+
+- !.env.example
+
+- .venv/
+
+- venv/
+
+- .idea/
+
+- .vscode/
+
+- .ipynb_checkpoints/
+
+- .dist/
+
+- extra_assets/
+
+- .build/
+
+- .coverage
+
+- .pytest_cache/
+
+- .pytest_cache_local/
+
+- # License and API Keys (Security)
+
+- license.key
+
+- *.license
+
+- api_keys.txt
+
+- secrets.txt
+
+- config.local.*
+
+- # OS
+
+- .DS_Store
+
+- Thumbs.db
+
+- # Output files - exclude test outputs but keep documentation
+
+- *.manifest.json
+
+- *_blueprint.md
+
+- *_summary.md
+
+- *_output.md
+
+- test_output.md
+
+- example_*.md
+
+- pro_*.md
+
+- raw_*.md
+
+- secure_*.md
+
+- # Generated blueprint files
+
+- PROJECT_BLUEPRINT.md
+
+</code></pre>
+<h3 id="file-app-py">File: <code>app.py</code></h3>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">
+- imports: Path, sys, demo.app
+
+</code></pre>
+<h2 id="spicy-review">Spicy Review</h2>
+<ul>
+<li>
+<p>Spicy Level: 🌶 score=5/100</p>
+</li>
+<li>
+<p>Counts: {&#39;ok&#39;: 0, &#39;warn&#39;: 1, &#39;risk&#39;: 0, &#39;high&#39;: 0, &#39;critical&#39;: 0}</p>
+</li>
+</ul>
+<p>| file | line | severity | category | message | suggestion |</p>
+<p>| --- | --- | --- | --- | --- | --- |</p>
+<p>| - | 0 | 🌶 warn | tracking | manifest disabled; provenance tracking reduced | enable --emit-manifest |</p>

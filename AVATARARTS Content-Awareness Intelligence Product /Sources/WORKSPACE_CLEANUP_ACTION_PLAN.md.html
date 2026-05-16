@@ -1,0 +1,604 @@
+<h3 id="avatararts-workspace-cleanup-action-plan">AVATARARTS Workspace Cleanup - Action Plan</h3>
+<p><strong>Created:</strong>  2026-01-14  <strong>Status:</strong>  Ready to Execute  <strong>Estimated Space Recovery:</strong>  2-3GB  <strong>Estimated Time:</strong>  2-4 hours</p>
+<hr>
+<h4 id="summary">Summary</h4>
+<table>
+<thead>
+<tr>
+<th>Pain Point</th>
+<th>Items</th>
+<th>Space</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicates</td>
+<td>726 files</td>
+<td>~1-1.5GB</td>
+<td>🔴 HIGH</td>
+</tr>
+<tr>
+<td>Node.js bloat</td>
+<td>331 node_modules</td>
+<td>~800MB-1GB</td>
+<td>🔴 HIGH</td>
+</tr>
+<tr>
+<td>Doc systems</td>
+<td>4 systems</td>
+<td>~397MB → 15MB</td>
+<td>🟡 MEDIUM</td>
+</tr>
+<tr>
+<td>Script sprawl</td>
+<td>16,282 scripts</td>
+<td>Organization</td>
+<td>🟢 LOW</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total Recovery Potential:</strong>  2.5-3GB (~32-38% of workspace)</p>
+<hr>
+<h4 id="phase-1-safe-deduplication-high-priority">Phase 1: Safe Deduplication (HIGH PRIORITY)</h4>
+<h5 id="current-state">Current State</h5>
+<ul>
+<li><strong>726 duplicate entries</strong>  in dedupe_mapping.csv</li>
+<li><strong>257 merge groups</strong>  (groups of similar/identical files)</li>
+<li><strong>Categories:</strong>
+<ul>
+<li>100% identical files (MP3 duplicates, exact copies)</li>
+<li>96-99% similar (website versions with minor differences)</li>
+<li>Nested duplicates (CODE_PROJECTS/CODE_PROJECTS)</li>
+</ul>
+</li>
+</ul>
+<h5 id="duplicate-breakdown">Duplicate Breakdown</h5>
+<pre><code>MP3 Files (disco/mp3/):        ~300 duplicates @ 6-12MB each = 600MB+
+Website Projects:              ~50 duplicates @ 10-20MB each = 500MB+
+Code Projects:                 ~200 duplicates @ 1-5MB each = 300MB+
+Analysis Visualizations:       ~25 duplicates @ 9MB each = 225MB+
+Misc Files:                    ~150 duplicates varying = 200MB+
+────────────────────────────────────────────────────────────
+TOTAL ESTIMATED RECOVERY:                           1.8GB
+
+</code></pre>
+<h5 id="action-steps">Action Steps</h5>
+<h6 id="step-1-validate-deduplication-script">Step 1: Validate Deduplication Script</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check if safe_dedupe_script.py exists and is working
+python3 /Users/steven/AVATARARTS/01_TOOLS/scripts/safe_dedupe_script.py --help
+
+</code></pre>
+<h6 id="step-2-dry-run-required-first">Step 2: Dry Run (REQUIRED FIRST)</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Preview what will be deleted WITHOUT actually deleting
+python3 /Users/steven/AVATARARTS/01_TOOLS/scripts/safe_dedupe_script.py \
+  --mapping /Users/steven/AVATARARTS/01_TOOLS/data/dedupe_mapping.csv \
+  --dry-run &gt; /Users/steven/AVATARARTS/dedupe_dry_run_report.txt
+
+</code></pre>
+<h6 id="step-3-review-dry-run-results">Step 3: Review Dry Run Results</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Review the report
+cat /Users/steven/AVATARARTS/dedupe_dry_run_report.txt
+
+# Look for:
+# - Files marked for deletion
+# - Space to be recovered
+# - Any unexpected deletions
+
+</code></pre>
+<h6 id="step-4-backup-critical-files-safety">Step 4: Backup Critical Files (SAFETY)</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create backup of mapping
+cp /Users/steven/AVATARARTS/01_TOOLS/data/dedupe_mapping.csv \
+   /Users/steven/AVATARARTS/dedupe_mapping_backup_$(date +%Y%m%d).csv
+
+# Optional: Create full backup
+# (Skip if confident in dry-run results)
+
+</code></pre>
+<h6 id="step-5-execute-deduplication">Step 5: Execute Deduplication</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># ONLY after reviewing dry-run results
+python3 /Users/steven/AVATARARTS/01_TOOLS/scripts/safe_dedupe_script.py \
+  --mapping /Users/steven/AVATARARTS/01_TOOLS/data/dedupe_mapping.csv \
+  --execute &gt; /Users/steven/AVATARARTS/dedupe_execution_log.txt
+
+</code></pre>
+<h6 id="step-6-verify-results">Step 6: Verify Results</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check space saved
+du -sh /Users/steven/AVATARARTS
+
+# Review execution log
+cat /Users/steven/AVATARARTS/dedupe_execution_log.txt
+
+</code></pre>
+<h5 id="expected-outcome">Expected Outcome</h5>
+<ul>
+<li>✅ ~1.8GB space recovered</li>
+<li>✅ 726 duplicate files removed</li>
+<li>✅ Cleaner project structure</li>
+<li>✅ Faster searches and indexing</li>
+</ul>
+<hr>
+<h4 id="phase-2-node-js-cleanup-high-priority">Phase 2: Node.js Cleanup (HIGH PRIORITY)</h4>
+<h5 id="current-state-2">Current State</h5>
+<ul>
+<li><strong>331 node_modules directories</strong>  across workspace</li>
+<li><strong>Estimated size:</strong>  800MB - 1GB</li>
+<li><strong>Problem:</strong>  Most are in archives or inactive projects</li>
+</ul>
+<h5 id="node-js-projects-identified">Node.js Projects Identified</h5>
+<pre><code>docs-docusaurus/node_modules/     ~270MB  (ACTIVE - Keep)
+docs-vitepress/node_modules/      ~80MB   (REDUNDANT - Remove)
+docs-sphinx/                      ~14MB   (Python, no node_modules)
+docs-mkdocs/                      ~3MB    (Python, no node_modules)
+
+03_ARCHIVES/**/node_modules/      ~450MB  (ARCHIVED - Remove ALL)
+Other projects/node_modules/      ~50MB   (Review case-by-case)
+
+</code></pre>
+<h5 id="action-steps-2">Action Steps</h5>
+<h6 id="step-1-identify-all-node_modules">Step 1: Identify All node_modules</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create inventory
+find /Users/steven/AVATARARTS -type d -name &#34;node_modules&#34; \
+  -exec du -sh {} \; &gt; /Users/steven/AVATARARTS/node_modules_inventory.txt
+
+# Count and total size
+echo &#34;Total node_modules directories:&#34;
+find /Users/steven/AVATARARTS -type d -name &#34;node_modules&#34; | wc -l
+echo &#34;Total size:&#34;
+du -shc $(find /Users/steven/AVATARARTS -type d -name &#34;node_modules&#34;) | tail -1
+
+</code></pre>
+<h6 id="step-2-safe-cleanup-archives-immediate">Step 2: Safe Cleanup - Archives (IMMEDIATE)</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Remove ALL node_modules from archives (safe, always recoverable)
+find /Users/steven/AVATARARTS/03_ARCHIVES -type d -name &#34;node_modules&#34; \
+  -exec rm -rf {} + 2&gt;/dev/null
+
+# Expected recovery: ~450MB
+
+</code></pre>
+<h6 id="step-3-safe-cleanup-redundant-doc-systems">Step 3: Safe Cleanup - Redundant Doc Systems</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Remove node_modules from VitePress (keeping Docusaurus)
+rm -rf /Users/steven/AVATARARTS/docs-vitepress/node_modules
+
+# Expected recovery: ~80MB
+
+</code></pre>
+<h6 id="step-4-review-remaining-node_modules">Step 4: Review Remaining node_modules</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># List non-archive, non-docs node_modules
+find /Users/steven/AVATARARTS -type d -name &#34;node_modules&#34; \
+  ! -path &#34;*/03_ARCHIVES/*&#34; \
+  ! -path &#34;*/docs-docusaurus/*&#34; \
+  -exec echo {} \;
+
+# Review each manually - may be active projects
+
+</code></pre>
+<h6 id="step-5-create-gitignore-for-node_modules">Step 5: Create .gitignore for node_modules</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Prevent future bloat
+cat &gt;&gt; /Users/steven/AVATARARTS/.gitignore &lt;&lt; &#39;EOF&#39;
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+EOF
+
+</code></pre>
+<h5 id="expected-outcome-2">Expected Outcome</h5>
+<ul>
+<li>✅ ~530MB recovered immediately (archives + vitepress)</li>
+<li>✅ ~800MB+ total if all inactive removed</li>
+<li>✅ .gitignore prevents future bloat</li>
+<li>✅ Faster filesystem operations</li>
+</ul>
+<hr>
+<h4 id="phase-3-documentation-consolidation-medium-priority">Phase 3: Documentation Consolidation (MEDIUM PRIORITY)</h4>
+<h5 id="current-state-3">Current State</h5>
+<pre><code>docs-docusaurus/    287MB  (React, extensive ecosystem)
+docs-vitepress/      93MB  (Vue, lightweight)
+docs-sphinx/         14MB  (Python, traditional)
+docs-mkdocs/        2.7MB  (Python, simple)
+────────────────────────────
+TOTAL:              397MB
+
+</code></pre>
+<h5 id="recommendation-keep-docusaurus">Recommendation: Keep Docusaurus</h5>
+<p><strong>Why Docusaurus?</strong></p>
+<ul>
+<li>✅ Most feature-rich</li>
+<li>✅ Best SEO support</li>
+<li>✅ Largest community</li>
+<li>✅ Already largest investment (287MB suggests active development)</li>
+<li>✅ React ecosystem (aligns with modern web)</li>
+<li>✅ Built-in versioning, search, i18n
+<strong>Migration Plan:</strong></li>
+</ul>
+<h6 id="step-1-audit-content-in-each-system">Step 1: Audit Content in Each System</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Docusaurus
+find /Users/steven/AVATARARTS/docs-docusaurus/docs -name &#34;*.md&#34; | wc -l
+
+# VitePress
+find /Users/steven/AVATARARTS/docs-vitepress -name &#34;*.md&#34; | wc -l
+
+# Sphinx
+find /Users/steven/AVATARARTS/docs-sphinx -name &#34;*.rst&#34; -o -name &#34;*.md&#34; | wc -l
+
+# MkDocs
+find /Users/steven/AVATARARTS/docs-mkdocs -name &#34;*.md&#34; | wc -l
+
+</code></pre>
+<h6 id="step-2-extract-unique-content">Step 2: Extract Unique Content</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># For each non-Docusaurus system:
+# 1. Find .md/.rst files
+# 2. Check if content exists in Docusaurus
+# 3. Copy unique content to Docusaurus
+# 4. Convert .rst to .md if needed (Sphinx)
+
+# Script to find unique content (create this)
+# We&#39;ll build this in next phase
+
+</code></pre>
+<h6 id="step-3-migrate-unique-content-to-docusaurus">Step 3: Migrate Unique Content to Docusaurus</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Manual review recommended for quality
+# - Check for duplicate topics
+# - Standardize formatting
+# - Update internal links
+# - Verify images/assets copied
+
+</code></pre>
+<h6 id="step-4-archive-old-systems">Step 4: Archive Old Systems</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># After migration complete
+mkdir -p /Users/steven/AVATARARTS/03_ARCHIVES/old_docs_systems
+
+# Archive VitePress
+mv /Users/steven/AVATARARTS/docs-vitepress \
+   /Users/steven/AVATARARTS/03_ARCHIVES/old_docs_systems/
+
+# Archive Sphinx
+mv /Users/steven/AVATARARTS/docs-sphinx \
+   /Users/steven/AVATARARTS/03_ARCHIVES/old_docs_systems/
+
+# Archive MkDocs
+mv /Users/steven/AVATARARTS/docs-mkdocs \
+   /Users/steven/AVATARARTS/03_ARCHIVES/old_docs_systems/
+
+</code></pre>
+<h6 id="step-5-update-references">Step 5: Update References</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Find any scripts/files referencing old doc systems
+grep -r &#34;docs-vitepress&#34; /Users/steven/AVATARARTS --exclude-dir=03_ARCHIVES
+grep -r &#34;docs-sphinx&#34; /Users/steven/AVATARARTS --exclude-dir=03_ARCHIVES
+grep -r &#34;docs-mkdocs&#34; /Users/steven/AVATARARTS --exclude-dir=03_ARCHIVES
+
+# Update to point to Docusaurus
+
+</code></pre>
+<h5 id="expected-outcome-3">Expected Outcome</h5>
+<ul>
+<li>✅ Single documentation system (Docusaurus)</li>
+<li>✅ ~110MB space saved (after archiving others)</li>
+<li>✅ Easier maintenance</li>
+<li>✅ No content loss (all migrated)</li>
+<li>✅ Better discoverability</li>
+</ul>
+<hr>
+<h4 id="phase-4-script-consolidation-lower-priority">Phase 4: Script Consolidation (LOWER PRIORITY)</h4>
+<h5 id="current-state-4">Current State</h5>
+<ul>
+<li><strong>16,282 Python scripts</strong>  scattered across workspace</li>
+<li><strong>No central registry</strong>  or catalog</li>
+<li><strong>Multiple similar scripts</strong>  (9 dedupe scripts found!)</li>
+</ul>
+<h5 id="strategy-create-central-cli">Strategy: Create Central CLI</h5>
+<h6 id="goals">Goals</h6>
+<ol>
+<li><strong>Discover</strong>  all scripts</li>
+<li><strong>Categorize</strong>  by function</li>
+<li><strong>Identify</strong>  duplicates/similar</li>
+<li><strong>Create</strong>  central command interface</li>
+<li><strong>Document</strong>  each script</li>
+</ol>
+<h6 id="implementation-plan">Implementation Plan</h6>
+<p><strong>Step 1: Create Script Registry</strong></p>
+<pre><code class="language-python lang-python no-auto-prettify"># 01_TOOLS/cli/scripts_registry.json
+{
+  &#34;revenue&#34;: {
+    &#34;dashboard&#34;: {
+      &#34;path&#34;: &#34;01_TOOLS/dashboards/master_revenue_dashboard.py&#34;,
+      &#34;description&#34;: &#34;Cross-system revenue tracking and analytics&#34;,
+      &#34;tags&#34;: [&#34;revenue&#34;, &#34;analytics&#34;, &#34;dashboard&#34;],
+      &#34;dependencies&#34;: [&#34;openai&#34;, &#34;pandas&#34;]
+    },
+    &#34;analyze&#34;: {
+      &#34;path&#34;: &#34;01_TOOLS/scripts/analyze_income_opportunities.py&#34;,
+      &#34;description&#34;: &#34;Income opportunity analysis&#34;,
+      &#34;tags&#34;: [&#34;revenue&#34;, &#34;analysis&#34;]
+    }
+  },
+  &#34;workspace&#34;: {
+    &#34;dedupe&#34;: {
+      &#34;path&#34;: &#34;01_TOOLS/scripts/safe_dedupe_script.py&#34;,
+      &#34;description&#34;: &#34;Safe deduplication with dry-run&#34;,
+      &#34;tags&#34;: [&#34;cleanup&#34;, &#34;deduplication&#34;],
+      &#34;preferred&#34;: true  # Mark canonical version
+    },
+    &#34;analyze&#34;: {
+      &#34;path&#34;: &#34;01_TOOLS/scripts/deep_comprehensive_analysis.py&#34;,
+      &#34;description&#34;: &#34;Unlimited depth workspace analysis&#34;,
+      &#34;tags&#34;: [&#34;analysis&#34;, &#34;workspace&#34;]
+    }
+  },
+  &#34;seo&#34;: {
+    &#34;trends&#34;: {
+      &#34;path&#34;: &#34;06_SEO_MARKETING/scripts/trend_analyzer.py&#34;,
+      &#34;description&#34;: &#34;SEO trend analysis for Trend Pulse Pro&#34;,
+      &#34;tags&#34;: [&#34;seo&#34;, &#34;trends&#34;, &#34;content&#34;]
+    }
+  }
+}
+
+</code></pre>
+<p><strong>Step 2: Build CLI Framework</strong></p>
+<pre><code class="language-python lang-python no-auto-prettify"># 01_TOOLS/cli/avatararts.py
+#!/usr/bin/env python3
+&#34;&#34;&#34;
+AVATARARTS CLI - Unified command interface
+Usage:
+    avatararts revenue dashboard
+    avatararts workspace dedupe --dry-run
+    avatararts seo trends --topic &#34;AI automation&#34;
+&#34;&#34;&#34;
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+class AvatarArtsCLI:
+    def __init__(self):
+        self.root = Path(__file__).parent.parent.parent
+        registry_path = Path(__file__).parent / &#34;scripts_registry.json&#34;
+        with open(registry_path) as f:
+            self.registry = json.load(f)
+
+    def run_command(self, category, command, args):
+        script_info = self.registry.get(category, {}).get(command)
+        if not script_info:
+            print(f&#34;❌ Unknown command: {category} {command}&#34;)
+            self.show_help()
+            sys.exit(1)
+
+        script_path = self.root / script_info[&#39;path&#39;]
+        cmd = [sys.executable, str(script_path)] + args
+        subprocess.run(cmd)
+
+    def show_help(self):
+        print(&#34;\n🎨 AVATARARTS CLI\n&#34;)
+        for category, commands in self.registry.items():
+            print(f&#34;{category}:&#34;)
+            for cmd, info in commands.items():
+                print(f&#34;  {cmd:15} - {info[&#39;description&#39;]}&#34;)
+            print()
+
+if __name__ == &#34;__main__&#34;:
+    cli = AvatarArtsCLI()
+    if len(sys.argv) &lt; 3:
+        cli.show_help()
+    else:
+        cli.run_command(sys.argv[1], sys.argv[2], sys.argv[3:])
+
+</code></pre>
+<p><strong>Step 3: Script Discovery Tool</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create tool to find and categorize all scripts
+# We&#39;ll build this after deduplication
+
+</code></pre>
+<p><strong>Step 4: Make CLI Available</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Add to PATH
+echo &#39;export PATH=&#34;$PATH:/Users/steven/AVATARARTS/01_TOOLS/cli&#34;&#39; &gt;&gt; ~/.zshrc
+chmod +x /Users/steven/AVATARARTS/01_TOOLS/cli/avatararts.py
+
+# Create symlink
+ln -s /Users/steven/AVATARARTS/01_TOOLS/cli/avatararts.py \
+      /Users/steven/AVATARARTS/01_TOOLS/cli/avatararts
+
+# Reload shell
+source ~/.zshrc
+
+</code></pre>
+<h5 id="expected-outcome-4">Expected Outcome</h5>
+<ul>
+<li>✅ Unified command interface</li>
+<li>✅ Discoverable scripts</li>
+<li>✅ Duplicate identification</li>
+<li>✅ Consistent usage patterns</li>
+<li>✅ Documentation built-in</li>
+</ul>
+<hr>
+<h4 id="execution-timeline">Execution Timeline</h4>
+<h5 id="day-1-high-priority-cleanup-2-3-hours">Day 1: High-Priority Cleanup (2-3 hours)</h5>
+<p><strong>Morning (1-1.5 hours):</strong></p>
+<ol>
+<li>✅ Run deduplication dry-run</li>
+<li>✅ Review results</li>
+<li>✅ Execute deduplication</li>
+<li>✅ Verify results
+<strong>Afternoon (1-1.5 hours):</strong>  5. ✅ Clean node_modules from archives 6. ✅ Clean node_modules from redundant docs 7. ✅ Create .gitignore 8. ✅ Verify space savings
+<strong>Expected Recovery:</strong>  2-2.5GB</li>
+</ol>
+<h5 id="day-2-documentation-consolidation-2-3-hours">Day 2: Documentation Consolidation (2-3 hours)</h5>
+<p><strong>Morning (1.5-2 hours):</strong></p>
+<ol>
+<li>✅ Audit content in each doc system</li>
+<li>✅ Identify unique content</li>
+<li>✅ Migrate to Docusaurus
+<strong>Afternoon (0.5-1 hour):</strong>  4. ✅ Archive old systems 5. ✅ Update references 6. ✅ Test documentation site
+<strong>Expected Recovery:</strong>  110MB</li>
+</ol>
+<h5 id="week-2-script-consolidation-ongoing">Week 2: Script Consolidation (Ongoing)</h5>
+<p><strong>Incremental work:</strong></p>
+<ol>
+<li>✅ Build script registry (1 hour)</li>
+<li>✅ Create CLI framework (2 hours)</li>
+<li>✅ Add 10-20 most-used scripts (2 hours)</li>
+<li>✅ Document usage patterns (1 hour)</li>
+<li>✅ Expand registry over time (ongoing)</li>
+</ol>
+<hr>
+<h4 id="safety-measures">Safety Measures</h4>
+<h5 id="before-any-deletion">Before ANY Deletion</h5>
+<ol>
+<li><strong>Git Commit Current State</strong></li>
+<li><strong>Create Backup of Critical Data</strong></li>
+<li><strong>Dry-Run Everything</strong>
+<ul>
+<li>NEVER execute deletion without dry-run first</li>
+<li>ALWAYS review dry-run results</li>
+<li>CHECK for unexpected files</li>
+</ul>
+</li>
+</ol>
+<h5 id="rollback-plan">Rollback Plan</h5>
+<p>If something goes wrong:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Git rollback
+git reset --hard HEAD~1
+
+# Restore from Time Machine (if available)
+# macOS: System Preferences → Time Machine → Enter Time Machine
+
+# Re-clone from remote (if pushed)
+# git clone &lt;remote-url&gt; AVATARARTS_restore
+
+</code></pre>
+<hr>
+<h4 id="success-metrics">Success Metrics</h4>
+<h5 id="immediate-after-phases-1-2">Immediate (After Phases 1-2)</h5>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+<th>Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Size</td>
+<td>7.8GB</td>
+<td>~5.3GB</td>
+<td>-2.5GB (-32%)</td>
+</tr>
+<tr>
+<td>Duplicate Files</td>
+<td>726</td>
+<td>0</td>
+<td>-726</td>
+</tr>
+<tr>
+<td>node_modules Dirs</td>
+<td>331</td>
+<td>~10</td>
+<td>-321 (-97%)</td>
+</tr>
+<tr>
+<td>Disk I/O Speed</td>
+<td>Baseline</td>
+<td>+15-20%</td>
+<td>Fewer files</td>
+</tr>
+</tbody>
+</table>
+<h5 id="medium-term-after-phase-3">Medium-Term (After Phase 3)</h5>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+<th>Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doc Systems</td>
+<td>4</td>
+<td>1</td>
+<td>-3</td>
+</tr>
+<tr>
+<td>Doc Size</td>
+<td>397MB</td>
+<td>~287MB</td>
+<td>-110MB</td>
+</tr>
+<tr>
+<td>Doc Maintenance</td>
+<td>4x effort</td>
+<td>1x effort</td>
+<td>-75%</td>
+</tr>
+</tbody>
+</table>
+<h5 id="long-term-after-phase-4">Long-Term (After Phase 4)</h5>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+<th>Goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script Discoverability</td>
+<td>Low</td>
+<td>High</td>
+<td>Central CLI</td>
+</tr>
+<tr>
+<td>Command Usage</td>
+<td>Varies</td>
+<td>Unified</td>
+<td>avatararts X Y</td>
+</tr>
+<tr>
+<td>Script Documentation</td>
+<td>Scattered</td>
+<td>Centralized</td>
+<td>Registry</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="next-steps">Next Steps</h4>
+<p>Ready to execute? Here&#39;s the order:</p>
+<ol>
+<li><strong>IMMEDIATE</strong>  - Review this plan</li>
+<li><strong>TODAY</strong>  - Phase 1: Deduplication (1-2 hours)</li>
+<li><strong>TODAY</strong>  - Phase 2: Node.js cleanup (30 min)</li>
+<li><strong>THIS WEEK</strong>  - Phase 3: Doc consolidation (2-3 hours)</li>
+<li><strong>NEXT WEEK</strong>  - Phase 4: Script CLI (ongoing)
+<strong>Recommend starting with:</strong>  Phase 1 (Deduplication) - highest impact, safest with existing tools.</li>
+</ol>
+<hr>
+<h4 id="questions-before-proceeding">Questions Before Proceeding?</h4>
+<ul>
+<li>Review dry-run results together?</li>
+<li>Backup strategy sufficient?</li>
+<li>Timeline realistic?</li>
+<li>Any concerns about deletions?
+<strong>Ready to execute Phase 1?</strong>  🚀</li>
+</ul>

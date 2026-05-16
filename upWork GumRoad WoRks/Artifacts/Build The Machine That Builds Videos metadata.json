@@ -1,0 +1,20 @@
+{
+  "title": "Build The Machine That Builds Videos",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "9e25a302-6372-4805-95a4-ca329d4ebee9"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "audioOverview": {
+    "generationOptions": {
+      "episodeFocus": "Generate a dynamic, expert-level discussion between two tech analysts exploring the massive shift from \u0027simple AI prompting\u0027 to \u0027AI systems engineering\u0027 in the 2026 freelance market. The conversation should cover the technical stack mentioned in the source material, specifically focusing on the roles of Nano Banana Pro for character consistency and Higgsfield for cinematic video control. Discuss the strategic use of n8n and Python for building \u0027content factories\u0027 and why clients are now paying a premium for workflow automation over one-off creative assets. The tone should be forward-looking, analytical, and highly practical for professional automation engineers.",
+      "episodeLength": "EPISODE_LENGTH_MEDIUM",
+      "targetAudience": "TARGET_AUDIENCE_UNSPECIFIED",
+      "languageCode": "en",
+      "showFormat": "SHOW_FORMAT_UNSPECIFIED"
+    },
+    "isInteractive": true
+  }
+}

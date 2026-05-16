@@ -1,0 +1,111 @@
+<h3 id="release-history">Release history</h3>
+<p><strong>All notable changes to this project will be documented in this file.</strong>
+The format is based on Keep a Changelog and this project adheres to Semantic Versioning.</p>
+<ul>
+<li>Changelogs are for humans, not machines.</li>
+<li>There should be an entry for every single version.</li>
+<li>The same types of changes should be grouped.</li>
+<li>Versions and sections should be linkable.</li>
+<li>The latest version comes first.</li>
+<li>The release date of each versions is displayed.</li>
+<li>Mention whether you follow Semantic Versioning.
+Changelog entries are classified using the following labels  <em>(from</em>  <em>keep-a-changelog</em> ):</li>
+<li>Added for new features.</li>
+<li>Changed for changes in existing functionality.</li>
+<li>Deprecated for soon-to-be removed features.</li>
+<li>Removed for now removed features.</li>
+<li>Fixed for any bug fixes.</li>
+<li>Security in case of vulnerabilities.</li>
+</ul>
+<h4 id="2-3-1-2022-01-02">2.3.1 (2022-01-02)</h4>
+<h5 id="fixed">Fixed</h5>
+<ul>
+<li>Fixes bug when a pattern containing an expression after the closing parenthesis (/!(*.d).{ts,tsx}) was incorrectly converted to regexp (9f241ef).</li>
+</ul>
+<h5 id="changed">Changed</h5>
+<ul>
+<li>Some documentation improvements (f81d236, 421e0e7).</li>
+</ul>
+<h4 id="2-3-0-2021-05-21">2.3.0 (2021-05-21)</h4>
+<h5 id="fixed-2">Fixed</h5>
+<ul>
+<li>Fixes bug where file names with two dots were not being matched consistently with negation extglobs containing a star (56083ef)</li>
+</ul>
+<h4 id="2-2-3-2021-04-10">2.2.3 (2021-04-10)</h4>
+<h5 id="fixed-3">Fixed</h5>
+<ul>
+<li>Do not skip pattern seperator for square brackets (fb08a30).</li>
+<li>Set negatedExtGlob also if it does not span the whole pattern (032e3f5).</li>
+</ul>
+<h4 id="2-2-2-2020-03-21">2.2.2 (2020-03-21)</h4>
+<h5 id="fixed-4">Fixed</h5>
+<ul>
+<li>Correctly handle parts of the pattern after parentheses in the scan method (e15b920).</li>
+</ul>
+<h4 id="2-2-1-2020-01-04">2.2.1 (2020-01-04)</h4>
+<ul>
+<li>Fixes #49, so that braces with no sets or ranges are now propertly treated as literals.</li>
+</ul>
+<h4 id="2-2-0-2020-01-04">2.2.0 (2020-01-04)</h4>
+<ul>
+<li>Disable fastpaths mode for the parse method (5b8d33f)</li>
+<li>Add tokens, slashes, and parts to the object returned by picomatch.scan().</li>
+</ul>
+<h4 id="2-1-0-2019-10-31">2.1.0 (2019-10-31)</h4>
+<ul>
+<li>add benchmarks for scan (4793b92)</li>
+<li>Add eslint object-curly-spacing rule (707c650)</li>
+<li>Add prefer-const eslint rule (5c7501c)</li>
+<li>Add support for nonegate in scan API (275c9b9)</li>
+<li>Change lets to consts. Move root import up. (4840625)</li>
+<li>closes <a href="https://github.com/micromatch/picomatch/issues/21">https://github.com/micromatch/picomatch/issues/21</a> (766bcb0)</li>
+<li>Fix &#34;Extglobs&#34; table in readme (eb19da8)</li>
+<li>fixes <a href="https://github.com/micromatch/picomatch/issues/20">https://github.com/micromatch/picomatch/issues/20</a> (9caca07)</li>
+<li>fixes <a href="https://github.com/micromatch/picomatch/issues/26">https://github.com/micromatch/picomatch/issues/26</a> (fa58f45)</li>
+<li>Lint test (d433a34)</li>
+<li>lint unit tests (0159b55)</li>
+<li>Make scan work with noext (6c02e03)</li>
+<li>minor linting (c2a2b87)</li>
+<li>minor parser improvements (197671d)</li>
+<li>remove eslint since it... (07876fa)</li>
+<li>remove funding file (8ebe96d)</li>
+<li>Remove unused funks (cbc6d54)</li>
+<li>Run eslint during pretest, fix existing eslint findings (0682367)</li>
+<li>support noparen in scan (3d37569)</li>
+<li>update changelog (7b34e77)</li>
+<li>update travis (777f038)</li>
+<li>Use eslint-disable-next-line instead of eslint-disable (4e7c1fd)</li>
+</ul>
+<h4 id="2-0-7-2019-05-14">2.0.7 (2019-05-14)</h4>
+<ul>
+<li>2.0.7 (9eb9a71)</li>
+<li>supports lookbehinds (1f63f7e)</li>
+<li>update .verb.md file with typo change (2741279)</li>
+<li>fix: typo in README (0753e44)</li>
+</ul>
+<h4 id="2-0-4-2019-04-10">2.0.4 (2019-04-10)</h4>
+<h5 id="fixed-5">Fixed</h5>
+<ul>
+<li>Readme link fixed by @danez.</li>
+<li>options.capture now works as expected when fastpaths are enabled. See <a href="https://github.com/micromatch/picomatch/pull/12/commits/26aefd71f1cfaf95c37f1c1fcab68a693b037304">https://github.com/micromatch/picomatch/pull/12/commits/26aefd71f1cfaf95c37f1c1fcab68a693b037304</a>. Thanks to @DrPizza.</li>
+</ul>
+<h4 id="2-0-0-2019-04-10">2.0.0 (2019-04-10)</h4>
+<h5 id="added">Added</h5>
+<ul>
+<li>Adds support for options.onIgnore. See the readme for details</li>
+<li>Adds support for options.onResult. See the readme for details</li>
+</ul>
+<h5 id="breaking-changes">Breaking changes</h5>
+<ul>
+<li>The unixify option was renamed to windows</li>
+<li>caching and all related options and methods have been removed</li>
+</ul>
+<h4 id="1-0-0-2018-11-05">1.0.0 (2018-11-05)</h4>
+<ul>
+<li>adds .onMatch option</li>
+<li>improvements to .scan method</li>
+<li>numerous improvements and optimizations for matching and parsing</li>
+<li>better windows path handling</li>
+</ul>
+<h4 id="0-1-0-2017-04-13">0.1.0 - 2017-04-13</h4>
+<p>First release.</p>

@@ -1,0 +1,20 @@
+{
+  "title": "Optimizing Python Repositories for Answer Engines",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "65af14b6-640b-46e8-99fa-e4e2bbbce511"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "audioOverview": {
+    "generationOptions": {
+      "episodeFocus": "This podcast should be a deep-dive conversation between a technical lead and an SEO strategist. The discussion should focus on transforming a disorganized \u0027script dump\u0027 into a high-authority knowledge engine. Key points to cover include the \u0027Decompose and Distill\u0027 philosophy, the transition from traditional SEO to Answer Engine Optimization (AEO), and the practical implementation of the Repo Organizer script. The dialogue should specifically explain how structural clarity, AST-based categorization, and JSON-LD schema markup help AI-driven answer engines crawl and surface code more effectively. Maintain a professional yet energetic tone, emphasizing that well-organized documentation is now a prerequisite for visibility in an AI-first search landscape.",
+      "episodeLength": "EPISODE_LENGTH_MEDIUM",
+      "targetAudience": "TARGET_AUDIENCE_UNSPECIFIED",
+      "languageCode": "en",
+      "showFormat": "SHOW_FORMAT_UNSPECIFIED"
+    },
+    "isInteractive": true
+  }
+}

@@ -1,0 +1,361 @@
+<p>{
+&#34;name&#34;: &#34;DeepSeek Conversation Exporter Script Update&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;2025-03-29T17-08-18.md&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;Script Variables&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;__defProp&#34; },
+{ &#34;name&#34;: &#34;__defNormalProp&#34; },
+{ &#34;name&#34;: &#34;__publicField&#34; },
+{ &#34;name&#34;: &#34;n$2, l$5, u$6, i$6, o$9, r$5, f$4, e$4&#34; },
+{ &#34;name&#34;: &#34;c$5 (object)&#34; },
+{ &#34;name&#34;: &#34;s$7 (array)&#34; },
+{ &#34;name&#34;: &#34;a$4 (regex)&#34; },
+{ &#34;name&#34;: &#34;h$5 (isArray)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Utility Functions&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;v$3 (assign properties)&#34; },
+{ &#34;name&#34;: &#34;p$7 (remove child node)&#34; },
+{ &#34;name&#34;: &#34;y$6 (create vnode with props)&#34; },
+{ &#34;name&#34;: &#34;d$6 (create vnode)&#34; },
+{ &#34;name&#34;: &#34;g$5 (find dom element)&#34; },
+{ &#34;name&#34;: &#34;m$3 (update dom for component)&#34; },
+{ &#34;name&#34;: &#34;w$4 (enqueue rendering)&#34; },
+{ &#34;name&#34;: &#34;x$4 (process rendering queue)&#34; },
+{ &#34;name&#34;: &#34;P$3 (reconcile children)&#34; },
+{ &#34;name&#34;: &#34;$$1 (mount component children)&#34; },
+{ &#34;name&#34;: &#34;C$2 (flatten children)&#34; },
+{ &#34;name&#34;: &#34;S$3 (insert/move node)&#34; },
+{ &#34;name&#34;: &#34;A$4 (find changed node index)&#34; },
+{ &#34;name&#34;: &#34;H$3 (diff and apply props)&#34; },
+{ &#34;name&#34;: &#34;I$2 (apply style)&#34; },
+{ &#34;name&#34;: &#34;T$5 (set attribute/prop)&#34; },
+{ &#34;name&#34;: &#34;j$3 (event handler wrapper)&#34; },
+{ &#34;name&#34;: &#34;z$3 (capture event handler wrapper)&#34; },
+{ &#34;name&#34;: &#34;L$3 (diff component)&#34; },
+{ &#34;name&#34;: &#34;M$3 (invoke component callbacks)&#34; },
+{ &#34;name&#34;: &#34;N$3 (diff element nodes)&#34; },
+{ &#34;name&#34;: &#34;O$2 (apply ref)&#34; },
+{ &#34;name&#34;: &#34;q$2 (unmount node)&#34; },
+{ &#34;name&#34;: &#34;E$2 (setState alias)&#34; },
+{ &#34;name&#34;: &#34;F$2 (createComponentWithNotBuiltIn)&#34; },
+{ &#34;name&#34;: &#34;G$1 (createContext)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Core Variables&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;n$2 (slice alias)&#34; },
+{ &#34;name&#34;: &#34;l$5 (preact shared state)&#34; },
+{ &#34;name&#34;: &#34;u$6 (hook state index)&#34; },
+{ &#34;name&#34;: &#34;i$6 (component queue)&#34; },
+{ &#34;name&#34;: &#34;r$5 (debounce rendering function)&#34; },
+{ &#34;name&#34;: &#34;f$4 (sort function)&#34; },
+{ &#34;name&#34;: &#34;x$4.__r (rendering flag)&#34; },
+{ &#34;name&#34;: &#34;e$4 (context id counter)&#34; },
+{ &#34;name&#34;: &#34;$1 (vnode id counter)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;o$8 (createComponentWithBuiltIn)&#34;,
+&#34;children&#34;: []
+},
+{
+&#34;name&#34;: &#34;sentinel_umd&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;exports&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;on (add watcher)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;cssSelectors (array)&#34; },
+{ &#34;name&#34;: &#34;callback (function)&#34; },
+{ &#34;name&#34;: &#34;styleEl (DOM element)&#34; },
+{ &#34;name&#34;: &#34;styleSheet (CSSStyleSheet)&#34; },
+{ &#34;name&#34;: &#34;cssRules (CSSRuleList)&#34; },
+{ &#34;name&#34;: &#34;selectorToAnimationMap (object)&#34; },
+{ &#34;name&#34;: &#34;animationCallbacks (object)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;off (remove watcher)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;cssSelectors (array)&#34; },
+{ &#34;name&#34;: &#34;callback (function, optional)&#34; }
+]
+}
+]
+}
+]
+},
+{
+&#34;name&#34;: &#34;Floating UI&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;Functions&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;t$1 (get placement base)&#34; },
+{ &#34;name&#34;: &#34;e$1 (get placement alignment)&#34; },
+{ &#34;name&#34;: &#34;n$1 (get axis)&#34; },
+{ &#34;name&#34;: &#34;r$3 (get dimension)&#34; },
+{ &#34;name&#34;: &#34;i$4 (compute position)&#34; },
+{ &#34;name&#34;: &#34;o$6 (compute floating position)&#34; },
+{ &#34;name&#34;: &#34;a$2 (normalize padding)&#34; },
+{ &#34;name&#34;: &#34;l$3 (rect to viewport rect)&#34; },
+{ &#34;name&#34;: &#34;s$5 (compute clipping)&#34; },
+{ &#34;name&#34;: &#34;u$4 (clamp)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Middlewares&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;m$1 (arrow)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;options (element, padding)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;P (hide)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;strategy (referenceHidden, escaped)&#34; },
+{ &#34;name&#34;: &#34;n2 (clipping options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;T$2 (offset)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;r2 (offset value)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;D$2 (shift)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;e2 (shift options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;L$1 (flip)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;e2 (flip options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;k (size)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;n2 (size options)&#34; }
+]
+}
+]
+},
+{
+&#34;name&#34;: &#34;O (opposite axis)&#34;,
+&#34;children&#34;: []
+}
+]
+},
+{
+&#34;name&#34;: &#34;PluralResolver&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;deprecatedJsonVersions&#34; },
+{ &#34;name&#34;: &#34;suffixesOrder&#34; },
+{ &#34;name&#34;: &#34;createRules()&#34; },
+{ &#34;name&#34;: &#34;PluralResolver class&#34; },
+{ &#34;name&#34;: &#34;ownKeys$3, _objectSpread$3, deepFindWithDefaults&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Interpolator&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;Interpolator class&#34; }
+]
+}
+]
+},
+{
+&#34;name&#34;: &#34;2025-03-29T17-12-51.md&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;Script Variables&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;__defProp&#34; },
+{ &#34;name&#34;: &#34;__defNormalProp&#34; },
+{ &#34;name&#34;: &#34;__publicField&#34; },
+{ &#34;name&#34;: &#34;n$2, l$5, u$6, i$6, o$9, r$5, f$4, e$4&#34; },
+{ &#34;name&#34;: &#34;c$5 (object)&#34; },
+{ &#34;name&#34;: &#34;s$7 (array)&#34; },
+{ &#34;name&#34;: &#34;a$4 (regex)&#34; },
+{ &#34;name&#34;: &#34;h$5 (isArray)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Utility Functions&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;v$3 (assign properties)&#34; },
+{ &#34;name&#34;: &#34;p$7 (remove child node)&#34; },
+{ &#34;name&#34;: &#34;y$6 (create vnode with props)&#34; },
+{ &#34;name&#34;: &#34;d$6 (create vnode)&#34; },
+{ &#34;name&#34;: &#34;g$5 (find dom element)&#34; },
+{ &#34;name&#34;: &#34;m$3 (update dom for component)&#34; },
+{ &#34;name&#34;: &#34;w$4 (enqueue rendering)&#34; },
+{ &#34;name&#34;: &#34;x$4 (process rendering queue)&#34; },
+{ &#34;name&#34;: &#34;P$3 (reconcile children)&#34; },
+{ &#34;name&#34;: &#34;$$1 (mount component children)&#34; },
+{ &#34;name&#34;: &#34;C$2 (flatten children)&#34; },
+{ &#34;name&#34;: &#34;S$3 (insert/move node)&#34; },
+{ &#34;name&#34;: &#34;A$4 (find changed node index)&#34; },
+{ &#34;name&#34;: &#34;H$3 (diff and apply props)&#34; },
+{ &#34;name&#34;: &#34;I$2 (apply style)&#34; },
+{ &#34;name&#34;: &#34;T$5 (set attribute/prop)&#34; },
+{ &#34;name&#34;: &#34;j$3 (event handler wrapper)&#34; },
+{ &#34;name&#34;: &#34;z$3 (capture event handler wrapper)&#34; },
+{ &#34;name&#34;: &#34;L$3 (diff component)&#34; },
+{ &#34;name&#34;: &#34;M$3 (invoke component callbacks)&#34; },
+{ &#34;name&#34;: &#34;N$3 (diff element nodes)&#34; },
+{ &#34;name&#34;: &#34;O$2 (apply ref)&#34; },
+{ &#34;name&#34;: &#34;q$2 (unmount node)&#34; },
+{ &#34;name&#34;: &#34;E$2 (setState alias)&#34; },
+{ &#34;name&#34;: &#34;F$2 (createComponentWithNotBuiltIn)&#34; },
+{ &#34;name&#34;: &#34;G$1 (createContext)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Core Variables&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;n$2 (slice alias)&#34; },
+{ &#34;name&#34;: &#34;l$5 (preact shared state)&#34; },
+{ &#34;name&#34;: &#34;u$6 (hook state index)&#34; },
+{ &#34;name&#34;: &#34;i$6 (component queue)&#34; },
+{ &#34;name&#34;: &#34;r$5 (debounce rendering function)&#34; },
+{ &#34;name&#34;: &#34;f$4 (sort function)&#34; },
+{ &#34;name&#34;: &#34;x$4.__r (rendering flag)&#34; },
+{ &#34;name&#34;: &#34;e$4 (context id counter)&#34; },
+{ &#34;name&#34;: &#34;$1 (vnode id counter)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;o$8 (createComponentWithBuiltIn)&#34;,
+&#34;children&#34;: []
+},
+{
+&#34;name&#34;: &#34;sentinel_umd&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;exports&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;on (add watcher)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;cssSelectors (array)&#34; },
+{ &#34;name&#34;: &#34;callback (function)&#34; },
+{ &#34;name&#34;: &#34;styleEl (DOM element)&#34; },
+{ &#34;name&#34;: &#34;styleSheet (CSSStyleSheet)&#34; },
+{ &#34;name&#34;: &#34;cssRules (CSSRuleList)&#34; },
+{ &#34;name&#34;: &#34;selectorToAnimationMap (object)&#34; },
+{ &#34;name&#34;: &#34;animationCallbacks (object)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;off (remove watcher)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;cssSelectors (array)&#34; },
+{ &#34;name&#34;: &#34;callback (function, optional)&#34; }
+]
+}
+]
+}
+]
+},
+{
+&#34;name&#34;: &#34;Floating UI&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;Functions&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;t$1 (get placement base)&#34; },
+{ &#34;name&#34;: &#34;e$1 (get placement alignment)&#34; },
+{ &#34;name&#34;: &#34;n$1 (get axis)&#34; },
+{ &#34;name&#34;: &#34;r$3 (get dimension)&#34; },
+{ &#34;name&#34;: &#34;i$4 (compute position)&#34; },
+{ &#34;name&#34;: &#34;o$6 (compute floating position)&#34; },
+{ &#34;name&#34;: &#34;a$2 (normalize padding)&#34; },
+{ &#34;name&#34;: &#34;l$3 (rect to viewport rect)&#34; },
+{ &#34;name&#34;: &#34;s$5 (compute clipping)&#34; },
+{ &#34;name&#34;: &#34;u$4 (clamp)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Middlewares&#34;,
+&#34;children&#34;: [
+{
+&#34;name&#34;: &#34;m$1 (arrow)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;options (element, padding)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;P (hide)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;strategy (referenceHidden, escaped)&#34; },
+{ &#34;name&#34;: &#34;n2 (clipping options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;T$2 (offset)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;r2 (offset value)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;D$2 (shift)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;e2 (shift options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;L$1 (flip)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;e2 (flip options)&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;k (size)&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;n2 (size options)&#34; }
+]
+}
+]
+},
+{
+&#34;name&#34;: &#34;O (opposite axis)&#34;,
+&#34;children&#34;: []
+}
+]
+},
+{
+&#34;name&#34;: &#34;PluralResolver&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;deprecatedJsonVersions&#34; },
+{ &#34;name&#34;: &#34;suffixesOrder&#34; },
+{ &#34;name&#34;: &#34;createRules()&#34; },
+{ &#34;name&#34;: &#34;PluralResolver class&#34; },
+{ &#34;name&#34;: &#34;ownKeys$3, _objectSpread$3, deepFindWithDefaults&#34; }
+]
+},
+{
+&#34;name&#34;: &#34;Interpolator&#34;,
+&#34;children&#34;: [
+{ &#34;name&#34;: &#34;Interpolator class&#34; }
+]
+}
+]
+}
+]
+}</p>

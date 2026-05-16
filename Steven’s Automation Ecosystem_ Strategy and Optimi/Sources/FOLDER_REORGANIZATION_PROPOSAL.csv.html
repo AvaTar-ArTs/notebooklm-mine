@@ -1,0 +1,25 @@
+<p>folder,current_structure,proposed_structure,notes
+AI_ENHANCED_ORGANIZATION,DATA/ (20+ mixed files) CSS/ (3) IMAGES/ (11) JS/ (12 variants) DOCUMENTATION/ (5 MD) PAGES/ (2 HTML) DOWNLOADS/,data/ (CSVs JSON only) web/static/css/ web/static/images/ web/static/js/ (1 canonical) docs/archive/ web/pages/,Split: data up, web assets consolidated, 12 JS → 1 content-analysis.js
+AI_ENHANCED_ORGANIZATION/DATA,suno-export-<em>.csv albums-metadata.csv COMPLETE_MUSIC_COLLECTION_INVENTORY.csv song_variations_map.json mp3_csv_comparison.json albums.json consolidation_preview.csv duplicate_files_analysis.csv CONTENT_ORGANIZATION_SUGGESTIONS.csv + .json .txt duplicates,data/albums/ (albums-metadata albums.json) data/suno/ (exports master) data/reports/ (mp3_csv_comparison duplicate_files consolidation_preview) data/song_variations_map.json,By type: albums suno reports
+AI_ENHANCED_ORGANIZATION/JS,content-analysis.js content-analysis-final.js content-analysis-fixed.js content-analysis-working.js content-analysis-corrected.js content-analysis-no-errors.js content-analysis-final-corrected.js content-analysis-working-corrected.js content-analysis-fixed-params.js content-analysis-corrected-final.js ai-core.js,web/static/js/content-analysis.js web/static/js/ai-core.js,Pick canonical; archive 10 variants
+NOCTURNEMELODIES_FINAL_ORGANIZATION,assets automation components css data docs gallery images js lyrics mobile_optimized music pages scripts seo templates,web/nocturnemelodies/ (or merge into web/) OR _archive/nocturnemelodies/,Duplicates AI_ENHANCED; merge or archive
+NOCTURNEMELODIES_WEB_STRUCTURE_V3,css/ js/,Merge into web/static/ OR delete if redundant,Thin — just css js
+avatararts_org_structure,css/ js/ pages/,Merge into web/avatararts/ OR web/static/,Another web variant
+avatararts.org,V2_SYSTEM/ V3_AUTOMATION_PLATFORM/,platform/avatararts/ (V2 V3),Rename for clarity
+github.com/ichoake/AvaTar-Arts,V4_SUNO_INTEGRATION/,platform/avaTar-arts/ OR keep as-is,External ref
+v1-4,V1_BASIC_ORGANIZATION V2_AI_ENHANCED V3_WEB_PLATFORM V4_SUNO_INTEGRATION_PLATFORM + CONFIG CORE_ENGINE etc,platform/v1-4/ (unchanged) OR platform/versions/,Canonical versioned engines
+PERSONALIZED_RESOURCES,AI_MODELS ANALYTICS AVATARARTS_PROFILE DASHBOARD DOCUMENTATION INTEGRATION_RESOURCES MEDIA_COLLECTIONS VISION_DOCUMENTS WEB_ASSETS,resources/ (flatten: ai_models analytics profile dashboard docs integration media vision web_assets),Lowercase; flatten one level
+V5_ADVANCED_AI_PLATFORM,15 subdirs: ADVANCED_AI AI_ENHANCEMENT CORE_ENGINE DASHBOARD_V2 etc,v5/platform/ (keep structure) OR v5/ (merge with V5_EVOLUTION),Part of v5/
+V5_EVOLUTION,30+ subdirs: INTEGRATION INTEGRATIONS INTEGRATION_HUB INTEGRATION_HUBS INTEGRATION_MODULES SECURITY SECURITY_ENHANCEMENT SECURITY_LAYER etc,v5/evolution/ — consolidate: integration/ (merge 5) security/ (merge 4) ai/ docs/ web/ etc,Heavy duplication; merge INTEGRATION</em> SECURITY* etc
+V5_EVOLUTION_PLAN,ARCHITECTURE DESIGN DOCUMENTATION FEATURES IMPLEMENTATION RESEARCH TECHNICAL TESTING TIMELINE,v5/plan/ (unchanged),Sensible structure
+V5_GENERATIVE_AI,VISION/,v5/generative/ OR merge into v5/evolution/generative_ai/,Minimal
+V5_VISION,(empty or minimal),v5/vision/ OR merge into v5/plan/,Minimal
+V5_*,V5_ADVANCED_AI_PLATFORM V5_EVOLUTION V5_EVOLUTION_PLAN V5_GENERATIVE_AI V5_VISION,v5/platform/ v5/evolution/ v5/plan/ v5/generative/ v5/vision/,Single v5/ parent
+nocTurneMeLoDieS-gitbook,introduction appendices web-structure mobile-optimization ai-enhancement technical-reference album-organization,docs/gitbook/ (unchanged),Already docs-like
+css (root),?,web/static/css/ OR delete if duplicate,Merge with AI_ENHANCED CSS
+js (root),?,web/static/js/ OR delete if duplicate,Merge with AI_ENHANCED JS
+_ARCHIVED_FROM_ALBUMS,CONSOLIDATED_CONTENT MUSIC MUSIC_ORGANIZED,_archive/from_albums/ (unchanged) OR _archive/legacy/albums/,Consistent archive naming
+MUSIC_ORGANIZED,ANALYSIS COVER_ART (etc),Merge into ALBUMS OR _archive/legacy/music_organized/,Legacy layout; ALBUMS is canonical
+ENHANCED_DOCUMENTATION,?,docs/enhanced/ OR docs/current/,Merge with docs
+AVATARARTS_CONSOLIDATION_PROJECT,consolidate_avatararts_content.py,scripts/consolidation/ OR platform/avatararts/,Single script
+nocTurneMeLoDieS,137 .py 146 .md 5 csv 8 json 5 sh at root,run/ scripts/ data/ docs/ ALBUMS/ web/ platform/ resources/ v5/ _archive/,Flat root with clear buckets</p>

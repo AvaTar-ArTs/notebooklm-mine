@@ -1,0 +1,190 @@
+<h3 id="ai-tools-quick-reference">AI Tools Quick Reference</h3>
+<p>Installed AI CLI tools configured with your ~/.env.d/ API keys.</p>
+<h4 id="installed-tools">🛠 Installed Tools</h4>
+<h5 id="1-aider-ai-pair-programming">1.  <strong>aider</strong>  - AI Pair Programming</h5>
+<p>Interactive AI coding assistant that edits files directly.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Edit a file with AI
+aider file.py
+
+# Edit multiple files
+aider src/main.py tests/test_main.py
+
+# Chat only (no file editing)
+aider --chat-mode
+
+# Use specific model
+aider --model gpt-4o
+aider --model claude-sonnet-4
+
+# One-shot edit
+aider --message &#34;add error handling&#34; file.py
+
+</code></pre>
+<p><strong>Config:</strong>  ~/.aider.conf.yml</p>
+<hr>
+<h5 id="2-gptme-chatgpt-like-cli">2.  <strong>gptme</strong>  - ChatGPT-like CLI</h5>
+<p>Local ChatGPT-style interface with file access.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Start interactive chat
+gptme chat
+
+# One-shot query
+gptme ask &#34;explain this code&#34; &lt; script.py
+
+# Run Python code
+gptme run &#34;import this&#34;
+
+# Use specific provider
+gptme chat --provider anthropic
+
+</code></pre>
+<p><strong>Config:</strong>  ~/.config/gptme/config.toml</p>
+<hr>
+<h5 id="3-llm-universal-llm-cli">3.  <strong>llm</strong>  - Universal LLM CLI</h5>
+<p>Simon Willison&#39;s tool for quick LLM queries.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Quick query (default: GPT-4o-mini)
+llm &#34;explain recursion&#34;
+
+# Use specific model
+llm -m claude-sonnet-4 &#34;write a haiku about code&#34;
+llm -m gemini-pro &#34;summarize this&#34;
+
+# Pipe input
+cat README.md | llm &#34;summarize this&#34;
+
+# Save conversations
+llm chat -s coding-session
+
+# List available models
+llm models
+
+# Install more plugins
+llm install llm-mistral
+
+</code></pre>
+<p><strong>Plugins installed:</strong></p>
+<ul>
+<li>llm-claude-3 (Anthropic)</li>
+<li>llm-gemini (Google)</li>
+</ul>
+<hr>
+<h5 id="4-fabric-ai-prompts-for-common-tasks">4.  <strong>fabric</strong>  - AI Prompts for Common Tasks</h5>
+<p>Pre-built AI patterns for common workflows.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># List available patterns
+fabric --list
+
+# Summarize text
+cat document.txt | fabric --pattern summarize
+
+# Extract wisdom from content
+cat article.md | fabric --pattern extract_wisdom
+
+# Create social media posts
+cat blog.md | fabric --pattern create_tweets
+
+# Code review
+cat script.py | fabric --pattern review_code
+
+# Explain code
+cat complex.py | fabric --pattern explain_code
+
+</code></pre>
+<p><strong>Config:</strong>  ~/.config/fabric/.env  <strong>Patterns:</strong>  ~/.config/fabric/patterns/
+<strong>Setup patterns (first time):</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">fabric --setup
+
+</code></pre>
+<hr>
+<h5 id="5-ripgrep-all-rga-search-pdfs-docs-archives">5.  <strong>ripgrep-all (rga)</strong>  - Search PDFs/Docs/Archives</h5>
+<p>Search inside PDFs, Word docs, archives, etc.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Search PDF
+rga &#34;search term&#34; document.pdf
+
+# Search all PDFs in directory
+rga &#34;API key&#34; ~/Documents/*.pdf
+
+# Search Word docs
+rga &#34;budget&#34; reports/*.docx
+
+# Search inside ZIP archives
+rga &#34;password&#34; archive.zip
+
+# Combine with fzf for interactive search
+rga --files-with-matches &#34;TODO&#34; . | fzf
+
+</code></pre>
+<hr>
+<h4 id="api-key-configuration">🔑 API Key Configuration</h4>
+<p>All tools use API keys from ~/.env.d/llm-apis.env:</p>
+<ul>
+<li>OPENAI_API_KEY → aider, gptme, llm, fabric</li>
+<li>ANTHROPIC_API_KEY → aider, gptme, llm</li>
+<li>GEMINI_API_KEY → llm
+Keys are automatically loaded in your shell.</li>
+</ul>
+<hr>
+<h4 id="common-workflows">💡 Common Workflows</h4>
+<h5 id="code-review">Code Review</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Interactive review with aider
+aider --message &#34;review this code for bugs and improvements&#34; app.py
+
+# Quick review with fabric
+cat app.py | fabric --pattern review_code
+
+</code></pre>
+<h5 id="explain-code">Explain Code</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Quick explanation
+llm &#34;explain this code&#34; &lt; script.py
+
+# Detailed with fabric
+cat complex_algorithm.py | fabric --pattern explain_code
+
+</code></pre>
+<h5 id="refactor">Refactor</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Interactive refactoring
+aider --message &#34;refactor to use async/await&#34; sync_code.py
+
+# Get suggestions first
+llm &#34;suggest refactoring improvements&#34; &lt; legacy.py
+
+</code></pre>
+<h5 id="documentation-search">Documentation Search</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Search all docs for a concept
+rga &#34;authentication flow&#34; ~/Documents/
+
+# Search Python scripts for specific function
+rga &#34;def authenticate&#34; ~/pythons/
+
+</code></pre>
+<h5 id="content-generation">Content Generation</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Generate blog post
+llm &#34;write a blog post about Python async programming&#34; &gt; post.md
+
+# Create social media content
+cat blog.md | fabric --pattern create_tweets
+
+</code></pre>
+<hr>
+<h4 id="tips-tricks">🎯 Tips &amp; Tricks</h4>
+<ol>
+<li><strong>Combine tools:</strong></li>
+<li><strong>Chain workflows:</strong></li>
+<li><strong>Use fabric for structured output:</strong></li>
+<li><strong>Quick code generation:</strong></li>
+</ol>
+<hr>
+<h4 id="resources">📚 Resources</h4>
+<ul>
+<li><strong>aider:</strong>  <a href="https://aider.chat/docs/">https://aider.chat/docs/</a></li>
+<li><strong>gptme:</strong>  <a href="https://github.com/ErikBjare/gptme">https://github.com/ErikBjare/gptme</a></li>
+<li><strong>llm:</strong>  <a href="https://llm.datasette.io/">https://llm.datasette.io/</a></li>
+<li><strong>fabric:</strong>  <a href="https://github.com/danielmiessler/fabric">https://github.com/danielmiessler/fabric</a></li>
+<li><strong>ripgrep-all:</strong>  <a href="https://github.com/phiresky/ripgrep-all">https://github.com/phiresky/ripgrep-all</a></li>
+</ul>
+<hr>
+<h4 id="reconfigure-tools">🔧 Reconfigure Tools</h4>
+<p>Run this script to reconfigure all tools:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">~/scripts/setup_ai_tools_config.sh
+
+</code></pre>
+<hr>
+<p><strong>Last updated:</strong>  2025-12-04</p>

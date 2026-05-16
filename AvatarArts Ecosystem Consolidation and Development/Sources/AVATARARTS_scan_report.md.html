@@ -1,0 +1,120 @@
+<h3 id="avatararts-scan-report">AVATARARTS Scan Report — ~/</h3>
+<p><strong>Scan date:</strong>  2026-02-03
+<strong>Scope:</strong>  All files and folders under /Users/steven with AVATARARTS (or avatararts / AvaTarArTs) in the name.
+<strong>Method:</strong>  find ~/ -maxdepth 5 -iname &#39;<em>AVATARARTS</em>&#39; (top 5 levels to avoid timeout).</p>
+<hr>
+<h4 id="counts">Counts</h4>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paths in AVATARARTS_scan_results.txt</td>
+<td><strong>662</strong></td>
+</tr>
+<tr>
+<td>Glob <em>AVATARARTS</em> (all depths)</td>
+<td><strong>585</strong>  (files; folders appear as parents)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="main-avatararts-folders-top-level-or-notable">Main AVATARARTS Folders (top-level or notable)</h4>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>~/AVATARARTS/</strong></td>
+<td>Main project: 00_ACTIVE, Automations, Revenue, REVENUE_LAUNCH_2026, docs-*, pythons, etc.</td>
+</tr>
+<tr>
+<td><strong>~/AVATARARTS_ENTERPRISE/</strong></td>
+<td>Enterprise docs, portfolio (e.g. AVATARARTS_XEO_PORTFOLIO.html)</td>
+</tr>
+<tr>
+<td><strong>~/AVATARARTS_MONETIZATION_PROJECTS/</strong></td>
+<td>Monetization project folder</td>
+</tr>
+<tr>
+<td><strong>~/AVATARARTS_BACKUP_PRE_CONSOLIDATION_20260125_143000/</strong></td>
+<td>Pre-consolidation backup (00_ACTIVE, 02_DOCUMENTATION, REVENUE_LAUNCH_2026, etc.)</td>
+</tr>
+<tr>
+<td><strong>~/REORGANIZATION_TEST_BED/AVATARARTS_ENTERPRISE/</strong></td>
+<td>Test-bed copy of AVATARARTS_ENTERPRISE (DBs, docs, AVATARARTS_AGENTS, etc.)</td>
+</tr>
+<tr>
+<td><strong>~/Music/nocTurneMeLoDieS/avatararts.org/</strong></td>
+<td>V2/V3 automation, AI models, React UI (avatararts.org)</td>
+</tr>
+<tr>
+<td><strong>~/Music/nocTurneMeLoDieS/AVATARARTS_CONSOLIDATION_PROJECT/</strong></td>
+<td>Consolidation script (e.g. consolidate_avatararts_content.py)</td>
+</tr>
+<tr>
+<td><strong>~/.avatararts</strong></td>
+<td>Hidden config/dir</td>
+</tr>
+<tr>
+<td><strong>~/.cursor/projects/</strong></td>
+<td>Cursor projects: Users-steven-AVATARARTS, AVATARARTS-REVENUE-LAUNCH, AVATARARTS-EMPIRE-COMMAND-CENTER, etc.</td>
+</tr>
+<tr>
+<td><strong>~/.qwen/projects/</strong></td>
+<td>Qwen projects: -Users-steven-AVATARARTS, AVATARARTS-Automations-ainews-source-extractor-master, etc.</td>
+</tr>
+<tr>
+<td><strong>~/.gemini/tmp/xEo-Pythia-preview/AVATARARTS</strong></td>
+<td>Gemini temp/export AVATARARTS content</td>
+</tr>
+<tr>
+<td><strong>~/Documentation/xEo-Docs/docs/projects/AVATARARTS</strong></td>
+<td>xEo docs for AVATARARTS</td>
+</tr>
+<tr>
+<td><strong>~/xEo-Docs/docs/projects/</strong></td>
+<td>AVATARARTS*.md docs</td>
+</tr>
+<tr>
+<td><strong>~/.config/gcloud/</strong></td>
+<td>config_avatararts, avatararts_configs.db, <a href="mailto:me@avatararts.org">me@avatararts.org</a></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="scattered-avatararts-files-home-root">Scattered AVATARARTS Files (home root)</h4>
+<ul>
+<li>AVATARARTS_*.md — many summary, handoff, consolidation, and status docs</li>
+<li>avatararts-<em>.sh, avatararts_</em>.sh — launchers, consolidation, version manager, dev tracker</li>
+<li>avatararts.db, AVATARARTS_METADATA.db, AVATARARTS_INDEX.txt, AVATARARTS_PROJECT_FOLDERS, AVATARARTS_AGENTS</li>
+<li>avatararts_analysis_output/ — analysis CSVs and summaries</li>
+<li>avatararts-website/images/avatararts-logo.svg</li>
+<li>pythons/avatararts_<em>.py, pythons/run_avatararts_</em>.py</li>
+</ul>
+<hr>
+<h4 id="full-path-list">Full path list</h4>
+<p>All  <strong>662</strong>  paths are in:
+<strong>~/AVATARARTS_scan_results.txt</strong>  (one path per line, sorted).
+To list only directories or only files, you can run:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Directories only (from that list)
+while IFS= read -r p; do [ -d &#34;$p&#34; ] &amp;&amp; echo &#34;$p&#34;; done &lt; ~/AVATARARTS_scan_results.txt
+
+# Files only
+while IFS= read -r p; do [ -f &#34;$p&#34; ] &amp;&amp; echo &#34;$p&#34;; done &lt; ~/AVATARARTS_scan_results.txt
+
+</code></pre>
+<hr>
+<h4 id="deeper-scan-optional">Deeper scan (optional)</h4>
+<p>The scan used -maxdepth 5. To include deeper paths (slower):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">find /Users/steven -iname &#39;*AVATARARTS*&#39; 2&gt;/dev/null | sort &gt; ~/AVATARARTS_scan_results_full.txt
+
+</code></pre>

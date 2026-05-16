@@ -1,0 +1,270 @@
+<h3 id="nocturnemelodies-cleanup-plan">nocTurneMeLoDieS Cleanup Plan</h3>
+<p>Clean up extras (mirrored AvatarArts content) from nocTurneMeLoDieS while keeping the core music intelligence engine intact. Merge/consolidate is hard — this plan favors  <strong>archive first, delete never</strong>  and phased, low-risk moves.</p>
+<hr>
+<h4 id="core-keep">Core (Keep)</h4>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nocturnememory*.py</td>
+<td>Content indexing, AI analysis</td>
+</tr>
+<tr>
+<td>nocturne_melodies.py</td>
+<td>Musical intelligence</td>
+</tr>
+<tr>
+<td>nocturne_nexus*.py</td>
+<td>Relationship analysis</td>
+</tr>
+<tr>
+<td>nocturne_core.py</td>
+<td>Streamlined queries</td>
+</tr>
+<tr>
+<td>tag_it_all.py</td>
+<td>Comprehensive tagging</td>
+</tr>
+<tr>
+<td>ALBUMS/</td>
+<td>Music content (index target)</td>
+</tr>
+<tr>
+<td>run/</td>
+<td>Entry points into scripts</td>
+</tr>
+<tr>
+<td>scripts/album/</td>
+<td>Album organization</td>
+</tr>
+<tr>
+<td>scripts/core/</td>
+<td>Organize, consolidate, transcribe</td>
+</tr>
+<tr>
+<td>scripts/uuid/</td>
+<td>UUID rename/fix</td>
+</tr>
+<tr>
+<td>scripts/media/</td>
+<td>Sync, move, integrate</td>
+</tr>
+<tr>
+<td>scripts/backup/</td>
+<td>Backups, preservation</td>
+</tr>
+<tr>
+<td>scripts/verify/</td>
+<td>Verification, inventories</td>
+</tr>
+<tr>
+<td>scripts/specialized/</td>
+<td>Music-specific tools (UUID, duplicates, etc.)</td>
+</tr>
+<tr>
+<td>scripts/apply/</td>
+<td>Apply CSV/plan organization</td>
+</tr>
+<tr>
+<td>scripts/tools/</td>
+<td>Consolidation, docs</td>
+</tr>
+<tr>
+<td>MUSIC_DISTRIBUTION/</td>
+<td>DistroKid, Spotify, SoundCloud (music-specific)</td>
+</tr>
+<tr>
+<td>DISTROKID_INTEGRATION/, SOUNDCLOUD_INTEGRATION/, SPOTIFY_INTEGRATION/</td>
+<td>Distribution APIs</td>
+</tr>
+<tr>
+<td>fastapi_app/</td>
+<td>REST API for system access</td>
+</tr>
+<tr>
+<td>v1-4/</td>
+<td>Version history (reference)</td>
+</tr>
+<tr>
+<td>pyproject.toml</td>
+<td>Project config</td>
+</tr>
+<tr>
+<td>CLAUDE.md, README.md</td>
+<td>Docs</td>
+</tr>
+<tr>
+<td>test_<em>.py, demo_</em>.py</td>
+<td>Tests, demos</td>
+</tr>
+<tr>
+<td>tiered_batch_execution.py</td>
+<td>System orchestration</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="extras-mirrored-avatararts-candidate-for-cleanup">Extras (Mirrored AvatarArts — candidate for cleanup)</h4>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Mirrors ~/AVATARARTS</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WEB_HIERARCHY/</td>
+<td>assets, site structure</td>
+<td>Low — static HTML</td>
+</tr>
+<tr>
+<td>web/</td>
+<td>assets, pages</td>
+<td>Low — static HTML</td>
+</tr>
+<tr>
+<td>AVATARARTS_WEBSITE/</td>
+<td>Flask app, templates (nested .git)</td>
+<td>Medium — may have config</td>
+</tr>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/</td>
+<td>Data + PAGES + CSS</td>
+<td>Medium — DATA has albums.json, CSVs</td>
+</tr>
+<tr>
+<td>scripts/web/create_avatararts_website*.py</td>
+<td>Site generation</td>
+<td>Low — scripts only</td>
+</tr>
+<tr>
+<td>scripts/web/create_nocturnemelodies_web_structure*.py</td>
+<td>Site generation</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>scripts/web/create_final_nocturnemelodies_organization.py</td>
+<td>Site generation</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>scripts/web/convert_html_mobile.py</td>
+<td>Mobile conversion</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="hybrid-decide-per-item">Hybrid / Decide Per-Item</h4>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>github.com/ichoake/AvaTar-Arts/</td>
+<td>AvaTar-Arts clone — could live in ~/AVATARARTS or stay as reference</td>
+</tr>
+<tr>
+<td>docs/</td>
+<td>Some nocTurneMeLoDieS-specific, some XeO/AvatarArts — triage</td>
+</tr>
+<tr>
+<td>Root *.md (GUMROAD, ACTIVATION_MASTER_PLAN, etc.)</td>
+<td>Business/monetization — AvatarArts territory but might stay as project context</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="phased-cleanup-strategy">Phased Cleanup Strategy</h4>
+<h5 id="phase-0-backup-do-first">Phase 0: Backup (do first)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Full backup before any cleanup
+tar -czvf ~/nocTurneMeLoDieS-backup-$(date +%Y%m%d).tar.gz \
+  -C /Users/steven/Music/nocTurneMeLoDieS \
+  --exclude=&#39;.git&#39; --exclude=&#39;venv313&#39; --exclude=&#39;__pycache__&#39; \
+  .
+
+</code></pre>
+<h5 id="phase-1-archive-extras-no-delete">Phase 1: Archive extras (no delete)</h5>
+<p>Create _archive_extras/ and  <strong>move</strong>  (not copy) extras there. If something breaks, you can move it back.</p>
+<pre><code class="language-text lang-text no-auto-prettify">_archive_extras/
+├── WEB_HIERARCHY/
+├── web/
+├── AVATARARTS_WEBSITE/
+├── AI_ENHANCED_ORGANIZATION/
+└── scripts_web/   # scripts/web/*.py if you archive the whole scripts/web/
+
+</code></pre>
+<h5 id="phase-2-extract-data-before-archiving-ai_enhanced_organization">Phase 2: Extract DATA before archiving AI_ENHANCED_ORGANIZATION</h5>
+<p>AI_ENHANCED_ORGANIZATION/DATA/ has valuable content (albums.json, Suno exports, CSVs). Before archiving:</p>
+<ul>
+<li>Copy AI_ENHANCED_ORGANIZATION/DATA/ → data/ai_enhanced_organization/ (or similar)</li>
+<li>Or move DATA into ALBUMS/ or data/ if that fits your layout</li>
+</ul>
+<h5 id="phase-3-scripts-web">Phase 3: scripts/web</h5>
+<p>Options:</p>
+<ol>
+<li><strong>Archive scripts/web/</strong>  — if site generation is fully handled in ~/AVATARARTS</li>
+<li><strong>Keep scripts/web/</strong>  — if nocTurneMeLoDieS needs to regenerate music-specific pages</li>
+<li><strong>Move to ~/AVATARARTS</strong>  — consolidate site generation in the base
+Recommendation: Archive first. If you later need music-specific site generation, you can add a minimal script or pull from ~/AVATARARTS.</li>
+</ol>
+<h5 id="phase-4-defer-merge-consolidate-to-avatararts">Phase 4: Defer merge/consolidate to ~/AVATARARTS</h5>
+<p>Don’t merge during cleanup. Treat cleanup as:</p>
+<ul>
+<li>nocTurneMeLoDieS = lean music intelligence engine</li>
+<li>~/AVATARARTS = home for website, agents, XeO, deployment
+Later, you can:</li>
+<li>Point AvatarArts site generators at nocTurneMeLoDieS APIs/data</li>
+<li>Or run nocTurneMeLoDieS as a subprocess/library from ~/AVATARARTS</li>
+</ul>
+<hr>
+<h4 id="quick-reference-what-to-archive">Quick Reference: What to Archive</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># After backup, from nocTurneMeLoDieS root:
+mkdir -p _archive_extras
+
+# Move (not delete) extras
+mv WEB_HIERARCHY _archive_extras/ 2&gt;/dev/null || true
+mv web _archive_extras/ 2&gt;/dev/null || true
+mv AVATARARTS_WEBSITE _archive_extras/ 2&gt;/dev/null || true
+
+# AI_ENHANCED_ORGANIZATION: extract DATA first
+mkdir -p data/ai_enhanced_organization
+cp -r AI_ENHANCED_ORGANIZATION/DATA/* data/ai_enhanced_organization/ 2&gt;/dev/null || true
+mv AI_ENHANCED_ORGANIZATION _archive_extras/ 2&gt;/dev/null || true
+
+# Optional: archive scripts/web
+mkdir -p _archive_extras/scripts_web
+mv scripts/web/* _archive_extras/scripts_web/ 2&gt;/dev/null || true
+# Keep scripts/web/ dir if other scripts reference it
+
+</code></pre>
+<hr>
+<h4 id="don-t-touch-yet">Don’t Touch (yet)</h4>
+<ul>
+<li>ALBUMS/ — music content</li>
+<li>nocturnememory*.py, nocturne_*.py, tag_it_all.py</li>
+<li>scripts/album, core, uuid, media, backup, verify, apply, tools</li>
+<li>MUSIC_DISTRIBUTION/, integration folders</li>
+<li>run/, fastapi_app/, v1-4/</li>
+<li>github.com/ — decide separately</li>
+</ul>
+<hr>
+<h4 id="summary">Summary</h4>
+<ol>
+<li><strong>Backup first</strong></li>
+<li><strong>Archive, don’t delete</strong>  — move extras to _archive_extras/</li>
+<li><strong>Extract DATA</strong>  from AI_ENHANCED_ORGANIZATION before archiving</li>
+<li><strong>Defer merge</strong>  — nocTurneMeLoDieS stays as engine; ~/AVATARARTS stays as base</li>
+<li><strong>Re-evaluate</strong>  after a few weeks — if nothing breaks, _archive_extras/ can be removed or moved off-project</li>
+</ol>

@@ -1,0 +1,89 @@
+<h3 id="iphone-deployment-guide-for-quantumforgelabs">📱 iPhone Deployment Guide for QuantumForgeLabs</h3>
+<h4 id="quick-start-local-development">🚀 Quick Start (Local Development)</h4>
+<h5 id="option-1-using-the-script">Option 1: Using the Script</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd /Users/steven/MySiTes/QuantumForgeLabs
+./start-mobile.sh
+
+</code></pre>
+<h5 id="option-2-manual-start">Option 2: Manual Start</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd /Users/steven/MySiTes/QuantumForgeLabs
+node server.js
+
+</code></pre>
+<p><strong>Access from iPhone:</strong>  <a href="http://192.168.0.131:3000/">http://192.168.0.131:3000/</a></p>
+<hr>
+<h4 id="production-deployment-options">🌐 Production Deployment Options</h4>
+<h5 id="option-1-github-pages-free">Option 1: GitHub Pages (Free)</h5>
+<ol>
+<li>Create a new repository: QuantumForgeLabs.github.io</li>
+<li>Upload all files to the repository</li>
+<li>Enable GitHub Pages in Settings → Pages</li>
+<li>Your site will be live at: <a href="https://quantumforgelabs.github.io">https://quantumforgelabs.github.io</a></li>
+</ol>
+<h5 id="option-2-netlify-free">Option 2: Netlify (Free)</h5>
+<ol>
+<li>Go to netlify.com</li>
+<li>Drag and drop your project folder</li>
+<li>Get instant deployment with custom domain support</li>
+</ol>
+<h5 id="option-3-vercel-free">Option 3: Vercel (Free)</h5>
+<ol>
+<li>Install Vercel CLI: npm i -g vercel</li>
+<li>Run vercel in your project directory</li>
+<li>Follow the prompts for instant deployment</li>
+</ol>
+<h5 id="option-4-cloudflare-pages-free">Option 4: Cloudflare Pages (Free)</h5>
+<ol>
+<li>Go to pages.cloudflare.com</li>
+<li>Connect your GitHub repository</li>
+<li>Deploy with automatic HTTPS</li>
+</ol>
+<hr>
+<h4 id="mobile-optimization">📱 Mobile Optimization</h4>
+<p>Your site is already mobile-optimized with:</p>
+<ul>
+<li>✅ Responsive CSS design</li>
+<li>✅ Mobile viewport meta tag</li>
+<li>✅ Touch-friendly navigation</li>
+<li>✅ Optimized images and assets</li>
+</ul>
+<hr>
+<h4 id="development-tips">🔧 Development Tips</h4>
+<h5 id="making-changes">Making Changes</h5>
+<ol>
+<li>Edit files in your project</li>
+<li>Refresh browser on iPhone</li>
+<li>No restart needed for static files</li>
+</ol>
+<h5 id="adding-new-features">Adding New Features</h5>
+<ul>
+<li>Add new HTML pages in the root directory</li>
+<li>Update assets/style.css for styling</li>
+<li>Add new images to assets/ folder</li>
+</ul>
+<h5 id="testing-on-iphone">Testing on iPhone</h5>
+<ul>
+<li>Use Safari&#39;s Web Inspector (Settings → Safari → Advanced → Web Inspector)</li>
+<li>Test different screen sizes</li>
+<li>Check touch interactions</li>
+</ul>
+<hr>
+<h4 id="troubleshooting">🚨 Troubleshooting</h4>
+<h5 id="can-t-access-from-iphone">Can&#39;t Access from iPhone?</h5>
+<ol>
+<li>Ensure both devices are on same WiFi</li>
+<li>Check Mac&#39;s firewall settings</li>
+<li>Try different port: node server.js (will use port 3000)</li>
+</ol>
+<h5 id="site-looks-broken">Site Looks Broken?</h5>
+<ol>
+<li>Check browser console for errors</li>
+<li>Verify all asset paths are correct</li>
+<li>Test in different browsers</li>
+</ol>
+<h5 id="server-won-t-start">Server Won&#39;t Start?</h5>
+<ol>
+<li>Check if port 3000 is available: lsof -i :3000</li>
+<li>Kill process: lsof -ti:3000 | xargs kill -9</li>
+<li>Try different port in server.js</li>
+</ol>

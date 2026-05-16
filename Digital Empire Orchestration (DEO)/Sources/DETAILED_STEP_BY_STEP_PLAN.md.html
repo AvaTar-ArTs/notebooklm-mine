@@ -1,0 +1,1095 @@
+<h3 id="detailed-step-by-step-action-plan-home-directory-organization">Detailed Step-by-Step Action Plan: Home Directory Organization</h3>
+<p><strong>Created:</strong>  November 25, 2025
+<strong>Format:</strong>  Hierarchical Multi-Level Outline
+<strong>Total Estimated Time:</strong>  4-6 hours</p>
+<hr>
+<h4 id="phase-1-security-first-critical-do-immediately">PHASE 1: SECURITY FIRST (Critical - Do Immediately)</h4>
+<p><strong>Total Time:</strong>  17 minutes
+<strong>Priority:</strong>  🔴 CRITICAL</p>
+<hr>
+<h5 id="step-1-1-revoke-exposed-api-keys">Step 1.1: Revoke Exposed API Keys</h5>
+<p><strong>Time:</strong>  5 minutes
+<strong>Priority:</strong>  🔴 CRITICAL</p>
+<h6 id="a-identify-exposed-keys">A. Identify Exposed Keys</h6>
+<ol>
+<li>Open the API audit report:</li>
+<li>Locate the security warnings section</li>
+<li>Identify exposed keys:
+<ul>
+<li>a. GOAPI key (exposed in git history)</li>
+<li>b. Old STABILITY AI key (exposed in git history)</li>
+</ul>
+</li>
+<li>Note the service names and key identifiers</li>
+<li>Document in a temporary file:</li>
+</ol>
+<h6 id="b-revoke-keys-in-service-dashboards">B. Revoke Keys in Service Dashboards</h6>
+<ol>
+<li>For GOAPI:
+<ul>
+<li>a. Navigate to GOAPI dashboard (or service provider)</li>
+<li>b. Log into your account</li>
+<li>c. Navigate to API Keys section</li>
+<li>d. Locate the exposed key</li>
+<li>e. Click &#34;Revoke&#34; or &#34;Delete&#34;</li>
+<li>f. Confirm revocation</li>
+<li>g. Document revocation:</li>
+</ul>
+</li>
+<li>For STABILITY AI:
+<ul>
+<li>a. Navigate to Stability AI dashboard</li>
+<li>b. Log into your account</li>
+<li>c. Go to API Keys/Account Settings</li>
+<li>d. Find the old/exposed key</li>
+<li>e. Revoke the key</li>
+<li>f. Confirm action</li>
+<li>g. Document:</li>
+</ul>
+</li>
+</ol>
+<h6 id="c-generate-new-keys">C. Generate New Keys</h6>
+<ol>
+<li>For GOAPI:
+<ul>
+<li>a. In GOAPI dashboard, create new API key</li>
+<li>b. Copy the new key securely</li>
+<li>c. Save temporarily (don&#39;t commit to git):</li>
+</ul>
+</li>
+<li>For STABILITY AI:
+<ul>
+<li>a. In Stability AI dashboard, generate new key</li>
+<li>b. Copy the new key</li>
+<li>c. Add to temp file:</li>
+</ul>
+</li>
+</ol>
+<h6 id="d-update-environment-files">D. Update Environment Files</h6>
+<ol>
+<li>Locate the env files containing these keys:</li>
+<li>Update each file:
+<ul>
+<li>a. Open the file:</li>
+<li>b. Find the old key line</li>
+<li>c. Replace with new key from temp file</li>
+<li>d. Save the file</li>
+<li>e. Verify update:</li>
+</ul>
+</li>
+<li>Clean up temp file:</li>
+</ol>
+<h6 id="e-document-rotation">E. Document Rotation</h6>
+<ol>
+<li>Create/update rotation log:</li>
+<li>Add entry:
+<strong>Expected Outcome:</strong>  Exposed keys revoked, new keys active, rotation documented</li>
+</ol>
+<hr>
+<h5 id="step-1-2-secure-backup-files">Step 1.2: Secure Backup Files</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Priority:</strong>  🔴 CRITICAL</p>
+<h6 id="a-identify-backup-files">A. Identify Backup Files</h6>
+<ol>
+<li>Navigate to .env.d directory:</li>
+<li>List all backup files:</li>
+<li>Count backup files:</li>
+<li>List backup files with details:</li>
+<li>Document what you find:</li>
+</ol>
+<h6 id="b-create-secure-archive-structure">B. Create Secure Archive Structure</h6>
+<ol>
+<li>Create archive directory:</li>
+<li>Create subdirectories by date:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="c-move-backup-files">C. Move Backup Files</h6>
+<ol>
+<li>Review backup files before moving:</li>
+<li>Move backup files to archive:</li>
+<li>Verify move completed:</li>
+<li>Confirm no backups remain in main directory:</li>
+</ol>
+<h6 id="d-set-restrictive-permissions">D. Set Restrictive Permissions</h6>
+<ol>
+<li>Set directory permissions (700 = owner only):</li>
+<li>Set file permissions (600 = owner read/write only):</li>
+<li>Verify permissions:</li>
+</ol>
+<h6 id="e-secure-git-configuration">E. Secure Git Configuration</h6>
+<ol>
+<li>Check if .env.d is in a git repository:</li>
+<li>If using git, ensure archived directory is ignored:</li>
+<li>Verify .gitignore:</li>
+<li>If git exists, check git status:</li>
+</ol>
+<h6 id="f-document-archive">F. Document Archive</h6>
+<ol>
+<li>Create archive manifest:</li>
+<li>Document what was archived:
+<strong>Expected Outcome:</strong>  30 backup files secured in restricted archive, permissions set, git configured</li>
+</ol>
+<hr>
+<h5 id="step-1-3-verify-env-d-permissions">Step 1.3: Verify .env.d Permissions</h5>
+<p><strong>Time:</strong>  2 minutes
+<strong>Priority:</strong>  🔴 CRITICAL</p>
+<h6 id="a-check-current-permissions">A. Check Current Permissions</h6>
+<ol>
+<li>Check .env.d directory permission:</li>
+<li>Check env file permissions:</li>
+<li>Identify files with incorrect permissions:</li>
+</ol>
+<h6 id="b-set-correct-permissions">B. Set Correct Permissions</h6>
+<ol>
+<li>Set directory to 700 (owner only):</li>
+<li>Set all .env files to 600 (owner read/write):</li>
+<li>Set other sensitive files:</li>
+</ol>
+<h6 id="c-verify-permissions">C. Verify Permissions</h6>
+<ol>
+<li>Verify directory:</li>
+<li>Verify files:</li>
+<li>Test that others cannot access:
+<strong>Expected Outcome:</strong>  All env files have secure permissions (600), directory is 700</li>
+</ol>
+<hr>
+<h4 id="phase-2-api-key-organization-high-priority">PHASE 2: API KEY ORGANIZATION (High Priority)</h4>
+<p><strong>Total Time:</strong>  30 minutes
+<strong>Priority:</strong>  🟡 HIGH</p>
+<hr>
+<h5 id="step-2-1-run-smart-organizer-dry-run">Step 2.1: Run Smart Organizer (Dry Run)</h5>
+<p><strong>Time:</strong>  5 minutes</p>
+<h6 id="a-prepare-for-analysis">A. Prepare for Analysis</h6>
+<ol>
+<li>Navigate to .env.d directory:</li>
+<li>Verify smart organizer script exists:</li>
+<li>If missing, verify it was created:</li>
+<li>Check script permissions:</li>
+</ol>
+<h6 id="b-run-dry-run-analysis">B. Run Dry Run Analysis</h6>
+<ol>
+<li>Execute smart organizer in dry-run mode:</li>
+<li>Observe the output:
+<ul>
+<li>a. Service detection results</li>
+<li>b. Security issues flagged</li>
+<li>c. Organization plan</li>
+<li>d. File movement preview</li>
+</ul>
+</li>
+<li>Review service analysis:
+<ul>
+<li>a. Note which services are detected</li>
+<li>b. Count files per service</li>
+<li>c. Identify any unexpected findings</li>
+</ul>
+</li>
+<li>Review security analysis:
+<ul>
+<li>a. Note any security issues</li>
+<li>b. Review backup file warnings</li>
+<li>c. Check for exposed keys</li>
+</ul>
+</li>
+</ol>
+<h6 id="c-review-organization-plan">C. Review Organization Plan</h6>
+<ol>
+<li>Check the generated report:</li>
+<li>Review proposed structure:
+<ul>
+<li>a. Active directory organization</li>
+<li>b. Service categories</li>
+<li>c. File movements planned</li>
+</ul>
+</li>
+<li>Verify the plan makes sense:
+<ul>
+<li>a. Services are correctly identified</li>
+<li>b. Categories are logical</li>
+<li>c. No important files will be misplaced</li>
+</ul>
+</li>
+</ol>
+<h6 id="d-document-findings">D. Document Findings</h6>
+<ol>
+<li>Create notes file:</li>
+<li>Document observations:
+<strong>Expected Outcome:</strong>  Understanding of current state and proposed changes, report generated</li>
+</ol>
+<hr>
+<h5 id="step-2-2-execute-smart-organization">Step 2.2: Execute Smart Organization</h5>
+<p><strong>Time:</strong>  10 minutes</p>
+<h6 id="a-final-verification">A. Final Verification</h6>
+<ol>
+<li>Review dry-run results from Step 2.1</li>
+<li>Verify you understand the changes</li>
+<li>Ensure no concerns remain</li>
+<li>Backup current structure (optional but recommended):</li>
+</ol>
+<h6 id="b-execute-organization">B. Execute Organization</h6>
+<ol>
+<li>Run smart organizer with --live flag:</li>
+<li>Monitor the output:
+<ul>
+<li>a. Watch for any errors</li>
+<li>b. Note files being moved</li>
+<li>c. Verify service detection</li>
+</ul>
+</li>
+<li>Wait for completion:
+<ul>
+<li>a. Script will show progress</li>
+<li>b. Final summary will display</li>
+<li>c. Report will be saved</li>
+</ul>
+</li>
+</ol>
+<h6 id="c-verify-new-structure">C. Verify New Structure</h6>
+<ol>
+<li>Check active directory structure:</li>
+<li>If tree not available, use ls:</li>
+<li>Verify files moved correctly:
+<ul>
+<li>a. Check ai-services directory:</li>
+<li>b. Check creative-tools directory:</li>
+<li>c. Check other categories as created</li>
+</ul>
+</li>
+<li>Verify no files lost:</li>
+</ol>
+<h6 id="d-review-organization-report">D. Review Organization Report</h6>
+<ol>
+<li>Open the final report:</li>
+<li>Review statistics:
+<ul>
+<li>a. Total files organized</li>
+<li>b. Services found</li>
+<li>c. Security issues (should be fewer now)</li>
+</ul>
+</li>
+<li>Save a summary:
+<strong>Expected Outcome:</strong>  API keys organized into service-based structure, report generated</li>
+</ol>
+<hr>
+<h5 id="step-2-3-update-environment-variable-loading">Step 2.3: Update Environment Variable Loading</h5>
+<p><strong>Time:</strong>  15 minutes</p>
+<h6 id="a-review-current-loading-method">A. Review Current Loading Method</h6>
+<ol>
+<li>Check your shell configuration:</li>
+<li>Identify current loading mechanism:
+<ul>
+<li>a. Direct source commands</li>
+<li>b. Loop through files</li>
+<li>c. Specific file references</li>
+<li>d. Other methods</li>
+</ul>
+</li>
+<li>Document current approach:</li>
+</ol>
+<h6 id="b-create-new-loading-script">B. Create New Loading Script</h6>
+<ol>
+<li>Create loading script:</li>
+<li>Write the script:</li>
+<li>Make executable:</li>
+</ol>
+<h6 id="c-update-shell-configuration">C. Update Shell Configuration</h6>
+<ol>
+<li>Backup current config:</li>
+<li>Comment out old loading method:</li>
+<li>Add new loading method:</li>
+<li>Save and exit</li>
+</ol>
+<h6 id="d-test-environment-loading">D. Test Environment Loading</h6>
+<ol>
+<li>Reload shell configuration:</li>
+<li>Test key variables:</li>
+<li>Verify variables are set:</li>
+<li>Test in new shell:</li>
+</ol>
+<h6 id="e-document-new-method">E. Document New Method</h6>
+<ol>
+<li>Update loading method documentation:
+<strong>Expected Outcome:</strong>  Environment variables load correctly from new organized structure</li>
+</ol>
+<hr>
+<h4 id="phase-3-documentation-index-medium-priority">PHASE 3: DOCUMENTATION INDEX (Medium Priority)</h4>
+<p><strong>Total Time:</strong>  32 minutes
+<strong>Priority:</strong>  🟡 MEDIUM</p>
+<hr>
+<h5 id="step-3-1-create-documentation-directory">Step 3.1: Create Documentation Directory</h5>
+<p><strong>Time:</strong>  2 minutes</p>
+<h6 id="a-create-main-directory-structure">A. Create Main Directory Structure</h6>
+<ol>
+<li>Create base docs directory:</li>
+<li>Create knowledge-base subdirectories:</li>
+<li>Create project documentation directories:</li>
+<li>Create guides directory:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="b-create-directory-documentation">B. Create Directory Documentation</h6>
+<ol>
+<li>Create README for docs directory:</li>
+<li>Write directory explanation:</li>
+<li>Save the README
+<strong>Expected Outcome:</strong>  Documentation directory structure created</li>
+</ol>
+<hr>
+<h5 id="step-3-2-run-documentation-indexer">Step 3.2: Run Documentation Indexer</h5>
+<p><strong>Time:</strong>  10 minutes</p>
+<h6 id="a-prepare-indexer-script">A. Prepare Indexer Script</h6>
+<ol>
+<li>Verify script exists:</li>
+<li>If missing, check if it was created:</li>
+<li>Navigate to docs directory:</li>
+<li>Make script executable:</li>
+</ol>
+<h6 id="b-execute-indexer">B. Execute Indexer</h6>
+<ol>
+<li>Run the indexer:</li>
+<li>Monitor progress:
+<ul>
+<li>a. Watch for directories being scanned</li>
+<li>b. Note file counts</li>
+<li>c. Watch for any errors</li>
+</ul>
+</li>
+<li>Wait for completion:
+<ul>
+<li>a. Script will process all markdown files</li>
+<li>b. Will generate index.md</li>
+<li>c. Will create catalog.json</li>
+</ul>
+</li>
+</ol>
+<h6 id="c-review-generated-files">C. Review Generated Files</h6>
+<ol>
+<li>Check index file was created:</li>
+<li>Preview index content:</li>
+<li>Check catalog JSON:</li>
+<li>Preview catalog structure:</li>
+</ol>
+<h6 id="d-verify-index-quality">D. Verify Index Quality</h6>
+<ol>
+<li>Check total files indexed:</li>
+<li>Check categories:</li>
+<li>Verify file paths are correct:
+<strong>Expected Outcome:</strong>  Master index and categorized catalog generated</li>
+</ol>
+<hr>
+<h5 id="step-3-3-review-and-refine-index">Step 3.3: Review and Refine Index</h5>
+<p><strong>Time:</strong>  20 minutes</p>
+<h6 id="a-open-and-review-index">A. Open and Review Index</h6>
+<ol>
+<li>Open index in editor:</li>
+<li>Review structure:
+<ul>
+<li>a. Check categories make sense</li>
+<li>b. Verify file groupings</li>
+<li>c. Look for obvious mis-categorizations</li>
+</ul>
+</li>
+<li>Review sample entries:
+<ul>
+<li>a. Check a few entries from each category</li>
+<li>b. Verify paths are correct</li>
+<li>c. Check formatting</li>
+</ul>
+</li>
+</ol>
+<h6 id="b-identify-issues">B. Identify Issues</h6>
+<ol>
+<li>Look for mis-categorized files:
+<ul>
+<li>a. Projects in wrong category</li>
+<li>b. Guides misidentified</li>
+<li>c. References misplaced</li>
+</ul>
+</li>
+<li>Check for missing documentation:
+<ul>
+<li>a. Projects without docs</li>
+<li>b. Tools without guides</li>
+<li>c. APIs without references</li>
+</ul>
+</li>
+<li>Note duplicates:
+<ul>
+<li>a. Same doc in multiple places</li>
+<li>b. Similar docs that could merge</li>
+<li>c. Outdated versions</li>
+</ul>
+</li>
+</ol>
+<h6 id="c-make-manual-adjustments">C. Make Manual Adjustments</h6>
+<ol>
+<li>For mis-categorized files:
+<ul>
+<li>a. Note the file path</li>
+<li>b. Determine correct category</li>
+<li>c. Move file if needed:</li>
+</ul>
+</li>
+<li>For missing cross-references:
+<ul>
+<li>a. Identify related docs</li>
+<li>b. Add links in index</li>
+<li>c. Update doc files with cross-refs</li>
+</ul>
+</li>
+<li>For duplicates:
+<ul>
+<li>a. Compare duplicate files</li>
+<li>b. Keep best version</li>
+<li>c. Archive or delete others</li>
+</ul>
+</li>
+</ol>
+<h6 id="d-update-index">D. Update Index</h6>
+<ol>
+<li>Re-run indexer if major changes made:</li>
+<li>Or manually update index.md:
+<ul>
+<li>a. Add missing entries</li>
+<li>b. Fix incorrect paths</li>
+<li>c. Update categories</li>
+</ul>
+</li>
+<li>Verify updated index:</li>
+</ol>
+<h6 id="e-test-search-functionality">E. Test Search Functionality</h6>
+<ol>
+<li>If search is implemented, test it:</li>
+<li>Test finding specific topics:</li>
+<li>Verify you can find what you need
+<strong>Expected Outcome:</strong>  Accurate, usable documentation index with proper categorization</li>
+</ol>
+<hr>
+<h4 id="phase-4-html-site-organization-medium-priority">PHASE 4: HTML SITE ORGANIZATION (Medium Priority)</h4>
+<p><strong>Total Time:</strong>  2 hours
+<strong>Priority:</strong>  🟡 MEDIUM</p>
+<hr>
+<h5 id="step-4-1-analyze-html-files">Step 4.1: Analyze HTML Files</h5>
+<p><strong>Time:</strong>  15 minutes</p>
+<h6 id="a-get-overview-of-html-files">A. Get Overview of HTML Files</h6>
+<ol>
+<li>Count total HTML files:</li>
+<li>Count by main directory:</li>
+<li>List top directories with HTML:</li>
+</ol>
+<h6 id="b-categorize-html-files">B. Categorize HTML Files</h6>
+<ol>
+<li>Identify export files:</li>
+<li>Identify active sites:</li>
+<li>Identify galleries:</li>
+<li>Identify tools:</li>
+</ol>
+<h6 id="c-create-analysis-document">C. Create Analysis Document</h6>
+<ol>
+<li>Create analysis file:</li>
+<li>Document findings:
+<strong>Expected Outcome:</strong>  Clear understanding of HTML file distribution and types</li>
+</ol>
+<hr>
+<h5 id="step-4-2-archive-export-files">Step 4.2: Archive Export Files</h5>
+<p><strong>Time:</strong>  30 minutes</p>
+<h6 id="a-create-archive-structure">A. Create Archive Structure</h6>
+<ol>
+<li>Create main archive directory:</li>
+<li>Create subdirectories:</li>
+<li>Create dated subdirectory:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="b-move-conversation-exports">B. Move Conversation Exports</h6>
+<ol>
+<li>Identify conversation exports:</li>
+<li>Count files to move:</li>
+<li>Move files:</li>
+<li>Verify move:</li>
+</ol>
+<h6 id="c-move-portfolio-exports">C. Move Portfolio Exports</h6>
+<ol>
+<li>Identify portfolio files:</li>
+<li>Count files:</li>
+<li>Move files:</li>
+<li>Verify:</li>
+</ol>
+<h6 id="d-move-miscellaneous-exports">D. Move Miscellaneous Exports</h6>
+<ol>
+<li>Review misc directory:</li>
+<li>Sample files to understand content:</li>
+<li>Move export-type files:</li>
+</ol>
+<h6 id="e-compress-archives">E. Compress Archives</h6>
+<ol>
+<li>Compress conversations:</li>
+<li>Compress portfolios:</li>
+<li>Compress misc:</li>
+<li>Verify compression:</li>
+<li>Optionally remove uncompressed directories:</li>
+</ol>
+<h6 id="f-document-archive-2">F. Document Archive</h6>
+<ol>
+<li>Create archive manifest:</li>
+<li>Document contents:
+<strong>Expected Outcome:</strong>  3,000+ export files archived and compressed</li>
+</ol>
+<hr>
+<h5 id="step-4-3-organize-active-sites">Step 4.3: Organize Active Sites</h5>
+<p><strong>Time:</strong>  45 minutes</p>
+<h6 id="a-create-site-structure">A. Create Site Structure</h6>
+<ol>
+<li>Create main sites directory:</li>
+<li>Create category directories:</li>
+<li>Create gallery subdirectories:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="b-move-gallery-sites">B. Move Gallery Sites</h6>
+<ol>
+<li>Identify gallery sites in Pictures:</li>
+<li>Categorize galleries:
+<ul>
+<li>a. AI-generated (DALL-E, Ideogram, etc.):</li>
+<li>b. Collections:</li>
+</ul>
+</li>
+<li>Move AI-generated galleries:</li>
+<li>Move collection galleries:</li>
+<li>Verify moves:</li>
+</ol>
+<h6 id="c-move-documentation-sites">C. Move Documentation Sites</h6>
+<ol>
+<li>Identify documentation sites:</li>
+<li>Copy (don&#39;t move) documentation sites:</li>
+<li>Verify copies:</li>
+</ol>
+<h6 id="d-move-tool-sites">D. Move Tool Sites</h6>
+<ol>
+<li>Identify interactive tools:</li>
+<li>Review each before moving:</li>
+<li>Move confirmed tools:</li>
+<li>Create tool index:</li>
+</ol>
+<h6 id="e-organize-project-sites">E. Organize Project Sites</h6>
+<ol>
+<li>Identify project HTML files:</li>
+<li>Create project site directories:</li>
+<li>Verify:
+<strong>Expected Outcome:</strong>  Active sites organized by purpose in ~/sites/</li>
+</ol>
+<hr>
+<h5 id="step-4-4-update-sites-navigator">Step 4.4: Update Sites Navigator</h5>
+<p><strong>Time:</strong>  30 minutes</p>
+<h6 id="a-review-current-navigator-data">A. Review Current Navigator Data</h6>
+<ol>
+<li>Open sites data file:</li>
+<li>Review current entries:
+<ul>
+<li>a. Count existing sites</li>
+<li>b. Check categories used</li>
+<li>c. Note structure</li>
+</ul>
+</li>
+</ol>
+<h6 id="b-add-new-sites-to-navigator">B. Add New Sites to Navigator</h6>
+<ol>
+<li>For each organized site category:
+<ul>
+<li>a. Open sites-data.js</li>
+<li>b. Add entries for gallery sites:</li>
+<li>c. Add documentation sites</li>
+<li>d. Add tool sites</li>
+<li>e. Add project sites</li>
+</ul>
+</li>
+<li>Save the file</li>
+</ol>
+<h6 id="c-test-navigator">C. Test Navigator</h6>
+<ol>
+<li>Start the server:</li>
+<li>Open in browser:</li>
+<li>Test functionality:
+<ul>
+<li>a. Verify all sites appear</li>
+<li>b. Test category filtering</li>
+<li>c. Test search</li>
+<li>d. Click links to verify they work</li>
+</ul>
+</li>
+<li>Fix any broken links:
+<ul>
+<li>a. Update incorrect paths</li>
+<li>b. Fix missing files</li>
+<li>c. Update descriptions</li>
+</ul>
+</li>
+</ol>
+<h6 id="d-document-updates">D. Document Updates</h6>
+<ol>
+<li>Create changelog:</li>
+<li>Document updates:
+<strong>Expected Outcome:</strong>  Sites navigator includes all organized sites, fully functional</li>
+</ol>
+<hr>
+<h4 id="phase-5-project-lifecycle-management-low-priority">PHASE 5: PROJECT LIFECYCLE MANAGEMENT (Low Priority)</h4>
+<p><strong>Total Time:</strong>  65 minutes
+<strong>Priority:</strong>  🟢 LOW</p>
+<hr>
+<h5 id="step-5-1-categorize-projects-by-status">Step 5.1: Categorize Projects by Status</h5>
+<p><strong>Time:</strong>  15 minutes</p>
+<h6 id="a-review-current-projects">A. Review Current Projects</h6>
+<ol>
+<li>List workspace projects:</li>
+<li>Check project completion status:</li>
+<li>Document current state:</li>
+</ol>
+<h6 id="b-create-lifecycle-directories">B. Create Lifecycle Directories</h6>
+<ol>
+<li>Create lifecycle structure:</li>
+<li>Create subdirectories:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="c-move-projects-by-completion">C. Move Projects by Completion %</h6>
+<ol>
+<li>Move production-ready (85-100%):</li>
+<li>Move development (50-84%):</li>
+<li>Move incubating (&lt;50%):</li>
+<li>Verify moves:</li>
+</ol>
+<h6 id="d-update-workspace-readme">D. Update Workspace README</h6>
+<ol>
+<li>Open README:</li>
+<li>Update project locations:</li>
+<li>Save README
+<strong>Expected Outcome:</strong>  Projects organized by lifecycle stage</li>
+</ol>
+<hr>
+<h5 id="step-5-2-map-project-dependencies">Step 5.2: Map Project Dependencies</h5>
+<p><strong>Time:</strong>  20 minutes</p>
+<h6 id="a-create-dependency-mapping-file">A. Create Dependency Mapping File</h6>
+<ol>
+<li>Create mapping file:</li>
+<li>Create template structure:</li>
+</ol>
+<h6 id="b-analyze-each-project">B. Analyze Each Project</h6>
+<ol>
+<li>For each project, check:
+<ul>
+<li>a. Environment files:</li>
+<li>b. Import statements:</li>
+<li>c. Documentation references:</li>
+</ul>
+</li>
+<li>Document findings in PROJECT_DEPENDENCIES.md</li>
+</ol>
+<h6 id="c-map-api-dependencies">C. Map API Dependencies</h6>
+<ol>
+<li>Check which APIs each project uses:</li>
+<li>Cross-reference with .env.d files:</li>
+<li>Document in dependency map:</li>
+</ol>
+<h6 id="d-map-code-dependencies">D. Map Code Dependencies</h6>
+<ol>
+<li>Check for shared code:</li>
+<li>Document shared libraries:</li>
+</ol>
+<h6 id="e-create-dependency-graph">E. Create Dependency Graph</h6>
+<ol>
+<li>Create visual representation:</li>
+<li>Document relationships:</li>
+<li>passive-income-empire ├── APIs: OpenAI, ElevenLabs ├── Docs: ~/docs/projects/passive-income/ └── Tools: Python 3.9+</li>
+<li>retention-suite-complete ├── APIs: [list] ├── Depends on: [other projects?] └── Tools: [list]
+<strong>Expected Outcome:</strong>  Complete dependency map for all projects</li>
+</ol>
+<hr>
+<h5 id="step-5-3-create-project-dashboard">Step 5.3: Create Project Dashboard</h5>
+<p><strong>Time:</strong>  30 minutes</p>
+<h6 id="a-create-dashboard-script">A. Create Dashboard Script</h6>
+<ol>
+<li>Create Python script:</li>
+<li>Write dashboard code:</li>
+<li>Make executable:</li>
+</ol>
+<h6 id="b-test-dashboard">B. Test Dashboard</h6>
+<ol>
+<li>Run dashboard:</li>
+<li>Verify output:
+<ul>
+<li>a. All projects listed</li>
+<li>b. Correct completion %</li>
+<li>c. Status accurate</li>
+</ul>
+</li>
+<li>Refine if needed</li>
+</ol>
+<h6 id="c-add-advanced-features">C. Add Advanced Features</h6>
+<ol>
+<li>Add next steps tracking:</li>
+<li>Add dependency display:</li>
+<li>Add time estimates:</li>
+</ol>
+<h6 id="d-schedule-regular-reviews">D. Schedule Regular Reviews</h6>
+<ol>
+<li>Create review script:</li>
+<li>Add to script:</li>
+<li>Make executable:</li>
+<li>Add to calendar/reminders
+<strong>Expected Outcome:</strong>  Functional project dashboard showing all projects at a glance</li>
+</ol>
+<hr>
+<h4 id="phase-6-configuration-cleanup-low-priority">PHASE 6: CONFIGURATION CLEANUP (Low Priority)</h4>
+<p><strong>Total Time:</strong>  35 minutes
+<strong>Priority:</strong>  🟢 LOW</p>
+<hr>
+<h5 id="step-6-1-identify-active-configs">Step 6.1: Identify Active Configs</h5>
+<p><strong>Time:</strong>  20 minutes</p>
+<h6 id="a-check-modification-dates">A. Check Modification Dates</h6>
+<ol>
+<li>Find recently modified configs (last 30 days):</li>
+<li>List recently modified:</li>
+<li>Find old configs (6+ months):</li>
+<li>List old configs:</li>
+</ol>
+<h6 id="b-check-application-installation">B. Check Application Installation</h6>
+<ol>
+<li>For each config directory, check if app is installed:</li>
+<li>Document findings:</li>
+<li>Create audit list:</li>
+</ol>
+<h6 id="c-identify-duplicates">C. Identify Duplicates</h6>
+<ol>
+<li>Find duplicate config files:</li>
+<li>Find similar configs:</li>
+<li>Document duplicates</li>
+</ol>
+<h6 id="d-categorize-configs">D. Categorize Configs</h6>
+<ol>
+<li>Create categories:</li>
+<li>Categorize:
+<strong>Expected Outcome:</strong>  Clear understanding of which configs are active vs. unused</li>
+</ol>
+<hr>
+<h5 id="step-6-2-archive-unused-configs">Step 6.2: Archive Unused Configs</h5>
+<p><strong>Time:</strong>  15 minutes</p>
+<h6 id="a-create-archive-structure-2">A. Create Archive Structure</h6>
+<ol>
+<li>Create dated archive:</li>
+<li>Create subdirectories:</li>
+<li>Verify structure:</li>
+</ol>
+<h6 id="b-archive-unused-configs">B. Archive Unused Configs</h6>
+<ol>
+<li>Review list from Step 6.1</li>
+<li>For each unused config:
+<ul>
+<li>a. Verify it&#39;s safe to archive</li>
+<li>b. Move to archive:</li>
+<li>c. Document move:</li>
+</ul>
+</li>
+<li>Archive duplicates:</li>
+<li>Archive old app configs:</li>
+</ol>
+<h6 id="c-verify-archive">C. Verify Archive</h6>
+<ol>
+<li>Check archived files:</li>
+<li>Verify original configs still work:</li>
+<li>Count archived:</li>
+</ol>
+<h6 id="d-document-archive">D. Document Archive</h6>
+<ol>
+<li>Update archive manifest:</li>
+<li>Document contents:
+<strong>Expected Outcome:</strong>  Unused configs archived, active configs clear</li>
+</ol>
+<hr>
+<h4 id="phase-7-maintenance-automation-ongoing">PHASE 7: MAINTENANCE &amp; AUTOMATION (Ongoing)</h4>
+<p><strong>Total Time:</strong>  20 minutes setup
+<strong>Priority:</strong>  🟢 LOW (but important for long-term)</p>
+<hr>
+<h5 id="step-7-1-set-up-regular-audits">Step 7.1: Set Up Regular Audits</h5>
+<p><strong>Time:</strong>  10 minutes</p>
+<h6 id="a-create-audit-script">A. Create Audit Script</h6>
+<ol>
+<li>Create weekly audit script:</li>
+<li>Write audit script:</li>
+<li>Make executable:</li>
+</ol>
+<h6 id="b-test-audit-script">B. Test Audit Script</h6>
+<ol>
+<li>Run manually:</li>
+<li>Review output</li>
+<li>Refine script as needed</li>
+</ol>
+<h6 id="c-schedule-weekly-run">C. Schedule Weekly Run</h6>
+<ol>
+<li>Add to crontab (if desired):</li>
+<li>Or set calendar reminder</li>
+<li>Or add to weekly routine manually
+<strong>Expected Outcome:</strong>  Automated weekly health checks</li>
+</ol>
+<hr>
+<h5 id="step-7-2-create-maintenance-checklist">Step 7.2: Create Maintenance Checklist</h5>
+<p><strong>Time:</strong>  10 minutes</p>
+<h6 id="a-create-maintenance-file">A. Create Maintenance File</h6>
+<ol>
+<li>Create checklist:</li>
+<li>Write maintenance schedule:</li>
+</ol>
+<h6 id="b-set-up-reminders">B. Set Up Reminders</h6>
+<ol>
+<li>Add to calendar:
+<ul>
+<li>Weekly: Monday 9 AM - Weekly audit</li>
+<li>Monthly: 1st of month - Monthly maintenance</li>
+<li>Quarterly: First of quarter - Full review</li>
+</ul>
+</li>
+<li>Or create reminder file:</li>
+</ol>
+<h6 id="c-document-maintenance-procedures">C. Document Maintenance Procedures</h6>
+<ol>
+<li>Add procedures to maintenance file:
+<strong>Expected Outcome:</strong>  Clear maintenance schedule and procedures</li>
+</ol>
+<hr>
+<h4 id="quick-reference-all-commands">QUICK REFERENCE: All Commands</h4>
+<h5 id="security-commands">Security Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Revoke keys (manual in dashboards)
+# Secure backups
+cd ~/.env.d &amp;&amp; mv *.bak archived/encrypted/ &amp;&amp; chmod 700 archived
+chmod 600 ~/.env.d/*.env &amp;&amp; chmod 700 ~/.env.d
+
+</code></pre>
+<h5 id="organization-commands">Organization Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># API keys
+cd ~/.env.d &amp;&amp; python3 smart_organize.py --live
+
+# Documentation
+mkdir -p ~/docs &amp;&amp; cd ~/docs &amp;&amp; python3 create_docs_index.py
+
+# HTML sites
+mkdir -p ~/sites/{galleries,tools,docs} ~/archives/html-exports
+# Move files as documented above
+
+# Projects
+cd ~/workspace &amp;&amp; mkdir -p {production,development,incubating,archive}
+# Move projects by completion %
+
+</code></pre>
+<h5 id="verification-commands">Verification Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check security
+ls -la ~/.env.d/*.env | grep -v &#34;^-rw-------&#34;
+
+# Check organization
+tree -L 2 ~/.env.d/active
+ls -la ~/docs/
+ls -la ~/sites/
+
+# Check projects
+python3 ~/workspace/project_dashboard.py
+
+</code></pre>
+<hr>
+<h4 id="progress-tracking-checklist">Progress Tracking Checklist</h4>
+<h5 id="phase-1-security">Phase 1: Security</h5>
+<ul>
+<li><input type="checkbox" disabled> 1.1.A: Identified exposed keys</li>
+<li><input type="checkbox" disabled> 1.1.B: Revoked GOAPI key</li>
+<li><input type="checkbox" disabled> 1.1.C: Revoked STABILITY key</li>
+<li><input type="checkbox" disabled> 1.1.D: Generated new keys</li>
+<li><input type="checkbox" disabled> 1.1.E: Updated env files</li>
+<li><input type="checkbox" disabled> 1.2.A: Identified backup files</li>
+<li><input type="checkbox" disabled> 1.2.B: Created archive structure</li>
+<li><input type="checkbox" disabled> 1.2.C: Moved backup files</li>
+<li><input type="checkbox" disabled> 1.2.D: Set permissions</li>
+<li><input type="checkbox" disabled> 1.2.E: Configured git</li>
+<li><input type="checkbox" disabled> 1.2.F: Documented archive</li>
+<li><input type="checkbox" disabled> 1.3.A: Checked permissions</li>
+<li><input type="checkbox" disabled> 1.3.B: Set correct permissions</li>
+<li><input type="checkbox" disabled> 1.3.C: Verified permissions</li>
+</ul>
+<h5 id="phase-2-api-organization">Phase 2: API Organization</h5>
+<ul>
+<li><input type="checkbox" disabled> 2.1.A: Prepared for analysis</li>
+<li><input type="checkbox" disabled> 2.1.B: Ran dry run</li>
+<li><input type="checkbox" disabled> 2.1.C: Reviewed plan</li>
+<li><input type="checkbox" disabled> 2.1.D: Documented findings</li>
+<li><input type="checkbox" disabled> 2.2.A: Final verification</li>
+<li><input type="checkbox" disabled> 2.2.B: Executed organization</li>
+<li><input type="checkbox" disabled> 2.2.C: Verified structure</li>
+<li><input type="checkbox" disabled> 2.2.D: Reviewed report</li>
+<li><input type="checkbox" disabled> 2.3.A: Reviewed current loading</li>
+<li><input type="checkbox" disabled> 2.3.B: Created loading script</li>
+<li><input type="checkbox" disabled> 2.3.C: Updated shell config</li>
+<li><input type="checkbox" disabled> 2.3.D: Tested loading</li>
+<li><input type="checkbox" disabled> 2.3.E: Documented method</li>
+</ul>
+<h5 id="phase-3-documentation">Phase 3: Documentation</h5>
+<ul>
+<li><input type="checkbox" disabled> 3.1.A: Created directory structure</li>
+<li><input type="checkbox" disabled> 3.1.B: Created documentation</li>
+<li><input type="checkbox" disabled> 3.2.A: Prepared indexer</li>
+<li><input type="checkbox" disabled> 3.2.B: Executed indexer</li>
+<li><input type="checkbox" disabled> 3.2.C: Reviewed generated files</li>
+<li><input type="checkbox" disabled> 3.2.D: Verified quality</li>
+<li><input type="checkbox" disabled> 3.3.A: Opened and reviewed index</li>
+<li><input type="checkbox" disabled> 3.3.B: Identified issues</li>
+<li><input type="checkbox" disabled> 3.3.C: Made adjustments</li>
+<li><input type="checkbox" disabled> 3.3.D: Updated index</li>
+<li><input type="checkbox" disabled> 3.3.E: Tested search</li>
+</ul>
+<h5 id="phase-4-html-sites">Phase 4: HTML Sites</h5>
+<ul>
+<li><input type="checkbox" disabled> 4.1.A: Got overview</li>
+<li><input type="checkbox" disabled> 4.1.B: Categorized files</li>
+<li><input type="checkbox" disabled> 4.1.C: Created analysis doc</li>
+<li><input type="checkbox" disabled> 4.2.A: Created archive structure</li>
+<li><input type="checkbox" disabled> 4.2.B: Moved conversations</li>
+<li><input type="checkbox" disabled> 4.2.C: Moved portfolios</li>
+<li><input type="checkbox" disabled> 4.2.D: Moved misc exports</li>
+<li><input type="checkbox" disabled> 4.2.E: Compressed archives</li>
+<li><input type="checkbox" disabled> 4.2.F: Documented archive</li>
+<li><input type="checkbox" disabled> 4.3.A: Created site structure</li>
+<li><input type="checkbox" disabled> 4.3.B: Moved galleries</li>
+<li><input type="checkbox" disabled> 4.3.C: Moved documentation sites</li>
+<li><input type="checkbox" disabled> 4.3.D: Moved tool sites</li>
+<li><input type="checkbox" disabled> 4.3.E: Organized project sites</li>
+<li><input type="checkbox" disabled> 4.4.A: Reviewed navigator data</li>
+<li><input type="checkbox" disabled> 4.4.B: Added new sites</li>
+<li><input type="checkbox" disabled> 4.4.C: Tested navigator</li>
+<li><input type="checkbox" disabled> 4.4.D: Documented updates</li>
+</ul>
+<h5 id="phase-5-projects">Phase 5: Projects</h5>
+<ul>
+<li><input type="checkbox" disabled> 5.1.A: Reviewed projects</li>
+<li><input type="checkbox" disabled> 5.1.B: Created lifecycle dirs</li>
+<li><input type="checkbox" disabled> 5.1.C: Moved projects</li>
+<li><input type="checkbox" disabled> 5.1.D: Updated README</li>
+<li><input type="checkbox" disabled> 5.2.A: Created mapping file</li>
+<li><input type="checkbox" disabled> 5.2.B: Analyzed each project</li>
+<li><input type="checkbox" disabled> 5.2.C: Mapped API dependencies</li>
+<li><input type="checkbox" disabled> 5.2.D: Mapped code dependencies</li>
+<li><input type="checkbox" disabled> 5.2.E: Created dependency graph</li>
+<li><input type="checkbox" disabled> 5.3.A: Created dashboard script</li>
+<li><input type="checkbox" disabled> 5.3.B: Tested dashboard</li>
+<li><input type="checkbox" disabled> 5.3.C: Added advanced features</li>
+<li><input type="checkbox" disabled> 5.3.D: Scheduled reviews</li>
+</ul>
+<h5 id="phase-6-configs">Phase 6: Configs</h5>
+<ul>
+<li><input type="checkbox" disabled> 6.1.A: Checked modification dates</li>
+<li><input type="checkbox" disabled> 6.1.B: Checked app installation</li>
+<li><input type="checkbox" disabled> 6.1.C: Identified duplicates</li>
+<li><input type="checkbox" disabled> 6.1.D: Categorized configs</li>
+<li><input type="checkbox" disabled> 6.2.A: Created archive structure</li>
+<li><input type="checkbox" disabled> 6.2.B: Archived unused configs</li>
+<li><input type="checkbox" disabled> 6.2.C: Verified archive</li>
+<li><input type="checkbox" disabled> 6.2.D: Documented archive</li>
+</ul>
+<h5 id="phase-7-maintenance">Phase 7: Maintenance</h5>
+<ul>
+<li><input type="checkbox" disabled> 7.1.A: Created audit script</li>
+<li><input type="checkbox" disabled> 7.1.B: Tested script</li>
+<li><input type="checkbox" disabled> 7.1.C: Scheduled weekly run</li>
+<li><input type="checkbox" disabled> 7.2.A: Created maintenance file</li>
+<li><input type="checkbox" disabled> 7.2.B: Set up reminders</li>
+<li><input type="checkbox" disabled> 7.2.C: Documented procedures</li>
+</ul>
+<hr>
+<h4 id="time-estimates-summary">Time Estimates Summary</h4>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Steps</th>
+<th>Sub-steps</th>
+<th>Total Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phase 1: Security</td>
+<td>3</td>
+<td>15</td>
+<td>17 min</td>
+</tr>
+<tr>
+<td>Phase 2: API Keys</td>
+<td>3</td>
+<td>14</td>
+<td>30 min</td>
+</tr>
+<tr>
+<td>Phase 3: Documentation</td>
+<td>3</td>
+<td>13</td>
+<td>32 min</td>
+</tr>
+<tr>
+<td>Phase 4: HTML Sites</td>
+<td>4</td>
+<td>24</td>
+<td>2 hours</td>
+</tr>
+<tr>
+<td>Phase 5: Projects</td>
+<td>3</td>
+<td>13</td>
+<td>65 min</td>
+</tr>
+<tr>
+<td>Phase 6: Configs</td>
+<td>2</td>
+<td>8</td>
+<td>35 min</td>
+</tr>
+<tr>
+<td>Phase 7: Maintenance</td>
+<td>2</td>
+<td>6</td>
+<td>20 min</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>20</strong></td>
+<td><strong>93</strong></td>
+<td><strong>~4.5 hours</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="priority-execution-order">Priority Execution Order</h4>
+<ol>
+<li><strong>Today (17 min):</strong>  Phase 1 - Security (CRITICAL)</li>
+<li><strong>Today (30 min):</strong>  Phase 2 - API Keys (HIGH)</li>
+<li><strong>This Week (32 min):</strong>  Phase 3 - Documentation (MEDIUM)</li>
+<li><strong>Next Week (2 hours):</strong>  Phase 4 - HTML Sites (MEDIUM)</li>
+<li><strong>Next Week (65 min):</strong>  Phase 5 - Projects (LOW)</li>
+<li><strong>When Time (35 min):</strong>  Phase 6 - Configs (LOW)</li>
+<li><strong>Ongoing (20 min):</strong>  Phase 7 - Maintenance (LOW)</li>
+</ol>
+<hr>
+<h4 id="notes-warnings">Notes &amp; Warnings</h4>
+<h5 id="important-warnings">⚠️ Important Warnings</h5>
+<ul>
+<li><strong>Backup First:</strong>  Always backup before major moves</li>
+<li><strong>Test Incrementally:</strong>  Test each phase before proceeding</li>
+<li><strong>Verify Paths:</strong>  Double-check file paths before moving</li>
+<li><strong>Keep Notes:</strong>  Document what you change and why</li>
+</ul>
+<h5 id="tips">💡 Tips</h5>
+<ul>
+<li>Work in small sessions (30-60 min)</li>
+<li>Take breaks between phases</li>
+<li>Review progress regularly</li>
+<li>Ask for help if stuck</li>
+</ul>
+<h5 id="documentation">📝 Documentation</h5>
+<ul>
+<li>Keep notes of changes</li>
+<li>Update README files</li>
+<li>Document new structures</li>
+<li>Maintain changelogs</li>
+</ul>
+<hr>
+<p><strong>START HERE: Phase 1, Step 1.1 - Revoke Exposed API Keys (5 minutes, CRITICAL)</strong></p>

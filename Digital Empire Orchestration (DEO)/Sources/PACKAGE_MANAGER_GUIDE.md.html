@@ -1,0 +1,327 @@
+<h3 id="package-manager-quick-reference-guide">📦 Package Manager Quick Reference Guide</h3>
+<h4 id="your-current-setup">Your Current Setup</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Version</th>
+<th>Status</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Homebrew</strong></td>
+<td>4.6.20</td>
+<td>✅ Healthy</td>
+<td>/usr/local/bin/brew</td>
+</tr>
+<tr>
+<td><strong>Node</strong></td>
+<td>v25.1.0</td>
+<td>✅ Via Homebrew</td>
+<td>/usr/local/bin/node</td>
+</tr>
+<tr>
+<td><strong>NPM</strong></td>
+<td>11.6.2</td>
+<td>✅ Via Node</td>
+<td>/usr/local/bin/npm</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td>3.12.8</td>
+<td>⚠️ Multiple versions</td>
+<td>/usr/local/bin/python3</td>
+</tr>
+<tr>
+<td><strong>Pip</strong></td>
+<td>25.3</td>
+<td>✅ Working</td>
+<td>User site-packages</td>
+</tr>
+</tbody>
+</table>
+<h4 id="issues-found">⚠️ Issues Found</h4>
+<ol>
+<li><strong>Multiple Python Versions</strong> : You have Python 3.11, 3.12, AND 3.13 installed</li>
+<li><strong>225+ pip packages</strong> : Many installed globally (should use venv instead)</li>
+<li><strong>Mixed package locations</strong> : Pip packages in multiple directories</li>
+</ol>
+<h4 id="quick-start-run-cleanup">🚀 Quick Start - Run Cleanup</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Run the automated cleanup script
+bash ~/package_manager_cleanup.sh
+
+# Review the recommendations
+cat ~/.package_manager_backup_*/RECOMMENDATIONS.md
+
+</code></pre>
+<h4 id="when-to-use-which-package-manager">📚 When to Use Which Package Manager</h4>
+<h5 id="homebrew-macos-package-manager">Homebrew (macOS Package Manager)</h5>
+<p><strong>Use for:</strong>  System utilities, programming languages, databases, CLI tools</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install
+brew install git node python postgresql ffmpeg
+
+# Update everything
+brew update &amp;&amp; brew upgrade
+
+# Clean up old versions
+brew cleanup &amp;&amp; brew autoremove
+
+# Check for issues
+brew doctor
+
+# Search for packages
+brew search &lt;package&gt;
+
+</code></pre>
+<p><strong>Examples of what to install:</strong></p>
+<ul>
+<li>Programming languages: python, node, go, rust</li>
+<li>Databases: postgresql, mysql, redis</li>
+<li>Tools: git, wget, curl, ffmpeg, imagemagick</li>
+<li>CLI utilities: bat, fzf, ripgrep, fd</li>
+</ul>
+<hr>
+<h5 id="npm-node-package-manager">NPM (Node Package Manager)</h5>
+<p><strong>Use for:</strong>  JavaScript/Node.js packages and tools</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Global installation (CLI tools you use everywhere)
+npm install -g typescript eslint prettier
+
+# Local installation (project dependencies)
+npm install express react lodash
+
+# Update global packages
+npm update -g
+
+# Check for outdated packages
+npm outdated -g
+
+# Clean cache
+npm cache clean --force
+
+# Use npx for one-time commands (no installation)
+npx create-react-app my-app
+
+</code></pre>
+<p><strong>Global vs Local:</strong></p>
+<ul>
+<li><strong>Global (-g)</strong> : CLI tools like n8n, typescript, eslint</li>
+<li><strong>Local</strong> : Project dependencies like react, express, axios</li>
+</ul>
+<hr>
+<h5 id="pip-python-package-manager">Pip (Python Package Manager)</h5>
+<p><strong>Use for:</strong>  Python libraries and tools</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># BEST PRACTICE: Always use with python -m
+python3 -m pip install &lt;package&gt;
+
+# Your alias makes this easier:
+pip install &lt;package&gt;  # Same as python3 -m pip install
+
+# For projects: ALWAYS use virtual environments
+python3 -m venv myproject_env
+source myproject_env/bin/activate
+pip install flask sqlalchemy requests
+pip freeze &gt; requirements.txt
+
+# Deactivate virtual environment
+deactivate
+
+# Install from requirements.txt
+pip install -r requirements.txt
+
+# List installed packages
+pip list
+
+</code></pre>
+<p><strong>⚠️ NEVER do:</strong></p>
+<pre><code class="language-bash lang-bash no-auto-prettify">sudo pip install &lt;package&gt;  # DON&#39;T! Breaks system Python
+
+</code></pre>
+<hr>
+<h5 id="pipx-python-cli-tools-recommended">Pipx (Python CLI Tools - RECOMMENDED)</h5>
+<p><strong>Use for:</strong>  Python CLI tools (isolated from each other)</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Install pipx first
+brew install pipx
+pipx ensurepath
+
+# Install Python CLI tools (better than pip!)
+pipx install black        # Code formatter
+pipx install flake8       # Linter
+pipx install youtube-dl   # YouTube downloader
+pipx install httpie       # HTTP client
+
+# Update all
+pipx upgrade-all
+
+# List installed
+pipx list
+
+</code></pre>
+<p><strong>Why pipx?</strong></p>
+<ul>
+<li>Each tool gets its own isolated environment</li>
+<li>No dependency conflicts</li>
+<li>Easy to manage and update</li>
+<li>Specifically designed for CLI tools</li>
+</ul>
+<hr>
+<h4 id="decision-matrix">🎯 Decision Matrix</h4>
+<table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Use this command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Install Git, Python, Node</td>
+<td>brew install git python node</td>
+</tr>
+<tr>
+<td>Install a system utility (ffmpeg)</td>
+<td>brew install ffmpeg</td>
+</tr>
+<tr>
+<td>Install a Python library for a project</td>
+<td>Use venv + pip install</td>
+</tr>
+<tr>
+<td>Install a Python CLI tool</td>
+<td>pipx install </td>
+</tr>
+<tr>
+<td>Install TypeScript globally</td>
+<td>npm install -g typescript</td>
+</tr>
+<tr>
+<td>Install React for a project</td>
+<td>npm install react</td>
+</tr>
+<tr>
+<td>Run create-react-app once</td>
+<td>npx create-react-app my-app</td>
+</tr>
+<tr>
+<td>Install a database</td>
+<td>brew install postgresql</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="cleanup-recommendations">🧹 Cleanup Recommendations</h4>
+<h5 id="immediate-actions">Immediate Actions:</h5>
+<ol>
+<li><strong>Choose ONE Python version</strong>  (recommend 3.12 or 3.13)</li>
+<li><strong>Install pipx for Python CLI tools</strong></li>
+<li><strong>Audit your pip packages</strong></li>
+<li><strong>Set up a project template with venv</strong></li>
+</ol>
+<h5 id="regular-maintenance">Regular Maintenance:</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Weekly or monthly
+brew update &amp;&amp; brew upgrade &amp;&amp; brew cleanup &amp;&amp; brew autoremove
+npm update -g
+pipx upgrade-all
+
+# Check for issues
+brew doctor
+npm doctor
+
+</code></pre>
+<hr>
+<h4 id="path-configuration">🔧 PATH Configuration</h4>
+<p>Your current PATH order (good!):</p>
+<ol>
+<li>/usr/local/bin - Homebrew binaries ✅</li>
+<li>/usr/local/sbin - Homebrew system binaries ✅</li>
+<li>/usr/local/opt/python@3.12/libexec/bin - Python 3.12 ✅</li>
+<li>~/.local/bin - User binaries ✅</li>
+<li>/usr/bin - System binaries ✅
+This is correct! Homebrew before system binaries.</li>
+</ol>
+<hr>
+<h4 id="best-practices-summary">📝 Best Practices Summary</h4>
+<h5 id="do">DO ✅</h5>
+<ul>
+<li>Use Homebrew for system tools and languages</li>
+<li>Use virtual environments (venv) for Python projects</li>
+<li>Use npm locally for project dependencies</li>
+<li>Use pipx for Python CLI tools</li>
+<li>Keep package managers updated</li>
+<li>Run cleanup commands regularly</li>
+</ul>
+<h5 id="don-t">DON&#39;T ❌</h5>
+<ul>
+<li>Never use sudo pip install</li>
+<li>Don&#39;t install project dependencies globally</li>
+<li>Don&#39;t mix package managers (e.g., installing Python both via Homebrew and python.org)</li>
+<li>Don&#39;t ignore virtual environments</li>
+<li>Don&#39;t let old versions pile up</li>
+</ul>
+<hr>
+<h4 id="troubleshooting">🆘 Troubleshooting</h4>
+<h5 id="command-not-found">&#34;Command not found&#34;</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check if it&#39;s installed
+which &lt;command&gt;
+brew list | grep &lt;command&gt;
+npm list -g | grep &lt;command&gt;
+pip list | grep &lt;command&gt;
+
+# Check your PATH
+echo $PATH
+
+# Reload shell config
+source ~/.zshrc
+
+</code></pre>
+<h5 id="permission-denied">&#34;Permission denied&#34;</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># DON&#39;T use sudo! Fix permissions instead:
+# For Homebrew
+sudo chown -R $(whoami) /usr/local/bin /usr/local/lib
+
+# For npm (if needed)
+mkdir -p ~/.npm-global
+npm config set prefix &#39;~/.npm-global&#39;
+# Add to PATH: export PATH=~/.npm-global/bin:$PATH
+
+</code></pre>
+<h5 id="version-mismatch">&#34;Version mismatch&#34;</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check all versions
+which -a python python3 pip pip3 node npm
+
+# If multiple versions, check PATH order
+echo $PATH | tr &#39;:&#39; &#39;\n&#39;
+
+</code></pre>
+<h5 id="dependency-conflict">&#34;Dependency conflict&#34;</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># For Python: Use virtual environments!
+python3 -m venv fresh_env
+source fresh_env/bin/activate
+pip install &lt;package&gt;
+
+# For npm: Use npm ci for clean install
+rm -rf node_modules package-lock.json
+npm ci
+
+</code></pre>
+<hr>
+<h4 id="additional-resources">📖 Additional Resources</h4>
+<ul>
+<li><strong>Homebrew</strong> : <a href="https://brew.sh/">https://brew.sh/</a></li>
+<li><strong>NPM</strong> : <a href="https://docs.npmjs.com/">https://docs.npmjs.com/</a></li>
+<li><strong>Python venv</strong> : <a href="https://docs.python.org/3/library/venv.html">https://docs.python.org/3/library/venv.html</a></li>
+<li><strong>pipx</strong> : <a href="https://pipx.pypa.io/">https://pipx.pypa.io/</a></li>
+</ul>
+<hr>
+<h4 id="your-next-steps">🎯 Your Next Steps</h4>
+<ol>
+<li>✅ Run the cleanup script: bash ~/package_manager_cleanup.sh</li>
+<li>✅ Review recommendations: cat ~/.package_manager_backup_*/RECOMMENDATIONS.md</li>
+<li>⬜ Choose one Python version and remove others</li>
+<li>⬜ Install pipx: brew install pipx &amp;&amp; pipx ensurepath</li>
+<li>⬜ Audit pip packages and move to venv where appropriate</li>
+<li>⬜ Set up project templates with venv for future Python projects</li>
+</ol>
+<hr>
+<p><em>Last updated: 2025-11-06</em>   <em>Backup location: ~/.package_manager_backup_[timestamp]/</em></p>

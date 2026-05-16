@@ -1,0 +1,78 @@
+<h3 id="nocturnemelodies-collection-backup-script">NocturneMelodies Collection Backup Script</h3>
+<p>This script creates comprehensive backups of your NocturneMelodies music collection with CSV mapping and restoration capabilities.</p>
+<h4 id="features">Features</h4>
+<ul>
+<li>Creates timestamped backups of your iCloud collection</li>
+<li>Generates CSV file mapping original file paths to new locations</li>
+<li>Includes file metadata (size, creation date, modification date)</li>
+<li>Provides restoration functionality using the CSV mapping</li>
+<li>Supports dry-run mode for testing restores</li>
+</ul>
+<h4 id="usage">Usage</h4>
+<h5 id="interactive-mode-recommended">Interactive Mode (Recommended)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">python nocturnemelodies_collection_backup.py
+
+</code></pre>
+<p>This will guide you through the backup process interactively.</p>
+<h5 id="command-line-options">Command Line Options</h5>
+<h6 id="create-backup">Create Backup</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify">python nocturnemelodies_collection_backup.py --action backup \
+  --source &#34;/path/to/source/directory&#34; \
+  --destination &#34;/path/to/destination/directory&#34; \
+  --csv &#34;/path/to/output/backup.csv&#34;
+
+</code></pre>
+<h6 id="restore-from-backup">Restore from Backup</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify">python nocturnemelodies_collection_backup.py --action restore \
+  --restore-csv &#34;/path/to/backup.csv&#34;
+
+</code></pre>
+<h6 id="dry-run-see-what-would-be-restored-without-actually-restoring">Dry Run (See what would be restored without actually restoring)</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify">python nocturnemelodies_collection_backup.py --action restore \
+  --restore-csv &#34;/path/to/backup.csv&#34; \
+  --dry-run
+
+</code></pre>
+<h6 id="both-backup-and-restore">Both Backup and Restore</h6>
+<pre><code class="language-bash lang-bash no-auto-prettify">python nocturnemelodies_collection_backup.py --action both \
+  --source &#34;/path/to/source&#34; \
+  --destination &#34;/path/to/destination&#34; \
+  --csv &#34;/path/to/backup.csv&#34; \
+  --restore-csv &#34;/path/to/backup.csv&#34;
+
+</code></pre>
+<h4 id="csv-file-structure">CSV File Structure</h4>
+<p>The generated CSV file contains the following columns:</p>
+<ul>
+<li>original_path: The original location of the file</li>
+<li>new_path: The new location of the file after organization</li>
+<li>file_size: Size of the file in bytes</li>
+<li>creation_date: Creation date of the file (ISO format)</li>
+<li>modification_date: Last modification date of the file (ISO format)</li>
+<li>backup_timestamp: Timestamp when the backup was created (ISO format)</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Create a backup of your music collection
+python nocturnemelodies_collection_backup.py --action backup \
+  --source &#34;/Users/steven/Music/nocTurneMeLoDieS/MUSIC_ORGANIZED&#34; \
+  --destination &#34;/Users/steven/Music/nocTurneMeLoDieS/MUSIC_ORGANIZED_BACKUP&#34; \
+  --csv &#34;/Users/steven/Music/nocTurneMeLoDieS/backups/my_backup.csv&#34;
+
+# Later, restore files from the backup
+python nocturnemelodies_collection_backup.py --action restore \
+  --restore-csv &#34;/Users/steven/Music/nocTurneMeLoDieS/backups/my_backup.csv&#34;
+
+</code></pre>
+<h4 id="safety-features">Safety Features</h4>
+<ul>
+<li>Full directory backup before creating CSV mapping</li>
+<li>Dry-run option to preview restoration</li>
+<li>Error handling for missing files</li>
+<li>Preserves file metadata during restoration</li>
+</ul>
+<h4 id="notes">Notes</h4>
+<ul>
+<li>The script creates backups in /Users/steven/Music/nocTurneMeLoDieS/backups/ by default</li>
+<li>Always verify the backup CSV file before performing restoration</li>
+<li>Use the --dry-run option first to see what files would be affected</li>
+</ul>

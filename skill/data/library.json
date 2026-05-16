@@ -1,0 +1,67 @@
+{
+  "notebooks": {
+    "nlm-notebook-a": {
+      "id": "nlm-notebook-a",
+      "url": "https://notebooklm.google.com/notebook/bcd31e8a-669d-4952-aa88-7ee15c6be86f?authuser=1",
+      "name": "NLM Notebook A",
+      "description": "Imported NotebookLM source (AvaTar-ArTs)",
+      "topics": [
+        "notebooklm",
+        "automation",
+        "business"
+      ],
+      "content_types": [],
+      "use_cases": [],
+      "tags": [],
+      "created_at": "2026-01-14T04:34:13.125447",
+      "updated_at": "2026-01-14T04:34:13.125456",
+      "use_count": 0,
+      "last_used": null
+    },
+    "nlm-notebook-b": {
+      "id": "nlm-notebook-b",
+      "url": "https://notebooklm.google.com/notebook/b32a64ba-e77d-445c-b301-c7b9bea835b3?authuser=1",
+      "name": "NLM Notebook B",
+      "description": "Imported NotebookLM source (AvaTar-ArTs)",
+      "topics": [
+        "notebooklm",
+        "research",
+        "content"
+      ],
+      "content_types": [],
+      "use_cases": [],
+      "tags": [],
+      "created_at": "2026-01-14T04:34:18.398740",
+      "updated_at": "2026-01-14T04:34:18.398752",
+      "use_count": 0,
+      "last_used": null
+    },
+    "digital-empire-blueprint-2025": {
+      "id": "digital-empire-blueprint-2025",
+      "url": "https://notebooklm.google.com/notebook/b32a64ba-e77d-445c-b301-c7b9bea835b3",
+      "name": "Digital Empire Blueprint 2025",
+      "description": "Strategic blueprint for multimillion-dollar digital empire using AI, agentic systems, answer engines, and B2B consulting",
+      "topics": [
+        "digital-empire",
+        "ai-architecture",
+        "agentic-systems",
+        "multimodal-ai",
+        "answer-engines",
+        "aeo",
+        "b2b-consulting",
+        "high-ticket",
+        "brand-authority",
+        "engineering"
+      ],
+      "content_types": [],
+      "use_cases": [],
+      "tags": [],
+      "created_at": "2026-01-14T05:08:18.155960",
+      "updated_at": "2026-01-14T05:08:18.155991",
+      "use_count": 0,
+      "last_used": null
+    }
+  },
+  "active_notebook_id": "digital-empire-blueprint-2025",
+  "updated_at": "2026-01-14T05:09:58.152740"
+}

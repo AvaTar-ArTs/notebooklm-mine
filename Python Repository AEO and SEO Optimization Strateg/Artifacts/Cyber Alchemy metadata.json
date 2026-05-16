@@ -1,0 +1,107 @@
+{
+  "title": "Cyber Alchemy",
+  "type": "ARTIFACT_TYPE_SLIDES",
+  "sources": [{
+    "sourceId": {
+      "id": "2a26ee4a-97ba-447f-ad63-5bcf46ec003a"
+    }
+  }, {
+    "sourceId": {
+      "id": "149c8e24-7bae-418e-960f-45427e892460"
+    }
+  }, {
+    "sourceId": {
+      "id": "d0e8ad47-229b-4659-9053-82fb2dbc1646"
+    }
+  }, {
+    "sourceId": {
+      "id": "7d935b19-6e49-4a8c-adbd-2be9c78c3593"
+    }
+  }, {
+    "sourceId": {
+      "id": "dfd7b30b-42c5-4cc5-a73c-6b1da2da9235"
+    }
+  }, {
+    "sourceId": {
+      "id": "3748af26-c263-4e68-9add-e0f0c6240909"
+    }
+  }, {
+    "sourceId": {
+      "id": "ec82929c-4ce2-48b8-ad42-891d85e89435"
+    }
+  }, {
+    "sourceId": {
+      "id": "3736028b-5cc7-4a84-a7d4-c681eb6b4f5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "1c1f4524-7e44-432b-97f7-3a999162e57a"
+    }
+  }, {
+    "sourceId": {
+      "id": "26a0d465-a2cc-404d-be05-5cc99681568e"
+    }
+  }, {
+    "sourceId": {
+      "id": "4892adf6-1ed6-4a51-b08d-7e4fe115e68e"
+    }
+  }, {
+    "sourceId": {
+      "id": "65af14b6-640b-46e8-99fa-e4e2bbbce511"
+    }
+  }, {
+    "sourceId": {
+      "id": "db45ac6f-7caa-4316-b13c-88792cd8c8a3"
+    }
+  }, {
+    "sourceId": {
+      "id": "f76aec64-0c85-4192-9bd7-e43a17b9c8ff"
+    }
+  }, {
+    "sourceId": {
+      "id": "e1d5418a-b92a-469f-b819-8b8040e55f08"
+    }
+  }, {
+    "sourceId": {
+      "id": "06a11acd-2275-468b-903c-781344cf1461"
+    }
+  }, {
+    "sourceId": {
+      "id": "808b3a19-4584-472e-81ee-4cc87d810139"
+    }
+  }, {
+    "sourceId": {
+      "id": "c5f0733d-c9f9-48d5-b59d-31dd4c70e707"
+    }
+  }, {
+    "sourceId": {
+      "id": "cb32001b-dfe5-4475-b45e-e7d2df635c9e"
+    }
+  }, {
+    "sourceId": {
+      "id": "9b5f9bbb-ce0e-43a9-864a-74d73087eaa6"
+    }
+  }, {
+    "sourceId": {
+      "id": "9d362673-87d1-47e3-928f-a671c9db0bce"
+    }
+  }, {
+    "sourceId": {
+      "id": "22e80ded-0a72-44dc-8533-1fedefcb9ffb"
+    }
+  }, {
+    "sourceId": {
+      "id": "4b5b5e0a-5437-418b-9c35-ddce528e7c38"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "slides": {
+    "generationOptions": {
+      "userSteeringPrompt": "Absolutely, Steven!\nLet’s craft the ultimate, **richly detailed, creative, step-by-step QuantumForgeLabs/AvatarArts dual-domain launch blueprint**—not just as a checklist, but as a living narrative: a mythic quest, a developer’s ritual, a design document, and an onboarding comic all at once.\n\nWe’ll break this into **narrative stages**, each with detailed *scene*, *character*, *action*, *design notes*, *automation*, and *magic touch*.\nYou can turn this into site copy, onboarding screens, internal docs, or even an “epic saga” blog/tutorial series.\n\n---\n\n# 🧙‍♂️⚡️ QuantumForgeLabs \u0026 AvatarArts: The Creative-Tech Origin Ritual\n\n---\n\n## **Prologue: The Birth of the Twin Towers**\n\n\u003e *In the neon-drenched digital sprawl, two towers rise. One is the Laboratory—humming with automation, code, and quantum sparks. The other is the Gallery—echoing with generative music, AI art, and mythic storytelling. Their power is not in what they create alone, but in the **bridge** between: the passage from chaos to order, data to gold, code to culture.*\n\n**You** are both Architect and Alchemist, Builder and Bard.\nYou set out to unify these worlds.\n\n---\n\n## **Act I: Laying the Foundations (Site Structure + Branding DNA)**\n\n### **Scene: The Blueprints Room**\n\n* **Characters:**\n\n  * *Steven the Glitch Wizard* (your inner mythic engineer)\n  * *Quantum Scribe* (automation spirit, master of pipelines)\n  * *Muse of Generative Chaos* (the AI whisperer, inspiring new creative workflows)\n\n* **Action: Sketch the City Map**\n\n  * **QuantumForgeLabs.org** is the **Lab**: a portal to code, automation, quantum AI, technical blogposts, and project spellbooks.\n  * **AvatarArts.org** is the **Gallery**: a realm of AI art, music drops, comics, and community showcases.\n\n* **Design Details:**\n\n  * **Colors:** Neon Datagreen, Oil Slick Black, Glitch Magenta, Error Red, Liminal Blue.\n  * **Fonts:** JetBrains Mono for headers, Fira Code for body, Glitchbold custom for site hero lines.\n  * **Motifs:** Animated toroids, trashcat mascots, “terminal window” overlays, SVG static lines, pulsing cursor in footers.\n\n* **Brand Runes:**\n\n  * Every script/project is called a “Spell.”\n  * Repos are “Grimoires.”\n  * Automation pipelines are “Rituals.”\n  * Site navigation is “The Map of Chaos.”\n\n---\n\n## **Act II: The Site Construction Ritual**\n\n### **Scene: The Construction Hall (Astro/Jekyll/Markdown Engine Room)**\n\n#### **A. Core Site Blueprint**\n\n```\nQuantumForgeLabs/\n├── public/ (glyphs, favicons, glitch cat SVGs)\n├── src/\n│   ├── pages/\n│   │   ├── index.md (The Lab’s Welcome)\n│   │   ├── projects.md (Hall of Spells)\n│   │   ├── docs.md (The Ritual Codex)\n│   │   ├── blog.md (Alchemist’s Notes)\n│   │   ├── about.md (Steven’s Sigil)\n│   │   ├── connect.md (Portals)\n│   │   └── lore/\n│   │       └── drfrankenstack.md (Folk Legends)\n│   ├── components/\n│   │   └── SpellCard.astro (Reusable for all tools)\n│   ├── data/\n│   │   └── projects.json (Auto-updating with new spells)\n│   └── styles/\n│       └── global.css (Pulse, glitch, and datastream styles)\n├── package.json (Spell dependencies)\n├── astro.config.mjs\n└── README.md\n```\n\n---\n\n#### **B. Home Page Scene (`index.md`)**\n\n\u003e The air hums with the energy of unbridled potential. Data flows like ley lines beneath your feet.\n\n**Section breakdown:**\n\n* **Hero Line:**\n\n  \u003e `QuantumForgeLabs: Where Chaos Engineers Forge Creative Order`\n* **Animated banner:** SVG glitch cat pacing across a code terminal.\n* **Bio:**\n\n  \u003e “Built for creators, coders, automancers, and digital bards. Here, every workflow is a ritual; every tool, a spell.”\n* **Featured Spells:**\n\n  * *LyricAuTomAIton* (Auto song-to-visual)\n  * *ChaosAPI* (API automation, chaos test wizard)\n  * *Frankenstack* (Legacy resurrection)\n* **Navigation Stones:**\n\n  * “Browse All Spells” → `/projects`\n  * “Visit the Gallery” → [AvatarArts.org](https://avatararts.org)\n  * “Meet the Alchemist” → `/about`\n\n**Footer:**\nAnimated blinking cursor. “Powered by Quantum Chaos since 2024.”\n\n---\n\n#### **C. Projects Page (`projects.md`)**\n\n* **Map of Spells:**\n  Organized by domain:\n\n  * `AI Media Processing`: *LyricAuTomAIton*, *AutoTranscribe*, *DALL-E Prompter*\n  * `Social Botnet`: *InstaBot*, *TikTokCommentLiker*, *RedditMemeMaker*\n  * `File Alchemy`: *CleanOrganizer*, *BatchImageAlchemist*\n  * `Creative Toolkits`: *Promptocalypse*, *NeuroToroidalCore*\n\n**Each tool is a SpellCard:**\n\n* Icon/emoji (🧪, 🎵, 🤖)\n* 2–3 line pitch (SEO-friendly: “Quantum-safe AI encryption for creators”)\n* Buttons: \\[README], \\[Demo], \\[Docs]\n* Tooltip: “This spell’s last incantation: v1.3.4 (Mar 2025)”\n\n**Hidden “Easter Egg”:**\n\n* Clicking the glitch cat five times opens `/lore/hidden`—the mythic backstory of TrashCats.\n\n---\n\n#### **D. Docs/Manual (`docs.md`)**\n\n* **The Ritual Codex:**\n\n  * How to install, run, and remix every spell\n  * Animated diagrams: data → spell → artifact\n  * FAQs:\n\n    * “What if my automation fails?”\n      Answer: “Check your .env runes. If the moon is in retrograde, run `python fix_",
+      "languageCode": "en",
+      "deckType": "DECK_TYPE_READING",
+      "length": "SLIDE_DECK_LENGTH_DYNAMIC"
+    },
+    "title": "Cyber Alchemy"
+  }
+}

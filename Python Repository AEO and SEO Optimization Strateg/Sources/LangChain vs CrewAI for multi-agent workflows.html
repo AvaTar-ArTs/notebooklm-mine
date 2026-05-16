@@ -1,0 +1,709 @@
+<p>LangChain vs CrewAI for multi-agent workflows
+Announcing CIMD support for MCP Client registration
+Learn more
+Products
+Modular Auth
+Use Scalekit&#39;s auth modules with your existing user system. No migration required.
+MCP Auth Secure remote MCP servers with drop-in OAuth
+Agent Auth Authenticate Agents &amp; automate M2M flows
+SSO Add enterprise SSO without replacing your user system
+SCIM Sync users &amp; groups from enterprise directories
+Full stack Auth
+Use Scalekit as your identity layer with support for orgs, user accounts &amp; sessions
+B2B Org &amp; User Management Auth Methods Enterprise Auth Roles &amp; Permissions UI Widgets &amp; Customization
+Infra &amp; Extensibility
+Cross-cutting controls for reliability, extensibility, &amp; compliance
+Interceptors Auth Logs Security &amp; Compliance Webhooks Integrations
+Link
+Developers
+Docs Documentation &amp; guides for seamless implementation
+API Reference Rest APIs &amp; code samples
+SDKs Official, secure &amp; updated libraries
+Dev Community Connect, share &amp; learn with the community
+Resources
+Customers Hear from our customers
+Blogs Industry trends, insights &amp; updates
+Podcast Expert conversations, stories &amp; lessons
+Release Notes Latest updates &amp; enhancements
+Creator Program Create, collaborate &amp; accelerate your influence
+Pricing
+Talk to an engineer
+Start for free
+Agentic Authentication
+Nov 24, 2025</p>
+<h3 id="langchain-vs-crewai-for-multi-agent-workflows">LangChain vs CrewAI for multi-agent workflows</h3>
+<p>Akshay Parihar
+Developer
+Open in ChatGPT
+Open in ChatGPT Ask questions about this page
+Open in Claude Ask questions about this page</p>
+<h4 id="tl-dr"><strong>TL;DR</strong></h4>
+<pre><code>*  One shared core, two orchestration styles, and an optional interoperability layer all running the same researcher-writer workflow.
+*   **LangChain handles reasoning**  and driving the conversation loop by managing structured tool calls, message passing, and iterative context handling without duplicating authentication or validation logic.
+*   **CrewAI handles orchestration**  and abstracts the same flow into declarative roles and tasks. This ensures that each agent&#39;s responsibility is explicit and auditable, while maintaining deterministic task boundaries.
+*   **MCP handles interoperability**  by standardizing how tools and agents communicate, exposing them as stateless APIs that can be plugged into IDEs, CI/CD pipelines, or custom runtimes without requiring SDK dependencies.
+*   **Shared core advantage:**  All flows rely on the same validated tools (web_search_tool, fetch_url_tool), meaning one implementation powers both frameworks, resulting in less duplication, cleaner scaling, and consistent behavior across multi-agent systems.
+</code></pre>
+<h4 id="why-multi-agent-workflows-break"><strong>Why multi-agent workflows break</strong></h4>
+<p>If you&#39;ve ever built a two-agent workflow, say one that researches a topic and another that writes a summary, you already know the pain points. Context gets lost mid-handoff, retries spiral, and your writer agent ends up paraphrasing half-baked results while the researcher is still fetching sources. What should be a simple “researcher-writer” flow becomes a debugging marathon of missing memory, token bloat, and ungoverned LLM chatter.
+That&#39;s where frameworks like  <strong>LangChain</strong>  and  <strong>CrewAI</strong>  come in. Both promise structured collaboration between multiple agents, but they approach the problem from opposite ends. LangChain gives you composable agent graphs that are flexible and fine-grained, but require explicit orchestration. CrewAI treats agents as autonomous teammates with defined roles and built-in task coordination. On paper, both can solve the same use case. In practice, their ergonomics and control boundaries make all the difference.
+This post walks through a  <strong>real apples-to-apples comparison</strong> : we&#39;ll rebuild the same “researcher-writer” pipeline in both LangChain and CrewAI, using identical tools, identical prompts, and identical inputs. Along the way, you&#39;ll see how each framework handles  <strong>state handoff, per-agent permissions, retries, timeouts, and failure recovery,</strong>  all the things that separate a clever demo from a reliable production workflow.</p>
+<h4 id="the-stack-that-powers-the-workflow"><strong>The stack that powers the workflow</strong></h4>
+<p>Before choosing between  <strong>LangChain</strong>  and  <strong>CrewAI</strong> , it&#39;s essential to understand the shared foundation both sit on. Our “researcher-writer” pipeline isn&#39;t about frameworks, it&#39;s about how information flows. Each layer in the stack has one clear responsibility, and together they form a reproducible structure that can be wired up under either framework.
+In our story, the researcher agent explores the web, gathering insights, while the writer agent shapes that data into a clean, publishable draft. When this system fails, it&#39;s rarely because of a single bug; it&#39;s because the data, summarization, and orchestration layers aren&#39;t speaking the same language. Let&#39;s make those layers explicit.
+The full reference implementation, including both LangChain and CrewAI builds, is available on GitHub so you can clone it, run it locally, and follow the workflow end-to-end.</p>
+<h5 id="four-layers-one-purpose"><strong>Four layers, one purpose</strong></h5>
+<p>Layer
+Responsibility
+Key components
+Web search &amp; fetching
+Finds URLs, fetches data, cleans text
+fetch_url.py, web_search.py
+Researcher agent
+Summarizes raw text into a structured context using LLM
+Langchain_mcp.py, crewai_mcp.py
+Writer agent
+Generates final content from research summaries
+crewai_mcp.py, langchain_mcp.py
+Orchestration &amp; control
+Manages task flow, retries, and state handoff
+crewai_mcp.py, langchain_mcp.py
+Each layer handles one part of the chaos we described in the introduction.
+*  The  <strong>fetch layer</strong>  acts like your data entry clerk; it just brings the raw content.
+*  The  <strong>research layer</strong>  distills this chaos into context.
+*  The  <strong>writer layer</strong>  interprets that context as clean output.
+*  And the  <strong>orchestration layer</strong>  ensures they all work in sequence without tripping over each other.</p>
+<h5 id="high-level-architecture-apples-to-apples-flow"><strong>High-level architecture (apples-to-apples flow)</strong></h5>
+<p>To see how both frameworks approach the same problem, visualize their architectures side by side.
+Both systems achieve the same goal; the difference lies in  <em>how</em>  they define task boundaries and transfer state.
+LangChain wires these through explicit graph nodes and message passing; CrewAI relies on structured task coordination and implicit context sharing.
+In our opening story, this is exactly where things break down: the researcher finishes too early or floods the writer with unfiltered data. The architecture above fixes that by introducing  <strong>a consistent orchestration model</strong> , no matter which framework you pick.
+<strong>Setting up the environment</strong>
+Both builds share a single configuration baseline. From your requirements.txt :
+*  Python
+Copy
+Copied</p>
+<pre><code>pip install -r requirements.txt
+
+</code></pre>
+<p>And the minimal .env file (shared between LangChain and CrewAI):
+*  Shell
+Copy
+Copied</p>
+<pre><code># OpenAI API key for LLM-based summarization and content synthesis
+OPENAI_API_KEY=your-openai-api-key
+
+# SerpAPI key for performing Google Search queries in the researcher agent
+SERPAPI_API_KEY=your-serpapi-key
+
+</code></pre>
+<p>This ensures both frameworks use identical tools, APIs, and LLMs, keeping the comparison fair and reproducible.
+This shared foundation is the real secret behind reliable multi-agent systems.
+Before even touching framework code, defining clear  <strong>data boundaries, roles, and orchestration rules</strong>  prevents half the debugging pain that usually follows.
+In the next section, we&#39;ll build this exact same workflow inside  <strong>LangChain,</strong>  where orchestration is explicit, granular, and powerful, but also verbose and easy to mismanage.</p>
+<h5 id="configuring-serpapi-access"><strong>Configuring SerpAPI access</strong></h5>
+<p>Before your researcher agent can perform a web search, you&#39;ll need to generate a  <strong>SerpAPI key</strong> . SerpAPI provides a Google Search API used by the web_search_tool in this workflow.
+You can obtain your key from the  SerpAPI dashboard. Once you sign up (a free plan is available), the dashboard shows your unique API key and a sample usage snippet.
+The researcher agent reads this value via:
+*  Python
+Copy
+Copied</p>
+<pre><code>import os
+SERPAPI_API_KEY = os.getenv(&#34;SERPAPI_API_KEY&#34;)
+
+</code></pre>
+<p>This configuration enables your agent to perform live web research, fetching relevant results and structured metadata directly from Google.</p>
+<h4 id="building-the-two-agent-workflow-in-langchain"><strong>Building the two-agent workflow in LangChain</strong></h4>
+<p>LangChain provides you with full control over reasoning and tool usage. It&#39;s not an “auto-magic” framework; you write the orchestration yourself, message by message. This explicitness is what makes it ideal for testing structured multi-step workflows like our researcher-writer pipeline.
+In our scenario, the  <strong>researcher agent</strong>  queries the web, fetches the most relevant pages, and synthesizes a factual summary. The  <strong>writer agent</strong>  then rewrites those findings into a publishable brief.
+<strong>From a single call to multi-step reasoning</strong>
+Your implementation in langchain_mcp.py doesn&#39;t use LangGraph or chain graphs. Instead, it builds an  <strong>async loop</strong>  that mimics multi-agent reasoning using ChatOpenAI.bind_tools() , the cleanest possible way to expose structured tools to the model.
+*  Python
+Copy
+Copied</p>
+<pre><code>async def run_with_tools(llm: ChatOpenAI, tools, system_prompt: str, user_text: str, max_iters: int = 4) -&gt; str:
+    llm_with_tools = llm.bind_tools(tools)
+    messages = [SystemMessage(content=system_prompt), HumanMessage(content=user_text)]
+
+    for _ in range(max_iters):
+        ai: AIMessage = await llm_with_tools.ainvoke(messages)
+        tool_calls = getattr(ai, &#34;tool_calls&#34;, None)
+
+        if tool_calls:
+            messages.append(ai)
+            for call in tool_calls:
+                name = call.get(&#34;name&#34;)
+                args = call.get(&#34;args&#34;, {})
+                call_id = call.get(&#34;id&#34;)
+
+                tool_obj = next((t for t in tools if getattr(t, &#34;name&#34;, None) == name), None)
+                if tool_obj is None:
+                    messages.append(ToolMessage(content=f&#34;Tool &#39;{name}&#39; not found.&#34;, tool_call_id=call_id))
+                    continue
+
+                result = tool_obj.invoke(args)
+                messages.append(ToolMessage(content=str(result), tool_call_id=call_id))
+            continue
+
+        return ai.content or &#34;&#34;
+    return &#34;Reached maximum tool-use steps without a final answer.&#34;
+
+</code></pre>
+<p>This loop serves as the  <strong>LangChain agent runtime in miniature</strong> , orchestrating the full reasoning cycle end to end.
+It manages message passing between the LLM and tools, interprets structured tool calls, executes them, captures the results, and feeds the outputs back into the conversation context.
+Essentially, it&#39;s the “brains” behind autonomous behavior: the LLM decides  <em>what to do next</em> , the runtime executes that decision safely, and the loop continues until a final answer is reached, all under explicit developer control.</p>
+<h5 id="step-1-structured-web-research-and-content-extraction"><strong>Step 1: Structured web research and content extraction</strong></h5>
+<p>Your researcher begins by conducting a structured Google search using SerpAPI, then retrieves and parses the top results.
+*  Python
+Copy
+Copied</p>
+<pre><code>web_results = web_search_tool.invoke(query)
+urls = [line.strip() for line in web_results.splitlines() if line.strip().startswith(&#34;http&#34;)]
+
+fetched_contents = []
+for url in urls[:3]:
+    content = fetch_url_tool.invoke(url)
+    fetched_contents.append(f&#34;URL: {url}\n{content}&#34;)
+
+</code></pre>
+<pre><code>*  web_search_tool utilizes SerpAPI to retrieve top results, including titles and snippets.
+*  fetch_url_tool fetches each page, extracts the readable body using  **readability-lxml** , and trims it to 2000 characters for LLM efficiency.
+</code></pre>
+<p>This pattern avoids relying on long-context models unnecessarily; it passes only essential context downstream.</p>
+<h5 id="step-2-synthesizing-research"><strong>Step 2: Synthesizing research</strong></h5>
+<p>Once the researcher has raw text, the model synthesizes structured notes directly, no summarizer tool needed.
+Your implementation simply prompts the model with system context and content:
+*  Python
+Copy
+Copied</p>
+<pre><code>synth_prompt = (
+    &#34;You are a research agent. Given the query and fetched web content below, &#34;
+    &#34;Synthesize a research summary with 3-5 key findings and cite URLs inline.&#34;
+)
+notes = await run_with_tools(llm, [], synth_prompt, research_input)
+
+</code></pre>
+<p>By not binding any tools here, you guarantee that the model  <strong>cannot re-search or fetch again;</strong>  it&#39;s confined to reasoning within the provided context.</p>
+<h5 id="step-3-writer-agent-producing-a-clean-markdown-brief"><strong>Step 3: Writer Agent producing a clean Markdown brief</strong></h5>
+<p>Next, the writer agent reformats the synthesized notes into a clear, publishable Markdown draft.
+*  Python
+Copy
+Copied</p>
+<pre><code>writer_prompt = (
+    &#34;You are a technical writer. Rewrite the following research notes into a ready-to-publish Markdown brief. &#34;
+    &#34;Add a heading, bullet points for key findings, and a short conclusion.&#34;
+)
+summary = await run_with_tools(llm, [], writer_prompt, notes)
+
+</code></pre>
+<p>This keeps reasoning separate from formatting. You&#39;re using the  <strong>same model instance</strong>  but re-prompting it with a different persona, achieving modularity without managing agent memory.</p>
+<h5 id="step-4-tying-it-together"><strong>Step 4: Tying it together</strong></h5>
+<p>The orchestration in your main entry point runs everything end-to-end with simple async coordination and a timeout:
+*  Python
+Copy
+Copied</p>
+<pre><code>if __name__ == &#34;__main__&#34;:
+    parser = argparse.ArgumentParser(description=&#34;LangChain Researcher-Writer pipeline&#34;)
+    parser.add_argument(&#34;--query&#34;, default=&#34;What are the latest advancements in AI?&#34;)
+    args = parser.parse_args()
+
+    result = asyncio.run(asyncio.wait_for(run_langchain_mcp(args.query), timeout=90))
+
+</code></pre>
+<p>Every step in the LangChain workflow prints clear progress markers (🔍 for research, ✍ for writing) directly to the terminal, giving developers instant feedback during testing and debugging. The setup stays intentionally lightweight; nothing hides behind abstractions or background orchestration.
+Each tool call, response, and retry happens in plain sight, letting developers control exactly how the model reasons and reacts. Every agent runs inside its own reasoning loop, making the flow easy to debug, extend, or cancel mid-run without breaking the rest of the system.
+This transparency delivers the control developers often seek in early-stage multi-agent experiments. The trade-off is verbosity explicit orchestration means more code, but it builds reliability and trust. Later, when this workflow transitions to CrewAI, the orchestration becomes cleaner and more declarative, trading a bit of hands-on control for simplicity and speed.</p>
+<h4 id="building-the-same-workflow-in-crewai"><strong>Building the same workflow in CrewAI</strong></h4>
+<p>CrewAI emphasizes clarity over control. Instead of managing message loops or tool invocations yourself, you define  <strong>agents</strong>  and  <strong>tasks</strong> , and the framework handles the orchestration. For the researcher-writer pipeline, this feels like assembling a small team, one expert gathers information, another crafts it into something readable, with CrewAI acting as the project coordinator.
+This approach allows the team to focus on logic and outcomes rather than orchestration details. Where LangChain required manual loops and explicit state handling, CrewAI turns the same collaboration into a declarative, human-readable workflow.
+<strong>Agents and tasks define the collaboration</strong>
+In your implementation, each agent is assigned a role, goal, and backstory, effectively mirroring job descriptions. Tasks are tied to these agents, defining their objectives and expected outputs.
+*  Python
+Copy
+Copied</p>
+<pre><code># Define agents AFTER LLM is created and env is loaded
+    researcher = Agent(
+        role=&#34;Researcher&#34;,
+        goal=&#34;Find and synthesize the most relevant information for a given query.&#34;,
+        backstory=&#34;An expert at web research and summarization.&#34;,
+        tools=[crew_web_search_tool, crew_fetch_url_tool],
+        llm=llm,
+        verbose=True,
+    )
+
+    writer = Agent(
+        role=&#34;Writer&#34;,
+        goal=&#34;Transform research notes into a concise, publishable Markdown brief.&#34;,
+        backstory=&#34;A skilled technical writer who creates clear, engaging summaries.&#34;,
+        llm=llm,
+        verbose=True,
+    )
+
+    # Define tasks (research uses query input)
+    research_task = Task(
+        description=(
+            &#34;Use web_search_tool and fetch_url_tool to research the given query. &#34;
+            &#34;Summarize 3-5 key findings and include cited URLs. Query: {query}&#34;
+        ),
+        agent=researcher,
+        expected_output=&#34;A summary with 3-5 key findings and cited URLs.&#34;,
+        input_keys=[&#34;query&#34;],
+    )
+
+    writing_task = Task(
+        description=(
+            &#34;Rewrite the research notes into a Markdown brief with a heading, bullet points, and a short conclusion.&#34;
+        ),
+        agent=writer,
+        expected_output=&#34;A ready-to-publish Markdown brief.&#34;,
+    )
+
+</code></pre>
+<p>This declarative style significantly reduces boilerplate code. CrewAI ensures that tasks always execute in the correct sequence, with the researcher running first and the writer following afterward. This prevents common ordering errors that can occur in manual orchestration loops, such as the writer triggering before the data is ready.</p>
+<h5 id="simple-orchestration-and-shared-model-setup"><strong>Simple orchestration and shared model setup</strong></h5>
+<p>Both agents share the same LLM instance, which is configured once through environment variables. The Crew object encapsulates the agents and their tasks, and a single .kickoff() runs the entire workflow.
+*  Python
+Copy
+Copied</p>
+<pre><code>from crewai import Crew, LLM
+import os
+from dotenv import load_dotenv
+from tools.crewai_tools import crew_web_search_tool, crew_fetch_url_tool
+
+def main():
+     load_dotenv()
+    parser = argparse.ArgumentParser(description=&#34;CrewAI Researcher→Writer pipeline&#34;)
+    parser.add_argument(&#34;--query&#34;, default=&#34;What are the latest advancements in AI?&#34;, help=&#34;User query to research and summarize&#34;)
+    args = parser.parse_args()
+
+    # Set up CrewAI LLM using environment variable
+    openai_api_key = os.getenv(&#34;OPENAI_API_KEY&#34;)
+    llm = LLM(model=&#34;gpt-4o-mini&#34;, api_key=openai_api_key)
+
+    # Add all Agents and tasks
+
+     crew = Crew(
+        agents=[researcher, writer],
+        tasks=[research_task, writing_task],
+        verbose=True,
+    )
+
+    result = crew.kickoff({&#34;query&#34;: args.query})
+    print(&#34;\n✅ Final Writer Output (CrewAI):\n&#34;)
+    print(str(result))
+
+</code></pre>
+<p>This orchestration reads more like a workflow specification than traditional code, making it easier to extend and debug. For development teams, it reduces the number of moving parts to maintain while preserving the same two-stage research pipeline.
+<strong>Tool integration through structured adapters</strong>
+You also prepared CrewAI-compatible versions of your shared tools ( web_search, fetch_url , and summarize_research ) using structured_tool.from_function . This design makes every tool usable both in LangChain and CrewAI with no duplicate logic.
+*  Python
+Copy
+Copied</p>
+<pre><code>from crewai.tools.base_tool import Tool
+from tools.web_search import web_search_tool
+from tools.fetch_url import fetch_url_tool
+
+# Convert LangChain StructuredTool to CrewAI Tool
+crew_web_search_tool = Tool.from_langchain(web_search_tool)
+crew_fetch_url_tool = Tool.from_langchain(fetch_url_tool)
+
+</code></pre>
+<p>Right now, the agents operate without tools, relying solely on model reasoning. However, these adapters make it effortless to add retrieval and grounding later. When the researcher requires citations or source validation, the tools can be attached directly to the agent definitions without changing the rest of the workflow.
+<strong>Execution flow matches natural collaboration</strong>
+When crew.kickoff() runs:
+1. The  <strong>Researcher</strong>  executes the first task, producing a fact-rich summary with citations.
+1. The  <strong>Writer</strong>  consumes that output and rewrites it into a formatted Markdown brief.
+1. The  <strong>Crew</strong>  coordinates the transition and produces a final artifact.
+The entire flow mirrors real-world teamwork: it is sequential, explainable, and ready for asynchronous execution, yet it maintains the structure and discipline of a machine-managed run.</p>
+<h5 id="trade-offs-and-developer-fit"><strong>Trade-offs and developer fit</strong></h5>
+<p>CrewAI&#39;s biggest advantage is its simplicity and semantic clarity. While you give up some of the fine-grained state control and visibility that LangChain offers, you gain speed in prototyping and reduce mental overhead. For small, well-scoped multi-agent workflows, CrewAI&#39;s declarative structure often delivers faster iteration and easier debugging.
+In this setup, teams can move from experimentation to deployment with minimal friction. The orchestration model ensures predictable execution order and clean agent handoffs, allowing developers to focus on outcome quality instead of coordination mechanics. If later you need advanced features like timeouts, cancellation, or partial retries, the same flow can be extended without major refactoring.</p>
+<h4 id="shared-tool-layer-for-both-frameworks"><strong>Shared tool layer for both frameworks</strong></h4>
+<p>No matter which orchestration layer you prefer, LangChain or CrewAI, both depend on the same foundation of  <strong>shared, deterministic tools</strong> . These tools handle external operations like search, content fetching, and summarization, keeping reasoning cleanly separated from retrieval. This shared layer makes the pipeline modular and framework-agnostic.
+In practice, this mirrors how most engineering teams build resilient systems: standardize the logic for I/O operations, then plug it into different orchestration engines or runtimes as needed. The orchestration framework may change, but the intelligence layer, which defines what the workflow actually does, stays consistent.
+<strong>Web search: structured discovery via SerpAPI</strong>
+The web_search_tool provides a consistent entry point for external information. It uses SerpAPI to query Google Search and returns a structured list of {title, link, snippet} objects, making it ideal for feeding into an LLM.
+Because it&#39;s wrapped with the @tool decorator, it works natively in both LangChain and CrewAI via their respective tool-binding methods.
+*  Python
+Copy
+Copied</p>
+<pre><code># tools/web_search.py
+import os, requests
+from typing import List, Dict
+from langchain.tools import tool
+
+def _serpapi_google_search(query: str, num: int = 3, location: str = &#34;United States&#34;) -&gt; List[Dict]:
+    SERPAPI_API_KEY = os.getenv(&#34;SERPAPI_API_KEY&#34;)
+    if not SERPAPI_API_KEY:
+        return [{&#34;title&#34;: &#34;Configuration error&#34;, &#34;link&#34;: &#34;&#34;, &#34;snippet&#34;: &#34;Missing SERPAPI_API_KEY in environment.&#34;}]
+    try:
+        resp = requests.get(
+            &#34;https://serpapi.com/search&#34;,
+            params={&#34;engine&#34;: &#34;google&#34;, &#34;q&#34;: query, &#34;api_key&#34;: SERPAPI_API_KEY, &#34;num&#34;: num, &#34;hl&#34;: &#34;en&#34;, &#34;gl&#34;: &#34;us&#34;},
+            timeout=20,
+        )
+        resp.raise_for_status()
+        data = resp.json().get(&#34;organic_results&#34;, [])
+        return [{&#34;title&#34;: r.get(&#34;title&#34;, &#34;&#34;), &#34;link&#34;: r.get(&#34;link&#34;, &#34;&#34;), &#34;snippet&#34;: r.get(&#34;snippet&#34;, &#34;&#34;)} for r in data[:num]]
+    except Exception as e:
+        return [{&#34;title&#34;: &#34;Search error&#34;, &#34;link&#34;: &#34;&#34;, &#34;snippet&#34;: str(e)}]
+
+@tool
+def web_search_tool(query: str) -&gt; str:
+    &#34;&#34;&#34;Search Google via SerpAPI and return top results with URLs and snippets.&#34;&#34;&#34;
+    results = _serpapi_google_search(query=query, num=5)
+    return &#34;\n&#34;.join([f&#34;{i+1}. {r[&#39;title&#39;]}\n   {r[&#39;link&#39;]}\n   {r[&#39;snippet&#39;]}&#34; for i, r in enumerate(results)]) or &#34;No results.&#34;
+
+</code></pre>
+<p>The design is lightweight and stateless, with built-in error handling for network or key issues. This ensures that both frameworks or any future orchestration system can reuse the same search logic without extra dependencies or hidden state.
+<strong>URL fetching: readable text extraction</strong>
+Once URLs are retrieved, the fetch_url_tool extracts readable content from each page using readability-lxml. It filters out boilerplate markup, giving the model only the core article text.
+*  Python
+Copy
+Copied</p>
+<pre><code># tools/fetch_url.py
+import requests
+from langchain_core.tools import tool
+from readability import Document
+from bs4 import BeautifulSoup
+
+@tool
+def fetch_url_tool(url: str) -&gt; str:
+    &#34;&#34;&#34;Fetch main readable content from a URL using readability-lxml.&#34;&#34;&#34;
+    try:
+        resp = requests.get(url, timeout=20)
+        if resp.status_code != 200:
+            return f&#34;Failed to fetch URL: {url} (status {resp.status_code})&#34;
+        doc = Document(resp.text)
+        soup = BeautifulSoup(doc.summary(), &#34;html.parser&#34;)
+        main_text = soup.get_text(separator=&#34;\n&#34;, strip=True)
+        return f&#34;Title: {doc.title()}\n\n{main_text[:2000]}&#34;
+    except Exception as e:
+        return f&#34;Error fetching or parsing URL: {e}&#34;
+
+</code></pre>
+<p>By standardizing this layer, both LangChain&#39;s run_langchain_mcp() and CrewAI&#39;s researcher task can rely on the  <strong>same deterministic content extraction logic</strong> . The capped text length helps maintain performance while avoiding prompt bloat during downstream synthesis.
+It&#39;s simple but practical when the workflow runs in a sandboxed environment or during unit testing; this summarizer can replace model-dependent synthesis while preserving predictable behavior.</p>
+<h5 id="why-this-shared-layer-matters"><strong>Why this shared layer matters</strong></h5>
+<p>Decoupling the tool layer from the orchestration framework gives the system:
+*   <strong>Portability:</strong>  The same tool logic runs under LangChain, CrewAI, or any future MCP-driven system.
+*   <strong>Auditability:</strong>  Tools have deterministic interfaces that can be logged, tested, and versioned independently.
+*   <strong>Maintainability:</strong>  A fix to a fetcher or parser automatically applies across all frameworks.
+*   <strong>Compliance:</strong>  Centralizing all external I/O makes governance and monitoring straightforward.
+Separating tools for capability and frameworks for orchestration follows sound engineering principles. When orchestration changes, you only adjust how agents use those tools, not the intelligence behind them.</p>
+<h4 id="comparing-orchestration-trade-offs-explicit-control-vs-declarative-structure"><strong>Comparing orchestration trade-offs: Explicit control vs declarative structure</strong></h4>
+<p>LangChain and CrewAI both solve the same problem: coordinating specialized agents that share tools and state. However, they differ sharply in how much control they expose. Understanding that difference helps you choose the right framework for the kind of workflow you&#39;re building.
+When you look at both side-by-side, the contrast becomes clear:  <strong>LangChain prioritizes control; CrewAI prioritizes structure.</strong>
+<strong>LangChain: Explicit orchestration for precision</strong>
+LangChain provides developers with complete control over how agents interact with tools, messages, and one another. In your implementation ( run_with_tools), every iteration is handled manually, from when the model invokes a tool to how the response is appended and when the loop terminates.
+This fine-grained control makes LangChain a strong choice for teams that value transparency and determinism in multi-agent logic. You decide exactly when and how tools are called, how results are processed, and how retries or fallbacks are handled. It&#39;s ideal for production environments where reliability, debugging, and explicit governance matter as much as outcome accuracy.
+Every iteration is fully observable: you can log messages, throttle API calls, add guardrails, or inject safety checks. This is the same approach you&#39;d take when managing non-LLM integrations or when debugging distributed state transitions.
+However, this precision comes with overhead. LangChain demands more boilerplate, more code ownership, and a deeper understanding of async control flows. For smaller teams or simpler pipelines, this can feel verbose, but for workflows that must be explainable and fail-safe, that explicitness becomes an asset rather than a burden.</p>
+<h5 id="crewai-declarative-orchestration-for-simplicity"><strong>CrewAI: declarative orchestration for simplicity</strong></h5>
+<p>CrewAI approaches orchestration from the opposite direction. Instead of manually wiring message loops and state handling, you describe  <em>what</em>  should happen, the roles, the goals, and the order of execution, and the framework handles the  <em>how</em> .
+In your setup, the researcher and writer agents are defined once with their objectives and backstories, while the tasks describe the expected outcomes. The Crew.kickoff() call then orchestrates the flow automatically, assigning the right task to the right agent in sequence. There is no need to manage prompts, retries, or iteration loops directly.
+This declarative style fits perfectly for teams that value clarity over control. It turns orchestration into a readable workflow specification rather than a block of procedural logic. Developers can focus on defining responsibilities instead of managing the underlying message flow or state transitions.
+The trade-off is visibility. CrewAI abstracts much of what LangChain makes explicit, such as intermediate message states and per-step retries. Yet that abstraction simplifies experimentation and scaling. For quick prototypes or internal research pipelines, it offers a clean, maintainable foundation that still supports deeper customization when needed.
+Layer
+Responsibility
+Key components
+Web search &amp; fetching
+Finds URLs, fetches data, cleans text
+fetch_url.py, web_search.py
+Researcher agent
+Summarizes raw text into a structured context using LLM
+Langchain_mcp.py, crewai_mcp.py
+Writer agent
+Generates final content from research summaries
+crewai_mcp.py, langchain_mcp.py
+Orchestration &amp; control
+Manages task flow, retries, and state handoff
+crewai_mcp.py, langchain_mcp.py
+Both frameworks are complementary. Many teams start with CrewAI to explore an idea, then migrate to LangChain when they need deeper control or performance optimization. Because both share the same tool layer, switching doesn&#39;t mean rebuilding, just re-orchestrating.
+In a typical multi-agent setup, you&#39;ll often start small: a “researcher-writer” pair. CrewAI lets you model that quickly. But as the workflow matures, maybe you add a “reviewer” or “fact-checker” agent, or start streaming intermediate results, LangChain&#39;s explicit loop becomes more valuable.
+That&#39;s where this side-by-side comparison matters:  <strong>it&#39;s not LangChain vs CrewAI</strong> , but  <strong>LangChain after CrewAI</strong> . One&#39;s for prototyping; the other&#39;s for scaling.</p>
+<h4 id="integrating-mcp-for-standardized-tool-and-context-management"><strong>Integrating MCP for standardized tool and context management</strong></h4>
+<p>As multi-agent frameworks mature, interoperability becomes more important than orchestration speed. Each framework, LangChain and CrewAI, has its own way of defining context and tools. That&#39;s convenient for experimentation, but painful when you want agents to share data or migrate between systems.
+The  <strong>Model Context Protocol (MCP)</strong>  addresses that problem by introducing a unified way for agents, LLMs, and tools to communicate. Instead of being tied to one SDK&#39;s message format, developers can define tools and contexts once and reuse them across runtimes. It acts like a “standard transport layer” for agent ecosystems, ensuring consistency in how context, memory, and external tool outputs are exchanged.</p>
+<h5 id="why-mcp-helps-in-real-workflows"><strong>Why MCP helps in real workflows</strong></h5>
+<p>Even in a small “researcher-writer” setup, three friction points quickly emerge:
+1.  <strong>State handoff between agents</strong> : LangChain stores memory differently than CrewAI, so without MCP, passing intermediate context means custom serialization.
+1.  <strong>Tool duplication</strong> : The same web search or fetch tool must be wrapped twice, once per framework.
+1.  <strong>Traceability and policy enforcement</strong> : In production, teams need to know which agent used which tool, when, and on what data.
+MCP solves all three by standardizing how context and tools are declared and invoked. It lets you say, “This is a tool,” once, and any compliant framework knows how to call it.</p>
+<h5 id="adding-mcp-to-the-langchain-pipeline"><strong>Adding MCP to the LangChain pipeline</strong></h5>
+<p>MCP can be introduced incrementally without restructuring your existing LangChain loop.
+Instead of invoking the ChatOpenAI model directly, you initialize an MCP client that manages both model access and contextual state.
+Here&#39;s how integration typically looks:
+*  Python
+Copy
+Copied</p>
+<pre><code>from mcp import MCPClient
+
+async def run_langchain_mcp(query: str):
+    # Initialize MCP client (reads API key and model settings from environment)
+    mcp_client = MCPClient(
+        api_key=os.getenv(&#34;MCP_API_KEY&#34;),
+        model=&#34;gpt-4o-mini&#34;
+    )
+
+    # Use MCP to handle context and orchestration
+    result = mcp_client.run({&#34;query&#34;: query})
+    print(result)
+
+</code></pre>
+<p>You don&#39;t need to replace your LangChain orchestration immediately; MCP can wrap the LLM call or run parallel to it. This hybrid approach lets you gradually shift state and tool management into a protocol layer without rewriting your research or summarization logic.</p>
+<h5 id="adding-mcp-to-the-crewai-pipeline"><strong>Adding MCP to the CrewAI pipeline</strong></h5>
+<p>CrewAI&#39;s declarative structure makes MCP adoption even simpler. Each agent can be initialized with its own MCP-managed context, allowing for clean state sharing across tasks.
+*  Python
+Copy
+Copied</p>
+<pre><code>from mcp import MCPClient
+
+mcp_client = MCPClient(api_key=os.getenv(&#34;MCP_API_KEY&#34;), model=&#34;gpt-4o-mini&#34;)
+
+researcher.context = mcp_client.context(&#34;research-session&#34;)
+writer.context = mcp_client.context(&#34;writing-session&#34;)
+
+</code></pre>
+<p>This setup allows both agents to persist and exchange information transparently. For example, research notes stored in the “research-session” context can automatically become visible to the writer agent without manual file passing or dependency on in-memory state.</p>
+<h5 id="benefits-of-adding-mcp-to-your-stack"><strong>Benefits of adding MCP to your stack</strong></h5>
+<p>Capability
+Without MCP
+With MCP
+Context sharing
+Manual message passing
+Structured, versioned context
+Tool management
+Framework-specific wrappers
+Portable definitions
+Cross-framework collaboration
+Hard to sync
+Seamless with shared protocol
+Auditability
+Fragmented logs
+Unified protocol events
+Governance
+Ad-hoc
+Policy-enforced boundaries
+MCP effectively upgrades your system from a local workflow to a  <strong>protocol-based architecture</strong> , where any compliant agent or model can plug into your ecosystem.</p>
+<h5 id="bringing-it-back-to-the-workflow"><strong>Bringing it back to the workflow</strong></h5>
+<p>In the current “researcher-writer” pipeline, context is just an in-memory variable. With MCP, that context becomes a shared and inspectable workspace structured, versioned, and accessible across frameworks.
+When the researcher synthesizes findings, the writer agent doesn&#39;t just receive text; it inherits context. That means reproducibility, security, and traceability are built in from the start, not bolted on later.
+<strong>LangChain</strong>  and  <strong>CrewAI</strong>  handle the same “researcher-writer” workflow, showing exactly where shared tools operate, where orchestration differs, and how MCP bridges context between them.</p>
+<h5 id="why-this-view-matters"><strong>Why this view matters</strong></h5>
+<p>Understanding the control flow is essential when comparing multi-agent frameworks. Both LangChain and CrewAI convert a user&#39;s query into structured insights, but their orchestration philosophies differ: LangChain favors  <strong>explicit loops and message passing</strong> , while CrewAI uses  <strong>declarative task-based flows</strong> .
+MCP, when introduced, creates a shared workspace for  <strong>context, memory, and tool interoperability,</strong>  standardizing communication between agents and frameworks.</p>
+<h4 id="visualizing-the-complete-research-to-summary-pipeline"><strong>Visualizing the complete research-to-summary pipeline</strong></h4>
+<p>With that overview in mind, here&#39;s how the full process unfolds visually across LangChain, CrewAI, and MCP.
+This visualization highlights how both LangChain and CrewAI share the same core tools for research and summarization, yet differ in how they orchestrate them. LangChain offers explicit, step-by-step control that makes debugging and tracing easy, while CrewAI provides a cleaner, declarative workflow that reduces setup complexity. Together, they show that tools remain constant while orchestration evolves, giving developers the freedom to extend workflows, add new agents, or change coordination layers without rewriting the underlying logic.</p>
+<h4 id="evaluating-trade-offs-performance-cost-and-developer-experience"><strong>Evaluating trade-offs: performance, cost, and developer experience</strong></h4>
+<p>Now that the full pipeline is mapped, we can meaningfully compare  <strong>LangChain</strong>  and  <strong>CrewAI</strong>  not as competing tools, but as two orchestration philosophies applied to the same foundation of shared tools and (optionally) MCP.
+Both systems successfully run the  <em>“researcher-writer”</em>  pipeline. The difference lies in  <strong>how</strong>  they do it, how predictable they are under load, how easy they are to extend, and what kind of developer experience they provide during iteration and debugging.</p>
+<h5 id="1-performance-and-reliability"><strong>1. Performance and reliability</strong></h5>
+<p><strong>LangChain</strong>  gives you low-level control of execution every loop, tool call, and retry can be inspected or instrumented. In your run_with_tools() function, each tool call is explicit:
+This makes it easy to optimize or cache specific calls (for example, caching web_search_tool.invoke() results during retries), but it also means you carry the orchestration cost yourself.
+<strong>LangChain</strong>  performs best when the number of steps is small and predictable, ideal for pipelines where logic transparency outweighs automation overhead.
+<strong>CrewAI</strong> , on the other hand, treats orchestration as declarative. You define agents and tasks once, and the engine coordinates dependencies for you:
+*  Python
+Copy
+Copied</p>
+<pre><code>crew = Crew(
+    agents=[researcher, writer],
+    tasks=[research_task, writing_task],
+    verbose=True,
+)
+result = crew.kickoff({&#34;query&#34;: args.query})
+
+</code></pre>
+<p>This abstraction is lightweight for simple two-agent chains but can scale across multiple agents without manual coordination logic. CrewAI handles the sequencing internally, so performance consistency improves when tasks scale horizontally (e.g., adding “fact-checker” or “reviewer” agents).
+<strong>In short:</strong>
+<strong>LangChain</strong> : More granular control, slightly higher orchestration overhead.
+<strong>CrewAI</strong> : Less manual control, but optimized for smooth scaling across tasks.</p>
+<h5 id="2-operational-efficiency"><strong>2. Operational efficiency</strong></h5>
+<p>Both pipelines ultimately achieve the same goal, turning a query into a polished research summary, but the way they operate at runtime differs significantly.
+LangChain executes each phase sequentially inside an explicit async loop, giving you direct control over message flow, retries, and tool execution. This design ensures full transparency and granular debugging, but it introduces more I/O overhead since each step waits for completion before proceeding.
+CrewAI, in contrast, abstracts orchestration into a single managed runtime. Agents run as independent tasks coordinated by the Crew, which schedules and manages their handoffs automatically. This makes the workflow faster to initialize and easier to parallelize, especially when extending to more agents or larger research scopes.
+In short, LangChain optimizes for  <strong>controlled precision</strong> , while CrewAI emphasizes  <strong>runtime smoothness and throughput,</strong>  two distinct but complementary strengths depending on your deployment context.</p>
+<h5 id="3-developer-experience-and-debugging"><strong>3. Developer experience and debugging</strong></h5>
+<p><strong>LangChain:</strong>  Ideal for developers who prefer transparency and want to  <em>see inside every loop iteration</em> . Its run_with_tools() loop acts like a controllable sandbox, great for debugging tool calls, retries, and partial failures.
+<strong>CrewAI:</strong>  Designed for rapid prototyping. Defining tasks declaratively reduces boilerplate and keeps the workflow visually clean. However, less visibility means more reliance on structured logging or the framework&#39;s introspection tools.</p>
+<h5 id="4-choosing-between-langchain-and-crewai"><strong>4. Choosing between LangChain and CrewAI</strong></h5>
+<p>Scenario
+Prefer LangChain
+Prefer CrewAI
+You need fine-grained control, debugging hooks, or dynamic retries.
+Yes
+No
+You want rapid task composition or multi-agent scaling with minimal code.
+No
+Yes
+You&#39;re building a production service with strict governance or observability.
+Yes
+Yes
+You expect frequent pipeline changes by non-engineers (e.g., analysts).
+No
+Yes
+You plan to integrate multiple frameworks with standardized tooling.
+Yes
+Yes
+Both LangChain and CrewAI solve the same problem, just at different layers of abstraction.
+LangChain is like writing your own orchestration loop in Python; CrewAI feels like defining a YAML pipeline that just runs.
+With MCP as a shared bridge, you can even run both side-by-side LangChain for precision-critical stages and CrewAI for flexible task management. In essence,  <strong>your tools stay fixed, your orchestration becomes modular</strong> , and your development workflow remains fluid.</p>
+<h4 id="key-takeaways-and-recommendations-for-multi-agent-orchestration-in-production"><strong>Key takeaways and recommendations for multi-agent orchestration in production</strong></h4>
+<p>We began with a simple goal: converting a single research query into a structured, publishable summary. Through this process, we saw how LangChain and CrewAI approach the same objective with different philosophies. LangChain offers explicit, fine-grained control suited for deterministic orchestration, while CrewAI emphasizes speed and readability through declarative task coordination. Together, they highlight the spectrum between control and simplicity that defines modern multi-agent systems.
+<strong>Build on shared tools to stay framework-agnostic</strong>
+Designing your tool layer independently of any orchestration engine ensures long-term flexibility. In our example, both LangChain and CrewAI reused the same web_search_tool and fetch_url_tool without modification. This architecture allows developers to iterate locally, test consistently, and deploy seamlessly across frameworks without rewriting logic or revalidating APIs.
+<strong>Use orchestration only when it adds real value</strong>
+Not every workflow requires multiple agents or complex coordination. For predictable, single-output tasks, a straightforward LLM call or lightweight summarizer can be faster and easier to maintain. Introduce orchestration only when you need parallel reasoning, state handoffs, or structured role specialization. This approach avoids unnecessary complexity and keeps your pipelines efficient.
+<strong>Optimize for developer velocity, not just abstraction</strong>
+CrewAI&#39;s declarative model simplifies setup and speeds up experimentation, while LangChain&#39;s transparent loops make debugging and iteration more controlled. The most effective development flow combines both prototypes in CrewAI to validate concepts quickly, then moves to LangChain when you need production-grade observability, retry logic, and explicit state control.
+<strong>Treat orchestration as a replaceable layer, not a fixed foundation</strong>
+Frameworks will evolve, but your agents and tools should remain reusable across them. By keeping orchestration logic modular and isolated, you can transition from LangChain to CrewAI (or future frameworks) without major rewrites. Think of orchestration as the delivery mechanism, not the source of intelligence, allowing you to experiment freely without breaking your workflow&#39;s core functionality.
+<strong>Maintain clean separation of concerns for scalability</strong>
+Each part of your system should have a distinct responsibility: tools perform actions, agents make reasoning decisions, and frameworks manage coordination. Preserving these boundaries keeps your architecture flexible and reduces coupling between layers. As your system grows, this separation ensures that scaling, debugging, and future integrations remain smooth and predictable.</p>
+<h4 id="conclusion-from-explicit-control-to-declarative-collaboration"><strong>Conclusion: From explicit control to declarative collaboration</strong></h4>
+<p>The “researcher-writer” pipeline showed how two frameworks can solve the same multi-agent problem through different philosophies.
+LangChain offers precision; every message, loop, and tool call is visible, giving developers full control over orchestration. CrewAI, on the other hand, prioritizes simplicity and speed. Agents and tasks are declared once, and the system handles sequencing and context.
+By layering shared tools (for search, fetching, and summarization) on top of either framework, you get consistency without lock-in. The result is a composable architecture where agents can reason, collaborate, and hand off work predictably with or without an orchestration engine watching over them.
+This workflow doesn&#39;t just automate research and writing; it turns a human process into a transparent, inspectable system that&#39;s easy to debug, scale, and extend. With this structure, developers move from manual experimentation to repeatable, production-ready pipelines that still feel understandable.</p>
+<h5 id="what-to-explore-next"><strong>What to explore next</strong></h5>
+<pre><code>*  Extend the pipeline by adding a  **Reviewer**  or  **Fact-Checker**  agent for validation before publication.
+*  Integrate  **Slack or Teams output**  to send summaries directly to your team channels.
+*  Replace the orchestration backend with  **LangGraph**  or  **CrewAI Cloud**  without rewriting any tool logic.
+*  Experiment with  **state persistence**  or  **MCP-based context sharing**  to reuse research results across sessions.
+</code></pre>
+<h4 id="faqs"><strong>FAQs</strong></h4>
+<p><strong>How does Scalekit simplify integration across frameworks like LangChain and CrewAI?</strong>
+Scalekit provides a unified schema layer for tools and agents. It ensures consistent authentication, logging, and validation so that the same tool function can be reused across multiple orchestration frameworks. You write once, and it runs anywhere locally, in CrewAI, or under LangChain without changing your logic or configuration.
+<strong>Can this multi-agent setup scale to more complex workflows?</strong>
+Yes. Both LangChain and CrewAI are modular. You can add new agents such as reviewers, planners, or reporters. Since tools remain stateless and framework-agnostic, each addition requires only minimal orchestration changes.
+<strong>When should a team choose LangChain over CrewAI?</strong>
+If you need fine-grained visibility controlling every iteration, tool call, and state transition, LangChain is ideal. It gives you hands-on orchestration suitable for debugging and deterministic execution. CrewAI, in contrast, suits teams that want clean task definitions and faster experimentation without managing message loops.
+<strong>How do shared tools improve consistency between frameworks?</strong>
+Shared tools built with structured adapters allow both LangChain and CrewAI to call the same underlying functions for search, fetch, and summarization. This eliminates duplication and ensures that your research output remains identical regardless of the orchestration engine.
+<strong>How can developers extend this base workflow?</strong>
+You can plug in additional agents, switch orchestration frameworks, or move to event-driven execution (such as Slack-triggered runs). Because the intelligence layer (tools and logic) is framework-independent, the workflow can evolve without breaking.
+1
+No items found.
+Secure your AI agents now
+Learn how
+Open in ChatGPT
+Open in ChatGPT Ask questions about this page
+Open in Claude Ask questions about this page
+On this page
+TL;DR
+This is some text inside of a div block.
+Why multi-agent workflows break
+This is some text inside of a div block.
+The stack that powers the workflow
+This is some text inside of a div block.
+Four layers, one purpose
+High-level architecture (apples-to-apples flow)
+Configuring SerpAPI access
+Building the two-agent workflow in LangChain
+This is some text inside of a div block.
+Step 1: Structured web research and content extraction
+Step 2: Synthesizing research
+Step 3: Writer Agent producing a clean Markdown brief
+Step 4: Tying it together
+Building the same workflow in CrewAI
+This is some text inside of a div block.
+Simple orchestration and shared model setup
+Trade-offs and developer fit
+Shared tool layer for both frameworks
+This is some text inside of a div block.
+Why this shared layer matters
+Comparing orchestration trade-offs: Explicit control vs declarative structure
+This is some text inside of a div block.
+CrewAI: declarative orchestration for simplicity
+Integrating MCP for standardized tool and context management
+This is some text inside of a div block.
+Why MCP helps in real workflows
+Adding MCP to the LangChain pipeline
+Adding MCP to the CrewAI pipeline
+Benefits of adding MCP to your stack
+Bringing it back to the workflow
+Why this view matters
+Visualizing the complete research-to-summary pipeline
+This is some text inside of a div block.
+Evaluating trade-offs: performance, cost, and developer experience
+This is some text inside of a div block.</p>
+<ol>
+<li>Performance and reliability</li>
+<li>Operational efficiency</li>
+<li>Developer experience and debugging</li>
+<li>Choosing between LangChain and CrewAI
+Key takeaways and recommendations for multi-agent orchestration in production
+This is some text inside of a div block.
+Conclusion: From explicit control to declarative collaboration
+This is some text inside of a div block.
+What to explore next
+FAQs
+This is some text inside of a div block.
+Share this article
+Copy link
+Secure your AI agents now
+Learn how
+More from our blog
+More articles
+Agentic Authentication
+Oct 28, 2025
+Building an auto-release notes agent for GitHub PRs
+Akshay Parihar
+Agentic Authentication
+Oct 30, 2025
+Automate HubSpot CRM updates to Slack with an AI agent
+Srinivas Karre
+Agentic Authentication
+Nov 4, 2025
+Unified tool calling architecture: LangChain, CrewAI, and MCP
+Kuntal Banerjee
+More articles</li>
+</ol>
+<h4 id="acquire-enterprise-customers-with-zero-upfront-cost">Acquire enterprise customers with zero upfront cost</h4>
+<p>Every feature unlocked. No hidden fees.
+Start for free
+Talk to an engineer
+Start Free
+$0
+/ month
+1 million Monthly Active Users
+100 Monthly Active Organizations
+1 SSO connection
+1 SCIM connection
+10K Connected Accounts
+Unlimited Dev &amp; Prod environments
+The Auth Stack
+for AI applications
+<a href="mailto:hi@scalekit.com">hi@scalekit.com</a>
+16192 Coastal Hwy Lewes,
+DE 19958
+Join our community
+Scalekit in action
+Start Free Talk to an Engineer Pricing Login
+Modular Auth
+MCP Auth Agent Auth SSO SCIM
+Full Stack Auth
+User &amp; Org Management Auth Methods API Auth Roles &amp; Permissions Customization Enterprise Auth
+Extensibility
+Auth workflows Integrations
+Compare
+Scalekit vs Auth0 Scalekit vs Stytch Scalekit vs Descope Scalekit vs Cognito Scalekit vs Clerk Scalekit vs WorkOS
+Industry Reports
+State of Auth 2025 Enterprise MCP patterns
+Auth Guides
+MCP Auth Single Sign-on Passwordless SCIM OAuth
+Resources
+Docs API Reference Blog Release Notes SDKs
+Company
+Legal Trust Center Customers
+Scalekit in action
+Start Free Talk to an Engineer Pricing Login
+Compliance
+Follow us on
+All systems operational
+Copyright © 2026.
+ScaleKit Inc. All rights reserved
+We use cookies, so things load fast, we learn what to fix, and you can always reach us on chat
+Okay, got it!</p>

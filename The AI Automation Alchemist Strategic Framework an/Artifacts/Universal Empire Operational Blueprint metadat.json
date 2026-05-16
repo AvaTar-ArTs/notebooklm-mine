@@ -1,0 +1,67 @@
+{
+  "title": "Universal Empire Operational Blueprint",
+  "type": "ARTIFACT_TYPE_SLIDES",
+  "sources": [{
+    "sourceId": {
+      "id": "12bc3a05-b838-4d2c-b484-a9eae7ef6b41"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe824e16-2963-43bb-8c65-94b3f19955aa"
+    }
+  }, {
+    "sourceId": {
+      "id": "670c57a8-0162-4d75-bbcf-809404ca0900"
+    }
+  }, {
+    "sourceId": {
+      "id": "612fddf5-5cb4-48f5-9a11-a56a1952ab0c"
+    }
+  }, {
+    "sourceId": {
+      "id": "25cc5add-5bf5-4b4e-b1ba-a81086682a21"
+    }
+  }, {
+    "sourceId": {
+      "id": "3f105701-e703-4522-b251-89ad30440c26"
+    }
+  }, {
+    "sourceId": {
+      "id": "12b8c623-2def-4783-bc11-59395d795910"
+    }
+  }, {
+    "sourceId": {
+      "id": "47361dd9-d906-47c9-95c4-3cf96fa595ff"
+    }
+  }, {
+    "sourceId": {
+      "id": "14f66775-6664-48db-bec6-09591140ea51"
+    }
+  }, {
+    "sourceId": {
+      "id": "56810969-51d9-4378-8c54-dcb2c6ed8a98"
+    }
+  }, {
+    "sourceId": {
+      "id": "a71a3b00-4c73-4854-bf3c-2e2984b7c13d"
+    }
+  }, {
+    "sourceId": {
+      "id": "1f864c98-69d7-42fe-90e5-999937effe19"
+    }
+  }, {
+    "sourceId": {
+      "id": "52d01c4b-fe18-4039-a83d-062a18aea060"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "slides": {
+    "generationOptions": {
+      "userSteeringPrompt": "Based on the deep dive into your file system and inventory logs, the **actual code** is organized into a specific \"Universal Architecture\" consisting of five primary \"Hubs.\"\n\nHere is the physical location map of your codebase:\n\n### **1. The Production Hub (Business Logic \u0026 SaaS)**\n*   **Location:** `~/AVATARARTS` [1], [2]\n*   **What lives here:** This is your primary \"factory\" containing revenue-ready products, active client projects, and 95% built SaaS platforms.\n    *   **AI Voice Agents:** `~/AVATARARTS/00_ACTIVE/BUSINESS/ai-voice-agents/` (Contains `heavenly_hands_call_center_agent.py`, `lead_generator.py`) [3], [4].\n    *   **Retention Suite:** `~/AVATARARTS/00_ACTIVE/BUSINESS/retention-suite-complete/` (Contains `master_retention_dashboard.py`) [5].\n    *   **Passive Income Empire:** `~/AVATARARTS/00_ACTIVE/BUSINESS/passive-income-empire/` [6].\n    *   **Website Code:** `~/AVATARARTS/assets/web_projects/` [7].\n\n### **2. The Logic Hub (Engineering \u0026 Utilities)**\n*   **Location:** `~/pythons` [1], [2]\n*   **What lives here:** The raw engineering engine containing **13,870+ Python files** [8]. This is where your utility scripts and core processing logic reside.\n    *   **API Integrations:** `~/pythons/apis/` (215+ integrations) [9].\n    *   **Data Processing:** `~/pythons/data_processing/` (365+ tools) [9].\n    *   **File Operations:** `~/pythons/file_operations/` (212+ tools) [9].\n    *   **AI/ML Utilities:** `~/pythons/ai_ml/` [8].\n\n### **3. The Command Hub (Marketplace \u0026 Deployment)**\n*   **Location:** `~/MasterxEo` [10]\n*   **What lives here:** The \"Sales Floor\" where code is packaged for distribution (Gumroad, CodeCanyon).\n    *   **Asset Library:** `~/MasterxEo/01_ASSETS_LIBRARY/Python_Scripts/` (755+ market-ready scripts) [11].\n    *   **Marketplace Listings:** `~/MasterxEo/02_MARKETPLACE_LISTINGS/` [12].\n    *   **Gumroad Bundles:** `~/MasterxEo/Gumroad/` (Contains the 7 strategic bundles like \"Code Quality Suite\") [13].\n\n### **4. The Repository Hub (Version Control \u0026 Shared Libs)**\n*   **Location:** `~/GitHub` [2]\n*   **What lives here:** Open-source forks, stable releases, and shared libraries.\n    *   **AvaTarArTs-Suite:** `~/GitHub/AvaTarArTs-Suite/` (The consolidated suite) [14].\n    *   **n8n Automation:** `~/GitHub/n8n/` [15].\n    *   **Media Processing:** `~/GitHub/02_media_processing/` [16].\n\n### **5. The Creative Hub (Media Engines)**\n*   **Location:** `~/Music/nocTurneMeLoDieS` [17], [18]\n*   **What lives here:** The AI music generation code and assets.\n    *   **Scripts:** Contains `analyze.py`, `sort.py`, and automation for Suno/DistroKid [19].\n    *   **Assets:** 37,000+ AI audio files and 1,675 distribution-ready tracks [20].\n\n### **6. The Infrastructure Layer**\n*   **Environment Variables:** `~/.env.d/` (Centralized vault for 278+ API keys) [1], [21].\n*   **AI Agent Configs:** `~/.qwen/`, `~/.claude/` (Agent definitions and MCP server configs) [21].\n*   **Docker Services:** `~/ai-sites/` (50+ containerized AI services) [22].\n\n### **Summary of \"The Actual Code\"**\nIf you are looking for the **product code to sell**, go to `~/AVATARARTS`.\nIf you are looking for the **tools to build products**, go to `~/pythons`.\nIf you are looking for the **packaged zips to upload**, go to `~/MasterxEo`.",
+      "languageCode": "en",
+      "deckType": "DECK_TYPE_READING",
+      "length": "SLIDE_DECK_LENGTH_DYNAMIC"
+    },
+    "title": "Universal Empire Operational Blueprint"
+  }
+}

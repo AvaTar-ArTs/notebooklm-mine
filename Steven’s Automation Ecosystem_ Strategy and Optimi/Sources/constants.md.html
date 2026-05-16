@@ -1,0 +1,35 @@
+<h3 id="constants">Constants</h3>
+<p>date-fns provides with a number of useful constants.</p>
+<h4 id="usage">Usage</h4>
+<p>The constants could be imported from date-fns/constants or directly from date-fns:</p>
+<pre><code class="language-js lang-js no-auto-prettify">import { maxTime } from &#39;date-fns/constants&#39;
+import { minTime } from &#39;date-fns&#39;
+
+function isAllowedTime(time) {
+  return time &lt;= maxTime &amp;&amp; time &gt;= minTime
+}
+
+</code></pre>
+<h4 id="constants-2">Constants</h4>
+<h5 id="maxtime">maxTime</h5>
+<p>Maximum allowed time:</p>
+<pre><code class="language-js lang-js no-auto-prettify">import { maxTime } from &#39;date-fns&#39;
+
+const isValid = 8640000000000001 &lt;= maxTime
+//=&gt; false
+
+new Date(8640000000000001)
+//=&gt; Invalid Date
+
+</code></pre>
+<h5 id="mintime">minTime</h5>
+<p>Minimum allowed time:</p>
+<pre><code class="language-js lang-js no-auto-prettify">import { minTime } from &#39;date-fns&#39;
+
+const isValid = -8640000000000001 &gt;= minTime
+//=&gt; false
+
+new Date(-8640000000000001)
+//=&gt; Invalid Date
+
+</code></pre>

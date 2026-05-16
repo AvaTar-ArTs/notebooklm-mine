@@ -1,0 +1,206 @@
+{
+  "title": "Project 2025",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "fbb21ca5-0d1b-44a7-bdd8-a3690e6bfc3f"
+    }
+  }, {
+    "sourceId": {
+      "id": "5bf8431e-9240-462a-8155-78b780532568"
+    }
+  }, {
+    "sourceId": {
+      "id": "03eeea4b-c67d-41d4-8811-cbcbc382460c"
+    }
+  }, {
+    "sourceId": {
+      "id": "2c8b59ab-291c-46da-9358-12e29bf81622"
+    }
+  }, {
+    "sourceId": {
+      "id": "24e1d51b-777b-454b-b865-bf8ac6e50756"
+    }
+  }, {
+    "sourceId": {
+      "id": "a05849f2-a17d-4aec-87b3-ce394426e0b1"
+    }
+  }, {
+    "sourceId": {
+      "id": "cf754e8f-c04d-4252-84b7-3114ff3825ab"
+    }
+  }, {
+    "sourceId": {
+      "id": "40f9017f-59c4-4292-8e7a-a7dbb3ca9c5f"
+    }
+  }, {
+    "sourceId": {
+      "id": "580d225d-943b-4ca7-9bfc-d109880f9551"
+    }
+  }, {
+    "sourceId": {
+      "id": "1d1d772e-bb95-4217-8854-7a0e665523a5"
+    }
+  }, {
+    "sourceId": {
+      "id": "4666ff74-07ad-4f95-b2d8-31752544f574"
+    }
+  }, {
+    "sourceId": {
+      "id": "e32e4610-f51b-42a2-8b4a-83466bf33dfd"
+    }
+  }, {
+    "sourceId": {
+      "id": "4a346eed-99f4-47f9-aed3-a4d425e57e4b"
+    }
+  }, {
+    "sourceId": {
+      "id": "43666ec0-c24d-4567-af0c-4a925e4c9145"
+    }
+  }, {
+    "sourceId": {
+      "id": "c1c13052-b878-469a-a3db-12f210a69ce5"
+    }
+  }, {
+    "sourceId": {
+      "id": "16c25bfb-d88a-4e9e-9b06-6bc45f2f749f"
+    }
+  }, {
+    "sourceId": {
+      "id": "cf374138-d00e-4e64-8bd1-e9e272c9bef7"
+    }
+  }, {
+    "sourceId": {
+      "id": "9bd36883-ac24-4627-96dc-afce681ef2b7"
+    }
+  }, {
+    "sourceId": {
+      "id": "fa42c450-4744-47c0-8748-88c93db02491"
+    }
+  }, {
+    "sourceId": {
+      "id": "772ef147-622d-483f-89b3-9751361dcaf7"
+    }
+  }, {
+    "sourceId": {
+      "id": "bc965c93-d8b3-4e15-93e4-01947a17e7d4"
+    }
+  }, {
+    "sourceId": {
+      "id": "1c248636-53ef-4bfb-9d40-71a2927b07c0"
+    }
+  }, {
+    "sourceId": {
+      "id": "e2d9e831-3a9a-42cc-a311-3d4d3fa014b5"
+    }
+  }, {
+    "sourceId": {
+      "id": "52c93648-ca40-4cce-9c0b-fb69e06a1288"
+    }
+  }, {
+    "sourceId": {
+      "id": "8c031b0c-794e-491e-85f9-6e696ecf5b39"
+    }
+  }, {
+    "sourceId": {
+      "id": "27dad10a-93a6-48c7-a648-50542fc54c07"
+    }
+  }, {
+    "sourceId": {
+      "id": "809c6530-43b3-4b76-a1a2-a68ff9081a88"
+    }
+  }, {
+    "sourceId": {
+      "id": "6d96058a-c863-4373-9eaa-246a2aa5d1b4"
+    }
+  }, {
+    "sourceId": {
+      "id": "3c25d33e-d594-453f-9db9-0689dec9a844"
+    }
+  }, {
+    "sourceId": {
+      "id": "2d0030c4-ddd6-4a79-ba9a-9b4a36e9f1c0"
+    }
+  }, {
+    "sourceId": {
+      "id": "33b7ed53-1cec-4bcb-9c0d-304966af461b"
+    }
+  }, {
+    "sourceId": {
+      "id": "bde133f7-f0f8-4f01-9a97-29d9e7e0e5c0"
+    }
+  }, {
+    "sourceId": {
+      "id": "e8a997fc-898b-47dd-a5bf-d26029f3e999"
+    }
+  }, {
+    "sourceId": {
+      "id": "05b09a5d-20e1-48a1-a8f3-c10c36ef733e"
+    }
+  }, {
+    "sourceId": {
+      "id": "57c1194b-79f2-4c6a-a27f-4df782c239fd"
+    }
+  }, {
+    "sourceId": {
+      "id": "56869f52-ab88-41f5-a0e9-0981d4d49b42"
+    }
+  }, {
+    "sourceId": {
+      "id": "2edd7910-f315-4db6-a87f-6f0eb5e7c3c7"
+    }
+  }, {
+    "sourceId": {
+      "id": "b253a3a5-d421-4b38-90a7-87e4bf0fb9cd"
+    }
+  }, {
+    "sourceId": {
+      "id": "e37e7d34-e19a-4002-b9b9-99f64f12e040"
+    }
+  }, {
+    "sourceId": {
+      "id": "e490f819-6135-4c70-ae0a-b35ec3fd528b"
+    }
+  }, {
+    "sourceId": {
+      "id": "b835542c-aa50-44ae-90d5-c3a7479f9adc"
+    }
+  }, {
+    "sourceId": {
+      "id": "171c9453-1f2e-4971-af9e-73de864c4163"
+    }
+  }, {
+    "sourceId": {
+      "id": "846155c0-e963-475d-9d17-9163dc36e17b"
+    }
+  }, {
+    "sourceId": {
+      "id": "1f87b687-6730-4506-81ca-b13eb82a42af"
+    }
+  }, {
+    "sourceId": {
+      "id": "840519ce-783a-43f2-a3c2-de65492d3101"
+    }
+  }, {
+    "sourceId": {
+      "id": "4bdcb4be-bf49-4b99-8b6e-a989e8eab913"
+    }
+  }, {
+    "sourceId": {
+      "id": "10a26d8a-9bd9-455d-86ee-5e67f2332e94"
+    }
+  }, {
+    "sourceId": {
+      "id": "a2a6b57d-5634-49d5-97fb-9859c45aa69f"
+    }
+  }, {
+    "sourceId": {
+      "id": "e453d3b0-d712-494c-8154-400b6382cedc"
+    }
+  }, {
+    "sourceId": {
+      "id": "fae63e87-77b9-4020-8ec1-59d0f031731c"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY"
+}

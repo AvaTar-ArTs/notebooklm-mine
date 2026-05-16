@@ -1,0 +1,20 @@
+{
+  "title": "Branding Technical Chaos into Creative Gold",
+  "type": "ARTIFACT_TYPE_AUDIO_OVERVIEW",
+  "sources": [{
+    "sourceId": {
+      "id": "135ea22d-897c-4d58-b265-811789de5175"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "audioOverview": {
+    "generationOptions": {
+      "episodeFocus": "Generate a dynamic, high-energy discussion between two hosts exploring Steven Chaplinski\u0027s \u0027Creative Automation Alchemist\u0027 brand strategy. The conversation should break down the \u0027Visual DNA\u0027 of neon datagreen and glitch aesthetics, the unique \u0027Cyberpunk-Folk\u0027 niche, and the practical implementation of \u0027Alchemy\u0027 in GitHub repositories. Key points to cover include the use of Sammy the TrashCat as a brand icon, the concept of \u0027TechnoMancy\u0027 in coding, and the strategic roadmap for monetizing creative automation through GitHub Sponsors and email courses. The tone should be tech-forward, professional yet edgy, mirroring the \u0027glitch-art rebellion\u0027 philosophy mentioned in the source material.",
+      "episodeLength": "EPISODE_LENGTH_MEDIUM",
+      "targetAudience": "TARGET_AUDIENCE_UNSPECIFIED",
+      "languageCode": "en",
+      "showFormat": "SHOW_FORMAT_UNSPECIFIED"
+    },
+    "isInteractive": true
+  }
+}

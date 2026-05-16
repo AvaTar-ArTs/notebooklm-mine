@@ -1,0 +1,186 @@
+<h3 id="external-volume-analysis-plan">External Volume Analysis Plan</h3>
+<h4 id="2t-xx-drive-seo-product-pages-source-discovery">2T-Xx Drive - SEO Product Pages Source Discovery</h4>
+<p><strong>Date</strong> : 2026-01-13
+<strong>Objective</strong> : Locate the source of the 25+ SEO product directories deployed to avatararts.org/SEO-revenue/</p>
+<hr>
+<h4 id="critical-questions-to-answer">🎯 Critical Questions to Answer</h4>
+<p>Based on your SEO/AEO strategy and directory comparison, we need to find:</p>
+<ol>
+<li><strong>Where are the 25+ SEO product pages stored locally?</strong>
+<ul>
+<li>AI_Agents_Framework/</li>
+<li>Faceless_YouTube_AI/</li>
+<li>AI_Content_Repurposing/</li>
+<li>[... and 22 more]</li>
+</ul>
+</li>
+<li><strong>Which backup contains the most recent versions?</strong></li>
+<li><strong>What&#39;s in the avatararts-deployment directory?</strong></li>
+<li><strong>Does Site-analysis contain keyword research/templates?</strong></li>
+<li><strong>Is us.sitesucker.mac.sitesucker-pro a site scrape archive?</strong></li>
+</ol>
+<hr>
+<h4 id="directories-to-analyze">📂 Directories to Analyze</h4>
+<h5 id="1-volumes-2t-xx-avatararts">1. /Volumes/2T-Xx/AVATARARTS</h5>
+<p><strong>Purpose</strong> : Likely your main working copy or backup  <strong>Look For</strong> :</p>
+<ul>
+<li>Product page directories (AI_*, *_AI/)</li>
+<li>SEO keyword research files</li>
+<li>Template files for landing pages</li>
+<li>06_SEO_MARKETING/ directory structure</li>
+</ul>
+<h5 id="2-volumes-2t-xx-avatararts_backups">2. /Volumes/2T-Xx/AVATARARTS_Backups</h5>
+<p><strong>Purpose</strong> : Versioned backups - may contain historical versions  <strong>Look For</strong> :</p>
+<ul>
+<li>Timestamped backup directories</li>
+<li>Which backup has the product pages</li>
+<li>Backup dates vs. deployment dates</li>
+</ul>
+<h5 id="3-volumes-2t-xx-avatararts-deployment">3. /Volumes/2T-Xx/avatararts-deployment</h5>
+<p><strong>Purpose</strong> : Likely staging/deployment directory  <strong>Look For</strong> :</p>
+<ul>
+<li>Production-ready HTML files</li>
+<li>Deployment scripts</li>
+<li>Version tracking</li>
+<li>FTP upload logs</li>
+</ul>
+<h5 id="4-volumes-2t-xx-site-analysis">4. /Volumes/2T-Xx/Site-analysis</h5>
+<p><strong>Purpose</strong> : Possibly keyword research and analytics  <strong>Look For</strong> :</p>
+<ul>
+<li>Keyword lists/CSV files</li>
+<li>Trend analysis documents</li>
+<li>Competitor research</li>
+<li>SEO audit reports</li>
+</ul>
+<h5 id="5-volumes-2t-xx-steven">5. /Volumes/2T-Xx/steven</h5>
+<p><strong>Purpose</strong> : Personal directory - may contain additional projects  <strong>Look For</strong> :</p>
+<ul>
+<li>Related automation scripts</li>
+<li>Additional documentation</li>
+<li>API keys/configuration files</li>
+</ul>
+<h5 id="6-volumes-2t-xx-us-sitesucker-mac-sitesucker-pro">6. /Volumes/2T-Xx/us.sitesucker.mac.sitesucker-pro</h5>
+<p><strong>Purpose</strong> : SiteSucker archive - scraped website backup  <strong>Look For</strong> :</p>
+<ul>
+<li>Complete avatararts.org site structure</li>
+<li>SEO-revenue/ directory with all product pages</li>
+<li>Download date/version info</li>
+</ul>
+<hr>
+<h4 id="data-collection-script">🔍 Data Collection Script</h4>
+<p>Run this script to gather the information I need to analyze:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/bin/bash
+# external_volume_scan.sh
+# Collects directory information from 2T-Xx external drive
+
+OUTPUT_DIR=&#34;/Users/steven/AVATARARTS/external_volume_scan_$(date +%Y%m%d_%H%M%S)&#34;
+mkdir -p &#34;$OUTPUT_DIR&#34;
+
+echo &#34;Starting external volume scan...&#34;
+echo &#34;Output directory: $OUTPUT_DIR&#34;
+
+# Function to scan a directory
+scan_directory() {
+    local dir=&#34;$1&#34;
+    local name=&#34;$2&#34;
+    
+    if [ ! -d &#34;$dir&#34; ]; then
+        echo &#34;❌ Directory not found: $dir&#34; | tee &#34;$OUTPUT_DIR/${name}_ERROR.txt&#34;
+        return
+    fi
+    
+    echo &#34;📂 Scanning: $dir&#34;
+    
+    # Directory tree
+    tree -L 3 -h &#34;$dir&#34; &gt; &#34;$OUTPUT_DIR/${name}_tree.txt&#34; 2&gt;/dev/null || \
+        find &#34;$dir&#34; -maxdepth 3 -type d &gt; &#34;$OUTPUT_DIR/${name}_dirs.txt&#34;
+    
+    # File counts by type
+    find &#34;$dir&#34; -type f -name &#34;*.html&#34; | wc -l &gt; &#34;$OUTPUT_DIR/${name}_html_count.txt&#34;
+    find &#34;$dir&#34; -type f -name &#34;*.md&#34; | wc -l &gt; &#34;$OUTPUT_DIR/${name}_md_count.txt&#34;
+    find &#34;$dir&#34; -type f -name &#34;*.py&#34; | wc -l &gt; &#34;$OUTPUT_DIR/${name}_py_count.txt&#34;
+    
+    # Search for product directories
+    find &#34;$dir&#34; -type d -name &#34;AI_*&#34; -o -name &#34;*_AI&#34; &gt; &#34;$OUTPUT_DIR/${name}_ai_products.txt&#34;
+    
+    # Search for keyword files
+    find &#34;$dir&#34; -type f \( -name &#34;*keyword*&#34; -o -name &#34;*trend*&#34; -o -name &#34;*seo*&#34; \) \
+        &gt; &#34;$OUTPUT_DIR/${name}_seo_files.txt&#34;
+    
+    # List top-level contents
+    ls -lah &#34;$dir&#34; &gt; &#34;$OUTPUT_DIR/${name}_contents.txt&#34; 2&gt;/dev/null
+    
+    # Disk usage
+    du -sh &#34;$dir&#34; &gt; &#34;$OUTPUT_DIR/${name}_size.txt&#34; 2&gt;/dev/null
+    
+    echo &#34;  ✓ Completed: $name&#34;
+}
+
+# Scan each directory
+scan_directory &#34;/Volumes/2T-Xx/AVATARARTS&#34; &#34;avatararts_volume&#34;
+scan_directory &#34;/Volumes/2T-Xx/AVATARARTS_Backups&#34; &#34;avatararts_backups&#34;
+scan_directory &#34;/Volumes/2T-Xx/avatararts-deployment&#34; &#34;avatararts_deployment&#34;
+scan_directory &#34;/Volumes/2T-Xx/Site-analysis&#34; &#34;site_analysis&#34;
+scan_directory &#34;/Volumes/2T-Xx/steven&#34; &#34;steven_volume&#34;
+scan_directory &#34;/Volumes/2T-Xx/us.sitesucker.mac.sitesucker-pro&#34; &#34;sitesucker_archive&#34;
+
+# Special searches across all volumes
+echo &#34;🔍 Searching for specific patterns...&#34;
+
+# Find all directories matching product naming pattern
+find /Volumes/2T-Xx -type d \( -name &#34;AI_*&#34; -o -name &#34;*_AI&#34; -o -name &#34;*YouTube*&#34; -o -name &#34;*GPT*&#34; \) \
+    2&gt;/dev/null &gt; &#34;$OUTPUT_DIR/all_product_directories.txt&#34;
+
+# Find keyword research files
+find /Volumes/2T-Xx -type f \( -name &#34;*keyword*&#34; -o -name &#34;*trend*&#34; -o -name &#34;top-trending*&#34; \) \
+    2&gt;/dev/null &gt; &#34;$OUTPUT_DIR/all_keyword_files.txt&#34;
+
+# Find deployment/upload scripts
+find /Volumes/2T-Xx -type f \( -name &#34;*upload*&#34; -o -name &#34;*deploy*&#34; -o -name &#34;*ftp*&#34; \) \
+    2&gt;/dev/null &gt; &#34;$OUTPUT_DIR/all_deployment_scripts.txt&#34;
+
+# Find HTML templates
+find /Volumes/2T-Xx -type f -name &#34;*template*.html&#34; \
+    2&gt;/dev/null &gt; &#34;$OUTPUT_DIR/all_html_templates.txt&#34;
+
+# Create summary report
+cat &gt; &#34;$OUTPUT_DIR/SCAN_SUMMARY.md&#34; &lt;&lt; &#39;EOF&#39;
+# External Volume Scan Summary
+
+## Scan Details
+- Date: $(date)
+- Source: /Volumes/2T-Xx/
+- Purpose: Locate SEO product page sources
+
+## Files Generated
+1. `*_tree.txt` - Directory structure (3 levels deep)
+2. `*_contents.txt` - Top-level directory listing
+3. `*_ai_products.txt` - Found product directories
+4. `*_seo_files.txt` - SEO/keyword research files
+5. `*_size.txt` - Directory sizes
+6. `all_product_directories.txt` - All product dirs across volumes
+7. `all_keyword_files.txt` - All keyword research files
+8. `all_deployment_scripts.txt` - Deployment/upload scripts
+9. `all_html_templates.txt` - HTML templates
+
+## Next Steps
+1. Review the scan results
+2. Upload the output directory to Claude for analysis
+3. Identify which location has the canonical product pages
+4. Establish sync workflow
+
+## Critical Files to Check
+- Look for: deployment_manifest.json
+- Look for: product_page_template.html
+- Look for: top_5_percent_keywords_2026.csv
+- Look for: generate_product_pages.py
+EOF
+
+echo &#34;&#34;
+echo &#34;✅ Scan complete!&#34;
+echo &#34;📁 Results saved to: $OUTPUT_DIR&#34;
+echo &#34;&#34;
+echo &#34;Next: Upload this directory to Claude for analysis&#34;
+echo &#34;Or compress it: tar -czf external_volume_scan.tar.gz $OUTPUT_DIR&#34;
+
+</code></pre>

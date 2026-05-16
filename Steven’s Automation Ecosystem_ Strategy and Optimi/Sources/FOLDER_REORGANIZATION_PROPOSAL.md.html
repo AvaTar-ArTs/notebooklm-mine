@@ -1,0 +1,321 @@
+<h3 id="folder-reorganization-before-after">Folder Reorganization: Before → After</h3>
+<h4 id="top-level-structure">Top-Level Structure</h4>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION</td>
+<td>data/ + web/</td>
+</tr>
+<tr>
+<td>NOCTURNEMELODIES_FINAL_ORGANIZATION</td>
+<td>merge into web/ or _archive/</td>
+</tr>
+<tr>
+<td>NOCTURNEMELODIES_WEB_STRUCTURE_V3</td>
+<td>merge into web/static/</td>
+</tr>
+<tr>
+<td>PERSONALIZED_RESOURCES</td>
+<td>resources/</td>
+</tr>
+<tr>
+<td>V5_ADVANCED_AI_PLATFORM</td>
+<td>v5/platform/</td>
+</tr>
+<tr>
+<td>V5_EVOLUTION</td>
+<td>v5/evolution/ (consolidated)</td>
+</tr>
+<tr>
+<td>V5_EVOLUTION_PLAN</td>
+<td>v5/plan/</td>
+</tr>
+<tr>
+<td>V5_GENERATIVE_AI</td>
+<td>v5/generative/</td>
+</tr>
+<tr>
+<td>V5_VISION</td>
+<td>v5/vision/ or merge</td>
+</tr>
+<tr>
+<td>avatararts.org</td>
+<td>platform/avatararts/</td>
+</tr>
+<tr>
+<td>avatararts_org_structure</td>
+<td>merge into web/</td>
+</tr>
+<tr>
+<td>v1-4</td>
+<td>platform/v1-4/</td>
+</tr>
+<tr>
+<td>github.com/ichoake/AvaTar-Arts</td>
+<td>platform/avaTar-arts/ or keep</td>
+</tr>
+<tr>
+<td>nocTurneMeLoDieS-gitbook</td>
+<td>docs/gitbook/</td>
+</tr>
+<tr>
+<td>css, js (root)</td>
+<td>web/static/css/, web/static/js/</td>
+</tr>
+<tr>
+<td>_ARCHIVED_FROM_ALBUMS</td>
+<td>_archive/from_albums/</td>
+</tr>
+<tr>
+<td>MUSIC_ORGANIZED</td>
+<td>_archive/legacy/music_organized/ or merge into ALBUMS</td>
+</tr>
+<tr>
+<td>ENHANCED_DOCUMENTATION</td>
+<td>docs/enhanced/</td>
+</tr>
+<tr>
+<td>137 .py, 146 .md at root</td>
+<td>run/, scripts/, docs/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="ai_enhanced_organization-split">AI_ENHANCED_ORGANIZATION → Split</h4>
+<table>
+<thead>
+<tr>
+<th>Current</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DATA/</strong>  (20+ mixed files)</td>
+<td><strong>data/</strong>  (new top-level)</td>
+</tr>
+<tr>
+<td>├─ suno-export-*.csv</td>
+<td>data/suno/</td>
+</tr>
+<tr>
+<td>├─ albums-metadata.csv</td>
+<td>data/albums/</td>
+</tr>
+<tr>
+<td>├─ song_variations_map.json</td>
+<td>data/</td>
+</tr>
+<tr>
+<td>├─ mp3_csv_comparison.json</td>
+<td>data/reports/</td>
+</tr>
+<tr>
+<td>├─ consolidation_preview.csv</td>
+<td>data/reports/</td>
+</tr>
+<tr>
+<td>└─ duplicate_files_analysis.csv</td>
+<td>data/reports/</td>
+</tr>
+<tr>
+<td><strong>CSS/</strong>  (3 files)</td>
+<td>web/static/css/</td>
+</tr>
+<tr>
+<td><strong>IMAGES/</strong>  (11 raccoon art)</td>
+<td>web/static/images/</td>
+</tr>
+<tr>
+<td><strong>JS/</strong>  (12 content-analysis variants!)</td>
+<td>web/static/js/content-analysis.js (1 canonical)</td>
+</tr>
+<tr>
+<td><strong>PAGES/</strong>  (2 HTML)</td>
+<td>web/pages/</td>
+</tr>
+<tr>
+<td><strong>DOCUMENTATION/</strong>  (5 MD)</td>
+<td>docs/archive/</td>
+</tr>
+<tr>
+<td><strong>DOWNLOADS/</strong></td>
+<td>web/downloads/ or data/downloads/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="v5-folders-single-v5-tree">V5 Folders → Single v5/ Tree</h4>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V5_ADVANCED_AI_PLATFORM</td>
+<td>v5/platform/</td>
+</tr>
+<tr>
+<td>V5_EVOLUTION (30+ subdirs)</td>
+<td>v5/evolution/ — consolidate INTEGRATION*, SECURITY*, etc.</td>
+</tr>
+<tr>
+<td>V5_EVOLUTION_PLAN</td>
+<td>v5/plan/</td>
+</tr>
+<tr>
+<td>V5_GENERATIVE_AI</td>
+<td>v5/generative/</td>
+</tr>
+<tr>
+<td>V5_VISION</td>
+<td>v5/vision/</td>
+</tr>
+</tbody>
+</table>
+<p><strong>V5_EVOLUTION consolidation:</strong></p>
+<ul>
+<li>INTEGRATION, INTEGRATIONS, INTEGRATION_HUB, INTEGRATION_HUBS, INTEGRATION_MODULES → v5/evolution/integration/</li>
+<li>SECURITY, SECURITY_ENHANCEMENT, SECURITY_LAYER, SECURITY_ENHANCEMENTS → v5/evolution/security/</li>
+<li>DOCUMENTATION, DOCUMENTATION_V5 → v5/evolution/docs/</li>
+</ul>
+<hr>
+<h4 id="web-assets-consolidation">Web Assets Consolidation</h4>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/CSS</td>
+<td>web/static/css/</td>
+</tr>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/JS</td>
+<td>web/static/js/ (pick 1 content-analysis.js)</td>
+</tr>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/IMAGES</td>
+<td>web/static/images/</td>
+</tr>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/PAGES</td>
+<td>web/pages/</td>
+</tr>
+<tr>
+<td>NOCTURNEMELODIES_WEB_STRUCTURE_V3/css, js</td>
+<td>web/static/ (merge or replace)</td>
+</tr>
+<tr>
+<td>avatararts_org_structure/css, js, pages</td>
+<td>web/avatararts/ or web/static/</td>
+</tr>
+<tr>
+<td>Root css/, js/</td>
+<td>web/static/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="data-consolidation">Data Consolidation</h4>
+<table>
+<thead>
+<tr>
+<th>Current</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/DATA/*.csv</td>
+<td>data/albums/ data/suno/ data/reports/</td>
+</tr>
+<tr>
+<td>AI_ENHANCED_ORGANIZATION/DATA/*.json</td>
+<td>data/</td>
+</tr>
+<tr>
+<td>Root suno-export-*.csv</td>
+<td>data/suno/</td>
+</tr>
+<tr>
+<td>Root *.csv</td>
+<td>data/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="platform-versioned-code">Platform / Versioned Code</h4>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1-4</td>
+<td>platform/v1-4/</td>
+</tr>
+<tr>
+<td>avatararts.org</td>
+<td>platform/avatararts/</td>
+</tr>
+<tr>
+<td>github.com/ichoake/AvaTar-Arts</td>
+<td>platform/avaTar-arts/</td>
+</tr>
+<tr>
+<td>AVATARARTS_CONSOLIDATION_PROJECT</td>
+<td>platform/avatararts/ or scripts/consolidation/</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="proposed-root-layout">Proposed Root Layout</h4>
+<pre><code>nocTurneMeLoDieS/
+├── README.md
+├── ALBUMS/                 # Music (unchanged)
+├── run/                    # Entry points
+├── scripts/                # Python by purpose
+├── data/                   # All CSVs, JSON
+│   ├── albums/
+│   ├── suno/
+│   └── reports/
+├── docs/                   # All markdown
+│   ├── current/
+│   ├── archive/
+│   └── gitbook/
+├── web/                    # HTML, CSS, JS, images
+│   ├── pages/
+│   └── static/
+│       ├── css/
+│       ├── js/
+│       └── images/
+├── platform/               # Versioned engines
+│   ├── v1-4/
+│   └── avatararts/
+├── resources/              # PERSONALIZED_RESOURCES
+├── v5/                     # V5 everything
+│   ├── platform/
+│   ├── evolution/
+│   ├── plan/
+│   └── generative/
+└── _archive/               # Legacy
+    ├── from_albums/
+    └── legacy/
+
+</code></pre>

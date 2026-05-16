@@ -1,0 +1,412 @@
+<h3 id="modern-cli-tools-guide">Modern CLI Tools Guide</h3>
+<p>Quick reference for your installed modern command-line tools:  <strong>eza</strong> ,  <strong>bat</strong> ,  <strong>fd</strong> ,  <strong>fzf</strong> ,  <strong>zoxide</strong> ,  <strong>uv</strong> ,  <strong>uvx</strong> , and  <strong>ngrok</strong> .</p>
+<hr>
+<h4 id="eza-modern-ls-replacement">📁 Eza - Modern ls Replacement</h4>
+<p><strong>Version:</strong>  0.23.4
+<strong>Status:</strong>  ✅ Configured in .zshrc</p>
+<h5 id="quick-reference">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Your current aliases (already set up):
+ls          # eza --icons
+ll          # eza -la --icons --git
+lt          # eza -la --icons --git --sort=modified
+tree        # eza --tree --icons
+
+</code></pre>
+<h5 id="common-commands">Common Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic listing
+eza                    # List files with icons
+eza -l                 # Long format
+eza -la                # All files (including hidden)
+eza --git              # Show git status
+
+# Sorting
+eza --sort=modified    # Sort by modification time
+eza --sort=size        # Sort by size
+eza --sort=name        # Sort by name
+eza --sort=type        # Sort by type
+
+# Tree view
+eza --tree             # Tree view
+eza --tree --level=2   # Limit depth
+eza --tree --all       # Include hidden files
+
+# Filtering
+eza --only-dirs        # Only directories
+eza --only-files       # Only files
+eza --extensions py,js # Only specific extensions
+
+# Colors and icons
+eza --icons            # Show icons (default)
+eza --no-icons         # Disable icons
+eza --color=always     # Force colors
+eza --color=never      # No colors
+
+</code></pre>
+<h5 id="tips">Tips</h5>
+<ul>
+<li>Use lt alias to see recently modified files</li>
+<li>eza --tree is great for project structure overview</li>
+<li>Combine with fzf for interactive file selection</li>
+</ul>
+<hr>
+<h4 id="bat-syntax-highlighted-cat">🦇 Bat - Syntax-Highlighted cat</h4>
+<p><strong>Version:</strong>  0.26.0
+<strong>Status:</strong>  ✅ Configured (aliased as cat)</p>
+<h5 id="quick-reference-2">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Your current setup:
+cat file.txt           # Uses bat with auto style
+bcat file.txt          # Original /bin/cat if needed
+
+</code></pre>
+<h5 id="common-commands-2">Common Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic viewing
+bat file.txt           # View file with syntax highlighting
+bat file1.txt file2.txt # Multiple files
+bat *.py               # View all Python files
+
+# Styling
+bat --style=auto       # Auto style (your default)
+bat --style=plain      # No decorations
+bat --style=numbers    # Line numbers only
+bat --style=full       # Everything (numbers, header, grid)
+
+# Paging
+bat --paging=always    # Always use pager
+bat --paging=never     # Never use pager
+bat --paging=auto      # Auto (default)
+
+# Language detection
+bat --language=python file.txt  # Force language
+bat --list-languages            # List all supported languages
+
+# Search
+bat --grep=&#34;pattern&#34; file.txt    # Search within file
+bat -A file.txt                 # Show all (including non-printable)
+
+</code></pre>
+<h5 id="tips-2">Tips</h5>
+<ul>
+<li>Use with fzf for preview: fzf --preview &#39;bat --color=always {}&#39;</li>
+<li>Great for viewing code, configs, logs</li>
+<li>Works with pipes: cat file.txt | bat --language=json</li>
+</ul>
+<hr>
+<h4 id="fd-fast-find-replacement">🔍 Fd - Fast find Replacement</h4>
+<p><strong>Version:</strong>  10.3.0
+<strong>Status:</strong>  ✅ Configured (used by fzf)</p>
+<h5 id="quick-reference-3">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic search
+fd pattern             # Find files/dirs matching pattern
+fd &#34;\.py$&#34;             # Find Python files
+fd -e py               # Find by extension
+fd -e py -e js         # Multiple extensions
+
+# File types
+fd -t f                # Only files
+fd -t d                # Only directories
+fd -t l                # Only symlinks
+
+# Hidden files
+fd --hidden pattern    # Include hidden files
+fd --no-ignore pattern # Don&#39;t respect .gitignore
+
+# Case sensitivity
+fd -i pattern          # Case insensitive
+fd -s pattern          # Case sensitive (default)
+
+# Depth
+fd --max-depth 2       # Limit search depth
+fd --min-depth 2       # Minimum depth
+
+# Exclusions
+fd --exclude node_modules pattern
+fd --exclude &#34;*.pyc&#34; pattern
+
+</code></pre>
+<h5 id="tips-3">Tips</h5>
+<ul>
+<li>Much faster than find for most use cases</li>
+<li>Respects .gitignore by default</li>
+<li>Used by your fzf setup for file finding</li>
+</ul>
+<hr>
+<h4 id="fzf-fuzzy-finder">🎯 Fzf - Fuzzy Finder</h4>
+<p><strong>Version:</strong>  0.67.0
+<strong>Status:</strong>  ✅ Configured with fd integration</p>
+<h5 id="quick-reference-4">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Your current setup:
+# - Ctrl+T: Find files (uses fd)
+# - Alt+C: Change directory (uses fd)
+# - Ctrl+R: Search history
+
+</code></pre>
+<h5 id="common-commands-3">Common Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># File search
+fzf                    # Interactive file search
+fzf --preview &#39;bat {}&#39; # With preview
+
+# History search
+history | fzf          # Search command history
+fh                     # Your custom function for history
+
+# Directory search
+fd -t d | fzf          # Find directories
+proj                   # Your custom function for projects
+
+# Custom functions (already in .zshrc)
+fh                     # Fuzzy history search
+proj                   # Fuzzy project navigation
+env-fzf                # Fuzzy env file editing
+
+</code></pre>
+<h5 id="key-bindings">Key Bindings</h5>
+<ul>
+<li>Ctrl+T - Find files</li>
+<li>Ctrl+R - Search history</li>
+<li>Alt+C - Change directory</li>
+<li>Enter - Select</li>
+<li>Esc - Cancel</li>
+<li>Tab - Multi-select</li>
+</ul>
+<h5 id="tips-4">Tips</h5>
+<ul>
+<li>Use --preview for file previews</li>
+<li>Combine with bat for syntax-highlighted previews</li>
+<li>Your FZF_DEFAULT_COMMAND uses fd for speed</li>
+</ul>
+<hr>
+<h4 id="zoxide-smart-cd">🚀 Zoxide - Smart cd</h4>
+<p><strong>Version:</strong>  0.9.8
+<strong>Status:</strong>  ✅ Initialized in .zshrc</p>
+<h5 id="quick-reference-5">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic usage
+z project              # Jump to project directory
+z ~/Documents          # Jump to Documents
+z -                    # Go back to previous directory
+
+# Interactive
+zi                     # Interactive mode (fzf)
+z foo bar              # Jump to directory containing both &#34;foo&#34; and &#34;bar&#34;
+
+# Querying
+z -l                   # List all tracked directories
+z -l project           # List matches for &#34;project&#34;
+z -s project           # Show score for &#34;project&#34;
+
+</code></pre>
+<h5 id="how-it-works">How It Works</h5>
+<ul>
+<li><strong>Learns your habits</strong> : More frequently visited directories get higher scores</li>
+<li><strong>Fuzzy matching</strong> : z proj will find ~/projects/my-project</li>
+<li><strong>Fast</strong> : Uses a database instead of scanning filesystem</li>
+</ul>
+<h5 id="tips-5">Tips</h5>
+<ul>
+<li>Just use z instead of cd - it learns automatically</li>
+<li>Use zi for interactive selection when unsure</li>
+<li>Works great with fzf integration</li>
+</ul>
+<hr>
+<h4 id="uv-fast-python-package-manager">🐍 Uv - Fast Python Package Manager</h4>
+<p><strong>Version:</strong>  0.9.13
+<strong>Status:</strong>  ✅ Installed with shell completions</p>
+<h5 id="quick-reference-6">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Package management
+uv pip install requests        # Install package
+uv pip install -r requirements.txt  # Install from file
+uv pip list                    # List packages
+uv pip uninstall package       # Uninstall
+
+# Project management
+uv init myproject              # Create new project
+uv add requests                # Add dependency
+uv sync                        # Sync dependencies
+uv run python script.py        # Run script with project deps
+
+# Virtual environments
+uv venv                        # Create venv
+uv venv --python 3.11          # Create with specific Python
+source .venv/bin/activate      # Activate (standard)
+
+# Lock files
+uv lock                        # Generate lock file
+uv lock --upgrade              # Upgrade dependencies
+
+</code></pre>
+<h5 id="speed-benefits">Speed Benefits</h5>
+<ul>
+<li><strong>10-100x faster</strong>  than pip</li>
+<li>Written in Rust</li>
+<li>Drop-in replacement for pip</li>
+</ul>
+<h5 id="tips-6">Tips</h5>
+<ul>
+<li>Use uv pip as direct replacement for pip</li>
+<li>uv sync is like pip install -r requirements.txt but faster</li>
+<li>Great for CI/CD pipelines</li>
+</ul>
+<hr>
+<h4 id="uvx-run-python-tools">🔧 Uvx - Run Python Tools</h4>
+<p><strong>Version:</strong>  0.9.13
+<strong>Status:</strong>  ✅ Installed with shell completions</p>
+<h5 id="quick-reference-7">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Run tools without installing
+uvx black .                    # Run black formatter
+uvx pytest                     # Run pytest
+uvx mypy .                      # Run mypy
+
+# With specific version
+uvx &#34;black==23.0.0&#34; .          # Use specific version
+uvx &#34;pytest&gt;=7.0.0&#34;            # Minimum version
+
+# Run scripts
+uvx --from requests python -c &#34;import requests; print(requests.__version__)&#34;
+
+</code></pre>
+<h5 id="common-tools">Common Tools</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">uvx black .                    # Code formatter
+uvx ruff check .               # Linter
+uvx pytest                     # Testing
+uvx mypy .                      # Type checking
+uvx cookiecutter               # Project templates
+uvx httpie                      # HTTP client
+
+</code></pre>
+<h5 id="tips-7">Tips</h5>
+<ul>
+<li>No need to install tools globally</li>
+<li>Each tool runs in isolated environment</li>
+<li>Automatically manages dependencies</li>
+<li>Great for one-off tool usage</li>
+</ul>
+<hr>
+<h4 id="ngrok-secure-tunneling">🌐 Ngrok - Secure Tunneling</h4>
+<p><strong>Version:</strong>  Installed (lazy-loaded)
+<strong>Status:</strong>  ✅ Configured in .zshrc</p>
+<h5 id="quick-reference-8">Quick Reference</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Basic tunneling
+ngrok http 8000                # Tunnel local port 8000
+ngrok http 3000                # Tunnel local port 3000
+
+# With authentication
+ngrok http 8000 --basic-auth=&#34;user:pass&#34;
+
+# TCP tunneling
+ngrok tcp 22                   # Tunnel SSH
+
+# Web interface
+ngrok http 8000 --web-addr=localhost:4040
+
+# Configuration
+ngrok config add-authtoken YOUR_TOKEN
+ngrok config check             # Verify config
+
+</code></pre>
+<h5 id="common-use-cases">Common Use Cases</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Local web server
+python -m http.server 8000 &amp;   # Start server
+ngrok http 8000                # Expose it
+
+# Development API
+ngrok http 5000                # Flask/FastAPI on 5000
+
+# Database access
+ngrok tcp 5432                 # PostgreSQL
+
+</code></pre>
+<h5 id="tips-8">Tips</h5>
+<ul>
+<li>Free tier available (with limitations)</li>
+<li>Great for testing webhooks</li>
+<li>Useful for sharing local development</li>
+<li>Your setup lazy-loads ngrok for faster shell startup</li>
+</ul>
+<hr>
+<h4 id="integration-examples">🔗 Integration Examples</h4>
+<h5 id="combining-tools">Combining Tools</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Find Python files and view with bat
+fd -e py | fzf --preview &#39;bat {}&#39;
+
+# Navigate to project and list files
+z project &amp;&amp; ll
+
+# Find file, view with bat, edit
+fd -e py | fzf --preview &#39;bat {}&#39; | xargs vim
+
+# Search history, run command
+fh
+
+# Quick project setup with uv
+z myproject &amp;&amp; uv init &amp;&amp; uv add requests
+
+</code></pre>
+<h5 id="your-custom-functions">Your Custom Functions</h5>
+<p>From your .zshrc:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">fh          # Fuzzy history search
+proj        # Fuzzy project navigation  
+env-fzf     # Fuzzy env file editing
+
+</code></pre>
+<hr>
+<h4 id="quick-cheat-sheet">📝 Quick Cheat Sheet</h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Key Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>eza</strong></td>
+<td>List files</td>
+<td>ll, lt, tree</td>
+</tr>
+<tr>
+<td><strong>bat</strong></td>
+<td>View files</td>
+<td>cat file.txt</td>
+</tr>
+<tr>
+<td><strong>fd</strong></td>
+<td>Find files</td>
+<td>fd pattern</td>
+</tr>
+<tr>
+<td><strong>fzf</strong></td>
+<td>Fuzzy find</td>
+<td>Ctrl+T, Ctrl+R</td>
+</tr>
+<tr>
+<td><strong>zoxide</strong></td>
+<td>Smart cd</td>
+<td>z project</td>
+</tr>
+<tr>
+<td><strong>uv</strong></td>
+<td>Python packages</td>
+<td>uv pip install pkg</td>
+</tr>
+<tr>
+<td><strong>uvx</strong></td>
+<td>Run tools</td>
+<td>uvx black .</td>
+</tr>
+<tr>
+<td><strong>ngrok</strong></td>
+<td>Tunneling</td>
+<td>ngrok http 8000</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="next-steps">🚀 Next Steps</h4>
+<ol>
+<li><strong>Try the aliases</strong> : Use ll, lt, tree instead of ls</li>
+<li><strong>Use zoxide</strong> : Replace cd with z - it learns automatically</li>
+<li><strong>Explore fzf</strong> : Press Ctrl+T to see it in action</li>
+<li><strong>Speed up Python</strong> : Use uv instead of pip</li>
+<li><strong>Run tools easily</strong> : Use uvx for one-off Python tools
+All tools are installed and configured! Your .zshrc already has the essential setup. 🎉</li>
+</ol>

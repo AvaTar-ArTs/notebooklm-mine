@@ -1,0 +1,23 @@
+<h3 id="n8n-automation-hub">n8n Automation Hub</h3>
+<h4 id="quick-start">Quick Start</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">cd ~/ai-sites/passive-income-empire/automation
+docker compose up -d
+# open http://localhost:5678
+
+</code></pre>
+<h4 id="workflows">Workflows</h4>
+<ul>
+<li>social-media-scheduler.json</li>
+<li>lead-router.json</li>
+<li>music-promotion.json</li>
+<li>analytics-daily-report.json
+Import each JSON in n8n (top-right menu → Import from file).</li>
+</ul>
+<h4 id="environment-variables-set-in-n8n-ui-or-env">Environment Variables (set in n8n UI or .env)</h4>
+<ul>
+<li>TWILIO_SID / TWILIO_TOKEN</li>
+<li>SENDGRID_API_KEY or SMTP creds</li>
+<li>YOUTUBE_API_KEY</li>
+<li>GOOGLE_SHEETS creds (OAuth)</li>
+<li>GA4_MEASUREMENT_ID / API_SECRET</li>
+</ul>

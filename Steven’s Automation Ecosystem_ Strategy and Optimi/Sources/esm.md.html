@@ -1,0 +1,16 @@
+<h3 id="ecmascript-modules">ECMAScript Modules</h3>
+<p><strong>date-fns</strong>  v2.x provides support for ECMAScript Modules that enables tree-shaking for bundlers, like rollup.js and webpack.
+If you have tree-shaking enabled in your bundler, just import functions normally:</p>
+<pre><code class="language-javascript lang-javascript no-auto-prettify">import { format, parse } from &#39;date-fns&#39;
+import { enUS, eo } from &#39;date-fns/locale&#39;
+import { addDays, addHours } from &#39;date-fns/fp&#39;
+
+</code></pre>
+<p>In TypeScript, now you can import individual functions in more idiomatic way:</p>
+<pre><code class="language-typescript lang-typescript no-auto-prettify">// Before
+import * as format from &#39;date-fns/format&#39;
+
+// Now
+import format from &#39;date-fns/format&#39;
+
+</code></pre>

@@ -1,0 +1,139 @@
+<p>n8n.io</p>
+<ul>
+<li>Building AI agents</li>
+<li>RAG</li>
+<li>IT operations</li>
+<li>Security operations</li>
+<li>Embedded automation</li>
+<li>Lead automation</li>
+<li>Supercharge your CRM</li>
+<li>Limitless integrations</li>
+<li>Backend prototyping</li>
+<li>Docs Self-host n8n</li>
+<li>Documentation</li>
+<li>Our license</li>
+<li>Release notes</li>
+<li>Forum</li>
+<li>Discord</li>
+<li>Careers</li>
+<li>Blog</li>
+<li>Creators</li>
+<li>Contribute</li>
+<li>Hire an expert</li>
+<li>Support</li>
+<li>Events
+Enterprise
+Pricing</li>
+<li>GitHub 169,399Sign inGet Started  Back to Templates If</li>
+<li>No Operation, do nothing</li>
+<li>Slack</li>
+<li>+7</li>
+</ul>
+<h3 id="it-ops-ai-slackbot-workflow-chat-with-your-knowledge-base">IT ops AI SlackBot workflow - chat with your knowledge base</h3>
+<p>Created by
+Angel Menendez
+Last update
+Last update a year ago
+Categories</p>
+<ul>
+<li>Internal Wiki</li>
+<li>AI RAG
+Share</li>
+</ul>
+<h4 id="video-demo">Video Demo:</h4>
+<p>Click here to see a video of this workflow in action.</p>
+<h4 id="summary-description">Summary Description:</h4>
+<p>The &#34;IT Department Q&amp;A Workflow&#34; is designed to streamline and automate the process of handling IT-related inquiries from employees through Slack. When an employee sends a direct message (DM) to the IT department&#39;s Slack channel, the workflow is triggered. The initial step involves the &#34;Receive DMs&#34; node, which listens for new messages. Upon receiving a message, the workflow verifies the webhook by responding to Slack&#39;s challenge request, ensuring that the communication channel is active and secure.
+Once the webhook is verified, the workflow checks if the message sender is a bot using the &#34;Check if Bot&#34; node. If the sender is identified as a bot, the workflow terminates the process to avoid unnecessary actions. If the sender is a human, the workflow sends an acknowledgment message back to the user, confirming that their query is being processed. This is achieved through the &#34;Send Initial Message&#34; node, which posts a simple message like &#34;On it!&#34; to the user&#39;s Slack channel.
+The core functionality of the workflow is powered by the &#34;AI Agent&#34; node, which utilizes the OpenAI GPT-4 model to interpret and respond to the user&#39;s query. This AI-driven node processes the text of the received message, generating an appropriate response based on the context and information available. To maintain conversation context, the &#34;Window Buffer Memory&#34; node stores the last five messages from each user, ensuring that the AI agent can provide coherent and contextually relevant answers.
+Additionally, the workflow includes a custom Knowledge Base (KB) tool (see that tool template here) that integrates with the AI agent, allowing it to search the company&#39;s internal KB for relevant information. After generating the response, the workflow cleans up the initial acknowledgment message using the &#34;Delete Initial Message&#34; node to keep the conversation thread clean. Finally, the generated response is sent back to the user via the &#34;Send Message&#34; node, providing them with the information or assistance they requested. This workflow effectively automates the IT support process, reducing response times and improving efficiency.
+To quickly deploy the Knowledge Ninja app in Slack, use the app manifest below and don&#39;t forget to replace the two sample urls:
+{ &#34;display_information&#34;: { &#34;name&#34;: &#34;Knowledge Ninja&#34;, &#34;description&#34;: &#34;IT Department Q&amp;A Workflow&#34;, &#34;background_color&#34;: &#34;#005e5e&#34; }, &#34;features&#34;: { &#34;bot_user&#34;: { &#34;display_name&#34;: &#34;IT Ops AI SlackBot Workflow&#34;, &#34;always_online&#34;: true } }, &#34;oauth_config&#34;: { &#34;redirect_urls&#34;: [ &#34;Replace everything inside the double quotes with your slack redirect oauth url, for example: https://n8n.domain.com/rest/oauth2-credential/callback&#34; ], &#34;scopes&#34;: { &#34;user&#34;: [ &#34;search:read&#34; ], &#34;bot&#34;: [ &#34;chat:write&#34;, &#34;chat:write.customize&#34;, &#34;groups:history&#34;, &#34;groups:read&#34;, &#34;groups:write&#34;, &#34;groups:write.invites&#34;, &#34;groups:write.topic&#34;, &#34;im:history&#34;, &#34;im:read&#34;, &#34;im:write&#34;, &#34;mpim:history&#34;, &#34;mpim:read&#34;, &#34;mpim:write&#34;, &#34;mpim:write.topic&#34;, &#34;usergroups:read&#34;, &#34;usergroups:write&#34;, &#34;users:write&#34;, &#34;channels:history&#34; ] } }, &#34;settings&#34;: { &#34;event_subscriptions&#34;: { &#34;request_url&#34;: &#34;Replace everything inside the double quotes with your workflow webhook url, for example: <a href="https://n8n.domain.com/webhook/99db3e73-57d8-4107-ab02-5b7e713894ad">https://n8n.domain.com/webhook/99db3e73-57d8-4107-ab02-5b7e713894ad</a>&#34;, &#34;bot_events&#34;: [ &#34;message.im&#34; ] }, &#34;org_deploy_enabled&#34;: false, &#34;socket_mode_enabled&#34;: false, &#34;token_rotation_enabled&#34;: false } }</p>
+<h4 id="there-s-nothing-you-can-t-automate-with-n8n">There’s nothing you can’t automate with n8n</h4>
+<p>Our customer’s words, not ours.
+Skeptical?  <strong>Try it out</strong> , and see for yourself.
+Start building <strong>Build complex workflows that other tools can&#39;t</strong> . I used other tools before. I got to know the N8N and I say it properly: it is better to do everything on the n8n! Congratulations on your work, you are a star!
+Igor Fediczko
+@igordisco
+<strong>Thank you to the n8n community</strong> . I did the beginners course and promptly took an automation WAY beyond my skill level.
+Robin Tindall
+@robm
+<strong>n8n is a beast for automation.</strong>  self-hosting and low-code make it a dev’s dream. if you’re not automating yet, you’re working too hard.
+Anderoav
+@Anderoav
+<strong>I&#39;ve said it many times. But I&#39;ll say it again. n8n is the GOAT</strong> . Anything is possible with n8n. You just need some technical knowledge + imagination. I&#39;m actually looking to start a side project. Just to have an excuse to use n8n more 😅
+Maxim Poulsen
+@maximpoulsen
+<strong>It blows my mind.</strong>  I was hating on no-code tools my whole life, but n8n changed everything. Made a Slack agent that can basically do everything, in half an hour.
+Felix Leber
+@felixleber
+I just have to say,  <strong>n8n&#39;s integration with third-party services is absolutely mind-blowing</strong> . It&#39;s like having a Swiss Army knife for automation. So many tasks become a breeze, and I can quickly validate and implement my ideas without any hassle.
+Nanbing
+@1ronben
+<strong>Found the holy grail of automation yesterday...</strong>  Yesterday I tried n8n and it blew my mind 🤯 What would&#39;ve taken me 3 days to code from scratch? Done in 2 hours. The best part? If you still want to get your hands dirty with code (because let&#39;s be honest, we developers can&#39;t help ourselves 😅), you can just drop in custom code nodes. Zero restrictions.
+Francois Laßl
+@francois-laßl
+<strong>Anything is possible with n8n</strong> . I think @n8n_io Cloud version is great, they are doing amazing stuff and I love that everything is available to look at on Github.
+Jodie M
+@jodiem
+n8n.ioAutomate without limits
+Careers  HiringContact Make vs n8n Press Legal Become an expert Case Studies Zapier vs n8n Hire an expert Tools AI agent report Affiliate program Merch Join user tests, get a gift Events Brand Guideline Popular integrations</p>
+<ul>
+<li>Google Sheets</li>
+<li>Telegram</li>
+<li>MySQL</li>
+<li>Slack</li>
+<li>Discord</li>
+<li>Postgres</li>
+<li>Notion</li>
+<li>Gmail</li>
+<li>Airtable</li>
+<li>Google Drive
+Show more integrations Show more Trending combinations</li>
+<li>HubSpot and Salesforce</li>
+<li>Twilio and WhatsApp</li>
+<li>GitHub and Jira</li>
+<li>Asana and Slack</li>
+<li>Asana and Salesforce</li>
+<li>Jira and Slack</li>
+<li>Jira and Salesforce</li>
+<li>GitHub and Slack</li>
+<li>HubSpot and QuickBooks</li>
+<li>HubSpot and Slack
+Show more integrations Show more Top integration categories</li>
+<li>Communication</li>
+<li>Development</li>
+<li>Cybersecurity</li>
+<li>AI</li>
+<li>Data &amp; Storage</li>
+<li>Marketing</li>
+<li>Productivity</li>
+<li>Sales</li>
+<li>Utility</li>
+<li>Miscellaneous
+Explore more categories Show more Trending templates</li>
+<li>Creating an API endpoint</li>
+<li>AI agent chat</li>
+<li>Scrape and summarize webpages with AI</li>
+<li>Joining different datasets</li>
+<li>Back Up Your n8n Workflows To Github</li>
+<li>Very quick quickstart</li>
+<li>OpenAI GPT-3: Company Enrichment from website content</li>
+<li>Pulling data from services that n8n doesn’t have a pre-built integration for</li>
+<li>Convert JSON to an Excel file</li>
+<li>Telegram AI Chatbot
+Explore 800+ workflow templates Show more Top guides</li>
+<li>Telegram bots</li>
+<li>Open-source chatbot</li>
+<li>Open-source LLM</li>
+<li>Open-source low-code platforms</li>
+<li>Zapier alternatives</li>
+<li>Make vs Zapier</li>
+<li>AI agents</li>
+<li>AI coding assistants</li>
+<li>ChatGPT Discord bot</li>
+<li>Best AI chatbot
+Show guides Show more
+Imprint | Security | Privacy | Report a vulnerability
+© 2025 n8n | All rights reserved.</li>
+</ul>

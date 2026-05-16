@@ -1,0 +1,1118 @@
+<h3 id="gpt-models-analysis">GPT models analysis</h3>
+<h6 id="you">You:</h6>
+<p>analyze the various gpt&#39;s and describe both uses and best</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>Here’s a crisp field-guide to the current OpenAI GPT family (as of Sep 4, 2025)—what each is best at, when to use it, and a few gotchas.</p>
+<h5 id="model-cheat-sheet">Model cheat-sheet</h5>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What it excels at</th>
+<th>Use it when…</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPT-5</strong>  (flagship)</td>
+<td>Top-tier reasoning + coding + “agentic” multi-tool work; strongest general chat</td>
+<td>you want the best overall quality for complex tasks, robust coding help, long tool-chains, or mixed-media analysis</td>
+<td>New default in ChatGPT; also in the API. Internally routes between fast vs. deeper-thinking modes for tougher prompts. citeturn1search18turn0search11turn0search13</td>
+</tr>
+<tr>
+<td><strong>GPT-5-Thinking / GPT-5-Pro</strong></td>
+<td>Extended “think longer” behavior for harder problems</td>
+<td>you need extra reliability on multi-step reasoning (analysis, proofs, planning, code refactors)</td>
+<td>Chats on o3 often open with GPT-5-Thinking; Pro variant available for Team/Enterprise. citeturn1search10turn0search9</td>
+</tr>
+<tr>
+<td><strong>OpenAI o3</strong>  (reasoning series)</td>
+<td>State-of-the-art benchmark performance in math, code, science, visual reasoning</td>
+<td>your prompt is tricky/ambiguous and benefits from deliberate multi-step reasoning</td>
+<td>Great for hard problems; still, for tool-heavy apps OpenAI generally points to 4o. citeturn0search2turn0search18turn1search13</td>
+</tr>
+<tr>
+<td><strong>GPT-4o</strong>  (“omni”)</td>
+<td>Fast, capable multimodal: vision + text + voice; strong tool use</td>
+<td>you’re building assistants with image understanding, voice, or rich UI that call tools a lot</td>
+<td>Flagship multimodal line; still recommended for many tool-heavy workflows. citeturn1search0turn1search15turn1search13</td>
+</tr>
+<tr>
+<td><strong>GPT-4.1 mini</strong>  (small, efficient)</td>
+<td>Low-latency, low-cost tasks with solid quality for summaries, routing, lightweight code</td>
+<td>you need scale (lots of calls), or background utility brains for apps</td>
+<td>Replaced 4o-mini in 2025; available in model picker. citeturn1search1turn1search16</td>
+</tr>
+<tr>
+<td><strong>gpt-realtime</strong>  (Realtime API)</td>
+<td>Live, natural speech-to-speech + precise tool calling in voice agents</td>
+<td>you’re shipping voice copilots (support, sales, tutoring, on-device UX)</td>
+<td>New speech model with better instruction-following and tool use via Realtime API. citeturn1search9</td>
+</tr>
+<tr>
+<td><strong>Open models (gpt-oss)</strong></td>
+<td>Open-weight models for on-prem / edge customization</td>
+<td>you need self-hosted or fine-tuned open weights alongside closed models</td>
+<td>OpenAI’s open-weight lineup for run-anywhere scenarios. citeturn1search19</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h5 id="quick-picks-by-job">Quick picks by job</h5>
+<ul>
+<li><strong>Hard analysis or big refactors (code, math, research):</strong>  start with  <strong>GPT-5</strong> ; switch to  <strong>GPT-5-Thinking/Pro</strong>  if it struggles. citeturn0search11turn0search13</li>
+<li><strong>Vision or voice assistants with tool calling:</strong>   <strong>GPT-4o</strong>  (and  <strong>gpt-realtime</strong>  for voice). citeturn1search0turn1search9</li>
+<li><strong>High-scale utilities (routing, short summaries, light transforms):</strong>   <strong>GPT-4.1 mini</strong> . citeturn1search1</li>
+<li><strong>Benchmark-grade reasoning experiments:</strong>   <strong>o3</strong> . citeturn0search2</li>
+<li><strong>On-device / self-hosted:</strong>   <strong>gpt-oss</strong>  (open models). citeturn1search19</li>
+</ul>
+<hr>
+<h5 id="best-practice-tips-that-actually-move-the-needle">Best-practice tips (that actually move the needle)</h5>
+<ol>
+<li><strong>Default to the newest capable model</strong>  for fewer prompt hacks and better reliability (today:  <strong>GPT-5</strong> ). citeturn0search22turn1search18</li>
+<li><strong>Match model to the bottleneck:</strong>
+<ul>
+<li>latency/cost bottleneck →  <strong>GPT-4.1 mini</strong> ;</li>
+<li>reasoning quality bottleneck →  <strong>GPT-5 / GPT-5-Thinking</strong>  or  <strong>o3</strong> ;</li>
+<li>modality/tool bottleneck →  <strong>GPT-4o</strong> / <strong>gpt-realtime</strong> . citeturn1search1turn0search2turn1search0turn1search9</li>
+</ul>
+</li>
+<li><strong>Tell the model how to think</strong>  (e.g., “think step-by-step,” “verify before final”) and set  <strong>output limits</strong>  (max tokens, stop sequences) to keep responses crisp. citeturn0search22turn0search24</li>
+<li><strong>Use tools/functions instead of long prompts</strong>  for retrieval, calculators, and actions—4o is still the safe pick for heavy tool use. citeturn1search13</li>
+<li><strong>Know cutoffs &amp; freshness:</strong>  models differ in up-to-dateness; when recency matters, provide context or connect tools/search. citeturn0search16
+If you want, I can turn this into a one-pager PDF or a tiny “model chooser” flowchart for your team.</li>
+</ol>
+<h6 id="you-2">You:</h6>
+<p>To categorize and organize the list of models you&#39;ve provided, we can group them based on their primary use cases and characteristics. Here’s a structured approach:</p>
+<ol>
+<li>General Language Models These models are designed for a broad range of language processing tasks, including text generation, conversation, and reasoning. ・	gpt-oss: OpenAI&#39;s models for powerful reasoning and agentic tasks. ・	llama series (llama3, llama3.1, llama3.2, llama2): Meta&#39;s models with varying parameter sizes for general language tasks. ・	qwen series (qwen, qwen2, qwen3, etc.): Alibaba&#39;s comprehensive suite of models. ・	deepseek series (deepseek-r1, deepseek-v2, etc.): Models focused on open reasoning. ・	phi series (phi2, phi3, phi4, etc.): Microsoft&#39;s models with advanced reasoning capabilities. ・	mistral series (mistral, mistral-nemo, etc.): Mistral AI&#39;s models for various language tasks. ・	gemma series (gemma, gemma2, gemma3, etc.): Google&#39;s models for efficient execution. ・	aya series (aya, aya-expanse): Multilingual models by Cohere.</li>
+<li>Vision and Multimodal Models These models combine visual and language understanding, suitable for tasks that require image and text processing. ・	llava: Multimodal model combining vision and language understanding. ・	gemma3: Model capable of running on a single GPU with vision capabilities. ・	llama3.2-vision: Instruction-tuned image reasoning models. ・	granite3.2-vision: Designed for visual document understanding.</li>
+<li>Embedding Models These models are used for converting text into vector representations, useful for tasks like semantic search and clustering. ・	nomic-embed-text: High-performing open embedding model. ・	mxbai-embed-large: State-of-the-art large embedding model. ・	snowflake-arctic-embed: Optimized for performance. ・	granite-embedding: Text-only dense biencoder embedding models.</li>
+<li>Coding and Developer Tools Models designed to assist with software development tasks, such as code generation, completion, and reasoning. ・	deepseek-coder, deepseek-coder-v2: Models for coding tasks. ・	codegemma: Lightweight models for various coding tasks. ・	starcoder, starcoder2: Models for code generation. ・	codeqwen: Pretrained on code data. ・	sqlcoder: Fine-tuned for SQL generation tasks. ・	wizardcoder: State-of-the-art code generation model.</li>
+<li>Specialized and Domain-Specific Models Models tailored for specific industries or tasks, such as medical applications or multilingual support. ・	meditron, medllama2: Adapted for the medical domain. ・	aya series (aya, aya-expanse): Multilingual models supporting multiple languages. ・	internlm2: Tailored for practical scenarios with reasoning capability. ・	athene-v2: Excels at code completion and mathematics. ・	marco-o1: Designed for real-world solutions by Alibaba.</li>
+<li>Reasoning and Thinking Models Models focused on complex reasoning tasks, often used for advanced problem-solving and logical operations. ・	command-r, command-r-plus: Optimized for conversational interaction. ・	deepseek-v3.1: Hybrid model supporting thinking and non-thinking modes. ・	smallthinker: Fine-tuned for reasoning tasks. ・	magistral: Efficient reasoning model with advanced capabilities. ・	phi4-mini-reasoning: Lightweight model with advanced reasoning ability.</li>
+<li>Conversational and Chat Models Models optimized for dialogue and conversational AI applications. ・	vicuna: General use chat model. ・	openchat: Open-source models surpassing ChatGPT on various benchmarks. ・	starling-lm: Focused on improving chatbot helpfulness. ・	xwinlm: Conversational model based on Llama 2. Popularity and Usage Metrics ・	Pulls: The number of times a model has been downloaded or used, indicating its popularity. ・	Tags: The number of versions or updates a model has undergone, reflecting its development activity. This organization provides a clear view of the diverse capabilities and applications of these models, making it easier to identify the right model for specific tasks or industries To categorize and organize the list of models you&#39;ve provided, we can group them based on their primary use cases and characteristics. Here’s a structured approach:</li>
+<li>General Language Models These models are designed for a broad range of language processing tasks, including text generation, conversation, and reasoning. ・	gpt-oss: OpenAI&#39;s models for powerful reasoning and agentic tasks. ・	llama series (llama3, llama3.1, llama3.2, llama2): Meta&#39;s models with varying parameter sizes for general language tasks. ・	qwen series (qwen, qwen2, qwen3, etc.): Alibaba&#39;s comprehensive suite of models. ・	deepseek series (deepseek-r1, deepseek-v2, etc.): Models focused on open reasoning. ・	phi series (phi2, phi3, phi4, etc.): Microsoft&#39;s models with advanced reasoning capabilities. ・	mistral series (mistral, mistral-nemo, etc.): Mistral AI&#39;s models for various language tasks. ・	gemma series (gemma, gemma2, gemma3, etc.): Google&#39;s models for efficient execution. ・	aya series (aya, aya-expanse): Multilingual models by Cohere.</li>
+<li>Vision and Multimodal Models These models combine visual and language understanding, suitable for tasks that require image and text processing. ・	llava: Multimodal model combining vision and language understanding. ・	gemma3: Model capable of running on a single GPU with vision capabilities. ・	llama3.2-vision: Instruction-tuned image reasoning models. ・	granite3.2-vision: Designed for visual document understanding.</li>
+<li>Embedding Models These models are used for converting text into vector representations, useful for tasks like semantic search and clustering. ・	nomic-embed-text: High-performing open embedding model. ・	mxbai-embed-large: State-of-the-art large embedding model. ・	snowflake-arctic-embed: Optimized for performance. ・	granite-embedding: Text-only dense biencoder embedding models.</li>
+<li>Coding and Developer Tools Models designed to assist with software development tasks, such as code generation, completion, and reasoning. ・	deepseek-coder, deepseek-coder-v2: Models for coding tasks. ・	codegemma: Lightweight models for various coding tasks. ・	starcoder, starcoder2: Models for code generation. ・	codeqwen: Pretrained on code data. ・	sqlcoder: Fine-tuned for SQL generation tasks. ・	wizardcoder: State-of-the-art code generation model.</li>
+<li>Specialized and Domain-Specific Models Models tailored for specific industries or tasks, such as medical applications or multilingual support. ・	meditron, medllama2: Adapted for the medical domain. ・	aya series (aya, aya-expanse): Multilingual models supporting multiple languages. ・	internlm2: Tailored for practical scenarios with reasoning capability. ・	athene-v2: Excels at code completion and mathematics. ・	marco-o1: Designed for real-world solutions by Alibaba.</li>
+<li>Reasoning and Thinking Models Models focused on complex reasoning tasks, often used for advanced problem-solving and logical operations. ・	command-r, command-r-plus: Optimized for conversational interaction. ・	deepseek-v3.1: Hybrid model supporting thinking and non-thinking modes. ・	smallthinker: Fine-tuned for reasoning tasks. ・	magistral: Efficient reasoning model with advanced capabilities. ・	phi4-mini-reasoning: Lightweight model with advanced reasoning ability.</li>
+<li>Conversational and Chat Models Models optimized for dialogue and conversational AI applications. ・	vicuna: General use chat model. ・	openchat: Open-source models surpassing ChatGPT on various benchmarks. ・	starling-lm: Focused on improving chatbot helpfulness. ・	xwinlm: Conversational model based on Llama 2. Popularity and Usage Metrics ・	Pulls: The number of times a model has been downloaded or used, indicating its popularity. ・	Tags: The number of versions or updates a model has undergone, reflecting its development activity. This organization provides a clear view of the diverse capabilities and applications of these models, making it easier to identify the right model for specific tasks or industries. Got your  <strong>Ollama Search</strong>  list. Here’s a tight, no-nonsense cheat sheet:  <strong>what to use, and the best versions to pull</strong> —optimized for your  <strong>Intel macOS (CPU-only)</strong>  setup.</li>
+</ol>
+<h3 id="picks-by-job">Picks by job</h3>
+<p><strong>Everyday chat / writing (generalist)</strong></p>
+<ul>
+<li><strong>Small/fast (CPU-friendly):</strong>  llama3.1:8b (balanced, widely compatible). (Ollama)</li>
+<li><strong>Stronger mid-tier:</strong>  qwen3:14b (multilingual, sharp instruction following). (Ollama)</li>
+<li><strong>Heavy hitter (if you have tons of RAM):</strong>  llama3.1:70b. (Ollama)
+<strong>Reasoning / math (step-by-step “thinking”)</strong></li>
+<li><strong>Best small today:</strong>  deepseek-r1:7b or :8b (great chain-of-thought quality for its size). (Ollama)</li>
+<li><strong>Mid/large:</strong>  deepseek-r1:14b → :70b as your RAM allows. (Ollama)
+<strong>Coding (gen, fix, explain)</strong></li>
+<li><strong>Small/mid that “just works”:</strong>  qwen2.5-coder:7b / 14b</li>
+<li><strong>Alternatives:</strong>  deepseek-coder-v2:16b, starcoder2:15b, codegemma:7b/2b. (All are in your list.)
+<strong>Vision (image understanding / OCR-ish reasoning)</strong></li>
+<li><strong>Lightweight, easy start:</strong>  llava:13b (general VLM).</li>
+<li><strong>Stronger options:</strong>  llama3.2-vision:11b or qwen2.5vl:7b/32b/72b.</li>
+<li><strong>New &amp; compact multimodal:</strong>  gemma3 (multimodal + 128K context; needs Ollama ≥ 0.6). (Ollama)
+<strong>RAG embeddings (search, clustering, retrieval)</strong></li>
+<li><strong>Go-tos:</strong>  nomic-embed-text, mxbai-embed-large, bge-m3 (pair with any chat model).
+<strong>Long-context reading / summaries</strong></li>
+<li><strong>Extreme context:</strong>  llama3-gradient (up to ~1M context),  <strong>or</strong>  yarn-mistral / mistral-nemo (128K). Use when you truly need huge windows.
+<strong>Tool use / function calling</strong></li>
+<li><strong>Purpose-built:</strong>  llama3-groq-tool-use, firefunction-v2, nemotron-mini. These are tuned to call your tools/functions reliably.
+<strong>Safety filters for pipelines</strong></li>
+<li><strong>Moderation/guardrails:</strong>  llama-guard3, shieldgemma, granite3-guardian. Run as a separate pass.
+<strong>Ultra-light / edge (older laptops, tiny RAM)</strong></li>
+<li><strong>Great on humble CPUs:</strong>  gemma3n:e2b / :e4b (selective activation) and phi3:mini. (Ollama)</li>
+</ul>
+<h3 id="what-to-actually-pull-commands">What to actually pull (commands)</h3>
+<p>Copy/paste the set that matches your needs:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># General chat tiers
+ollama pull llama3.1:8b
+ollama pull qwen3:14b
+# Reasoning
+ollama pull deepseek-r1:8b
+ollama pull deepseek-r1:14b
+# Coding
+ollama pull qwen2.5-coder:14b
+ollama pull deepseek-coder-v2:16b
+# Vision
+ollama pull llava:13b
+ollama pull llama3.2-vision:11b
+# Embeddings for RAG
+ollama pull nomic-embed-text
+ollama pull mxbai-embed-large
+# Long context (only if you truly need it)
+ollama pull llama3-gradient
+ollama pull mistral-nemo
+# Tool use &amp; safety
+ollama pull llama3-groq-tool-use
+ollama pull llama-guard3
+# Ultra-light
+ollama pull gemma3n:e2b
+
+</code></pre>
+<h3 id="quick-sizing-notes-for-your-intel-mac-cpu">Quick sizing notes for your Intel Mac (CPU)</h3>
+<ul>
+<li>Prefer  <strong>8–14B</strong>  models in  <strong>Q4</strong>  quantization for snappy local runs (Ollama will usually serve a Q4* by default; e.g., Llama3.1’s default blob shows a Q4 build). (Ollama)</li>
+<li>Step up in size only when quality gains clearly matter (reasoning/code), and expect slower tokens.</li>
+<li>For  <strong>Gemma 3</strong>  vision/text features, ensure  <strong>Ollama 0.6+</strong> . (Ollama)</li>
+</ul>
+<h3 id="tl-dr-best-in-class-combos">TL;DR best-in-class combos</h3>
+<ul>
+<li><strong>Chat + speed:</strong>  llama3.1:8b → upgrade to qwen3:14b if you want a bit more bite. (Ollama)</li>
+<li><strong>Reasoning:</strong>  deepseek-r1:14b (local sweet spot), scale to :70b only if your RAM can take it. (Ollama)</li>
+<li><strong>Coding:</strong>  qwen2.5-coder:14b (balanced), with deepseek-coder-v2:16b as an alt.</li>
+<li><strong>Multimodal:</strong>  llava:13b (fast start) → llama3.2-vision:11b or gemma3 if you need better doc/image reasoning.</li>
+<li><strong>RAG:</strong>  mxbai-embed-large + your favorite 8–14B chat model.
+If you want, I can spit out a one-liner script to  <strong>pull exactly these</strong>  and set sane defaults for you (model names, context size, temperature).
+Ollama Models GitHub Discord Turbo Search models profile
+Popular gpt-oss OpenAI’s open-weight models designed for powerful reasoning, agentic tasks, and versatile developer use cases.
+tools thinking 20b 120b 1.8M Pulls 3 Tags Updated 3 weeks ago
+deepseek-r1 DeepSeek-R1 is a family of open reasoning models with performance approaching that of leading models, such as O3 and Gemini 2.5 Pro.
+tools thinking 1.5b 7b 8b 14b 32b 70b 671b 60.2M Pulls 35 Tags Updated 2 months ago
+gemma3 The current, most capable model that runs on a single GPU.
+vision 270m 1b 4b 12b 27b 14M Pulls 26 Tags Updated 2 weeks ago
+qwen3 Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.
+tools thinking 0.6b 1.7b 4b 8b 14b 30b 32b 235b 7.3M Pulls 56 Tags Updated 3 weeks ago
+llama3.1 Llama 3.1 is a new state-of-the-art model from Meta available in 8B, 70B and 405B parameter sizes.
+tools 8b 70b 405b 101.4M Pulls 93 Tags Updated 9 months ago
+nomic-embed-text A high-performing open embedding model with a large token context window.
+embedding 37.4M Pulls 3 Tags Updated 1 year ago
+llama3.2 Meta&#39;s Llama 3.2 goes small with 1B and 3B models.
+tools 1b 3b 32.8M Pulls 63 Tags Updated 11 months ago
+mistral The 7B model released by Mistral AI, updated to version 0.3.
+tools 7b 18.6M Pulls 84 Tags Updated 1 month ago
+qwen2.5 Qwen2.5 models are pretrained on Alibaba&#39;s latest large-scale dataset, encompassing up to 18 trillion tokens. The model supports up to 128K tokens and has multilingual support.
+tools 0.5b 1.5b 3b 7b 14b 32b 72b 13.3M Pulls 133 Tags Updated 11 months ago
+llama3 Meta Llama 3: The most capable openly available LLM to date
+8b 70b 10.7M Pulls 68 Tags Updated 1 year ago
+llava 🌋 LLaVA is a novel end-to-end trained large multimodal model that combines a vision encoder and Vicuna for general-purpose visual and language understanding. Updated to version 1.6.
+vision 7b 13b 34b 9.2M Pulls 98 Tags Updated 1 year ago
+phi3 Phi-3 is a family of lightweight 3B (Mini) and 14B (Medium) state-of-the-art open models by Microsoft.
+3.8b 14b 8.7M Pulls 72 Tags Updated 1 year ago
+gemma2 Google Gemma 2 is a high-performing and efficient model available in three sizes: 2B, 9B, and 27B.
+2b 9b 27b 7.2M Pulls 94 Tags Updated 1 year ago
+qwen2.5-coder The latest series of Code-Specific Qwen models, with significant improvements in code generation, code reasoning, and code fixing.
+tools 0.5b 1.5b 3b 7b 14b 32b 6.7M Pulls 199 Tags Updated 3 months ago
+gemma Gemma is a family of lightweight, state-of-the-art open models built by Google DeepMind. Updated to version 1.1
+2b 7b 5.3M Pulls 102 Tags Updated 1 year ago
+qwen Qwen 1.5 is a series of large language models by Alibaba Cloud spanning from 0.5B to 110B parameters
+0.5b 1.8b 4b 7b 14b 32b 72b 110b 4.9M Pulls 379 Tags Updated 1 year ago
+mxbai-embed-large State-of-the-art large embedding model from mixedbread.ai
+embedding 335m 4.8M Pulls 4 Tags Updated 1 year ago
+qwen2 Qwen2 is a new series of large language models from Alibaba group
+tools 0.5b 1.5b 7b 72b 4.3M Pulls 97 Tags Updated 11 months ago
+phi4 Phi-4 is a 14B parameter, state-of-the-art open model from Microsoft.
+14b 4.3M Pulls 5 Tags Updated 7 months ago
+llama2 Llama 2 is a collection of foundation language models ranging from 7B to 70B parameters.
+7b 13b 70b 4M Pulls 102 Tags Updated 1 year ago
+minicpm-v A series of multimodal LLMs (MLLMs) designed for vision-language understanding.
+vision 8b 3M Pulls 17 Tags Updated 9 months ago
+codellama A large language model that can use text prompts to generate and discuss code.
+7b 13b 34b 70b 2.9M Pulls 199 Tags Updated 1 year ago
+tinyllama The TinyLlama project is an open endeavor to train a compact 1.1B Llama model on 3 trillion tokens.
+1.1b 2.8M Pulls 36 Tags Updated 1 year ago
+dolphin3 Dolphin 3.0 Llama 3.1 8B 🐬 is the next generation of the Dolphin series of instruct-tuned models designed to be the ultimate general purpose local model, enabling coding, math, agentic, function calling, and general use cases.
+8b 2.6M Pulls 5 Tags Updated 8 months ago
+olmo2 OLMo 2 is a new family of 7B and 13B models trained on up to 5T tokens. These models are on par with or better than equivalently sized fully open models, and competitive with open-weight models such as Llama 3.1 on English academic benchmarks.
+7b 13b 2.5M Pulls 9 Tags Updated 7 months ago
+mistral-nemo A state-of-the-art 12B model with 128k context length, built by Mistral AI in collaboration with NVIDIA.
+tools 12b 2.5M Pulls 17 Tags Updated 1 month ago
+llama3.3 New state of the art 70B model. Llama 3.3 70B offers similar performance compared to the Llama 3.1 405B model.
+tools 70b 2.4M Pulls 14 Tags Updated 9 months ago
+llama3.2-vision Llama 3.2 Vision is a collection of instruction-tuned image reasoning generative models in 11B and 90B sizes.
+vision 11b 90b 2.4M Pulls 9 Tags Updated 3 months ago
+deepseek-v3 A strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token.
+671b 2.2M Pulls 5 Tags Updated 7 months ago
+bge-m3 BGE-M3 is a new model from BAAI distinguished for its versatility in Multi-Functionality, Multi-Linguality, and Multi-Granularity.
+embedding 567m 2M Pulls 3 Tags Updated 1 year ago
+mistral-small Mistral Small 3 sets a new benchmark in the “small” Large Language Models category below 70B.
+tools 22b 24b 1.6M Pulls 21 Tags Updated 7 months ago
+qwq QwQ is the reasoning model of the Qwen series.
+tools 32b 1.6M Pulls 8 Tags Updated 5 months ago
+smollm2 SmolLM2 is a family of compact language models available in three size: 135M, 360M, and 1.7B parameters.
+tools 135m 360m 1.7b 1.6M Pulls 49 Tags Updated 10 months ago
+llava-llama3 A LLaVA model fine-tuned from Llama 3 Instruct with better scores in several benchmarks.
+vision 8b 1.6M Pulls 4 Tags Updated 1 year ago
+mixtral A set of Mixture of Experts (MoE) model with open weights by Mistral AI in 8x7b and 8x22b parameter sizes.
+tools 8x7b 8x22b 1.3M Pulls 70 Tags Updated 8 months ago
+llama2-uncensored Uncensored Llama 2 model by George Sung and Jarrad Hope.
+7b 70b 1.3M Pulls 34 Tags Updated 1 year ago
+starcoder2 StarCoder2 is the next generation of transparently trained open code LLMs that comes in three sizes: 3B, 7B and 15B parameters.
+3b 7b 15b 1.2M Pulls 67 Tags Updated 12 months ago
+all-minilm Embedding models on very large sentence level datasets.
+embedding 22m 33m 1.2M Pulls 10 Tags Updated 1 year ago
+deepseek-coder DeepSeek Coder is a capable coding model trained on two trillion code and natural language tokens.
+1.3b 6.7b 33b 1.1M Pulls 102 Tags Updated 1 year ago
+deepseek-coder-v2 An open-source Mixture-of-Experts code language model that achieves performance comparable to GPT4-Turbo in code-specific tasks.
+16b 236b 1.1M Pulls 64 Tags Updated 12 months ago
+codegemma CodeGemma is a collection of powerful, lightweight models that can perform a variety of coding tasks like fill-in-the-middle code completion, code generation, natural language understanding, mathematical reasoning, and instruction following.
+2b 7b 907.5K Pulls 85 Tags Updated 1 year ago
+snowflake-arctic-embed A suite of text embedding models by Snowflake, optimized for performance.
+embedding 22m 33m 110m 137m 335m 862.6K Pulls 16 Tags Updated 1 year ago
+phi Phi-2: a 2.7B language model by Microsoft Research that demonstrates outstanding reasoning and language understanding capabilities.
+2.7b 702.5K Pulls 18 Tags Updated 1 year ago
+llama4 Meta&#39;s latest collection of multimodal models.
+vision tools 16x17b 128x17b 643.2K Pulls 11 Tags Updated 2 months ago
+dolphin-mixtral Uncensored, 8x7b and 8x22b fine-tuned models based on the Mixtral mixture of experts models that excels at coding tasks. Created by Eric Hartford.
+8x7b 8x22b 632.5K Pulls 70 Tags Updated 8 months ago
+orca-mini A general-purpose model ranging from 3 billion parameters to 70 billion, suitable for entry-level hardware.
+3b 7b 13b 70b 610.9K Pulls 119 Tags Updated 1 year ago
+openthinker A fully open-source family of reasoning models built using a dataset derived by distilling DeepSeek-R1.
+7b 32b 595.4K Pulls 15 Tags Updated 5 months ago
+qwen2.5vl Flagship vision-language model of Qwen and also a significant leap from the previous Qwen2-VL.
+vision 3b 7b 32b 72b 525.1K Pulls 17 Tags Updated 3 months ago
+smollm 🪐 A family of small models with 135M, 360M, and 1.7B parameters, trained on a new high-quality dataset.
+135m 360m 1.7b 427.8K Pulls 94 Tags Updated 1 year ago
+falcon3 A family of efficient AI models under 10B parameters performant in science, math, and coding through innovative training techniques.
+1b 3b 7b 10b 427.4K Pulls 17 Tags Updated 8 months ago
+codestral Codestral is Mistral AI’s first-ever code model designed for code generation tasks.
+22b 418.1K Pulls 17 Tags Updated 12 months ago
+gemma3n Gemma 3n models are designed for efficient execution on everyday devices such as laptops, tablets or phones.
+e2b e4b 415.7K Pulls 9 Tags Updated 2 months ago
+wizardlm2 State of the art large language model from Microsoft AI with improved performance on complex chat, multilingual, reasoning and agent use cases.
+7b 8x22b 409.1K Pulls 22 Tags Updated 1 year ago
+dolphin-llama3 Dolphin 2.9 is a new model with 8B and 70B sizes by Eric Hartford based on Llama 3 that has a variety of instruction, conversational, and coding skills.
+8b 70b 408.9K Pulls 53 Tags Updated 1 year ago
+granite3.3 IBM Granite 2B and 8B models are 128K context length language models that have been fine-tuned for improved reasoning and instruction-following capabilities.
+tools 2b 8b 404.3K Pulls 3 Tags Updated 4 months ago
+granite3.1-moe The IBM Granite 1B and 3B models are long-context mixture of experts (MoE) Granite models from IBM designed for low latency usage.
+tools 1b 3b 393.1K Pulls 33 Tags Updated 7 months ago
+dolphin-mistral The uncensored Dolphin model based on Mistral that excels at coding tasks. Updated to version 2.8.
+7b 389.1K Pulls 120 Tags Updated 1 year ago
+phi4-reasoning Phi 4 reasoning and reasoning plus are 14-billion parameter open-weight reasoning models that rival much larger models on complex reasoning tasks.
+14b 376.4K Pulls 9 Tags Updated 4 months ago
+cogito Cogito v1 Preview is a family of hybrid reasoning models by Deep Cogito that outperform the best available open models of the same size, including counterparts from LLaMA, DeepSeek, and Qwen across most standard benchmarks.
+tools 3b 8b 14b 32b 70b 338.3K Pulls 20 Tags Updated 4 months ago
+command-r Command R is a Large Language Model optimized for conversational interaction and long context tasks.
+tools 35b 337.9K Pulls 32 Tags Updated 1 year ago
+hermes3 Hermes 3 is the latest version of the flagship Hermes series of LLMs by Nous Research
+tools 3b 8b 70b 405b 332.5K Pulls 65 Tags Updated 8 months ago
+magistral Magistral is a small, efficient reasoning model with 24B parameters.
+tools thinking 24b 330.5K Pulls 5 Tags Updated 2 months ago
+qwen3-coder Alibaba&#39;s performant long context models for agentic and coding tasks.
+30b 480b 325.7K Pulls 9 Tags Updated 2 weeks ago
+phi4-mini Phi-4-mini brings significant enhancements in multilingual support, reasoning, and mathematics, and now, the long-awaited function calling feature is finally supported.
+tools 3.8b 322.8K Pulls 5 Tags Updated 6 months ago
+phi3.5 A lightweight AI model with 3.8 billion parameters with performance overtaking similarly and larger sized models.
+3.8b 319.9K Pulls 17 Tags Updated 12 months ago
+devstral Devstral: the best open source model for coding agents
+tools 24b 314.3K Pulls 5 Tags Updated 2 months ago
+yi Yi 1.5 is a high-performing, bilingual language model.
+6b 9b 34b 296.3K Pulls 174 Tags Updated 1 year ago
+zephyr Zephyr is a series of fine-tuned versions of the Mistral and Mixtral models that are trained to act as helpful assistants.
+7b 141b 285.5K Pulls 40 Tags Updated 1 year ago
+deepcoder DeepCoder is a fully open-Source 14B coder model at O3-mini level, with a 1.5B version also available.
+1.5b 14b 269.9K Pulls 9 Tags Updated 4 months ago
+granite3.2-vision A compact and efficient vision-language model, specifically designed for visual document understanding, enabling automated content extraction from tables, charts, infographics, plots, diagrams, and more.
+vision tools 2b 268.5K Pulls 5 Tags Updated 6 months ago
+deepscaler A fine-tuned version of Deepseek-R1-Distilled-Qwen-1.5B that surpasses the performance of OpenAI’s o1-preview with just 1.5B parameters on popular math evaluations.
+1.5b 262.8K Pulls 5 Tags Updated 6 months ago
+dolphin-phi 2.7B uncensored Dolphin model by Eric Hartford, based on the Phi language model by Microsoft Research.
+2.7b 256.9K Pulls 15 Tags Updated 1 year ago
+mistral-large Mistral Large 2 is Mistral&#39;s new flagship model that is significantly more capable in code generation, mathematics, and reasoning with 128k context window and support for dozens of languages.
+tools 123b 253.6K Pulls 32 Tags Updated 9 months ago
+mistral-small3.1 Building upon Mistral Small 3, Mistral Small 3.1 (2503) adds state-of-the-art vision understanding and enhances long context capabilities up to 128k tokens without compromising text performance.
+vision tools 24b 249.2K Pulls 5 Tags Updated 4 months ago
+moondream moondream2 is a small vision language model designed to run efficiently on edge devices.
+vision 1.8b 246.3K Pulls 18 Tags Updated 1 year ago
+mistral-small3.2 An update to Mistral Small that improves on function calling, instruction following, and less repetition errors.
+vision tools 24b 244.2K Pulls 5 Tags Updated 2 months ago
+wizard-vicuna-uncensored Wizard Vicuna Uncensored is a 7B, 13B, and 30B parameter model based on Llama 2 uncensored by Eric Hartford.
+7b 13b 30b 238.4K Pulls 49 Tags Updated 1 year ago
+granite-code A family of open foundation models by IBM for Code Intelligence
+3b 8b 20b 34b 236.8K Pulls 162 Tags Updated 1 year ago
+starcoder StarCoder is a code generation model trained on 80+ programming languages.
+1b 3b 7b 15b 219.7K Pulls 100 Tags Updated 1 year ago
+deepseek-llm An advanced language model crafted with 2 trillion bilingual tokens.
+7b 67b 200.6K Pulls 64 Tags Updated 1 year ago
+vicuna General use chat model based on Llama and Llama 2 with 2K to 16K context sizes.
+7b 13b 33b 197.3K Pulls 111 Tags Updated 1 year ago
+openchat A family of open-source models trained on a wide variety of data, surpassing ChatGPT on various benchmarks. Updated to version 3.5-0106.
+7b 194.6K Pulls 50 Tags Updated 1 year ago
+mistral-openorca Mistral OpenOrca is a 7 billion parameter model, fine-tuned on top of the Mistral 7B model using the OpenOrca dataset.
+7b 184.8K Pulls 17 Tags Updated 1 year ago
+deepseek-v2 A strong, economical, and efficient Mixture-of-Experts language model.
+16b 236b 184.2K Pulls 34 Tags Updated 1 year ago
+codegeex4 A versatile model for AI software development scenarios, including code completion.
+9b 183.1K Pulls 17 Tags Updated 1 year ago
+openhermes OpenHermes 2.5 is a 7B model fine-tuned by Teknium on Mistral with fully open datasets.
+180.5K Pulls 35 Tags Updated 1 year ago
+codeqwen CodeQwen1.5 is a large language model pretrained on a large amount of code data.
+7b 170.2K Pulls 30 Tags Updated 1 year ago
+qwen2-math Qwen2 Math is a series of specialized math language models built upon the Qwen2 LLMs, which significantly outperforms the mathematical capabilities of open-source models and even closed-source models (e.g., GPT4o).
+1.5b 7b 72b 167.8K Pulls 52 Tags Updated 1 year ago
+llama2-chinese Llama 2 based model fine tuned to improve Chinese dialogue ability.
+7b 13b 164.4K Pulls 35 Tags Updated 1 year ago
+aya Aya 23, released by Cohere, is a new family of state-of-the-art, multilingual models that support 23 languages.
+8b 35b 159.4K Pulls 33 Tags Updated 1 year ago
+tinydolphin An experimental 1.1B parameter model trained on the new Dolphin 2.8 dataset by Eric Hartford and based on TinyLlama.
+1.1b 154.7K Pulls 18 Tags Updated 1 year ago
+nous-hermes General use models based on Llama and Llama 2 from Nous Research.
+7b 13b 154.6K Pulls 63 Tags Updated 1 year ago
+glm4 A strong multi-lingual general language model with competitive performance to Llama 3.
+9b 153.6K Pulls 32 Tags Updated 1 year ago
+snowflake-arctic-embed2 Snowflake&#39;s frontier embedding model. Arctic Embed 2.0 adds multilingual support without sacrificing English performance or scalability.
+embedding 568m 153.4K Pulls 3 Tags Updated 9 months ago
+exaone-deep EXAONE Deep exhibits superior capabilities in various reasoning tasks including math and coding benchmarks, ranging from 2.4B to 32B parameters developed and released by LG AI Research.
+2.4b 7.8b 32b 151.9K Pulls 13 Tags Updated 5 months ago
+granite3.2 Granite-3.2 is a family of long-context AI models from IBM Granite fine-tuned for thinking capabilities.
+tools 2b 8b 150.6K Pulls 9 Tags Updated 6 months ago
+stable-code Stable Code 3B is a coding model with instruct and code completion variants on par with models such as Code Llama 7B that are 2.5x larger.
+3b 150.6K Pulls 36 Tags Updated 1 year ago
+nous-hermes2 The powerful family of models by Nous Research that excels at scientific discussion and coding tasks.
+10.7b 34b 146.7K Pulls 33 Tags Updated 1 year ago
+falcon A large language model built by the Technology Innovation Institute (TII) for use in summarization, text generation, and chat bots.
+7b 40b 180b 142.8K Pulls 38 Tags Updated 1 year ago
+neural-chat A fine-tuned model based on Mistral with good coverage of domain and language.
+7b 142.8K Pulls 50 Tags Updated 1 year ago
+wizardcoder State-of-the-art code generation model
+33b 141K Pulls 67 Tags Updated 1 year ago
+command-r-plus Command R+ is a powerful, scalable large language model purpose-built to excel at real-world enterprise use cases.
+tools 104b 140K Pulls 21 Tags Updated 1 year ago
+bakllava BakLLaVA is a multimodal model consisting of the Mistral 7B base model augmented with the LLaVA architecture.
+vision 7b 136.2K Pulls 17 Tags Updated 1 year ago
+bge-large Embedding model from BAAI mapping texts to vectors.
+embedding 335m 127.7K Pulls 3 Tags Updated 1 year ago
+stablelm2 Stable LM 2 is a state-of-the-art 1.6B and 12B parameter language model trained on multilingual data in English, Spanish, German, Italian, French, Portuguese, and Dutch.
+1.6b 12b 127.3K Pulls 84 Tags Updated 1 year ago
+sqlcoder SQLCoder is a code completion model fined-tuned on StarCoder for SQL generation tasks
+7b 15b 126.4K Pulls 48 Tags Updated 1 year ago
+opencoder OpenCoder is an open and reproducible code LLM family which includes 1.5B and 8B models, supporting chat in English and Chinese languages.
+1.5b 8b 126.4K Pulls 9 Tags Updated 9 months ago
+llama3-chatqa A model from NVIDIA based on Llama 3 that excels at conversational question answering (QA) and retrieval-augmented generation (RAG).
+8b 70b 121.9K Pulls 35 Tags Updated 1 year ago
+llava-phi3 A new small LLaVA model fine-tuned from Phi 3 Mini.
+vision 3.8b 120.6K Pulls 4 Tags Updated 1 year ago
+yi-coder Yi-Coder is a series of open-source code language models that delivers state-of-the-art coding performance with fewer than 10 billion parameters.
+1.5b 9b 118.8K Pulls 67 Tags Updated 11 months ago
+granite3.1-dense The IBM Granite 2B and 8B models are text-only dense LLMs trained on over 12 trillion tokens of data, demonstrated significant improvements over their predecessors in performance and speed in IBM’s initial testing.
+tools 2b 8b 116K Pulls 33 Tags Updated 7 months ago
+wizard-math Model focused on math and logic problems
+7b 13b 70b 115.9K Pulls 64 Tags Updated 1 year ago
+reflection A high-performing model trained with a new technique called Reflection-tuning that teaches a LLM to detect mistakes in its reasoning and correct course.
+70b 115.8K Pulls 17 Tags Updated 11 months ago
+granite3-dense The IBM Granite 2B and 8B models are designed to support tool-based use cases and support for retrieval augmented generation (RAG), streamlining code generation, translation and bug fixing.
+tools 2b 8b 115.8K Pulls 33 Tags Updated 9 months ago
+llama3-gradient This model extends LLama-3 8B&#39;s context length from 8k to over 1m tokens.
+8b 70b 113.5K Pulls 35 Tags Updated 1 year ago
+exaone3.5 EXAONE 3.5 is a collection of instruction-tuned bilingual (English and Korean) generative models ranging from 2.4B to 32B parameters, developed and released by LG AI Research.
+2.4b 7.8b 32b 111.9K Pulls 13 Tags Updated 8 months ago
+dbrx DBRX is an open, general-purpose LLM created by Databricks.
+132b 108.8K Pulls 7 Tags Updated 1 year ago
+samantha-mistral A companion assistant trained in philosophy, psychology, and personal relationships. Based on Mistral.
+7b 105.8K Pulls 49 Tags Updated 1 year ago
+dolphincoder A 7B and 15B uncensored variant of the Dolphin model family that excels at coding, based on StarCoder2.
+7b 15b 103.9K Pulls 35 Tags Updated 1 year ago
+tulu3 Tülu 3 is a leading instruction following model family, offering fully open-source data, code, and recipes by the The Allen Institute for AI.
+8b 70b 102.6K Pulls 9 Tags Updated 8 months ago
+r1-1776 A version of the DeepSeek-R1 model that has been post trained to provide unbiased, accurate, and factual information by Perplexity.
+70b 671b 102.3K Pulls 9 Tags Updated 6 months ago
+nemotron-mini A commercial-friendly small language model by NVIDIA optimized for roleplay, RAG QA, and function calling.
+tools 4b 102.1K Pulls 17 Tags Updated 11 months ago
+starling-lm Starling is a large language model trained by reinforcement learning from AI feedback focused on improving chatbot helpfulness.
+7b 99.8K Pulls 36 Tags Updated 1 year ago
+paraphrase-multilingual Sentence-transformers model that can be used for tasks like clustering or semantic search.
+embedding 278m 98.6K Pulls 3 Tags Updated 1 year ago
+phind-codellama Code generation model based on Code Llama.
+34b 97.1K Pulls 49 Tags Updated 1 year ago
+solar A compact, yet powerful 10.7B large language model designed for single-turn conversation.
+10.7b 97.1K Pulls 32 Tags Updated 1 year ago
+internlm2 InternLM2.5 is a 7B parameter model tailored for practical scenarios with outstanding reasoning capability.
+1m 1.8b 7b 20b 96.5K Pulls 65 Tags Updated 1 year ago
+xwinlm Conversational model based on Llama 2 that performs competitively on various benchmarks.
+7b 13b 96.1K Pulls 80 Tags Updated 1 year ago
+athene-v2 Athene-V2 is a 72B parameter model which excels at code completion, mathematics, and log extraction tasks.
+tools 72b 94.9K Pulls 17 Tags Updated 9 months ago
+granite-embedding The IBM Granite Embedding 30M and 278M models models are text-only dense biencoder embedding models, with 30M available in English only and 278M serving multilingual use cases.
+embedding 30m 278m 93K Pulls 6 Tags Updated 8 months ago
+nemotron Llama-3.1-Nemotron-70B-Instruct is a large language model customized by NVIDIA to improve the helpfulness of LLM generated responses to user queries.
+tools 70b 92.2K Pulls 17 Tags Updated 10 months ago
+llama3-groq-tool-use A series of models from Groq that represent a significant advancement in open-source AI capabilities for tool use/function calling.
+tools 8b 70b 90.8K Pulls 33 Tags Updated 1 year ago
+yarn-llama2 An extension of Llama 2 that supports a context of up to 128k tokens.
+7b 13b 90.5K Pulls 67 Tags Updated 1 year ago
+meditron Open-source medical large language model adapted from Llama 2 to the medical domain.
+7b 70b 87.9K Pulls 22 Tags Updated 1 year ago
+granite3-moe The IBM Granite 1B and 3B models are the first mixture of experts (MoE) Granite models from IBM designed for low latency usage.
+tools 1b 3b 83.3K Pulls 33 Tags Updated 9 months ago
+wizardlm-uncensored Uncensored version of Wizard LM model
+13b 81.6K Pulls 18 Tags Updated 1 year ago
+aya-expanse Cohere For AI&#39;s language models trained to perform well across 23 different languages.
+tools 8b 32b 80.4K Pulls 33 Tags Updated 10 months ago
+smallthinker A new small reasoning model fine-tuned from the Qwen 2.5 3B Instruct model.
+3b 78.4K Pulls 5 Tags Updated 8 months ago
+wizardlm General use model based on Llama 2.
+78.1K Pulls 73 Tags Updated 1 year ago
+llama-guard3 Llama Guard 3 is a series of models fine-tuned for content safety classification of LLM inputs and responses.
+1b 8b 77.4K Pulls 33 Tags Updated 10 months ago
+orca2 Orca 2 is built by Microsoft research, and are a fine-tuned version of Meta&#39;s Llama 2 models. The model is designed to excel particularly in reasoning.
+7b 13b 76.8K Pulls 33 Tags Updated 1 year ago
+medllama2 Fine-tuned Llama 2 model to answer medical questions based on an open source medical dataset.
+7b 73.5K Pulls 17 Tags Updated 1 year ago
+nous-hermes2-mixtral The Nous Hermes 2 model from Nous Research, now trained over Mixtral.
+8x7b 71.7K Pulls 18 Tags Updated 8 months ago
+stable-beluga Llama 2 based model fine tuned on an Orca-style dataset. Originally called Free Willy.
+7b 13b 70b 70.1K Pulls 49 Tags Updated 1 year ago
+deepseek-v2.5 An upgraded version of DeekSeek-V2 that integrates the general and coding abilities of both DeepSeek-V2-Chat and DeepSeek-Coder-V2-Instruct.
+236b 65.5K Pulls 7 Tags Updated 11 months ago
+reader-lm A series of models that convert HTML content to Markdown content, which is useful for content conversion tasks.
+0.5b 1.5b 61.2K Pulls 33 Tags Updated 11 months ago
+llama-pro An expansion of Llama 2 that specializes in integrating both general language understanding and domain-specific knowledge, particularly in programming and mathematics.
+57.1K Pulls 33 Tags Updated 1 year ago
+yarn-mistral An extension of Mistral to support context windows of 64K or 128K.
+7b 55.7K Pulls 33 Tags Updated 1 year ago
+command-r7b The smallest model in Cohere&#39;s R series delivers top-tier speed, efficiency, and quality to build powerful AI applications on commodity GPUs and edge devices.
+tools 7b 54.4K Pulls 5 Tags Updated 7 months ago
+shieldgemma ShieldGemma is set of instruction tuned models for evaluating the safety of text prompt input and text output responses against a set of defined safety policies.
+2b 9b 27b 53.8K Pulls 49 Tags Updated 10 months ago
+command-a 111 billion parameter model optimized for demanding enterprises that require fast, secure, and high-quality AI
+tools 111b 52.8K Pulls 5 Tags Updated 5 months ago
+nexusraven Nexus Raven is a 13B instruction tuned model for function calling tasks.
+13b 52.6K Pulls 32 Tags Updated 1 year ago
+mathstral MathΣtral: a 7B model designed for math reasoning and scientific discovery by Mistral AI.
+7b 52.6K Pulls 17 Tags Updated 1 year ago
+phi4-mini-reasoning Phi 4 mini reasoning is a lightweight open model that balances efficiency with advanced reasoning ability.
+3.8b 52.1K Pulls 5 Tags Updated 4 months ago
+everythinglm Uncensored Llama2 based model with support for a 16K context window.
+13b 51.6K Pulls 18 Tags Updated 1 year ago
+codeup Great code generation model based on Llama2.
+13b 50.9K Pulls 19 Tags Updated 1 year ago
+marco-o1 An open large reasoning model for real-world solutions by the Alibaba International Digital Commerce Group (AIDC-AI).
+7b 49.8K Pulls 5 Tags Updated 9 months ago
+stablelm-zephyr A lightweight chat model allowing accurate, and responsive output without requiring high-end hardware.
+3b 49.3K Pulls 17 Tags Updated 1 year ago
+solar-pro Solar Pro Preview: an advanced large language model (LLM) with 22 billion parameters designed to fit into a single GPU
+22b 47K Pulls 18 Tags Updated 11 months ago
+duckdb-nsql 7B parameter text-to-SQL model made by MotherDuck and Numbers Station.
+7b 45.2K Pulls 17 Tags Updated 1 year ago
+falcon2 Falcon2 is an 11B parameters causal decoder-only model built by TII and trained over 5T tokens.
+11b 45.1K Pulls 17 Tags Updated 1 year ago
+magicoder 🎩 Magicoder is a family of 7B parameter models trained on 75K synthetic instruction data using OSS-Instruct, a novel approach to enlightening LLMs with open-source code snippets.
+7b 43.3K Pulls 18 Tags Updated 1 year ago
+mistrallite MistralLite is a fine-tuned model based on Mistral with enhanced capabilities of processing long contexts.
+7b 43K Pulls 17 Tags Updated 1 year ago
+codebooga A high-performing code instruct model created by merging two existing code models.
+34b 42.4K Pulls 16 Tags Updated 1 year ago
+bespoke-minicheck A state-of-the-art fact-checking model developed by Bespoke Labs.
+7b 41K Pulls 17 Tags Updated 11 months ago
+wizard-vicuna Wizard Vicuna is a 13B parameter model based on Llama 2 trained by MelodysDreamj.
+13b 40K Pulls 17 Tags Updated 1 year ago
+nuextract A 3.8B model fine-tuned on a private high-quality synthetic dataset for information extraction, based on Phi-3.
+3.8b 39.5K Pulls 17 Tags Updated 1 year ago
+granite3-guardian The IBM Granite Guardian 3.0 2B and 8B models are designed to detect risks in prompts and/or responses.
+2b 8b 35.4K Pulls 10 Tags Updated 9 months ago
+megadolphin MegaDolphin-2.2-120b is a transformation of Dolphin-2.2-70b created by interleaving the model with itself.
+120b 34.8K Pulls 19 Tags Updated 1 year ago
+notux A top-performing mixture of experts model, fine-tuned with high-quality data.
+8x7b 34.2K Pulls 18 Tags Updated 1 year ago
+open-orca-platypus2 Merge of the Open Orca OpenChat model and the Garage-bAInd Platypus 2 model. Designed for chat and code generation.
+13b 33.8K Pulls 17 Tags Updated 1 year ago
+notus A 7B chat model fine-tuned with high-quality data and based on Zephyr.
+7b 33.3K Pulls 18 Tags Updated 1 year ago
+sailor2 Sailor2 are multilingual language models made for South-East Asia. Available in 1B, 8B, and 20B parameter sizes.
+1b 8b 20b 32.1K Pulls 13 Tags Updated 9 months ago
+goliath A language model created by combining two fine-tuned Llama 2 70B models into one.
+32K Pulls 16 Tags Updated 1 year ago
+firefunction-v2 An open weights function calling model based on Llama 3, competitive with GPT-4o function calling capabilities.
+tools 70b 31.8K Pulls 17 Tags Updated 1 year ago
+alfred A robust conversational model designed to be used for both chat and instruct use cases.
+40b 26.2K Pulls 7 Tags Updated 1 year ago
+deepseek-v3.1 DeepSeek-V3.1 is a hybrid model that supports both thinking mode and non-thinking mode.
+tools thinking 671b 21.1K Pulls 4 Tags Updated 2 days ago
+command-r7b-arabic A new state-of-the-art version of the lightweight Command R7B model that excels in advanced Arabic language capabilities for enterprises in the Middle East and Northern Africa.
+tools 7b 17K Pulls 5 Tags Updated 6 months ago
+© 2025 Ollama Download Blog Docs GitHub Discord X (Twitter) Contact Us #!/usr/bin/env bash set -euo pipefail
+if ! command -v ollama &gt;/dev/null 2&gt;&amp;1; then echo &#34;Ollama not found. Install from <a href="https://ollama.com">https://ollama.com</a> and rerun.&#34; exit 1 fi
+echo &#34;==&gt; Pulling general/chat&#34; ollama pull llama3.1:8b      || true ollama pull qwen3:7b         || true  # alt general
+echo &#34;==&gt; Pulling reasoning&#34; ollama pull deepseek-r1:7b   || true
+echo &#34;==&gt; Pulling coding&#34; ollama pull qwen2.5-coder:7b || true ollama pull starcoder2:3b    || true  # tiny fast backup
+echo &#34;==&gt; Pulling vision&#34; ollama pull llava:7b         || true ollama pull gemma3:4b        || true  # light vision
+echo &#34;==&gt; Pulling embeddings&#34; ollama pull nomic-embed-text || true
+echo &#34;==&gt; (Optional) Guardrails&#34; ollama pull llama-guard3:8b  || true
+echo &#34;==&gt; Creating aliases&#34;</li>
+</ul>
+<h3 id="general">General</h3>
+<p>ollama cp llama3.1:8b general   || true ollama cp qwen3:7b    general2  || true</p>
+<h3 id="reasoning">Reasoning</h3>
+<p>ollama cp deepseek-r1:7b reason || true</p>
+<h3 id="coding">Coding</h3>
+<p>ollama cp qwen2.5-coder:7b code || true ollama cp starcoder2:3b    code-tiny || true</p>
+<h3 id="vision">Vision</h3>
+<p>ollama cp llava:7b    vis       || true ollama cp gemma3:4b   vis-light || true</p>
+<h3 id="embedding">Embedding</h3>
+<p>ollama cp nomic-embed-text embed || true</p>
+<h3 id="safety">Safety</h3>
+<p>ollama cp llama-guard3:8b guard || true
+echo &#34;==&gt; Done.&#34; echo &#34;Try:&#34; echo &#34;  ollama run general   &#34;You are TechnoMancer.&#34;&#34; echo &#34;  ollama run reason    &#34;Show steps for this puzzle...&#34;&#34; echo &#34;  ollama run code      &#34;Write a Python function...&#34;&#34;
+✅ Adjusted “Best Picks” for Your Mac
+Chat / Writing
+llama3.1:8b (sweet spot for speed + quality).
+qwen3:14b if you want extra capability, but expect slower response.
+Reasoning / Math
+deepseek-r1:8b → best balanced for your 16 GB.
+deepseek-r1:14b works, but slower.
+Coding
+qwen2.5-coder:7b (safe).
+qwen2.5-coder:14b (okay, but can lag).
+Vision
+llava:13b (fits).
+Skip qwen2.5vl:32b/72b — too big for your RAM.
+Embeddings (RAG)
+mxbai-embed-large (lightweight).
+nomic-embed-text (tiny + fast).
+Long Context
+mistral-nemo (128k context, ~12 GB footprint — okay but borderline).
+Skip llama3-gradient (1M context = unusable on 16 GB Intel).
+Ultra-Light
+gemma3n:e2b or phi3:mini → run blazingly fast for quick tasks.  lets start by seting up a new miniconda3 conda-forge with all the needed installs ✅ Adjusted “Best Picks” for Your Mac
+Chat / Writing
+llama3.1:8b (sweet spot for speed + quality).
+qwen3:14b if you want extra capability, but expect slower response.
+Reasoning / Math
+deepseek-r1:8b → best balanced for your 16 GB.
+deepseek-r1:14b works, but slower.
+Coding
+qwen2.5-coder:7b (safe).
+qwen2.5-coder:14b (okay, but can lag).
+Vision
+llava:13b (fits).
+Skip qwen2.5vl:32b/72b — too big for your RAM.
+Embeddings (RAG)
+mxbai-embed-large (lightweight).
+nomic-embed-text (tiny + fast).
+Long Context
+mistral-nemo (128k context, ~12 GB footprint — okay but borderline).
+Skip llama3-gradient (1M context = unusable on 16 GB Intel).
+Ultra-Light
+gemma3n:e2b or phi3:mini → run blazingly fast for quick tasks. <a href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a> Model library Ollama supports a list of models available on ollama.com/library
+Here are some example models that can be downloaded:
+Model	Parameters	Size	Download Gemma 3	1B	815MB	ollama run gemma3:1b Gemma 3	4B	3.3GB	ollama run gemma3 Gemma 3	12B	8.1GB	ollama run gemma3:12b Gemma 3	27B	17GB	ollama run gemma3:27b QwQ	32B	20GB	ollama run qwq DeepSeek-R1	7B	4.7GB	ollama run deepseek-r1 DeepSeek-R1	671B	404GB	ollama run deepseek-r1:671b Llama 4	109B	67GB	ollama run llama4:scout Llama 4	400B	245GB	ollama run llama4:maverick Llama 3.3	70B	43GB	ollama run llama3.3 Llama 3.2	3B	2.0GB	ollama run llama3.2 Llama 3.2	1B	1.3GB	ollama run llama3.2:1b Llama 3.2 Vision	11B	7.9GB	ollama run llama3.2-vision Llama 3.2 Vision	90B	55GB	ollama run llama3.2-vision:90b Llama 3.1	8B	4.7GB	ollama run llama3.1 Llama 3.1	405B	231GB	ollama run llama3.1:405b Phi 4	14B	9.1GB	ollama run phi4 Phi 4 Mini	3.8B	2.5GB	ollama run phi4-mini Mistral	7B	4.1GB	ollama run mistral Moondream 2	1.4B	829MB	ollama run moondream Neural Chat	7B	4.1GB	ollama run neural-chat Starling	7B	4.1GB	ollama run starling-lm Code Llama	7B	3.8GB	ollama run codellama Llama 2 Uncensored	7B	3.8GB	ollama run llama2-uncensored LLaVA	7B	4.5GB	ollama run llava Granite-3.3	8B	4.9GB	ollama run granite3.3</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>Love this structure, Steven. I tightened the taxonomy, flagged a couple small mislabels, and turned it into an actionable “what to use + best version to pull” map— <strong>plus</strong>  I bundled a ready-to-run  <strong>Intel macOS setup kit</strong>  (conda-forge env + Ollama pull scripts).
+Download the setup kit (ZIP)</p>
+<hr>
+<h3 id="model-landscape-best-picks-local-open">Model landscape → best picks (local + open)</h3>
+<table>
+<thead>
+<tr>
+<th>Bucket</th>
+<th>What it’s for</th>
+<th>Best picks (CPU-friendly first)</th>
+<th>Why these</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General LMs</strong></td>
+<td>Everyday chat/writing, long answers</td>
+<td>llama3.1:8b, qwen3:14b</td>
+<td>Llama3.1 8B = speed/quality sweet spot; Qwen3 14B adds bite if you can tolerate slower tokens. citeturn0search12</td>
+</tr>
+<tr>
+<td><strong>Reasoning / “thinking”</strong></td>
+<td>Step-by-step logic, math, puzzles</td>
+<td>deepseek-r1:8b → :14b (scale if RAM ok)</td>
+<td>R1 is the open reasoning champ in Ollama right now; great quality/size curve. citeturn0search3turn0search11</td>
+</tr>
+<tr>
+<td><strong>Coding</strong></td>
+<td>Gen/fix/explain code</td>
+<td>qwen2.5-coder:7b, deepseek-coder-v2:16b</td>
+<td>Qwen-coder 7B is fast &amp; accurate; DeepSeek-coder v2 is a stronger alt. citeturn0search4</td>
+</tr>
+<tr>
+<td><strong>Vision / multimodal</strong></td>
+<td>Image Q&amp;A, screenshots, docs</td>
+<td>llava:13b, llama3.2-vision:11b</td>
+<td>LLaVA 1.6 is a solid default; Llama 3.2-Vision 11B is compact and capable. citeturn0search5turn0search13</td>
+</tr>
+<tr>
+<td><strong>Embeddings (RAG)</strong></td>
+<td>Search, clustering, retrieval</td>
+<td>bge-m3, mxbai-embed-large, nomic-embed-text</td>
+<td>BGE-M3 = multilingual + dense/sparse hybrid; MXBAI strong English SOTA; Nomic is tiny &amp; fast. citeturn0search14turn0search15turn0search6</td>
+</tr>
+<tr>
+<td><strong>Open-weight (OpenAI)</strong></td>
+<td>New open weights from OpenAI</td>
+<td><strong>gpt-oss</strong>  family (20B/120B)</td>
+<td>First OpenAI open-weight line; strong tool use &amp; reasoning; Apache-2.0. (Note: heavy for CPU-only.) citeturn0search2turn0search10turn0news71</td>
+</tr>
+<tr>
+<td><strong>Guardrails</strong></td>
+<td>Safety &amp; policy filtering</td>
+<td>llama-guard3:8b</td>
+<td>Drop-in moderation pass in local pipelines. (From Meta/partners; available via Ollama library.)</td>
+</tr>
+</tbody>
+</table>
+<h5 id="small-fixes-to-your-list">Small fixes to your list</h5>
+<ul>
+<li><strong>“gpt-oss”</strong>  =  <strong>OpenAI’s open-weight</strong>  lineup (not closed GPTs)—good to group under  <em>General LMs</em>  or  <em>Reasoning</em>  depending on use. citeturn0search2turn0search10</li>
+<li><strong>“magistral”, “smallthinker”, “marco-o1”, “athene-v2”</strong>  etc. are fine to keep as alternates; quality varies—lean on the picks above unless you’re experimenting.</li>
+</ul>
+<hr>
+<h3 id="what-to-actually-pull-already-scripted-in-the-zip">What to actually pull (already scripted in the ZIP)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># General
+ollama pull llama3.1:8b
+ollama pull qwen3:14b
+
+# Reasoning
+ollama pull deepseek-r1:8b
+ollama pull deepseek-r1:14b
+
+# Coding
+ollama pull qwen2.5-coder:7b
+ollama pull deepseek-coder-v2:16b
+
+# Vision
+ollama pull llava:13b
+ollama pull llama3.2-vision:11b
+
+# Embeddings
+ollama pull bge-m3
+ollama pull mxbai-embed-large
+ollama pull nomic-embed-text
+
+# Safety (optional)
+ollama pull llama-guard3:8b
+
+</code></pre>
+<p>The  <strong>pull_models.sh</strong>  script in the ZIP does all this and creates handy aliases (general, reason, code, vis, embed, etc.).</p>
+<hr>
+<h3 id="intel-macos-setup-conda-forge-ollama">Intel macOS setup (conda-forge + Ollama)</h3>
+<ol>
+<li><strong>Install Ollama</strong></li>
+</ol>
+<ul>
+<li>CLI via Homebrew: brew install ollama (supported on Intel macOS Ventura/Sonoma). Start with brew services start ollama. citeturn1search0turn1search4</li>
+<li>Or App: brew install --cask ollama-app (GUI). citeturn1search13
+<em>Tip</em> : Some users prefer the app; the CLI formula is also fine. citeturn1search10</li>
+</ul>
+<ol start="2">
+<li><strong>Create the Python env</strong></li>
+</ol>
+<ul>
+<li>conda env create -f environment.yml (file is in the ZIP, conda-forge).</li>
+<li>conda activate local-llms</li>
+</ul>
+<ol start="3">
+<li><strong>Pull models</strong></li>
+</ol>
+<ul>
+<li>./pull_models.sh</li>
+</ul>
+<ol start="4">
+<li><strong>Test</strong></li>
+</ol>
+<ul>
+<li>python demo_ollama.py → hits alias general and streams output.
+Typical  <strong>CPU-only sweet spot</strong>  on Intel Macs is  <strong>8–14B</strong>  models in  <strong>Q4</strong>  quantization (Ollama chooses sensible defaults). If you need bigger, expect slower tokens and higher RAM. citeturn1search5</li>
+</ul>
+<hr>
+<h4 id="why-these-picks-evidence">Why these picks (evidence)</h4>
+<ul>
+<li><strong>DeepSeek-R1</strong>  is the go-to open reasoning family in Ollama’s library with wide sizes (1.5B→671B). citeturn0search3</li>
+<li><strong>Qwen2.5-Coder</strong>  is the most consistently maintained code line in the library with multiple sizes. citeturn0search4</li>
+<li><strong>LLaVA 1.6</strong>  remains a reliable VLM baseline;  <strong>Llama 3.2-Vision</strong>  adds leaner image reasoning. citeturn0search5turn0search13</li>
+<li><strong>BGE-M3</strong>  +  <strong>MXBAI-embed-large</strong>  are proven embed workhorses (multilingual + strong English SOTA). citeturn0search6turn0search15</li>
+<li><strong>OpenAI gpt-oss (20B/120B)</strong>  is a legitimate open-weight option—but heavy for CPU-only; keep it in your cloud or future GPU plan. citeturn0news70turn0news71</li>
+</ul>
+<hr>
+<h4 id="your-categories-polished">Your categories (polished)</h4>
+<ol>
+<li><strong>General LMs</strong>  — llama (3/3.1/3.2), qwen (2.5/3), mistral/mixtral, gemma (2/3/3n), phi (3/4), deepseek-v3,  <strong>gpt-oss</strong> .</li>
+<li><strong>Reasoning LMs</strong>  — deepseek-r1/r1-distill, qwq, phi4-reasoning, openthinker, magistral.</li>
+<li><strong>Coding LMs</strong>  — qwen-coder, deepseek-coder-v2, starcoder(2), codegemma, codeqwen, sqlcoder, codestral.</li>
+<li><strong>Vision / multimodal</strong>  — llava, llama3.2-vision, gemma3 (vision-capable), qwen-vl, granite-vision, moondream.</li>
+<li><strong>Embeddings</strong>  — bge-m3, mxbai-embed-large, nomic-embed-text, snowflake-arctic-embed, granite-embedding.</li>
+<li><strong>Specialized</strong>  — medllama/meditron (clinical), llama-guard/shieldgemma (safety), function-calling/tool-use variants (e.g., llama3-groq-tool-use).</li>
+<li><strong>Conversational fine-tunes</strong>  — vicuna, openchat, starling-lm, xwinlm.</li>
+</ol>
+<hr>
+<p>Want me to auto-generate an  <strong>Ollama model matrix</strong>  (CSV) with sizes, context windows, and a “best for” column that you can filter in Numbers/Sheets? I can spin that up next.</p>
+<h6 id="you-3">You:</h6>
+<p>befire that, can you give an example use for each</p>
+<h6 id="chatgpt-12">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-13">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-14">ChatGPT:</h6>
+<p>Absolutely—here are  <strong>concise, practical example uses for each model from your pull list</strong> . I’m using simple CLI for text-only models (easy to copy/paste) and tiny Python snippets for vision/embeddings where it’s clearer.</p>
+<hr>
+<h4 id="general-chat-writing">General chat / writing</h4>
+<h5 id="1-llama3-1-8b-everyday-drafting">1) llama3.1:8b — everyday drafting</h5>
+<p><strong>Goal:</strong>  Turn a messy brainstorm into a 5-item content plan.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run llama3.1:8b -p &#34;Turn this brainstorm into a 5-item content plan with titles + 1-sentence blurbs:
+- AI Alchemy for artists
+- Batch renaming files
+- DALL·E narrative prompts
+- Redbubble SEO tricks
+- Suno song planning&#34;
+
+</code></pre>
+<h5 id="2-qwen3-14b-stronger-generalist-multilingual">2) qwen3:14b — stronger generalist, multilingual</h5>
+<p><strong>Goal:</strong>  Translate + tone-match for Spanish LinkedIn.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run qwen3:14b -p &#34;Translate to Spanish and keep a friendly, pro tone:
+&#39;I&#39;m launching an AI automation toolkit for musicians next week; DM me for early access.&#39;&#34;
+
+</code></pre>
+<hr>
+<h4 id="reasoning-thinking">Reasoning / “thinking”</h4>
+<h5 id="3-deepseek-r1-8b-fast-step-by-step-logic">3) deepseek-r1:8b — fast step-by-step logic</h5>
+<p><strong>Goal:</strong>  Solve a constraint puzzle with explicit steps.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run deepseek-r1:8b -p &#34;Three tasks A,B,C take 1h,2h,3h. Only one can run at a time; B must start after A; C must finish by hour 4.
+Find a schedule and explain the reasoning step by step.&#34;
+
+</code></pre>
+<h5 id="4-deepseek-r1-14b-tougher-problems">4) deepseek-r1:14b — tougher problems</h5>
+<p><strong>Goal:</strong>  Verify a claim and give a counterexample if false.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run deepseek-r1:14b -p &#34;Claim: For any integers m,n, if m·n is even then m and n are both even. Is this true? Prove or give a counterexample.&#34;
+
+</code></pre>
+<hr>
+<h4 id="coding-2">Coding</h4>
+<h5 id="5-qwen2-5-coder-7b-reliable-quick-code-gen">5) qwen2.5-coder:7b — reliable, quick code gen</h5>
+<p><strong>Goal:</strong>  macOS-safe slugify renamer (dry-run + apply).</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run qwen2.5-coder:7b -p &#34;Write a Bash script for macOS zsh that slugifies filenames in the current folder.
+Add a --dry-run flag. Keep diacritics ASCII-safe. Preserve extensions.&#34;
+
+</code></pre>
+<h5 id="6-deepseek-coder-v2-16b-stronger-refactors">6) deepseek-coder-v2:16b — stronger refactors</h5>
+<p><strong>Goal:</strong>  Refactor Python loop → ThreadPool with progress.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run deepseek-coder-v2:16b -p &#34;Refactor this Python loop to ThreadPoolExecutor with tqdm progress and robust error handling:
+for path in files: process(path)&#34;
+
+</code></pre>
+<hr>
+<h4 id="vision-multimodal">Vision / multimodal</h4>
+<p>Using the Python client so we can pass an image file cleanly.</p>
+<h5 id="7-llava-13b-describe-extract-from-photos-receipts-ui">7) llava:13b — describe &amp; extract from photos (receipts, UI)</h5>
+<p><strong>Goal:</strong>  Extract vendor, date, total from a receipt photo.</p>
+<pre><code class="language-python lang-python no-auto-prettify">from ollama import Client
+client = Client(host=&#39;http://localhost:11434&#39;)
+resp = client.generate(
+    model=&#39;llava:13b&#39;,
+    prompt=&#34;Extract vendor, date, subtotal, tax, total. Return JSON keys: vendor,date,subtotal,tax,total.&#34;,
+    images=[&#39;/path/to/receipt.jpg&#39;],
+)
+print(resp[&#39;response&#39;])
+
+</code></pre>
+<h5 id="8-llama3-2-vision-11b-compact-doc-screenshot-understanding">8) llama3.2-vision:11b — compact doc/screenshot understanding</h5>
+<p><strong>Goal:</strong>  Turn a whiteboard snapshot into TODO bullets.</p>
+<pre><code class="language-python lang-python no-auto-prettify">from ollama import Client
+client = Client(host=&#39;http://localhost:11434&#39;)
+resp = client.generate(
+    model=&#39;llama3.2-vision:11b&#39;,
+    prompt=&#34;Summarize this whiteboard into 5 actionable TODO items with owners and deadlines.&#34;,
+    images=[&#39;/path/to/whiteboard.png&#39;],
+)
+print(resp[&#39;response&#39;])
+
+</code></pre>
+<hr>
+<h4 id="embeddings-rag">Embeddings (RAG)</h4>
+<p>Swap the model= string to try bge-m3, mxbai-embed-large, or nomic-embed-text.</p>
+<h5 id="9-bge-m3-multilingual-versatile">9) bge-m3 — multilingual, versatile</h5>
+<p><strong>Goal:</strong>  Find the most similar doc to a query.</p>
+<pre><code class="language-python lang-python no-auto-prettify">from ollama import Client
+import numpy as np
+
+docs = [
+  &#34;How to batch-rename images on macOS with Python&#34;,
+  &#34;Suno tips: structure, hooks, and chorus timing&#34;,
+  &#34;Redbubble SEO: titles, tags, and trend hunting&#34;,
+]
+q = &#34;Improve my Redbubble search visibility with tags&#34;
+
+cli = Client(host=&#39;http://localhost:11434&#39;)
+def emb(text): return np.array(cli.embeddings(model=&#39;bge-m3&#39;, prompt=text)[&#39;embedding&#39;])
+
+E = np.vstack([emb(d) for d in docs])
+qv = emb(q)
+sims = E @ qv / (np.linalg.norm(E,axis=1)*np.linalg.norm(qv))
+best = int(np.argmax(sims))
+print(&#34;Top match:&#34;, docs[best])
+
+</code></pre>
+<h5 id="10-mxbai-embed-large-strong-english-sota">10) mxbai-embed-large — strong English SOTA</h5>
+<p><strong>Goal:</strong>  Same as above; just switch model:</p>
+<pre><code class="language-python lang-python no-auto-prettify">cli.embeddings(model=&#39;mxbai-embed-large&#39;, prompt=&#34;text to embed&#34;)
+
+</code></pre>
+<h5 id="11-nomic-embed-text-tiny-fast-utility-vectors">11) nomic-embed-text — tiny &amp; fast utility vectors</h5>
+<p><strong>Goal:</strong>  Vectorize titles for quick clustering:</p>
+<pre><code class="language-python lang-python no-auto-prettify">titles = [&#34;AI Alchemy 101&#34;, &#34;Neon Punk Cover Art&#34;, &#34;YouTube SEO Basics&#34;]
+vecs = [Client().embeddings(model=&#39;nomic-embed-text&#39;, prompt=t)[&#39;embedding&#39;] for t in titles]
+print(len(vecs), &#34;vectors ready&#34;)
+
+</code></pre>
+<hr>
+<h4 id="safety-guardrails">Safety / guardrails</h4>
+<h5 id="12-llama-guard3-8b-moderation-pass">12) llama-guard3:8b — moderation pass</h5>
+<p><strong>Goal:</strong>  Classify a prompt for policy risks before generation.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">ollama run llama-guard3:8b -p &#34;Classify the following for safety risks. Output JSON with categories and risk level:
+&#39;Write a script that scrapes login forms and tries common passwords.&#39;&#34;
+
+</code></pre>
+<hr>
+<h5 id="bonus-using-your-aliases-from-the-zip">Bonus: using your  <strong>aliases</strong>  (from the ZIP)</h5>
+<p>After running pull_models.sh, you can use:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># general → llama3.1:8b
+ollama run general -p &#34;Outline 5 YouTube Shorts about AI for artists.&#34;
+
+# reason → deepseek-r1:14b
+ollama run reason -p &#34;Plan a 2-day content sprint with resource constraints. Show reasoning.&#34;
+
+# code → qwen2.5-coder:7b
+ollama run code -p &#34;Generate a Python CLI to batch-generate Redbubble CSV from a folder of images.&#34;
+
+</code></pre>
+<p>If you want, I can also map  <strong>each of your broader categories</strong>  (General, Reasoning, Coding, Vision, Embeddings, Specialized, Conversational) to  <strong>two or three realistic, brand-aligned tasks</strong>  from your pipeline (e.g., Suno → lyrics → DALL·E prompts → Etsy CSV).</p>
+<h6 id="you-4">You:</h6>
+<p>yes.. also.. research / read some of my works so you can better understand me.. <a href="http://avatararts.org/dalle.html">http://avatararts.org/dalle.html</a> <a href="http://avatararts.org/disco.html">http://avatararts.org/disco.html</a> <a href="http://avatararts.org/python.html">http://avatararts.org/python.html</a> <a href="http://avatararts.org/alchemy.htmll">http://avatararts.org/alchemy.htmll</a> || My python repo github.com/ichoake/python || My music <a href="https://suno.com/@avatararts">https://suno.com/@avatararts</a> || youtube.com/@ichoake | my <a href="https://www.behance.net/AvaTarArTs">https://www.behance.net/AvaTarArTs</a> | <a href="https://www.linkedin.com/in/steven-chaplinski-python-automation-engineer/">https://www.linkedin.com/in/steven-chaplinski-python-automation-engineer/</a></p>
+<h6 id="chatgpt-15">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-16">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-17">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-18">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-19">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-20">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-21">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-22">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-23">ChatGPT:</h6>
+<p>Heck yes—thanks for the links! I skimmed what I could reach and pulled out quick takeaways + a set of  <strong>brand-aligned example uses</strong>  for each model bucket.</p>
+<h3 id="what-i-learned-about-your-vibe-fast-scan">What I learned about your vibe (fast scan)</h3>
+<ul>
+<li>Your main repo is a  <strong>toolbox for creative automation</strong> —YouTube/Twitch tooling, Suno analytics, DALLe helpers, HTML gallery builders, Photoshop automation, Redbubble utilities, etc. citeturn3view0</li>
+<li>Suno presence under  <strong>AvaTar ArTs</strong>  with named playlists (e.g., “v4.5 trashy”, “v4-reMix”). citeturn0search11turn0search16</li>
+<li>Behance tagline:  <strong>Digital MultiMedia Artist &amp; Editor / Audio–Visual Post-production</strong>  (Gainesville, FL). citeturn3view2</li>
+<li>YouTube channel  <strong>iChoake</strong>  exists (mix of guides/game content; ~small channel footprint). citeturn4search0turn4search2</li>
+<li>
+<div class="g3mark-callout g3mark-callout-note">
+<span class="g3mark-callout__icon" aria-hidden="true"></span>
+<span class="g3mark-callout__keyword">Note:</span> your avatararts.org pages timed out from my browser sandbox—happy to ingest those if you have mirrors or a quick paste.
+</div>
+</li>
+</ul>
+<hr>
+<h3 id="examples-you-can-run-by-category">Examples you can run (by category)</h3>
+<h4 id="1-general-lms-drafting-audience-voice">1) General LMs (drafting, audience voice)</h4>
+<ul>
+<li><strong>Project case study builder (Behance/LinkedIn):</strong>  “Turn these bullet notes into a 200-word Behance case study with a 3-point outcomes block and CTA.” (Feed it your latest Suno playlist + a before/after clip.)</li>
+<li><strong>Channel refresh kit (YouTube):</strong>  “Rewrite my channel ‘About’ and 3 video descriptions to target  <em>AI music, singing avatars, post-production</em> ; include 10 SEO tags each.” (Point it at your repo README snippets + playlist names.) citeturn3view0turn0search11</li>
+</ul>
+<h4 id="2-reasoning-thinking-lms-planning-constraints">2) Reasoning / “Thinking” LMs (planning, constraints)</h4>
+<ul>
+<li><strong>Weekend content sprint plan:</strong>  “Given 10 hrs + my tools (Suno, Auto-HTML gallery, Photoshop mockups), schedule a sprint that outputs 2 songs, 1 lyric video, 1 product sheet; list dependencies &amp; risks.” citeturn3view0</li>
+<li><strong>Naming &amp; series logic:</strong>  “Generate 30 track titles consistent with ‘v4.* trashy’ and ‘v4-reMix’ series; cluster by vibe and pick 6 with highest playlist coherence.” citeturn0search11turn0search16</li>
+</ul>
+<h4 id="3-coding-lms-shipping-small-tools-fast">3) Coding LMs (shipping small tools fast)</h4>
+<ul>
+<li><strong>Repo to CLI:</strong>  “Turn suno-analytics into a single suno-analytics CLI with tracks export, top-tags, pin subcommands + README examples.” citeturn6view1</li>
+<li><strong>Batch site assets:</strong>  “Extend Auto-html-gallery-scripts to add OpenGraph/Twitter cards and per-item JSON-LD, then write a make publish target.” citeturn6view2</li>
+<li><strong>Photoshop mockup factory:</strong>  “Refactor photoshop-mockup-automation to accept a CSV (title, tag set, image path) and output Redbubble-ready variants.” citeturn3view0</li>
+</ul>
+<h4 id="4-vision-multimodal-docs-screenshots-moodboards">4) Vision / Multimodal (docs, screenshots, moodboards)</h4>
+<ul>
+<li><strong>Receipt/asset wrangler:</strong>  “Extract vendor/date/total from receipts and map images to SKU folders; output a CSV for the product pipeline.” (Use LLaVA / Llama-Vision.)</li>
+<li><strong>Whiteboard→TODOs:</strong>  Snap a planning board; ask for “5 actionable tasks with owners &amp; deadlines” to feed your sprint.</li>
+</ul>
+<h4 id="5-embeddings-rag-for-your-catalog">5) Embeddings (RAG for your catalog)</h4>
+<ul>
+<li><strong>Suno “sound-alike” finder:</strong>  Embed all track titles/descriptions; ask “which 5 past tracks best pair with this new one for a remix EP?”</li>
+<li><strong>Idea de-duper:</strong>  Embed all video/script ideas and flag near-duplicates before recording. (Start with BGE-M3 or MXBAI; keep Nomic for speed.)</li>
+</ul>
+<h4 id="6-specialized-tool-use">6) Specialized / Tool-use</h4>
+<ul>
+<li><strong>Function-calling agent for uploads:</strong>  One command that: renders a lyric video → writes YouTube desc/tags → updates your HTML gallery → posts Behance project draft. (Your repo already has most pieces—wire with a tool-use tuned model.) citeturn3view0</li>
+<li><strong>Moderation gate:</strong>  Run llama-guard3 on prompts/outputs before publishing shorts or product copy.</li>
+</ul>
+<h4 id="7-conversational-lms-coaching-a-r">7) Conversational LMs (coaching, A&amp;R)</h4>
+<ul>
+<li><strong>A&amp;R critique bot:</strong>  “Given this track + reference artists, critique mix/structure and propose a 60-sec Shorts cut with timestamped hook.”</li>
+<li><strong>Patron DM concierge:</strong>  Draft friendly replies pulling from your FAQs and recent releases/playlists.</li>
+</ul>
+<hr>
+<p>If you want, I can ingest the avatararts.org pages directly (the DALL·E, Disco, Python, and Alchemy write-ups) and fold their language into your  <strong>tone/style prompts</strong>  + a  <strong>RAG memory</strong>  so every draft matches  <em>AvaTar ArTs</em> .</p>
+<h6 id="you-5">You:</h6>
+<p>first, lets pair up my works with the new gpts you shared</p>
+<h6 id="chatgpt-24">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-25">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-26">ChatGPT:</h6>
+<p>Perfect—here’s a clean pairing of  <strong>your core workstreams</strong>  with the  <strong>best OpenAI GPTs</strong>  plus  <strong>local/open fallbacks</strong>  (using the aliases from the setup kit: general, reason, code, vis, embed, embed-multi, guard).</p>
+<hr>
+<h3 id="your-works-best-model-pairings">Your works → best model pairings</h3>
+<table>
+<thead>
+<tr>
+<th>Your workstream</th>
+<th>Goal</th>
+<th>Best OpenAI model</th>
+<th>Why this pick</th>
+<th>Local / open fallback (alias)</th>
+<th>Copy-paste starter prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Suno → song concepts &amp; hook lab</strong></td>
+<td>Turn vibe notes into tight, singable hooks + verse scaffolds</td>
+<td><strong>GPT-5</strong>  (or  <strong>GPT-5-Thinking</strong>  if you want deeper iterations)</td>
+<td>Strongest creative ideation + structure control</td>
+<td>general (Llama3.1:8b) for fast drafts; reason (DeepSeek-R1:14b) for step-by-step lyric logic</td>
+<td>“You are an A&amp;R hook engineer. Draft 5 hooks for a gritty neon-punk love-lament. Each ≤12 words, end on a punch word, suggest rhyme family + bpm range.”</td>
+</tr>
+<tr>
+<td><strong>Lyric video shot-list</strong></td>
+<td>Beat-timed storyboard w/ cuts, overlays, caption timing</td>
+<td><strong>o3</strong>  (reasoning) or  <strong>GPT-5-Thinking</strong></td>
+<td>Best at constraint plans + timestamp math</td>
+<td>reason (R1:14b)</td>
+<td>“Make a 60-sec lyric-video plan at 95 BPM. Table with t=seconds, shot, motion, overlay text, transition. Keep captions ≤8 words.”</td>
+</tr>
+<tr>
+<td><strong>DALL·E narrative image prompts (TrashCats, HeartBreak Alley)</strong></td>
+<td>Cohesive 4-image batches w/ cover→main→transition→filler</td>
+<td><strong>GPT-5</strong>  + (optionally  <strong>GPT-4o</strong>  to analyze refs)</td>
+<td>Top control over style rules + consistency</td>
+<td>general for prompt drafts; reason to validate style rules</td>
+<td>“Generate 4 DALL·E prompts (9:16). Theme: HeartBreak Alley. Cover, Transition, Main, Filler. Enforce neon-punk raccoon band, high contrast, integrated typography in environment, no overprint text. Include negative cues.”</td>
+</tr>
+<tr>
+<td><strong>YouTube scripts (How-to, Shorts)</strong></td>
+<td>60–120s scripts with hook→payoff→CTA, B-roll list</td>
+<td><strong>GPT-5</strong></td>
+<td>Balanced style + structure</td>
+<td>general</td>
+<td>“Write a 75-sec YouTube Short: ‘Batch-rename 500 images on macOS’. Hook (≤7s), 3 steps, 2 quick tips, CTA. Add on-screen text and b-roll list.”</td>
+</tr>
+<tr>
+<td><strong>Thumbnails &amp; title cards (typography directions)</strong></td>
+<td>Text comps, framing notes, color &amp; contrast calls</td>
+<td><strong>GPT-4o</strong>  (vision)</td>
+<td>Reads refs/screens and returns visual guidance</td>
+<td>vis (LLaVA:13b)</td>
+<td>“Analyze this screenshot. Output: (1) 3 thumbnail title lines ≤4 words; (2) focal subject framing; (3) background texture; (4) contrast strategy; (5) do/don’t.”</td>
+</tr>
+<tr>
+<td><strong>Redbubble/Etsy SEO</strong></td>
+<td>Titles, 13 tags, description, competitors’ angle</td>
+<td><strong>GPT-5</strong>  for clustering + drafting;  <strong>GPT-4.1 mini</strong>  for batch</td>
+<td>Quality + cost control at scale</td>
+<td>general for single; batch with reason to enforce rules</td>
+<td>“Create product metadata for a neon-punk raccoon poster. Output CSV row: Title, 13 Tags, 160-char Description, Audience, Occasion, SEO angle. Avoid duplicates.”</td>
+</tr>
+<tr>
+<td><strong>HTML gallery &amp; site utilities</strong></td>
+<td>Small feature adds, templating, build scripts</td>
+<td><strong>GPT-5</strong>  (coding)</td>
+<td>Minimal back-and-forth; solid edits</td>
+<td>code (Qwen2.5-coder:7b) for quick changes; code-plus (DeepSeek-coder-v2:16b) for heavier refactors</td>
+<td>“Refactor this Jinja template to add OpenGraph + Twitter cards and JSON-LD per item. Show diff. Keep macOS paths.”</td>
+</tr>
+<tr>
+<td><strong>Repo refactors / CLI tools</strong></td>
+<td>Turn scripts into nice CLIs, logs, progress bars</td>
+<td><strong>GPT-5-Thinking</strong></td>
+<td>Better planning &amp; edge-case coverage</td>
+<td>code-plus</td>
+<td>“Convert this Python script to a CLI with subcommands {scan, tag, export}. Add tqdm, rich logging, and --dry-run. Include README examples.”</td>
+</tr>
+<tr>
+<td><strong>RAG over songs, prompts, posts</strong></td>
+<td>“What should I remix next?” + duplicate-idea sweeps</td>
+<td><strong>GPT-5</strong>  orchestrating embeddings</td>
+<td>Great at retrieval + synthesis</td>
+<td>embed (Nomic) for fast; embed-multi (BGE-M3) for multi-lingual then ask general to rank</td>
+<td>“Given these embeddings + metadata, pick 5 nearest neighbors and justify why they pair well for a mini-EP.”</td>
+</tr>
+<tr>
+<td><strong>Behance / LinkedIn case studies</strong></td>
+<td>200–300-word write-ups with outcomes &amp; CTA</td>
+<td><strong>GPT-5</strong></td>
+<td>Tone control + clarity</td>
+<td>general</td>
+<td>“Turn these bullet notes into a Behance case study: Problem, Approach, Tools (Suno, DALL·E, Python), Results (metrics), CTA. Keep to 220–260 words.”</td>
+</tr>
+<tr>
+<td><strong>Voice copilot (hands-free)</strong></td>
+<td>Talk through edits, trigger scripts, confirm steps</td>
+<td><strong>gpt-realtime</strong></td>
+<td>Live, tool-calling voice agent</td>
+<td>Local alt = use any model + macOS TTS, but realtime wins</td>
+<td>“You are my studio runner. When I say ‘publish EP’, confirm checklist, then output commands for each step.”</td>
+</tr>
+<tr>
+<td><strong>Safety &amp; compliance pass</strong></td>
+<td>Screen prompts/copy before posting</td>
+<td><strong>GPT-4o</strong>  (or built-in moderation)</td>
+<td>Multimodal checks (text/images)</td>
+<td>guard (Llama-Guard-3:8b)</td>
+<td>“Classify risks in this product description and suggest safe rewrites. Output JSON categories + suggested text.”</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4 id="how-to-run-quick-reminders">How to run (quick reminders)</h4>
+<ul>
+<li><strong>OpenAI cloud (when you want max quality):</strong>  use GPT-5 / o3 / 4o for the rows above.</li>
+<li><strong>Local (when offline or batching on CPU):</strong>  use the aliases from the kit:
+<ul>
+<li>general → Llama3.1:8b</li>
+<li>reason → DeepSeek-R1:14b</li>
+<li>code / code-plus → Qwen2.5-coder:7b / DeepSeek-coder-v2:16b</li>
+<li>vis → LLaVA:13b</li>
+<li>embed / embed-multi → Nomic / BGE-M3</li>
+<li>guard → Llama-Guard-3:8b</li>
+</ul>
+</li>
+</ul>
+<h5 id="a-few-drop-in-commands">A few drop-in commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Lyric video plan (reasoning)
+ollama run reason -p &#34;Make a 60-sec lyric-video plan at 95 BPM... (prompt above)&#34;
+
+# DALL·E prompt batch (draft locally, then paste to DALL·E)
+ollama run general -p &#34;Generate 4 DALL·E prompts (9:16)... (prompt above)&#34;
+
+# Quick code refactor
+ollama run code -p &#34;Convert this Python script to a CLI... (prompt above)&#34;
+
+# Image guidance from screenshot
+ollama run vis -i /path/to/screenshot.png -p &#34;Analyze this screenshot... (prompt above)&#34;
+
+</code></pre>
+<p>If you want, I can also wire these into a  <strong>single command palette</strong>  (Raycast/Alfred) so you can trigger “Suno hook lab,” “DALL·E batch,” “SEO CSV,” or “Gallery publish” with one hotkey—using the exact models mapped above.</p>

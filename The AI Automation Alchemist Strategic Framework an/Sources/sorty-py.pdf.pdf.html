@@ -1,0 +1,144 @@
+<h5 id="import-os">import os</h5>
+<h5 id="import-csv">import csv</h5>
+<h5 id="import-shutil">import shutil</h5>
+<h5 id="import-openai">import openai</h5>
+<h5 id="from-dotenv-import-load_dotenv">from dotenv import load_dotenv</h5>
+<h5 id="load-api-key-from-env"># Load API Key from .env</h5>
+<h5 id="load_dotenv">load_dotenv()</h5>
+<h5 id="openai-api_key-os-getenv-openai_api_key">openai.api_key = os.getenv(&#34;OPENAI_API_KEY&#34;)</h5>
+<h5 id="function-to-generate-a-filename-from-image-content"># Function to generate a filename from image content</h5>
+<h5 id="def-generate_filename_from_image-filepath">def generate_filename_from_image(filepath):</h5>
+<h5 id="-">&#34;&#34;&#34;</h5>
+<h5 id="uses-openai-to-describe-the-image-content-and-generate-a-filename">Uses OpenAI to describe the image content and generate a filename.</h5>
+<h5 id="--2">&#34;&#34;&#34;</h5>
+<h5 id="try">try:</h5>
+<h5 id="describe-the-image-content-simplified-example-using-keywords"># Describe the image content (simplified example using keywords)</h5>
+<h5 id="response-openai-chatcompletion-create">response = openai.ChatCompletion.create(</h5>
+<h5 id="model-gpt-3-5-turbo">model=&#34;gpt-3.5-turbo&#34;,</h5>
+<h5 id="messages">messages=[</h5>
+<h5 id="role-system-content-you-are-an-assistant-that-generates-concise-descriptive">{&#34;role&#34;: &#34;system&#34;, &#34;content&#34;: &#34;You are an assistant that generates concise, descriptive</h5>
+<h5 id="filenames-for-images">filenames for images.&#34;},</h5>
+<h5 id="role-user-content-f-describe-this-image-and-generate-a-short-filename-for-it">{&#34;role&#34;: &#34;user&#34;, &#34;content&#34;: f&#34;Describe this image and generate a short filename for it:</h5>
+<h5 id="filepath">{filepath}.&#34;},</h5>
+<h5 id="--3">)</h5>
+<h5 id="description-response-choices-0-message-content-strip">description = response.choices[0].message[&#34;content&#34;].strip()</h5>
+<h5 id="return-description-replace-replace">return description.replace(&#34; &#34;, &#34;<em>&#34;).replace(&#34;/&#34;, &#34;</em>&#34;)</h5>
+<h5 id="except-exception-as-e">except Exception as e:</h5>
+<h5 id="print-f-error-processing-filepath-e">print(f&#34;Error processing {filepath}: {e}&#34;)</h5>
+<h5 id="return-none">return None</h5>
+<h5 id="function-to-rename-files-and-copy-changed-ones"># Function to rename files and copy changed ones</h5>
+<h5 id="def-rename_and_copy_files-directory-output_csv-changed_files_directory">def rename_and_copy_files(directory, output_csv, changed_files_directory):</h5>
+<h5 id="--4">&#34;&#34;&#34;</h5>
+<h5 id="renames-image-files-in-a-directory-based-on-their-content-and-copies-changed-files-to-a-new">Renames image files in a directory based on their content and copies changed files to a new</h5>
+<h5 id="directory">directory.</h5>
+<h5 id="--5">&#34;&#34;&#34;</h5>
+<h5 id="image_extensions-jpg-jpeg-png">image_extensions = [&#34;.jpg&#34;, &#34;.jpeg&#34;, &#34;.png&#34;]</h5>
+<h5 id="results">results = []</h5>
+<h5 id="ensure-the-changed-files-directory-exists"># Ensure the changed files directory exists</h5>
+<h5 id="if-not-os-path-exists-changed_files_directory">if not os.path.exists(changed_files_directory):</h5>
+<h5 id="os-makedirs-changed_files_directory">os.makedirs(changed_files_directory)</h5>
+<h5 id="walk-through-all-files-in-the-directory"># Walk through all files in the directory</h5>
+<h5 id="for-root-_-files-in-os-walk-directory">for root, _, files in os.walk(directory):</h5>
+<h5 id="for-file-in-files">for file in files:</h5>
+<h5 id="if-file-lower-endswith-tuple-image_extensions">if file.lower().endswith(tuple(image_extensions)):</h5>
+<h5 id="filepath-os-path-join-root-file">filepath = os.path.join(root, file)</h5>
+<h5 id="generate-a-new-filename"># Generate a new filename</h5>
+<h5 id="new_filename-generate_filename_from_image-filepath">new_filename = generate_filename_from_image(filepath)</h5>
+<h5 id="if-new_filename">if new_filename:</h5>
+<h5 id="file_extension-os-path-splitext-file-1">file_extension = os.path.splitext(file)[1]</h5>
+<h5 id="new_filepath-os-path-join-root-f-new_filename-file_extension">new_filepath = os.path.join(root, f&#34;{new_filename}{file_extension}&#34;)</h5>
+<h5 id="rename-the-file"># Rename the file</h5>
+<h5 id="if-filepath-new_filepath">if filepath != new_filepath:</h5>
+<h5 id="os-rename-filepath-new_filepath">os.rename(filepath, new_filepath)</h5>
+<h5 id="print-f-renamed-file-new_filename-file_extension">print(f&#34;Renamed: {file} -&gt; {new_filename}{file_extension}&#34;)</h5>
+<h5 id="copy-the-renamed-file-to-the-changed-files-directory"># Copy the renamed file to the changed files directory</h5>
+<h5 id="changed_file_path-os-path-join-changed_files_directory">changed_file_path = os.path.join(changed_files_directory,</h5>
+<h5 id="os-path-basename-new_filepath">os.path.basename(new_filepath))</h5>
+<h5 id="shutil-copy-new_filepath-changed_file_path">shutil.copy(new_filepath, changed_file_path)</h5>
+<h5 id="print-f-copied-to-changed_file_path">print(f&#34;Copied to: {changed_file_path}&#34;)</h5>
+<h5 id="save-the-result-for-logging"># Save the result for logging</h5>
+<h5 id="results-append-filepath-new_filepath-changed_file_path">results.append([filepath, new_filepath, changed_file_path])</h5>
+<h5 id="else">else:</h5>
+<h5 id="print-f-no-changes-made-filepath">print(f&#34;No changes made: {filepath}&#34;)</h5>
+<h5 id="write-the-results-to-a-csv-file"># Write the results to a CSV file</h5>
+<h5 id="with-open-output_csv-mode-w-newline-as-csvfile">with open(output_csv, mode=&#34;w&#34;, newline=&#34;&#34;) as csvfile:</h5>
+<h5 id="writer-writerow-old-file-path-new-file-path-copied-file-path">writer.writerow([&#34;Old File Path&#34;, &#34;New File Path&#34;, &#34;Copied File Path&#34;])</h5>
+<h5 id="writer-writerows-results">writer.writerows(results)</h5>
+<h5 id="print-f-renaming-and-copying-completed-results-saved-to-output_csv">print(f&#34;Renaming and copying completed! Results saved to {output_csv}&#34;)</h5>
+<h5 id="main-function"># Main function</h5>
+<h5 id="if-name-main">if <strong>name</strong> == &#34;<strong>main</strong>&#34;:</h5>
+<h5 id="directory-users-steven-pictures-mydesign-directory-to-scan">directory = &#34;/Users/steven/Pictures/myDesign&#34;  # Directory to scan</h5>
+<h5 id="output_csv-users-steven-desktop-renaming_results-csv-output-csv-path">output_csv = &#34;/Users/steven/Desktop/renaming_results.csv&#34;  # Output CSV path</h5>
+<h5 id="changed_files_directory-users-steven-downloads-changed_files-directory-to-copy">changed_files_directory = &#34;/Users/steven/Downloads/changed_files/&#34;  # Directory to copy</h5>
+<h5 id="changed-files">changed files</h5>
+<h5 id="if-os-path-exists-directory">if os.path.exists(directory):</h5>
+<h5 id="rename_and_copy_files-directory-output_csv-changed_files_directory">rename_and_copy_files(directory, output_csv, changed_files_directory)</h5>
+<h5 id="else-2">else:</h5>
+<h5 id="print-error-directory-does-not-exist">print(&#34;Error: Directory does not exist.&#34;)</h5>
+<h5 id="--6">—-</h5>
+<h5 id="import-os-2">import os</h5>
+<h5 id="import-csv-2">import csv</h5>
+<h5 id="import-openai-2">import openai</h5>
+<h5 id="from-pil-import-image">from PIL import Image</h5>
+<h5 id="from-dotenv-import-load_dotenv-2">from dotenv import load_dotenv</h5>
+<h5 id="load-api-key-from-env-2"># Load API Key from .env</h5>
+<h5 id="load_dotenv-2">load_dotenv()</h5>
+<h5 id="openai-api_key-os-getenv-openai_api_key-2">openai.api_key = os.getenv(&#34;OPENAI_API_KEY&#34;)</h5>
+<h5 id="function-to-generate-a-filename-from-image-content-2"># Function to generate a filename from image content</h5>
+<h5 id="def-generate_filename_from_image-filepath-2">def generate_filename_from_image(filepath):</h5>
+<h5 id="--7">&#34;&#34;&#34;</h5>
+<h5 id="uses-openai-to-describe-the-image-content-and-generate-a-filename-2">Uses OpenAI to describe the image content and generate a filename.</h5>
+<h5 id="--8">&#34;&#34;&#34;</h5>
+<h5 id="try-2">try:</h5>
+<h5 id="open-the-image-to-ensure-it-s-valid"># Open the image to ensure it&#39;s valid</h5>
+<h5 id="with-open-filepath-rb-as-image_file">with open(filepath, &#34;rb&#34;) as image_file:</h5>
+<h5 id="response-openai-image-create_edit">response = openai.Image.create_edit(</h5>
+<h5 id="image-image_file">image=image_file,</h5>
+<h5 id="prompt-generate-a-short-descriptive-filename-for-this-image">prompt=&#34;Generate a short, descriptive filename for this image.&#34;,</h5>
+<h5 id="n-1">n=1,</h5>
+<h5 id="size-256x256">size=&#34;256x256&#34;,</h5>
+<h5 id="--9">)</h5>
+<h5 id></h5>
+<h5 id="description-response-data-0-text-strip">description = response[&#39;data&#39;][0][&#39;text&#39;].strip()</h5>
+<h5 id="return-description-replace-replace-2">return description.replace(&#34; &#34;, &#34;<em>&#34;).replace(&#34;/&#34;, &#34;</em>&#34;)</h5>
+<h5 id="except-exception-as-e-2">except Exception as e:</h5>
+<h5 id="print-f-error-processing-image-filepath-e">print(f&#34;Error processing image {filepath}: {e}&#34;)</h5>
+<h5 id="return-none-2">return None</h5>
+<h5 id="function-to-rename-image-files"># Function to rename image files</h5>
+<h5 id="def-rename_files_in_directory-directory-output_csv">def rename_files_in_directory(directory, output_csv):</h5>
+<h5 id="--10">&#34;&#34;&#34;</h5>
+<h5 id="renames-image-files-in-a-directory-based-on-their-content">Renames image files in a directory based on their content.</h5>
+<h5 id="--11">&#34;&#34;&#34;</h5>
+<h5 id="image_extensions-jpg-jpeg-png-2">image_extensions = [&#34;.jpg&#34;, &#34;.jpeg&#34;, &#34;.png&#34;]</h5>
+<h5 id="results-2">results = []</h5>
+<h5 id="walk-through-all-files-in-the-directory-2"># Walk through all files in the directory</h5>
+<h5 id="for-root-_-files-in-os-walk-directory-2">for root, _, files in os.walk(directory):</h5>
+<h5 id="for-file-in-files-2">for file in files:</h5>
+<h5 id="if-file-lower-endswith-tuple-image_extensions-2">if file.lower().endswith(tuple(image_extensions)):</h5>
+<h5 id="filepath-os-path-join-root-file-2">filepath = os.path.join(root, file)</h5>
+<h5 id="print-f-processing-filepath">print(f&#34;Processing: {filepath}&#34;)</h5>
+<h5 id="generate-a-new-filename-2"># Generate a new filename</h5>
+<h5 id="new_filename-generate_filename_from_image-filepath-2">new_filename = generate_filename_from_image(filepath)</h5>
+<h5 id="if-new_filename-2">if new_filename:</h5>
+<h5 id="file_extension-os-path-splitext-file-1-2">file_extension = os.path.splitext(file)[1]</h5>
+<h5 id="-2"></h5>
+<h5 id="rename-the-file-2"># Rename the file</h5>
+<h5 id="os-rename-filepath-new_filepath-2">os.rename(filepath, new_filepath)</h5>
+<h5 id="print-f-renamed-file-new_filename-file_extension-2">print(f&#34;Renamed: {file} -&gt; {new_filename}{file_extension}&#34;)</h5>
+<h5 id="save-the-result-for-logging-2"># Save the result for logging</h5>
+<h5 id="results-append-filepath-new_filepath">results.append([filepath, new_filepath])</h5>
+<h5 id="else-3">else:</h5>
+<h5 id="print-f-skipping-filepath">print(f&#34;Skipping: {filepath}&#34;)</h5>
+<h5 id="write-the-results-to-a-csv-file-2"># Write the results to a CSV file</h5>
+<h5 id="with-open-output_csv-mode-w-newline-as-csvfile-2">with open(output_csv, mode=&#34;w&#34;, newline=&#34;&#34;) as csvfile:</h5>
+<h5 id="writer-csv-writer-csvfile">writer = csv.writer(csvfile)</h5>
+<h5 id="writer-writerow-old-filename-new-filename">writer.writerow([&#34;Old Filename&#34;, &#34;New Filename&#34;])</h5>
+<h5 id="writer-writerows-results-2">writer.writerows(results)</h5>
+<h5 id="print-f-renaming-completed-results-saved-to-output_csv">print(f&#34;Renaming completed! Results saved to {output_csv}&#34;)</h5>
+<h5 id="main-function-2"># Main function</h5>
+<h5 id="if-name-main-2">if <strong>name</strong> == &#34;<strong>main</strong>&#34;:</h5>
+<h5 id="directory-users-steven-pictures-etsy-update-with-your-directory">directory = &#34;/Users/steven/Pictures/etsy/&#34;  # Update with your directory</h5>
+<h5 id="output_csv-users-steven-desktop-renaming_results-csv-update-for-the-output-csv">output_csv = &#34;/Users/steven/Desktop/renaming_results.csv&#34;  # Update for the output CSV</h5>
+<h5 id="if-os-path-exists-directory-2">if os.path.exists(directory):</h5>
+<h5 id="rename_files_in_directory-directory-output_csv">rename_files_in_directory(directory, output_csv)</h5>
+<h5 id="else-4">else:</h5>

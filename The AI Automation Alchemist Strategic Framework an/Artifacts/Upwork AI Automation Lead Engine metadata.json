@@ -1,0 +1,58 @@
+{
+  "title": "Upwork AI Automation Lead Engine",
+  "type": "ARTIFACT_TYPE_INFOGRAPHIC",
+  "sources": [{
+    "sourceId": {
+      "id": "12bc3a05-b838-4d2c-b484-a9eae7ef6b41"
+    }
+  }, {
+    "sourceId": {
+      "id": "fe824e16-2963-43bb-8c65-94b3f19955aa"
+    }
+  }, {
+    "sourceId": {
+      "id": "670c57a8-0162-4d75-bbcf-809404ca0900"
+    }
+  }, {
+    "sourceId": {
+      "id": "612fddf5-5cb4-48f5-9a11-a56a1952ab0c"
+    }
+  }, {
+    "sourceId": {
+      "id": "25cc5add-5bf5-4b4e-b1ba-a81086682a21"
+    }
+  }, {
+    "sourceId": {
+      "id": "3f105701-e703-4522-b251-89ad30440c26"
+    }
+  }, {
+    "sourceId": {
+      "id": "12b8c623-2def-4783-bc11-59395d795910"
+    }
+  }, {
+    "sourceId": {
+      "id": "14f66775-6664-48db-bec6-09591140ea51"
+    }
+  }, {
+    "sourceId": {
+      "id": "56810969-51d9-4378-8c54-dcb2c6ed8a98"
+    }
+  }, {
+    "sourceId": {
+      "id": "1f864c98-69d7-42fe-90e5-999937effe19"
+    }
+  }, {
+    "sourceId": {
+      "id": "52d01c4b-fe18-4039-a83d-062a18aea060"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "infographic": {
+    "generationOptions": {
+      "userSteeringPrompt": " upwork-intelligence (v1.0.0) - active (not updatable) - Scrape job        \n   data. Filter by skills, rate. Analyze trends. Generate leads.       ",
+      "languageCode": "en",
+      "aspectRatio": "ASPECT_RATIO_PORTRAIT"
+    },
+    "title": "Upwork AI Automation Lead Engine"
+  }
+}

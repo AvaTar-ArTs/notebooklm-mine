@@ -1,0 +1,397 @@
+<h3 id="hazel-folder-management-rules-and-tips">Hazel Folder Management Rules and Tips</h3>
+<h4 id="user">User</h4>
+<p>sorry.. lets me clarify. for the best rules to set for hazel <a href="https://www.noodlesoft.com/manual/hazel/hazel-overview/">https://www.noodlesoft.com/manual/hazel/hazel-overview/</a> || or any suggestions you have to offer.. folder management.</p>
+<hr>
+<h4 id="assistant">Assistant</h4>
+<p><strong>Thought for 27 seconds</strong></p>
+<h5 id="thought-process">Thought Process</h5>
+<p>Alright, let&#39;s tackle this. The user wants the best rules to set up in Hazel for folder management, based on the provided user guide. Since I&#39;m new to Hazel, I&#39;ll need to go through the manual carefully to understand its capabilities and then come up with effective rules.
+First, I need to understand what Hazel can do. From the overview, Hazel automates file management using rules based on conditions and actions. The key areas are Folders &amp; Rules and Trash Management. The user is asking for folder management suggestions, so focusing on organizing files into appropriate folders, cleaning up old files, handling duplicates, and maybe integrating with other apps.
+Looking at the examples in the manual, like moving images to the Pictures folder or deleting old files from Downloads, I can see that common use cases include sorting files by type, date, or other attributes. The user might also benefit from rules that handle renaming, tagging, or running scripts for more complex tasks.
+I should consider typical pain points in folder management: cluttered Downloads or Desktop folders, old files taking up space, duplicate files, and unorganized documents. Hazel&#39;s rules can address these by automatically moving, renaming, or deleting files based on set criteria.
+Possible rule ideas:</p>
+<ol>
+<li><strong>Automatically sort downloaded files</strong>  (e.g., images to Pictures, documents to Documents).</li>
+<li><strong>Delete old files</strong>  from Downloads or other folders after a certain period.</li>
+<li><strong>Tag files based on content</strong>  for easier searching.</li>
+<li><strong>Handle duplicates</strong>  by moving them to Trash or a specific folder.</li>
+<li><strong>Rename files</strong>  consistently using patterns (e.g., adding dates).</li>
+<li><strong>Integrate with apps</strong>  like Photos or Music to import media automatically.</li>
+<li><strong>Clean up Trash</strong>  automatically with Hazel&#39;s Trash Management features.
+I need to ensure the rules are ordered correctly since Hazel processes them sequentially. Also, using preview features to test rules before full implementation is important to avoid unintended file movements.
+Potential issues to watch out for:</li>
+</ol>
+<ul>
+<li>Rules conflicting with each other.</li>
+<li>Accidental deletion of files.</li>
+<li>Ensuring proper folder paths and permissions.
+Now, structuring these thoughts into actionable rules with clear conditions and actions, referencing the manual&#39;s sections on creating rules, using attributes, and setting up actions like move, rename, delete, etc.
+Based on the Hazel User Guide, here are  <strong>10 powerful rules</strong>  to optimize folder management, along with implementation steps:</li>
+</ul>
+<hr>
+<h5 id="1-auto-sort-downloads-by-file-type"><strong>1. Auto-Sort Downloads by File Type</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Kind is Image / Document / Movie / Music</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Move to Pictures, Documents, Movies, or Music folder.</li>
+<li><em>Bonus</em> : Add a Tag like &#34;Sorted&#34; for tracking.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="2-delete-old-files-from-downloads"><strong>2. Delete Old Files from Downloads</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Date Added is not in the last 30 days</li>
+<li>Kind is not Folder (to avoid deleting active project folders)</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Move to Trash.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="3-auto-rename-screenshots"><strong>3. Auto-Rename Screenshots</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Name contains &#34;Screen Shot&#34;</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Rename to Screenshot-YYYY-MM-DD (use Date Created + Counter).</li>
+<li>Example: Screenshot-2023-10-01-1.png.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="4-archive-completed-projects"><strong>4. Archive Completed Projects</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Tags contain &#34;Complete&#34;</li>
+<li>Date Last Modified is older than 1 week</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Move to Archives folder.</li>
+<li>Compress into a ZIP file.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="5-auto-tag-financial-documents"><strong>5. Auto-Tag Financial Documents</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Contents contain match \b\d{3}-\d{2}-\d{4}\b (SSN pattern)</li>
+<li><em>or</em>  Name contains &#34;Invoice&#34; / &#34;Receipt&#34;</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Add tag &#34;Finance&#34;.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="6-clean-up-duplicates"><strong>6. Clean Up Duplicates</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Name matches existing file in destination folder</li>
+<li>Size equals destination file</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Move to Trash (or Replace if newer).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="7-auto-import-photos"><strong>7. Auto-Import Photos</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Kind is Image</li>
+<li>Date Added is today</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Import into Photos app.</li>
+<li>Delete original (optional).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="8-smart-trash-management"><strong>8. Smart Trash Management</strong></h5>
+<ul>
+<li><strong>Enable in Settings</strong> :
+<ul>
+<li>Delete files in Trash after 7 days.</li>
+<li>Use  <strong>App Sweep</strong>  to remove app leftovers.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="9-organize-pdfs-with-ocr"><strong>9. Organize PDFs with OCR</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Kind is PDF</li>
+<li>Contents is blank (unsearchable PDFs)</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Run AppleScript to OCR with Preview/Nitro PDF.</li>
+<li>Rename to OCRed-OriginalName.pdf.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="10-weekly-desktop-cleanup"><strong>10. Weekly Desktop Cleanup</strong></h5>
+<ul>
+<li><strong>Conditions</strong> :
+<ul>
+<li>Date Added is older than 7 days</li>
+<li>Folder is Desktop</li>
+</ul>
+</li>
+<li><strong>Actions</strong> :
+<ul>
+<li>Move to Unsorted folder.</li>
+<li>Notify via macOS Notification.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="pro-tips"><strong>Pro Tips</strong></h5>
+<ol>
+<li><strong>Order Matters</strong> : Place &#34;Ignore&#34; rules first (e.g., ignore locked files).</li>
+<li><strong>Preview Rules</strong> : Use Preview Rule (⌥⌘P) to test before enabling.</li>
+<li><strong>Sync Rules</strong> : Share rules across devices via Export/Import Rules.</li>
+<li><strong>Use Subfolders</strong> : Enable Run rules on folder contents for nested files.
+For advanced workflows, combine with  <strong>Shortcuts</strong>  or  <strong>Shell Scripts</strong>  (e.g., watermarking images, converting file formats).
+Reference: Hazel’s Action &amp; Attribute Guide</li>
+</ol>
+<hr>
+<h4 id="user-2">User</h4>
+<p>lets do a script of some sort to downsize/downscale or whatever a large mp4/vid image filesize to under 200mb - without going below &#39;low&#39; quality</p>
+<hr>
+<h4 id="assistant-2">Assistant</h4>
+<p><strong>Thought for 0 seconds</strong>
+The server is busy. Please try again later.</p>
+<hr>
+<h4 id="user-3">User</h4>
+<p><a href="https://www.noodlesoft.com/manual/hazel/hazel-basics/about-folders-rules/">https://www.noodlesoft.com/manual/hazel/hazel-basics/about-folders-rules/</a></p>
+<hr>
+<h4 id="assistant-3">Assistant</h4>
+<p><strong>Thought for 44 seconds</strong></p>
+<h5 id="thought-process-2">Thought Process</h5>
+<p>Okay, the user is asking about the Hazel Basics section on Folders &amp; Rules, specifically the URL they provided. Let me check the provided Hazel User Guide content again to make sure I cover everything accurately.
+First, I need to recall the key points from the manual. The &#34;About Folders &amp; Rules&#34; section explains how Hazel monitors folders and uses rules to automate file management. Rules consist of conditions and actions. Each folder can have multiple rules, and each rule can have multiple conditions and actions.
+I should start by summarizing what folders and rules are in Hazel. Then explain the structure of a rule: conditions and actions. Maybe give examples of each. The user might be looking for a clear, step-by-step explanation, so breaking it down into sections would help.
+Conditions can be based on attributes like name, date, kind, tags, etc. Actions include moving, renaming, tagging, running scripts, etc. It&#39;s important to mention that Hazel processes rules in order and only the first matching rule applies unless &#34;Continue matching rules&#34; is used.
+Also, the user might benefit from an example rule to illustrate how it all comes together. The manual had an example with the &#34;Pictures&#34; rule moving images to the Pictures folder. Using that as an example would be good.
+I should also highlight best practices, like ordering rules from specific to general, using preview mode, and syncing rules. Maybe mention nested conditions and subfolder processing as advanced features.
+Wait, the user provided the Hazel User Guide content up to page 168. Let me double-check the pages related to Folders &amp; Rules. Pages 22-25 discuss About Folders &amp; Rules, including conditions, actions, and an example. Pages 38-57 cover creating and managing rules.
+I need to ensure that the explanation aligns with the manual&#39;s structure. Make sure to reference the anatomy of a simple rule from page 24, which includes Name, Conditions, Actions, and options like notes or OCR settings.
+Also, the logic of rules on pages 45-47 is crucial. Explaining that Hazel stops at the first matching rule unless told to continue. Users might not realize the importance of rule order, so emphasizing that is key.
+Including tips like using &#34;Ignore&#34; rules to exclude certain files, or how to use custom attributes for dynamic naming, could add value. Maybe mention the &#34;Run rules on folder contents&#34; action for processing subfolders.
+I should avoid technical jargon where possible, but still be precise. The user might be a new Hazel user trying to understand the basics, so clarity is essential. Organizing the response into sections with headers would make it easier to follow.
+Wait, the user provided the link to the Hazel Basics: About Folders &amp; Rules page. My response should mirror the structure of that page but in a summarized, easy-to-digest format. Including key takeaways and practical examples would help the user grasp the concepts quickly.
+Also, considering the user might have asked this after my previous answer with 10 rules, they might want a deeper understanding of how folders and rules work to create their own. So explaining the foundational concepts thoroughly is important.
+I need to make sure not to repeat information from the previous answer but complement it by explaining the underlying principles. For instance, in the previous answer, I listed rules, and now the user wants to know how those rules are structured in Hazel.
+Including references to specific pages from the manual could help, like mentioning where to find the Attribute Reference or how to use custom patterns. But since the user might not have the manual open, explaining those elements directly is better.
+Alright, structuring the answer into sections: 1. What are Folders &amp; Rules? 2. Anatomy of a Rule (Conditions, Actions), 3. Rule Logic, 4. Example Rule, 5. Best Practices. That should cover the essentials based on the manual content.
+Here’s a concise breakdown of Hazel’s  <strong>Folders &amp; Rules</strong>  system, based on the official guide:</p>
+<hr>
+<h5 id="1-what-are-folders-rules"><strong>1. What Are Folders &amp; Rules?</strong></h5>
+<ul>
+<li><strong>Folders</strong> : Directories Hazel monitors (e.g., Downloads, Desktop, or custom folders).</li>
+<li><strong>Rules</strong> : Automation workflows applied to files/folders in monitored locations.
+<ul>
+<li>Each folder can have  <strong>multiple rules</strong> .</li>
+<li>Rules run in  <strong>top-to-bottom order</strong>  (priority matters!).</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h5 id="2-anatomy-of-a-rule"><strong>2. Anatomy of a Rule</strong></h5>
+<p>Every rule has two core components:  <strong>Conditions</strong>  and  <strong>Actions</strong> .</p>
+<h6 id="conditions"><strong>Conditions</strong></h6>
+<p>Define  <em>what</em>  to match. Examples:</p>
+<ul>
+<li><strong>Attributes</strong> : Name, Kind, Date Added, Tags, Size, Contents (text/OCR).</li>
+<li><strong>Patterns</strong> : Use regex-like syntax (e.g., Name matches &#34;Invoice-\d{4}.pdf&#34;).</li>
+<li><strong>Logic</strong> : Combine conditions with All, Any, or None.</li>
+</ul>
+<h6 id="actions"><strong>Actions</strong></h6>
+<p>Define  <em>what to do</em>  when conditions are met. Examples:</p>
+<ul>
+<li>Move, Rename, Copy, Delete, Tag, Run Scripts, or Open in Apps.</li>
+<li>Advanced: Sync to cloud, OCR PDFs, or trigger workflows via  <strong>Shortcuts/AppleScript</strong> .</li>
+</ul>
+<hr>
+<h5 id="3-key-logic-to-know"><strong>3. Key Logic to Know</strong></h5>
+<ul>
+<li><strong>First Match Wins</strong> : Hazel stops processing after the first matching rule (unless Continue matching rules is enabled).</li>
+<li><strong>Subfolder Processing</strong> : Use the Run rules on folder contents action to apply rules recursively.</li>
+<li><strong>Custom Attributes</strong> : Extract dynamic values (e.g., dates from filenames) for reuse in actions.</li>
+</ul>
+<hr>
+<h5 id="4-example-rule-organize-invoices"><strong>4. Example Rule: Organize Invoices</strong></h5>
+<pre><code class="language-plaintext lang-plaintext no-auto-prettify">Name: &#34;Sort Invoices&#34;  
+Conditions:  
+  - Name contains &#34;Invoice&#34;  
+  - Kind is PDF  
+Actions:  
+  - Move to folder: ~/Documents/Invoices  
+  - Rename: &#34;Invoice-YYYY-MM-DD.pdf&#34; (using `Date Added`)  
+  - Add tag: &#34;Processed&#34;  
+
+</code></pre>
+<hr>
+<h5 id="5-best-practices"><strong>5. Best Practices</strong></h5>
+<ol>
+<li><strong>Order Rules Strategically</strong> : Place specific rules (e.g., &#34;Ignore system files&#34;) before general ones.</li>
+<li><strong>Preview Before Enabling</strong> : Test rules with Preview Rule (⌥⌘P) to avoid unintended actions.</li>
+<li><strong>Use Nested Conditions</strong> : For complex logic (e.g., &#34;If PDF  <strong>and</strong>  created in Q4  <strong>or</strong>  tagged &#39;Urgent&#39;&#34;).</li>
+<li><strong>Sync Rules</strong> : Export/import rules across devices via File &gt; Export Rules.</li>
+</ol>
+<hr>
+<h5 id="advanced-features"><strong>Advanced Features</strong></h5>
+<ul>
+<li><strong>Smart Folders</strong> : Monitor dynamic folders (e.g., Spotlight searches).</li>
+<li><strong>Custom Scripts</strong> : Integrate Python/Shell scripts for niche workflows.</li>
+<li><strong>Error Handling</strong> : Check logs (Help &gt; View Logs) for debugging.
+For a deep dive, explore the Attributes &amp; Actions Reference.</li>
+</ul>
+<hr>
+<h4 id="user-4">User</h4>
+<p>ok.. so im thinking about runnning something similar to Resolution Scaling with Aspect Ratio Preservation
+Instead of forcing a 16:9 or 9:16 ratio, we calculate a scaled resolution based on each video’s original aspect ratio. Videos with 1280x720 or smaller are left untouched unless they are too large in file size. Compression Based on File Size
+If &gt;500MB → Compress to 40% of original size If 200MB - 500MB → Compress to 50% If 100MB - 200MB → Compress to 70% If &lt;100MB → Keep as close to original quality as possible Automatic FPS Reduction for Larger Videos
+If FPS &gt; 60, drop to 30 FPS for big files. If FPS is already ≤30, keep it unchanged. import os import time import subprocess</p>
+<h3 id="constants">Constants</h3>
+<p>MAX_LONGEST_SIDE = 1280  # Limit the longest side to this value while preserving aspect ratio BATCH_SIZE = 5  # Number of videos processed before a pause PAUSE_DURATION = 5  # Seconds to wait between batches MIN_FILE_SIZE_MB = 100  # Ignore files smaller than this</p>
+<h3 id="function-to-calculate-new-resolution-while-keeping-aspect-ratio">Function to calculate new resolution while keeping aspect ratio</h3>
+<p>def get_scaled_resolution(width, height): longest_side = max(width, height) if longest_side &gt; MAX_LONGEST_SIDE: scale_factor = MAX_LONGEST_SIDE / longest_side new_width = int(width * scale_factor) new_height = int(height * scale_factor) return new_width, new_height return width, height  # Keep original size if already within limits</p>
+<h3 id="function-to-determine-compression-settings-dynamically">Function to determine compression settings dynamically</h3>
+<p>def get_compression_settings(file_size_mb, width, height, fps): new_width, new_height = get_scaled_resolution(width, height)</p>
+<pre><code>if file_size_mb &gt; 500:  # Very large files → Reduce to ~40%
+    crf = 30
+    bitrate = &#34;1000k&#34;
+    new_fps = min(fps, 30)  # Drop FPS to 30
+elif 200 &lt; file_size_mb &lt;= 500:  # Medium-large files → Reduce to ~50%
+    crf = 28
+    bitrate = &#34;1500k&#34;
+    new_fps = min(fps, 30)
+elif 100 &lt; file_size_mb &lt;= 200:  # Small-medium files → Reduce to ~70%
+    crf = 26
+    bitrate = &#34;2000k&#34;
+    new_fps = fps  # Keep original FPS
+else:  # Small files → Keep as close to original quality as possible
+    crf = 23
+    bitrate = &#34;original&#34;
+    new_fps = fps
+
+return crf, bitrate, new_fps, new_width, new_height
+
+</code></pre>
+<h3 id="function-to-get-video-resolution-and-fps">Function to get video resolution and FPS</h3>
+<p>def get_video_info(input_path): probe_cmd = [ &#34;ffprobe&#34;, &#34;-v&#34;, &#34;error&#34;, &#34;-select_streams&#34;, &#34;v:0&#34;, &#34;-show_entries&#34;, &#34;stream=width,height,r_frame_rate&#34;, &#34;-of&#34;, &#34;csv=p=0&#34;, input_path ] try: result = subprocess.run(probe_cmd, capture_output=True, text=True, check=True) width, height, fps = result.stdout.strip().split(&#34;,&#34;) return int(width), int(height), eval(fps) except Exception as e: print(f&#34;⚠️ Error getting video info: {e}&#34;) return None, None, None</p>
+<h3 id="function-to-compress-video-while-maintaining-aspect-ratio">Function to compress video while maintaining aspect ratio</h3>
+<p>def compress_video(input_path, output_path): file_size_mb = os.path.getsize(input_path) / (1024 ** 2)</p>
+<pre><code># Get original resolution &amp; FPS
+width, height, fps = get_video_info(input_path)
+if width is None or height is None:
+    print(f&#34;⚠️ Skipping {input_path} (Unable to retrieve video info)&#34;)
+    return False
+
+# Get dynamic compression settings
+crf, bitrate, new_fps, new_width, new_height = get_compression_settings(file_size_mb, width, height, fps)
+
+# Build FFmpeg command
+ffmpeg_cmd = [
+    &#34;ffmpeg&#34;, &#34;-i&#34;, input_path,
+    &#34;-vf&#34;, f&#34;scale={new_width}:{new_height}&#34;,
+    &#34;-c:v&#34;, &#34;libx264&#34;, &#34;-crf&#34;, str(crf),
+    &#34;-preset&#34;, &#34;fast&#34;,
+    &#34;-b:v&#34;, bitrate if bitrate != &#34;original&#34; else &#34;2000k&#34;,
+    &#34;-c:a&#34;, &#34;aac&#34;, &#34;-b:a&#34;, &#34;96k&#34;,
+    &#34;-y&#34;, output_path
+]
+
+# Adjust FPS if needed
+if new_fps != fps:
+    ffmpeg_cmd.extend([&#34;-r&#34;, str(new_fps)])
+
+print(f&#34;🔄 Compressing {os.path.basename(input_path)} (Original: {file_size_mb:.2f} MB, CRF: {crf}, FPS: {new_fps}, Bitrate: {bitrate}, New Size: {new_width}x{new_height})&#34;)
+
+try:
+    subprocess.run(ffmpeg_cmd, check=True)
+    return True
+except Exception as e:
+    print(f&#34;⚠️ Error compressing {input_path}: {e}&#34;)
+    return False
+
+</code></pre>
+<h3 id="function-to-process-a-batch-of-videos">Function to process a batch of videos</h3>
+<p>def process_batch(batch, root): for file in batch: file_path = os.path.join(root, file) file_size_mb = os.path.getsize(file_path) / (1024 ** 2)</p>
+<pre><code>    # Skip small files
+    if file_size_mb &lt; MIN_FILE_SIZE_MB:
+        print(f&#34;⚠️ Skipping {file} (Size: {file_size_mb:.2f} MB)&#34;)
+        continue
+
+    output_path = os.path.join(root, f&#34;compressed_{file}&#34;)
+
+    if compress_video(file_path, output_path):
+        os.remove(file_path)
+        os.rename(output_path, file_path)
+        print(f&#34;✅ Successfully compressed {file} (Original: {file_size_mb:.2f} MB)&#34;)
+
+</code></pre>
+<h3 id="function-to-scan-and-process-videos-in-a-folder">Function to scan and process videos in a folder</h3>
+<p>def process_videos(source_directory): batch = []</p>
+<pre><code>for root, _, files in os.walk(source_directory):
+    for file in files:
+        if file.lower().endswith(&#34;.mp4&#34;):
+            batch.append(file)
+            if len(batch) &gt;= BATCH_SIZE:
+                print(f&#34;🔄 Processing batch of {BATCH_SIZE} videos in {root}...&#34;)
+                process_batch(batch, root)
+                batch = []
+                print(f&#34;⏸️ Pausing for {PAUSE_DURATION} seconds...&#34;)
+                time.sleep(PAUSE_DURATION)
+
+    if batch:
+        print(f&#34;🔄 Processing remaining {len(batch)} videos in {root}...&#34;)
+        process_batch(batch, root)
+        batch = []
+
+</code></pre>
+<h3 id="main-function">Main function</h3>
+<p>def main(): source_directory = input(&#34;Enter the path to the folder with videos: &#34;).strip() if not os.path.isdir(source_directory): print(&#34;❌ Source directory does not exist.&#34;) return</p>
+<pre><code>process_videos(source_directory)
+print(&#34;🎉 All videos processed successfully!&#34;)
+
+</code></pre>
+<p>if  <strong>name</strong>  == &#34; <strong>main</strong> &#34;: main()</p>
+<hr>
+<h4 id="assistant-4">Assistant</h4>
+<p><strong>Thought for 0 seconds</strong>
+The server is busy. Please try again later.</p>

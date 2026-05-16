@@ -1,0 +1,221 @@
+<h3 id="gemini-storybook-downloader">Gemini storybook downloader</h3>
+<h6 id="you">You:</h6>
+<p>create a script or code that will download my gemini storybook creations.. ex <a href="https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0">https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0</a> | <a href="https://g.co/gemini/share/7cccd1321c77">https://g.co/gemini/share/7cccd1321c77</a> <a href="https://g.co/gemini/share/80cf6680b6eb">https://g.co/gemini/share/80cf6680b6eb</a></p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>Here you go, Steven — a ready-to-run macOS-friendly  <strong>Gemini Storybook Downloader</strong>  that renders each share page (Chromium via Playwright) and saves:</p>
+<ul>
+<li>page.html (fully rendered)</li>
+<li>text.md (extracted readable text)</li>
+<li>metadata.json (title, URL, embedded JSON blobs)</li>
+<li>assets/ (images/video/audio) + manifest.csv
+<strong>Download the package:</strong>
+Download the ZIP</li>
+</ul>
+<h5 id="quick-start-macos">Quick start (macOS)</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># unzip and cd into folder
+unzip gemini_storybook_downloader.zip &amp;&amp; cd gemini_storybook_downloader
+
+# (recommended) create a venv
+python3 -m venv .venv
+source .venv/bin/activate
+
+# install deps and chromium for Playwright
+pip install -r requirements.txt
+playwright install chromium
+
+# put your links in urls.txt (already includes your three)
+# run:
+python gemini_storybook_downloader.py --file urls.txt
+
+# or pass links directly:
+python gemini_storybook_downloader.py https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0 https://g.co/gemini/share/7cccd1321c77 https://g.co/gemini/share/80cf6680b6eb
+
+</code></pre>
+<h5 id="what-it-grabs">What it grabs</h5>
+<ul>
+<li>Assets from <img>, <video>, <audio>, <source>, OpenGraph/Twitter meta images, and common CSS background URLs (no duplicate files; content-hash based).</audio></video></li>
+<li>Visible page text and any application/ld+json blocks or common bootstrap objects it finds on window.</li>
+</ul>
+<h5 id="output-layout">Output layout</h5>
+<pre><code>downloads/
+  &lt;sanitized-title-or-id&gt;/
+    page.html
+    text.md
+    metadata.json
+    assets/
+      image_001.jpg …
+      video_001.mp4 …
+      audio_001.mp3 …
+    manifest.csv
+
+</code></pre>
+<h5 id="notes-tips">Notes &amp; tips</h5>
+<ul>
+<li>Works with  <strong>public</strong>  Gemini share links (like the ones you sent). If a page requires sign-in, it’ll likely save a sign-in page instead.</li>
+<li>If Google serves images via srcset, the script expands those and downloads the concrete URLs.</li>
+<li>Re-runs won’t re-download identical files (hash-based dedupe).
+If you want this turned into a small GUI app or need it to auto-rename folders using story titles + timestamps, say the word and I’ll bake it in.</li>
+</ul>
+<h6 id="you-2">You:</h6>
+<p>python gemini_storybook_downloader.py --file urls.txt                                               ‹git:main ✘› 20:40.35 Thu Sep 11 2025 &gt;&gt;&gt;
+[error] Failed to download <a href="https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0">https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/7cccd1321c77">https://g.co/gemini/share/7cccd1321c77</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/80cf6680b6eb">https://g.co/gemini/share/80cf6680b6eb</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/5b69febb3d3f">https://g.co/gemini/share/5b69febb3d3f</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/401484a82ed6">https://g.co/gemini/share/401484a82ed6</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/3e30146b8c5c">https://g.co/gemini/share/3e30146b8c5c</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ [error] Failed to download <a href="https://g.co/gemini/share/e9dda390e2a4">https://g.co/gemini/share/e9dda390e2a4</a>: BrowserType.launch: Executable doesn&#39;t exist at /Users/steven/Library/Caches/ms-playwright/chromium_headless_shell-1148/chrome-mac/headless_shell ╔════════════════════════════════════════════════════════════╗ ║ Looks like Playwright was just installed or updated.       ║ ║ Please run the following command to download new browsers: ║ ║                                                            ║ ║     playwright install                                     ║ ║                                                            ║ ║ &lt;3 Playwright Team                                         ║ ╚════════════════════════════════════════════════════════════╝ (analytics) steven ~/Documents/python/gemini_storybook_downloader on git:main x [20:40:54] $                                                                                                     ‹git:main ✘› 20:40.54 Thu Sep 11 2025 &gt;&gt;&gt;</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>Great catch — that error means Chromium for Playwright isn’t installed on your Mac yet (or its cache got nuked). I shipped you an upgraded script that auto-installs the browser if it’s missing and adds a one-shot --install flag.
+<strong>Grab v2:</strong>
+Download gemini_storybook_downloader_v2.zip</p>
+<h5 id="fast-fix-your-current-folder">Fast fix (your current folder)</h5>
+<p>If you want to fix your existing checkout without re-downloading:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># make sure your venv is active
+source .venv/bin/activate  # or the env you used
+
+# install the browser runtime
+playwright install chromium
+# if that still errors, clear the cache then reinstall:
+rm -rf ~/Library/Caches/ms-playwright
+playwright install chromium
+
+</code></pre>
+<h5 id="using-the-improved-package">Using the improved package</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">unzip gemini_storybook_downloader_v2.zip
+cd gemini_storybook_downloader_v2
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+
+# Option A: pre-install browsers (one-time)
+python gemini_storybook_downloader.py --install
+
+# Option B: just run; it will auto-install if missing, then retry
+python gemini_storybook_downloader.py --file urls.txt
+# or pass links directly:
+python gemini_storybook_downloader.py https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0 https://g.co/gemini/share/7cccd1321c77 https://g.co/gemini/share/80cf6680b6eb
+
+</code></pre>
+<p>There’s also a helper script for stubborn installs:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">bash fix_playwright_mac.sh
+
+</code></pre>
+<h5 id="what-changed-in-v2">What changed in v2</h5>
+<ul>
+<li>Auto-detects “Chromium missing” and runs playwright install chromium for you, then retries once.</li>
+<li>--install flag to explicitly (re)install browsers.</li>
+<li>Clear, macOS-specific hints if it still fails (including cache path: ~/Library/Caches/ms-playwright).
+If you want me to add a --headful mode, save screenshots, or export PDFs from each story page, I can wire that in next.</li>
+</ul>
+<h6 id="you-3">You:</h6>
+<p>quiclkly redo the zip</p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>Here’s a freshly packed archive of the downloader package (v2):
+Download gemini_storybook_downloader_v2_quick.zip
+It contains:</p>
+<ul>
+<li>gemini_storybook_downloader.py (main script)</li>
+<li>README.md</li>
+<li>requirements.txt</li>
+<li>urls.txt</li>
+<li>fix_playwright_mac.sh
+You can drop this into your project folder, unzip, and run as before.</li>
+</ul>
+<h6 id="you-4">You:</h6>
+<p>python gemini_storybook_downloader.py --file urls.txt
+[info] Navigating: <a href="https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0">https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0</a> [error] Failed to download <a href="https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0">https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0</a>: Page.goto: Timeout 120000ms exceeded. Call log:</p>
+<ul>
+<li>navigating to &#34;<a href="https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0">https://gemini.google.com/gem/storybook/dd80e41b93e6a1e0</a>&#34;, waiting until &#34;networkidle&#34;
+[info] Navigating: <a href="https://g.co/gemini/share/7cccd1321c77">https://g.co/gemini/share/7cccd1321c77</a></li>
+</ul>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>Got you. I hardened the script to beat the timeout:</p>
+<ul>
+<li>Auto-accepts Google consent screens.</li>
+<li>Retries with smarter wait_until fallbacks.</li>
+<li>Lets you run headed (--headful), set a longer timeout, and spoof a normal Chrome UA.
+<strong>Download v3:</strong>
+gemini_storybook_downloader_v3.zip</li>
+</ul>
+<h5 id="try-this-command">Try this command</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># from the v3 folder with your venv active
+python gemini_storybook_downloader.py --file urls.txt --wait domcontentloaded --timeout 600000 --headful
+
+</code></pre>
+<p>If you still hit a wall:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># reinstall browsers and clear cache (macOS)
+playwright install chromium || python -m playwright install chromium
+rm -rf ~/Library/Caches/ms-playwright
+playwright install chromium
+
+</code></pre>
+<p>Want me to add PDF export or automatic screenshots of each section?</p>
+<h6 id="you-5">You:</h6>
+<p>lets create a miniforge with mamba</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>Perfect — on macOS,  <strong>Miniforge</strong>  +  <strong>Mamba</strong>  is a really smooth way to manage environments (lighter than Anaconda, faster than Conda). Here’s a step-by-step setup tailored for your system:</p>
+<hr>
+<h4 id="install-miniforge-with-mamba">🔧 Install Miniforge with Mamba</h4>
+<ol>
+<li><strong>Download Miniforge (arm64 for Apple Silicon, x86_64 for Intel Macs)</strong>
+Since you’re on  <strong>Intel macOS (x86_64)</strong> 【user memory】, grab the right installer:</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">curl -L -O https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-x86_64.sh
+
+</code></pre>
+<ol start="2">
+<li><strong>Run installer</strong> :</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">bash Miniforge3-MacOSX-x86_64.sh
+
+</code></pre>
+<ul>
+<li>Press ENTER to review license, type yes to accept.</li>
+<li>Install to ~/miniforge3 (default is fine).</li>
+<li>Let it update your shell init (.zshrc or .bashrc).</li>
+</ul>
+<ol start="3">
+<li><strong>Restart your shell</strong>  (or just source the init file):</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">source ~/miniforge3/etc/profile.d/conda.sh
+
+</code></pre>
+<ol start="4">
+<li><strong>Check that Mamba is available</strong> :</li>
+</ol>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba --version
+
+</code></pre>
+<hr>
+<h4 id="create-a-fresh-environment-with-mamba">🚀 Create a fresh environment with Mamba</h4>
+<p>Example: make an environment for your  <strong>Gemini downloader</strong>  work.</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba create -n gemini python=3.11 playwright
+
+</code></pre>
+<p>Activate it:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">mamba activate gemini
+
+</code></pre>
+<p>Install dependencies:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">pip install -r requirements.txt
+playwright install chromium
+
+</code></pre>
+<hr>
+<h4 id="why-mamba">🧩 Why Mamba?</h4>
+<ul>
+<li><strong>Much faster</strong>  dependency solver than Conda.</li>
+<li>Fully compatible with conda-forge packages (Miniforge defaults to conda-forge channel).</li>
+<li>Perfect for multiple Python/AI toolchains (e.g. gemini, alchemy, vidai).</li>
+</ul>
+<hr>
+<p>👉 Do you want me to script this into a one-liner installer (something like setup_miniforge.sh) so you can just run it and it sets up your environment with mamba prepped for the downloader?</p>

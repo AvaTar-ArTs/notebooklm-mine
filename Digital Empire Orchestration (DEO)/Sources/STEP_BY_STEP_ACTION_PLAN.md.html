@@ -1,0 +1,441 @@
+<h3 id="step-by-step-action-plan-home-directory-organization">Step-by-Step Action Plan: Home Directory Organization</h3>
+<p><strong>Created:</strong>  November 25, 2025
+<strong>Based on:</strong>  Deep Content-Aware Analysis</p>
+<hr>
+<h4 id="overview">Overview</h4>
+<p>This is a practical, step-by-step guide to organizing your home directory. Each step includes:</p>
+<ul>
+<li>What to do</li>
+<li>Why it matters</li>
+<li>How long it takes</li>
+<li>Expected outcome
+<strong>Total Estimated Time:</strong>  4-6 hours (spread over multiple sessions)</li>
+</ul>
+<hr>
+<h4 id="phase-1-security-first-critical-do-immediately">PHASE 1: SECURITY FIRST (Critical - Do Immediately)</h4>
+<h5 id="step-1-1-revoke-exposed-api-keys">Step 1.1: Revoke Exposed API Keys</h5>
+<p><strong>Time:</strong>  5 minutes
+<strong>Priority:</strong>  🔴 CRITICAL
+<strong>Actions:</strong></p>
+<ol>
+<li>Open ~/.env.d/API_AUDIT_REPORT.md</li>
+<li>Identify exposed keys:
+<ul>
+<li>GOAPI key (in git history)</li>
+<li>Old STABILITY AI key (in git history)</li>
+</ul>
+</li>
+<li>Log into each service dashboard</li>
+<li>Revoke the exposed keys</li>
+<li>Generate new keys</li>
+<li>Update your environment files with new keys</li>
+<li>Document the rotation in ~/.env.d/KEY_ROTATION_LOG.md
+<strong>Why:</strong>  Exposed keys in git history are permanent security risks
+<strong>Expected Outcome:</strong>  Exposed keys revoked, new keys active</li>
+</ol>
+<hr>
+<h5 id="step-1-2-secure-backup-files">Step 1.2: Secure Backup Files</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Priority:</strong>  🔴 CRITICAL
+<strong>Actions:</strong></p>
+<ol>
+<li>Navigate to ~/.env.d/</li>
+<li>List all backup files:</li>
+<li>Create secure archive directory:</li>
+<li>Move backup files to archive:</li>
+<li>Set restrictive permissions:</li>
+<li>Add to .gitignore if using git:
+<strong>Why:</strong>  Backup files contain real API keys and pose security risk
+<strong>Expected Outcome:</strong>  30 backup files secured in restricted archive</li>
+</ol>
+<hr>
+<h5 id="step-1-3-verify-env-d-permissions">Step 1.3: Verify .env.d Permissions</h5>
+<p><strong>Time:</strong>  2 minutes
+<strong>Priority:</strong>  🔴 CRITICAL
+<strong>Actions:</strong></p>
+<ol>
+<li>Check current permissions:</li>
+<li>Set correct permissions (600 = read/write owner only):</li>
+<li>Verify:
+<strong>Why:</strong>  Prevents unauthorized access to API keys
+<strong>Expected Outcome:</strong>  All env files have secure permissions</li>
+</ol>
+<hr>
+<h4 id="phase-2-api-key-organization-high-priority">PHASE 2: API KEY ORGANIZATION (High Priority)</h4>
+<h5 id="step-2-1-run-smart-organizer-dry-run">Step 2.1: Run Smart Organizer (Dry Run)</h5>
+<p><strong>Time:</strong>  5 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Navigate to .env.d:</li>
+<li>Run smart organizer in dry-run mode:</li>
+<li>Review the output:
+<ul>
+<li>See which services are detected</li>
+<li>Check security issues flagged</li>
+<li>Review organization plan</li>
+</ul>
+</li>
+<li>Read the report:
+<strong>Why:</strong>  Understand what changes will be made before executing
+<strong>Expected Outcome:</strong>  Report showing current state and proposed organization</li>
+</ol>
+<hr>
+<h5 id="step-2-2-execute-smart-organization">Step 2.2: Execute Smart Organization</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Review the dry-run results from Step 2.1</li>
+<li>If satisfied, run with --live flag:</li>
+<li>Verify new structure:</li>
+<li>Check that files moved correctly:
+<strong>Why:</strong>  Organizes API keys by actual service type, not just filename
+<strong>Expected Outcome:</strong>  API keys organized into: ai-services, creative-tools, analytics, automation, infrastructure</li>
+</ol>
+<hr>
+<h5 id="step-2-3-update-environment-variable-loading">Step 2.3: Update Environment Variable Loading</h5>
+<p><strong>Time:</strong>  15 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Review your shell config (~/.zshrc or ~/.bashrc)</li>
+<li>Update environment loading to use new structure:</li>
+<li>Test loading:</li>
+<li>Document the new structure in ~/.env.d/README.md
+<strong>Why:</strong>  Ensures your environment variables still load correctly
+<strong>Expected Outcome:</strong>  Environment variables load from new organized structure</li>
+</ol>
+<hr>
+<h4 id="phase-3-documentation-index-medium-priority">PHASE 3: DOCUMENTATION INDEX (Medium Priority)</h4>
+<h5 id="step-3-1-create-documentation-directory">Step 3.1: Create Documentation Directory</h5>
+<p><strong>Time:</strong>  2 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create main docs directory:</li>
+<li>Create subdirectories:
+<strong>Why:</strong>  Establishes structure for centralized documentation
+<strong>Expected Outcome:</strong>  Documentation directory structure created</li>
+</ol>
+<hr>
+<h5 id="step-3-2-run-documentation-indexer">Step 3.2: Run Documentation Indexer</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Navigate to docs directory:</li>
+<li>Run the indexer:</li>
+<li>Review the generated index:</li>
+<li>Check the JSON catalog:
+<strong>Why:</strong>  Creates searchable index of all 3,354 markdown files
+<strong>Expected Outcome:</strong>  Master index and categorized catalog of all documentation</li>
+</ol>
+<hr>
+<h5 id="step-3-3-review-and-refine-index">Step 3.3: Review and Refine Index</h5>
+<p><strong>Time:</strong>  20 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Open the index:</li>
+<li>Review categories:
+<ul>
+<li>Are projects correctly categorized?</li>
+<li>Are guides properly identified?</li>
+<li>Are references complete?</li>
+</ul>
+</li>
+<li>Manually adjust if needed:
+<ul>
+<li>Move mis-categorized files</li>
+<li>Add missing documentation</li>
+<li>Update cross-references</li>
+</ul>
+</li>
+<li>Test search functionality (if implemented)
+<strong>Why:</strong>  Ensures index accurately reflects your documentation
+<strong>Expected Outcome:</strong>  Accurate, usable documentation index</li>
+</ol>
+<hr>
+<h4 id="phase-4-html-site-organization-medium-priority">PHASE 4: HTML SITE ORGANIZATION (Medium Priority)</h4>
+<h5 id="step-4-1-analyze-html-files">Step 4.1: Analyze HTML Files</h5>
+<p><strong>Time:</strong>  15 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Run HTML analysis:</li>
+<li>Identify export files:</li>
+<li>Identify active sites:</li>
+<li>Create organization plan:
+<ul>
+<li>List active sites</li>
+<li>List export files</li>
+<li>List galleries</li>
+<li>List tools
+<strong>Why:</strong>  Understand what you have before organizing
+<strong>Expected Outcome:</strong>  Clear picture of HTML file types and purposes</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h5 id="step-4-2-archive-export-files">Step 4.2: Archive Export Files</h5>
+<p><strong>Time:</strong>  30 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create archive structure:</li>
+<li>Move conversation exports:</li>
+<li>Move portfolio exports:</li>
+<li>Compress archives:</li>
+<li>Verify:
+<strong>Why:</strong>  Removes 3,000+ export files from active workspace
+<strong>Expected Outcome:</strong>  Exports archived and compressed, active workspace cleaner</li>
+</ol>
+<hr>
+<h5 id="step-4-3-organize-active-sites">Step 4.3: Organize Active Sites</h5>
+<p><strong>Time:</strong>  45 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create site structure:</li>
+<li>Move gallery sites:</li>
+<li>Move documentation sites:</li>
+<li>Move tool sites:</li>
+<li>Update sites-navigator:
+<strong>Why:</strong>  Organizes active sites by purpose
+<strong>Expected Outcome:</strong>  Active sites organized, easy to find and maintain</li>
+</ol>
+<hr>
+<h5 id="step-4-4-update-sites-navigator">Step 4.4: Update Sites Navigator</h5>
+<p><strong>Time:</strong>  30 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Open sites-navigator data file:</li>
+<li>Add newly organized sites:
+<ul>
+<li>Add gallery sites from ~/sites/galleries/</li>
+<li>Add documentation sites from ~/sites/documentation/</li>
+<li>Add tool sites from ~/sites/tools/</li>
+</ul>
+</li>
+<li>Test navigator:</li>
+<li>Verify all sites accessible
+<strong>Why:</strong>  Single access point for all sites
+<strong>Expected Outcome:</strong>  Sites navigator includes all organized sites</li>
+</ol>
+<hr>
+<h4 id="phase-5-project-lifecycle-management-low-priority">PHASE 5: PROJECT LIFECYCLE MANAGEMENT (Low Priority)</h4>
+<h5 id="step-5-1-categorize-projects-by-status">Step 5.1: Categorize Projects by Status</h5>
+<p><strong>Time:</strong>  15 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Review workspace projects:</li>
+<li>Create lifecycle directories:</li>
+<li>Move projects by completion %:</li>
+<li>Update workspace README:
+<strong>Why:</strong>  Clear project status helps prioritize work
+<strong>Expected Outcome:</strong>  Projects organized by lifecycle stage</li>
+</ol>
+<hr>
+<h5 id="step-5-2-map-project-dependencies">Step 5.2: Map Project Dependencies</h5>
+<p><strong>Time:</strong>  20 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create dependency mapping file:</li>
+<li>For each project, document:
+<ul>
+<li>Which API keys it uses</li>
+<li>Which other projects it depends on</li>
+<li>Which tools it requires</li>
+<li>Documentation locations</li>
+</ul>
+</li>
+<li>Example format:</li>
+<li>Review and update regularly
+<strong>Why:</strong>  Understand project relationships and resource needs
+<strong>Expected Outcome:</strong>  Clear dependency map for all projects</li>
+</ol>
+<hr>
+<h5 id="step-5-3-create-project-dashboard">Step 5.3: Create Project Dashboard</h5>
+<p><strong>Time:</strong>  30 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create dashboard script:</li>
+<li>Script should show:
+<ul>
+<li>Project name</li>
+<li>Completion %</li>
+<li>Status (production/development/incubating)</li>
+<li>Dependencies</li>
+<li>Next steps</li>
+<li>Revenue potential</li>
+</ul>
+</li>
+<li>Run dashboard:</li>
+<li>Schedule regular reviews (weekly)
+<strong>Why:</strong>  Visual overview helps with prioritization
+<strong>Expected Outcome:</strong>  Dashboard showing all projects at a glance</li>
+</ol>
+<hr>
+<h4 id="phase-6-configuration-cleanup-low-priority">PHASE 6: CONFIGURATION CLEANUP (Low Priority)</h4>
+<h5 id="step-6-1-identify-active-configs">Step 6.1: Identify Active Configs</h5>
+<p><strong>Time:</strong>  20 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Check config modification dates:</li>
+<li>List recently modified configs:</li>
+<li>Identify unused configs:</li>
+<li>Document findings:
+<strong>Why:</strong>  Identify what&#39;s actually being used
+<strong>Expected Outcome:</strong>  List of active vs. potentially unused configs</li>
+</ol>
+<hr>
+<h5 id="step-6-2-archive-unused-configs">Step 6.2: Archive Unused Configs</h5>
+<p><strong>Time:</strong>  15 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create archive:</li>
+<li>Move old configs (carefully):</li>
+<li>Document what was archived:
+<strong>Why:</strong>  Reduces clutter, improves performance
+<strong>Expected Outcome:</strong>  Unused configs archived, active configs clear</li>
+</ol>
+<hr>
+<h4 id="phase-7-maintenance-automation-ongoing">PHASE 7: MAINTENANCE &amp; AUTOMATION (Ongoing)</h4>
+<h5 id="step-7-1-set-up-regular-audits">Step 7.1: Set Up Regular Audits</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create audit script:</li>
+<li>Script should check:
+<ul>
+<li>API key security</li>
+<li>Documentation updates</li>
+<li>Site functionality</li>
+<li>Project status</li>
+</ul>
+</li>
+<li>Schedule weekly run:
+<strong>Why:</strong>  Maintain organization over time
+<strong>Expected Outcome:</strong>  Automated weekly health checks</li>
+</ol>
+<hr>
+<h5 id="step-7-2-create-maintenance-checklist">Step 7.2: Create Maintenance Checklist</h5>
+<p><strong>Time:</strong>  10 minutes
+<strong>Actions:</strong></p>
+<ol>
+<li>Create checklist file:</li>
+<li>Include:
+<ul>
+<li>Weekly: Review new files, update indexes</li>
+<li>Monthly: Security audit, config cleanup</li>
+<li>Quarterly: Full directory analysis</li>
+</ul>
+</li>
+<li>Set reminders in calendar
+<strong>Why:</strong>  Keep system organized long-term
+<strong>Expected Outcome:</strong>  Clear maintenance schedule</li>
+</ol>
+<hr>
+<h4 id="quick-reference-command-summary">QUICK REFERENCE: Command Summary</h4>
+<h5 id="security-commands">Security Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Revoke exposed keys (manual - do in service dashboards)
+# Secure backups
+cd ~/.env.d &amp;&amp; mv *.bak archived/encrypted/ &amp;&amp; chmod 700 archived
+chmod 600 ~/.env.d/*.env &amp;&amp; chmod 700 ~/.env.d
+
+</code></pre>
+<h5 id="organization-commands">Organization Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># API keys
+cd ~/.env.d &amp;&amp; python3 smart_organize.py --live
+
+# Documentation
+mkdir -p ~/docs &amp;&amp; cd ~/docs &amp;&amp; python3 create_docs_index.py
+
+# HTML sites
+mkdir -p ~/sites/{galleries,tools,docs} ~/archives/html-exports
+# Move files as needed
+
+# Projects
+cd ~/workspace &amp;&amp; mkdir -p {production,development,incubating,archive}
+# Move projects by completion %
+
+</code></pre>
+<h5 id="verification-commands">Verification Commands</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Check security
+ls -la ~/.env.d/*.env | grep -v &#34;^-rw-------&#34;
+
+# Check organization
+tree -L 2 ~/.env.d/active
+ls -la ~/docs/
+ls -la ~/sites/
+
+</code></pre>
+<hr>
+<h4 id="progress-tracking">Progress Tracking</h4>
+<p>Use this checklist to track your progress:</p>
+<h5 id="phase-1-security">Phase 1: Security</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 1.1: Revoked exposed API keys</li>
+<li><input type="checkbox" disabled> Step 1.2: Secured backup files</li>
+<li><input type="checkbox" disabled> Step 1.3: Verified permissions</li>
+</ul>
+<h5 id="phase-2-api-organization">Phase 2: API Organization</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 2.1: Ran smart organizer (dry run)</li>
+<li><input type="checkbox" disabled> Step 2.2: Executed organization</li>
+<li><input type="checkbox" disabled> Step 2.3: Updated environment loading</li>
+</ul>
+<h5 id="phase-3-documentation">Phase 3: Documentation</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 3.1: Created docs directory</li>
+<li><input type="checkbox" disabled> Step 3.2: Ran documentation indexer</li>
+<li><input type="checkbox" disabled> Step 3.3: Reviewed and refined index</li>
+</ul>
+<h5 id="phase-4-html-sites">Phase 4: HTML Sites</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 4.1: Analyzed HTML files</li>
+<li><input type="checkbox" disabled> Step 4.2: Archived export files</li>
+<li><input type="checkbox" disabled> Step 4.3: Organized active sites</li>
+<li><input type="checkbox" disabled> Step 4.4: Updated sites navigator</li>
+</ul>
+<h5 id="phase-5-projects">Phase 5: Projects</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 5.1: Categorized by status</li>
+<li><input type="checkbox" disabled> Step 5.2: Mapped dependencies</li>
+<li><input type="checkbox" disabled> Step 5.3: Created dashboard</li>
+</ul>
+<h5 id="phase-6-configs">Phase 6: Configs</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 6.1: Identified active configs</li>
+<li><input type="checkbox" disabled> Step 6.2: Archived unused configs</li>
+</ul>
+<h5 id="phase-7-maintenance">Phase 7: Maintenance</h5>
+<ul>
+<li><input type="checkbox" disabled> Step 7.1: Set up regular audits</li>
+<li><input type="checkbox" disabled> Step 7.2: Created maintenance checklist</li>
+</ul>
+<hr>
+<h4 id="time-estimates-by-phase">Time Estimates by Phase</h4>
+<ul>
+<li><strong>Phase 1 (Security):</strong>  17 minutes - DO FIRST</li>
+<li><strong>Phase 2 (API Keys):</strong>  30 minutes</li>
+<li><strong>Phase 3 (Documentation):</strong>  32 minutes</li>
+<li><strong>Phase 4 (HTML Sites):</strong>  2 hours</li>
+<li><strong>Phase 5 (Projects):</strong>  65 minutes</li>
+<li><strong>Phase 6 (Configs):</strong>  35 minutes</li>
+<li><strong>Phase 7 (Maintenance):</strong>  20 minutes
+<strong>Total:</strong>  ~4.5 hours (can be spread over multiple days)</li>
+</ul>
+<hr>
+<h4 id="priority-order">Priority Order</h4>
+<ol>
+<li><strong>Today:</strong>  Phase 1 (Security) - 17 minutes</li>
+<li><strong>This Week:</strong>  Phase 2 (API Keys) - 30 minutes</li>
+<li><strong>This Week:</strong>  Phase 3 (Documentation) - 32 minutes</li>
+<li><strong>Next Week:</strong>  Phase 4 (HTML Sites) - 2 hours</li>
+<li><strong>Next Week:</strong>  Phase 5 (Projects) - 65 minutes</li>
+<li><strong>When Time Permits:</strong>  Phase 6 (Configs) - 35 minutes</li>
+<li><strong>Ongoing:</strong>  Phase 7 (Maintenance) - 20 minutes setup</li>
+</ol>
+<hr>
+<h4 id="notes">Notes</h4>
+<ul>
+<li><strong>Backup First:</strong>  Before making major changes, backup important files</li>
+<li><strong>Test Incrementally:</strong>  Test each phase before moving to next</li>
+<li><strong>Document Changes:</strong>  Keep notes on what you changed and why</li>
+<li><strong>Ask Questions:</strong>  If unsure about a step, review the &#34;Why&#34; section</li>
+</ul>
+<hr>
+<p><strong>Start with Phase 1 (Security) - it&#39;s critical and only takes 17 minutes!</strong></p>

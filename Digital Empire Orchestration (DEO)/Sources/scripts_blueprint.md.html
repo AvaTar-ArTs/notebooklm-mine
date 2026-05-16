@@ -1,0 +1,894 @@
+<h3 id="project-blueprint">Project Blueprint</h3>
+<ul>
+<li>Root: /Users/steven/scripts</li>
+<li>Generated: 2025-12-04 11:35:11</li>
+<li>Preset: ai</li>
+<li>LLM mode: summary</li>
+<li>Estimated tokens (prompt): 5997</li>
+</ul>
+<h4 id="directory-tree">Directory Tree</h4>
+<pre><code>/Users/steven/scripts
+|-- .grok
+|   `-- settings.json
+|-- .history
+|   |-- image-processing
+|   |   |-- 300dpi_20250803031352.sh
+|   |   `-- 300dpi_20251203221059.sh
+|   |-- transcription
+|   |   |-- mp3_batch_20251105162624.sh
+|   |   |-- mp3_batch_20251203221321.sh
+|   |   |-- mp3_batch_20251203221325.sh
+|   |   |-- mp3_batch_20251203221620.sh
+|   |   |-- mp3_batch_20251203221627.sh
+|   |   |-- mp3_batch_20251203221852.sh
+|   |   |-- mp3_batch_20251203222013.sh
+|   |   |-- mp3_batch_20251203222016.sh
+|   |   `-- mp3_batch_20251203222118.sh
+|   |-- trans_20251203222355.sh
+|   |-- trans_20251203222406.sh
+|   `-- trans_20251203222421.sh
+|-- analysis
+|   |-- __init__.py
+|   |-- ACTIONABLE_SUGGESTIONS.md
+|   |-- analysis_launcher.sh
+|   |-- ANALYSIS_REPORT.md
+|   |-- analyze-prompt-copy.sh
+|   |-- analyze-prompt.sh
+|   |-- analyze_local_dirs.sh
+|   |-- batch_content_analyzer.py
+|   |-- carbon_image_analyze_optimize.sh
+|   |-- COMPLETE_HANDOFF_DOCUMENT.md
+|   |-- comprehensive_files_to_remove.csv
+|   |-- content_based_duplicate_analyzer.py
+|   |-- content_based_duplicates_to_remove.csv
+|   |-- duplicate_removal_analyzer.py
+|   |-- enhanced_duplicate_finder.py
+|   |-- files_to_remove.csv
+|   |-- generate_removal_scripts.py
+|   |-- merge_analysis_results.py
+|   |-- merged_analysis_results.csv
+|   |-- MERGED_ANALYSIS_SUMMARY.md
+|   |-- PYTHON_CODEBASE_ANALYSIS_HANDOFF.md
+|   |-- QUICK_START.md
+|   |-- README.md
+|   |-- remove_phase1_safe.sh
+|   |-- remove_phase2_review.sh
+|   |-- run_multi_analysis.sh
+|   |-- RUN_ULTRA_DEEP_ANALYSIS.sh
+|   |-- run_volume_analysis_batch.sh
+|   `-- signatures_cache.json
+|-- api-operations
+|   |-- APPLY_STYLES_AND_IMPROVEMENTS.sh
+|   |-- debug_moving_files.sh
+|   |-- downs.sh
+|   |-- grok_menu.sh
+|   |-- ollama_menu.sh
+|   |-- ollama_prompt.sh
+|   |-- opentabs.sh
+|   |-- RUN_ALL_PROJECTS.sh
+|   |-- RUN_STATIC_SERVER.sh
+|   |-- start-mobile.sh
+|   |-- start_caddy.sh
+|   |-- start_minimal.sh
+|   `-- start_postgres.sh
+|-- audio-processing
+|   |-- avatararts.sh
+|   |-- backup-all.sh
+|   |-- generate_csv.sh
+|   |-- migration_script.sh
+|   |-- run_split_examples.sh
+|   `-- sort-bak.sh
+|-- batch-processing
+|   `-- create_structure.sh
+|-- cleanup
+|   |-- cleanup.sh
+|   |-- cleanup_system.sh
+|   `-- updater.sh
+|-- database
+|   `-- update.sh
+|-- deployment
+|   |-- deploy.sh
+|   `-- deploy_quantumforgelabs.sh
+|-- file-organization
+|   |-- auto.sh
+|   |-- business_consolidation.sh
+|   |-- clean_directory_names.sh
+|   |-- cleanup_conda_envs.sh
+|   |-- cleanup_duplicates.sh
+|   |-- Documents-cleanup.sh
+|   |-- o250.sh
+|   |-- preview_renames.sh
+|   |-- rename_10_targeted.sh
+|   |-- rename_first_10.sh
+|   |-- rename_x27_directories.sh
+|   |-- search_projects.sh
+|   |-- test_rename_10.sh
+|   |-- track_move.sh
+|   `-- zshrc_performance_analyzer.sh
+|-- git-operations
+|   |-- deploy-to-github.sh
+|   |-- deploy-to-github_20251023210156.sh
+|   |-- ml_models_setup.sh
+|   |-- oh-my-zsh.sh
+|   `-- setup_env.sh
+|-- gol-ia-newq
+|   `-- nevets
+|       `-- sresU
+|           |-- openai-2025-12-04T03-27-24.078Z-abc0bd1a.json
+|           |-- openai-2025-12-04T03-27-26.681Z-63784d82.json
+|           |-- openai-2025-12-04T03-27-29.384Z-0277d1cb.json
+|           |-- openai-2025-12-04T03-27-32.270Z-e725d916.json
+|           |-- openai-2025-12-04T03-27-34.188Z-e6820694.json
+|           |-- openai-2025-12-04T03-27-36.291Z-ab1e9e0f.json
+|           |-- openai-2025-12-04T03-27-42.356Z-63131a45.json
+|           |-- openai-2025-12-04T03-28-01.696Z-543a9c2b.json
+|           |-- openai-2025-12-04T03-28-05.723Z-2411c0e8.json
+|           |-- openai-2025-12-04T03-28-12.519Z-933d8d04.json
+|           |-- openai-2025-12-04T03-28-24.485Z-36516fca.json
+|           |-- openai-2025-12-04T03-28-44.090Z-005b3690.json
+|           |-- openai-2025-12-04T03-28-46.859Z-37f5c481.json
+|           |-- openai-2025-12-04T03-29-09.243Z-a292766a.json
+|           |-- openai-2025-12-04T03-29-12.502Z-3dbc393e.json
+|           |-- openai-2025-12-04T03-29-25.381Z-89e1cd7b.json
+|           |-- openai-2025-12-04T03-32-49.755Z-c0050b0a.json
+|           |-- openai-2025-12-04T03-32-55.806Z-03acf2ec.json
+|           `-- openai-2025-12-04T04-41-05.806Z-554027dc.json
+|-- image-optimization
+|   |-- compare-pdfs.sh
+|   `-- zshrc_manager.sh
+|-- image-processing
+|   |-- 300dpi.sh
+|   |-- AVATARARTS_RESTRUCTURING_MASTER.sh
+|   |-- convert.sh
+|   |-- convert_to_mp3.sh
+|   |-- CONVERT_TO_STATIC_HTML.sh
+|   |-- convert_webp_to_jpeg.sh
+|   |-- download_new_files.sh
+|   |-- img-removebg.sh
+|   |-- mp3tomp4 2.sh
+|   |-- png.sh
+|   |-- purge_launchctl_overrides_delta.sh
+|   |-- readpdf.sh
+|   |-- run.sh
+|   |-- set-dpi.sh
+|   |-- SETUP_ALL_PROJECTS_WITH_STYLES.sh
+|   |-- sortD.sh
+|   |-- upscaler.sh
+|   |-- web.sh
+|   |-- webm_to_mp3.sh
+|   |-- webp_to_jpeg.sh
+|   `-- xvif-to-jpg.sh
+|-- merge
+|   |-- __init__.py
+|   |-- consolidate_all.py
+|   |-- consolidate_images.sh
+|   |-- consolidate_projects_20251106_121031.sh
+|   |-- intelligent_merge.py
+|   |-- merge_all_data.py
+|   |-- merge_diff.sh
+|   |-- merge_diff_1.sh
+|   `-- merge_similar_markdown.sh
+|-- MiniForge-Setup-Optimize-script
+|   |-- activate.sh
+|   |-- ai-voice-agents.yml
+|   |-- auto_activate.sh
+|   |-- automation-master.yml
+|   |-- content-generation.yml
+|   |-- data-analysis.yml
+|   |-- manage_envs.sh
+|   |-- QUICK_REFERENCE.md
+|   |-- README.md
+|   |-- setup_all_envs.sh
+|   `-- web-scraping.yml
+|-- monitoring
+|   |-- activate.fish
+|   |-- AVATARARTS_RESTRUCTURE_VERIFY.sh
+|   |-- check-performance.sh
+|   |-- check_env_keys.sh
+|   |-- MASTER_ORGANIZATION_SCRIPT.sh
+|   |-- setup-cleanconnect.sh
+|   |-- sip_disk_repair.sh
+|   `-- up.sh
+|-- organize
+|   |-- __init__.py
+|   |-- compare_files.sh
+|   |-- debug_moving_files.sh
+|   |-- directory_rename_plan.csv
+|   |-- duplicates-to-csv.sh
+|   |-- organize brew:python.sh
+|   |-- quick_scan_key_files.sh
+|   |-- rename_files.sh
+|   |-- rename_plan.csv
+|   |-- sortD.sh
+|   `-- sorty.sh
+|-- remove-bg-cli
+|   |-- .circleci
+|   |   `-- config.yml
+|   |-- .gitignore
+|   |-- .tool-versions
+|   `-- package-lock.json
+|-- setup
+|   |-- 150file-download-limit.sh
+|   |-- api-setup
+|   |-- audit_python_project.sh
+|   |-- Automator_RunShellScript_example.zsh
+|   |-- carbon-batch.sh
+|   |-- check-update.sh
+|   |-- fixer.sh
+|   |-- grok_integration.sh
+|   |-- list.sh
+|   |-- lvl.sh
+|   |-- mac_analyze_report.sh
+|   |-- manage-extensions.sh
+|   |-- setup-ai-apis.sh
+|   |-- setup-bun.sh
+|   |-- setup-yarn.sh
+|   |-- SETUP_ALL_PROJECTS.sh
+|   |-- update_enhanced.sh
+|   |-- updater-pro.sh
+|   `-- updater.sh
+|-- transcription
+|   |-- mp3_batch.sh
+|   |-- mp4-txt.sh
+|   |-- mp4-txt_1.sh
+|   `-- transcribe.sh
+|-- utility
+|   |-- analyze_folder_contents.sh
+|   |-- combine.sh
+|   |-- content_aware_rename.sh
+|   |-- content_quality_analyzer.sh
+|   |-- CREATE_ROOT_WEBSITE_STRUCTURE.sh
+|   |-- create_venv.sh
+|   |-- dev.sh
+|   |-- down.sh
+|   |-- fix.sh
+|   |-- gallery_batch_process.sh
+|   |-- INTEGRATE_STYLES_INTO_PROJECTS.sh
+|   |-- list_packages.sh
+|   |-- mac_diag.sh
+|   |-- model_picker.sh
+|   |-- npx-wrapper.sh
+|   |-- package_info.sh
+|   |-- professional_format_automation.sh
+|   |-- reboot2.sh
+|   |-- recovery.sh
+|   |-- revert_documents_organization.sh
+|   |-- run_update.sh
+|   |-- search_files.sh
+|   |-- setup_gainesville_site.sh
+|   |-- sftp_sync.sh
+|   |-- simple_content_analyzer.sh
+|   |-- snapshot-zsh-1761270620393-q6ec2c.sh
+|   |-- steven_website_generator.sh
+|   |-- stop.sh
+|   `-- upvid.sh
+|-- utils
+|   |-- __init__.py
+|   |-- clipboard_fuzzy_search.sh
+|   |-- open_clipboard_navigation.sh
+|   |-- search_helpers.sh
+|   `-- trans.sh
+|-- youtube-csv
+|   `-- youtube_videos.csv
+|-- youtube-download
+|   |-- analyze_drive_content.sh
+|   |-- automated_cleanup.sh
+|   |-- batch_drive_analysis.sh
+|   |-- cleanup_app_integration.sh
+|   |-- complete_content_aware_rename.sh
+|   |-- complete_content_aware_rename_fixed.sh
+|   |-- comprehensive_content_aware_rename.sh
+|   |-- compress_videos.sh
+|   |-- convert_to_mp3s.sh
+|   |-- create_cleanup_csv.sh
+|   |-- disk_cleanup_analysis.sh
+|   |-- enhanced_disk_cleanup.sh
+|   |-- execute_all_content_aware_rename.sh
+|   |-- execute_all_content_aware_rename_fixed.sh
+|   |-- info.sh
+|   |-- init_spend_analysis.sh
+|   |-- install_miniforge_default.sh
+|   |-- merge_and_organize_drives.sh
+|   |-- mp3toMp4.sh
+|   |-- organize_documents.sh
+|   |-- recursive_content_aware_rename.sh
+|   |-- safe_recursive_rename.sh
+|   |-- seo_optimization_automation.sh
+|   |-- setup-mamba.sh
+|   |-- setup_project.sh
+|   |-- shorty.sh
+|   |-- upscale-mp4.sh
+|   |-- upshort.sh
+|   |-- webm-mp3.sh
+|   |-- wifi-optimize.sh
+|   `-- wifiscan.sh
+|-- advanced_png_optimize.sh
+|-- AI Content Automation with Make-setup_automation.sh
+|-- ai_menu_simple.sh
+|-- ai_unified_menu.sh
+|-- archive_etsy.sh
+|-- audio_metadata.csv
+|-- audio_metadata_csv.sh
+|-- audio_metadata_with_lufs.sh
+|-- autoclean.sh
+|-- back-clean.sh
+|-- backup_mysql.sh
+|-- backup_pgsql.sh
+|-- backup_rsnapshot_cvsroot.sh
+|-- batch_optimize.sh
+|-- bootstrap.sh
+|-- bulk_download.sh
+|-- carbon-automation.sh
+|-- ChatGPT Exporter-2.29.1.user.js
+|-- ChatGPT_Exporter-2.29.1.user.js
+|-- ChatGPT_Exporterd.js
+|-- ChatGPT_Exporters.js
+|-- ChatGPT_Markdown_-1.2.user.js
+|-- check-api-keys.sh
+|-- check_all_package_conflicts.sh
+|-- check_quicklook_conflicts.sh
+|-- cleanimg.sh
+|-- cleanup_archive_node_modules.sh
+|-- cleanup_carbon_images.sh
+|-- cleanup_git.sh
+|-- cleanup_home.sh
+|-- cleanup_local_dirs.sh
+|-- cleanup_safe.sh
+|-- cleanup_script_20251106_120915.sh
+|-- combiner_1.py
+|-- configure_python_default.sh
+|-- CONTEXT7_QUICK_START.md
+|-- convert_to_webp.sh
+|-- convert_webm_to_mp3.sh
+|-- convert_webp_advanced.sh
+|-- copy_content.sh
+|-- DeepSeek_Chat_Export_2.user.js
+|-- enhanced-chat-exporter.js
+|-- enhanced_cleanup.sh
+|-- Enhanced_Grok_Export_v2.4-2.4.0.user.js
+|-- Export_ChatGPT-Gemini-Grok_conversations_as_Markdown-1.1.1.user.js
+|-- fill_api_keys.sh
+|-- fix-python.sh
+|-- fix_package_conflicts.sh
+|-- fix_quicklook_conflicts.sh
+|-- fix_ts_content_type.sh
+|-- fix_ts_quicklook.sh
+|-- fix_ts_quicklook_final.sh
+|-- fix_zip_preview.sh
+|-- gpt-to-obsidian.js
+|-- grok-interactive.sh
+|-- Grok3_Markdown_-1.01.user.js
+|-- IMPROVEMENTS_MADE.md
+|-- install.sh
+|-- install_dependencies.sh
+|-- install_embeddings.sh
+|-- install_general.sh
+|-- install_reasoning.sh
+|-- install_safety.sh
+|-- install_vision.sh
+|-- launch_automation.sh
+|-- library_cleanup.sh
+|-- LinkedIn_Assessment_Assistant.user.js
+|-- linkedIn_learning_video_download.user.js
+|-- Lyra Exporter Fetch-7.5.user.js
+|-- make_cvs_snapshot.sh
+|-- master_optimize.sh
+|-- Miniforge3-Darwin-x86_64.sh
+|-- move_20230120024314.sh
+|-- mydeepseek-export-userscript.js
+|-- myGrok_Enhanced_Export_v3.0-3.0.0.user.js
+|-- mysqlbackup.pl
+|-- npx-wrapper.sh
+|-- ollama_install.sh
+|-- ollama_main_only.sh
+|-- ollama_menu.sh
+|-- ollama_menu_1.sh
+|-- ollama_setup_light.sh
+|-- open_archive.sh
+|-- optimize_pngs.sh
+|-- ORGANIZATION_SUMMARY.md
+|-- package_manager_cleanup.sh
+|-- perplexity-export.js
+|-- process_music copy.sh
+|-- process_music.sh
+|-- process_music2.sh
+|-- pythonVS.sh
+|-- QUICK_FIX_COMMANDS.sh
+|-- README.md
+|-- regenerate_carbon.sh
+|-- rsnapreport.pl
+|-- rsnapshot-diff.pl
+|-- rsnapshot_if_mounted.sh
+|-- rsync-downloader.sh
+|-- run.sh
+|-- run_agent.sh
+|-- run_all.py
+|-- run_final_whisper_to_csv.sh
+|-- SAVED_WORK_SUMMARY.md
+|-- schedule_updates.sh
+|-- setup-api-keys-final.sh
+|-- setup-api-keys-simple.sh
+|-- setup-env-d-only.sh
+|-- setup-master-api-keys.sh
+|-- setup.sh
+|-- setup_1.sh
+|-- setup_grok.sh
+|-- setup_mcp_servers.sh
+|-- setup_python_311.sh
+|-- SETUP_X_CMD_KEYS.sh
+|-- sign_packages.sh
+|-- split_tall_images.sh
+|-- split_video_for_youtube.sh
+|-- start_analytics.sh
+|-- START_HERE.sh
+|-- test-env-d-only.sh
+|-- test_ts_quicklook.sh
+|-- tox_install_command.sh
+|-- translation_prompts.js
+|-- tshirt.sh
+|-- uninstall_coding.sh
+|-- uninstall_embeddings.sh
+|-- uninstall_general.sh
+|-- uninstall_reasoning.sh
+|-- uninstall_safety.sh
+|-- uninstall_vision.sh
+|-- universal_ai_exporter2.js
+|-- upload.sh
+|-- upscale.sh
+|-- webm-mp3.sh
+|-- ZSH_MCP_SETUP_COMPLETE.md
+|-- zshrc_audit.sh
+|-- zshrc_config_answers.md
+|-- zshrc_debug_questions.sh
+|-- zshrc_fixes_summary.md
+`-- zshrc_quick_fix.sh
+
+</code></pre>
+<h4 id="file-contents">File Contents</h4>
+<h5 id="file-grok-settings-json">File: .grok/settings.json</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- {
+-   &#34;model&#34;: &#34;grok-code-fast-1&#34;
+- }
+
+</code></pre>
+<h5 id="file-history-image-processing-300dpi_20250803031352-sh">File: .history/image-processing/300dpi_20250803031352.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/bin/bash
+- # Function to convert and set DPI for images
+- convert_and_set_dpi() {
+-     local input_file=&#34;$1&#34;
+-     local output_file=&#34;$2&#34;
+-     local format=&#34;$3&#34;
+-     # Use ImageMagick&#39;s convert tool to process the image
+-     convert &#34;$input_file&#34; -density 300 &#34;$output_file&#34;
+-     echo &#34;Converted $input_file to $output_file with DPI set to 300&#34;
+- }
+- # Directories to process
+- directories=(
+-     &#34;/Users/steven/Pictures/etsy&#34;
+- )
+- # Loop through each directory
+- for dir in &#34;${directories[@]}&#34;; do
+-     echo &#34;Processing directory: $dir&#34;
+-     # Find and process .webp and .tiff files
+-     find &#34;$dir&#34; -type f \( -iname &#34;*.webp&#34; -o -iname &#34;*.tiff&#34; -o -iname 
+- &#34;*.tif&#34; \) | while read -r file; do
+-         # Check file size (in bytes)
+-         file_size=$(stat -c%s &#34;$file&#34;)
+-         max_size=$((8 * 1024 * 1024)) # 8 MB in bytes
+-         if (( file_size &gt; max_size )); then
+-             echo &#34;Skipping $file due to file size &gt; 8MB&#34;
+-             continue
+-         fi
+-         # Determine the output file format and name
+-         if [[ &#34;$file&#34; == *.webp ]]; then
+-             output_file=&#34;${file%.*}.jpg&#34;
+-             format=&#34;JPEG&#34;
+-         else
+-             output_file=&#34;${file%.*}.png&#34;
+
+</code></pre>
+<h5 id="file-history-transcription-mp3_batch_20251105162624-sh">File: .history/transcription/mp3_batch_20251105162624.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/usr/bin/env bash
+- #
+- # Batch MP3/Audio Transcription Wrapper
+- # Uses: ~/Documents/pythons/transcribe/ pipeline
+- #
+- # Activate transcribe environment
+- eval &#34;$(mamba shell.bash hook)&#34;
+- mamba activate transcribe
+- export KMP_DUPLICATE_LIB_OK=TRUE
+- # Load API keys
+- source ~/.env.d/loader.sh audio-music 2&gt;/dev/null
+- # Prompt for source directory (with default)
+- read -e -p &#34;Enter source media directory [default: /Users/steven/Music/nocTurneMeLoDieS/Singles]: &#34; INPUT_DIR
+- INPUT_DIR=&#34;${INPUT_DIR:-/Users/steven/Music/nocTurneMeLoDieS/Singles}&#34;
+- echo &#34;🎵 Batch Transcription&#34;
+- echo &#34;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#34;
+- echo &#34;Directory: $INPUT_DIR&#34;
+- echo &#34;Using: Whisper base model&#34;
+- echo &#34;&#34;
+- # Run Python transcription script
+- cd ~/Documents/pythons/transcribe
+- python transcribe-analyze-local.py --dir &#34;$INPUT_DIR&#34; --whisper base
+- echo &#34;&#34;
+- echo &#34;✅ Batch transcription complete!&#34;
+- echo &#34;📁 Output: $INPUT_DIR/transcripts/ and $INPUT_DIR/analysis/&#34;
+
+</code></pre>
+<h5 id="file-history-trans_20251203222355-sh">File: .history/trans_20251203222355.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/usr/bin/env bash
+- #
+- # 🎬 Universal Media Transcription &amp; Analysis
+- # Supports: MP4, MP3, M4A, WAV, AAC, FLAC, OGG, WEBM, MOV, AVI, MKV
+- # Uses: Whisper + GPT-4o-mini for transcription &amp; analysis
+- #
+- set -e
+- # Activate transcribe environment
+- eval &#34;$(mamba shell.bash hook 2&gt;/dev/null)&#34; || true
+- mamba activate transcribe 2&gt;/dev/null || true
+- export KMP_DUPLICATE_LIB_OK=TRUE
+- # Load API keys
+- source ~/.env.d/loader.sh audio-music 2&gt;/dev/null || true
+- # Prompt for source directory
+- read -e -p &#34;📁 Enter media directory [default: /Users/steven/Movies/project2025/Media]: &#34; MEDIA_DIR
+- MEDIA_DIR=&#34;${MEDIA_DIR:-/Users/steven/Movies/project2025/Media}&#34;
+- # Check if directory exists
+- if [ ! -d &#34;$MEDIA_DIR&#34; ]; then
+-     echo &#34;❌ Directory not found: $MEDIA_DIR&#34;
+-     exit 1
+- fi
+- echo &#34;&#34;
+- echo &#34;🎬 Universal Media Transcription &amp; Analysis&#34;
+- echo &#34;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#34;
+- echo &#34;📁 Directory: $MEDIA_DIR&#34;
+- echo &#34;🎤 Whisper: base model (local)&#34;
+- echo &#34;🤖 Analysis: GPT-4o-mini (OpenAI)&#34;
+- echo &#34;━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━&#34;
+- echo &#34;&#34;
+- # Supported media formats
+- MEDIA_EXTENSIONS=(&#34;mp4&#34; &#34;mp3&#34; &#34;m4a&#34; &#34;wav&#34; &#34;aac&#34; &#34;flac&#34; &#34;ogg&#34; &#34;webm&#34; &#34;mov&#34; &#34;avi&#34; &#34;mkv&#34;)
+- # Count total files
+
+</code></pre>
+<h5 id="file-analysis-actionable_suggestions-md">File: analysis/ACTIONABLE_SUGGESTIONS.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # 🎯 Actionable Suggestions for Duplicate Removal
+- ## 📊 Analysis Summary
+- ## ✅ PHASE 1: IMMEDIATE REMOVAL (10 files)
+- ### 🟢 SAFE TO REMOVE - Both Methods Agree, Very High Confidence
+- # Create backup first
+- # Files to remove (with backup)
+- ## 🔍 PHASE 2: QUICK REVIEW THEN REMOVE (12 files)
+- ### 🟡 REVIEW RECOMMENDED - Both Methods Agree, High Confidence
+- # Review these files before removal
+- # Quick review script
+
+</code></pre>
+<h5 id="file-analysis-analysis_launcher-sh">File: analysis/analysis_launcher.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/bin/bash
+- # Quick Analysis Utility Script
+- # Provides shortcuts for common analysis tasks
+- SCRIPT_DIR=&#34;$(cd &#34;$(dirname &#34;${BASH_SOURCE[0]}&#34;)&#34; &amp;&amp; pwd)&#34;
+- ANALYZER=&#34;$SCRIPT_DIR/fluid_adaptive_analyzer.py&#34;
+- MULTI_ANALYZER=&#34;$SCRIPT_DIR/analyze_multiple_dirs.py&#34;
+- # Colors
+- RED=&#39;\033[0;31m&#39;
+- GREEN=&#39;\033[0;32m&#39;
+- YELLOW=&#39;\033[1;33m&#39;
+- BLUE=&#39;\033[0;34m&#39;
+- NC=&#39;\033[0m&#39; # No Color
+- print_header() {
+-     echo -e &#34;${BLUE}╔════════════════════════════════════════╗${NC}&#34;
+-     echo -e &#34;${BLUE}║   🔍 Quick Analysis Utility            ║${NC}&#34;
+-     echo -e &#34;${BLUE}╔════════════════════════════════════════╗${NC}&#34;
+-     echo &#34;&#34;
+- }
+- print_usage() {
+-     echo &#34;Usage: analysis_launcher.sh [command] [path]&#34;
+-     echo &#34;&#34;
+-     echo &#34;Commands:&#34;
+-     echo &#34;  file &lt;path&gt;        - Analyze single file (adaptive)&#34;
+-     echo &#34;  dir &lt;path&gt;         - Analyze directory (adaptive)&#34;
+-     echo &#34;  quick &lt;path&gt;       - Quick analysis&#34;
+-     echo &#34;  deep &lt;path&gt;        - Deep analysis&#34;
+-     echo &#34;  all                - Analyze all configured directories&#34;
+-     echo &#34;  python             - Analyze ~/Documents/python&#34;
+-     echo &#34;  scripts            - Analyze ~/Documents/analyze-scripts&#34;
+-     echo &#34;  sites              - Analyze ~/ai-sites&#34;
+-     echo &#34;  current            - Analyze current directory&#34;
+-     echo &#34;  git-changed        - Analyze git changed files&#34;
+-     echo &#34;&#34;
+-     echo &#34;Examples:&#34;
+-     echo &#34;  analysis_launcher.sh file script.py&#34;
+-     echo &#34;  analysis_launcher.sh deep ~/projects/api&#34;
+
+</code></pre>
+<h5 id="file-analysis-analysis_report-md">File: analysis/ANALYSIS_REPORT.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # 📊 Python Codebase Analysis Report
+- ## Analysis of ~/pythons Directory
+- ## 📈 Executive Summary
+- ### Key Findings
+- ### Analysis Methods Comparison
+- ## 🔍 Detailed Findings
+- ### 1. Basic Pattern Matching Results (27 files)
+- ### 2. Enhanced Filename Analysis Results (122 files)
+- #### Large Groups (5+ files):
+- ### 3. Content-Based Analysis Results (54 files)
+
+</code></pre>
+<h5 id="file-analysis-analyze-prompt-copy-sh">File: analysis/analyze-prompt-copy.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- import openai
+- import os
+- import subprocess
+- from dotenv import load_dotenv
+- # Load environment variables from .env (make sure your OPENAI_API_KEY is stored here)
+- load_dotenv()
+- openai.api_key = os.getenv(&#39;OPENAI_API_KEY&#39;)
+- # Directory paths
+- VIDEO_DIR = &#34;/Users/steven/Movies/Kath&#34;  # Directory containing MP4 files
+- TRANSCRIPT_DIR = &#34;/Users/steven/Movies/Kath/transcribe&#34;  # Directory to save transcripts
+- ANALYSIS_DIR = &#34;/Users/steven/Movies/Kath/analysis&#34;  # Directory to save the analysis files
+- # Create output directories if they don&#39;t exist
+- os.makedirs(TRANSCRIPT_DIR, exist_ok=True)
+- os.makedirs(ANALYSIS_DIR, exist_ok=True)
+- # Function to split the video into sections using ffmpeg
+- def split_video_to_segments(video_path, segment_length=300):
+-     &#34;&#34;&#34;Split the video into smaller segments.&#34;&#34;&#34;
+-     video_name = os.path.splitext(os.path.basename(video_path))[0]
+-     output_dir = os.path.join(VIDEO_DIR, video_name + &#34;_segments&#34;)
+-     os.makedirs(output_dir, exist_ok=True)
+-     # Using ffmpeg to split the video into smaller segments
+-     command = [
+-         &#34;ffmpeg&#34;, &#34;-i&#34;, video_path, &#34;-c&#34;, &#34;copy&#34;, &#34;-map&#34;, &#34;0&#34;,
+-         &#34;-segment_time&#34;, str(segment_length), &#34;-f&#34;, &#34;segment&#34;, 
+-         &#34;-reset_timestamps&#34;, &#34;1&#34;, os.path.join(output_dir, video_name + &#34;_%03d.mp4&#34;)
+-     ]
+-     subprocess.run(command)
+-     # List the generated segments
+-     segments = sorted([os.path.join(output_dir, f) for f in os.listdir(output_dir) if f.endswith(&#39;.mp4&#39;)])
+-     return segments
+- # Function to transcribe video segments using Whisper
+- def transcribe_video_segment(file_path):
+-     with open(file_path, &#34;rb&#34;) as video_file:
+
+</code></pre>
+<h5 id="file-analysis-analyze_local_dirs-sh">File: analysis/analyze_local_dirs.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/bin/bash
+- # Analyze and manage .local/lib, .local/share/claude, and .local/share/cursor-agent
+- # Provides insights and cleanup recommendations
+- set -e
+- # Colors
+- RED=&#39;\033[0;31m&#39;
+- GREEN=&#39;\033[0;32m&#39;
+- YELLOW=&#39;\033[1;33m&#39;
+- BLUE=&#39;\033[0;34m&#39;
+- CYAN=&#39;\033[0;36m&#39;
+- NC=&#39;\033[0m&#39;
+- LOCAL_LIB=&#34;/Users/steven/.local/lib&#34;
+- CLAUDE_DIR=&#34;/Users/steven/.local/share/claude&#34;
+- CURSOR_AGENT_DIR=&#34;/Users/steven/.local/share/cursor-agent&#34;
+- print_header() {
+-     echo -e &#34;${CYAN}========================================${NC}&#34;
+-     echo -e &#34;  📊 ${BLUE}Local Directories Analysis${NC}&#34;
+-     echo -e &#34;${CYAN}========================================${NC}&#34;
+-     echo &#34;&#34;
+- }
+- analyze_python_lib() {
+-     echo -e &#34;${BLUE}🐍 Python Libraries Analysis${NC}&#34;
+-     echo -e &#34;${CYAN}────────────────────────────────────────${NC}&#34;
+-     if [ ! -d &#34;$LOCAL_LIB&#34; ]; then
+-         echo -e &#34;${RED}❌ Directory not found: $LOCAL_LIB${NC}&#34;
+-         return
+-     fi
+-     for pyver in python3.11 python3.12; do
+-         py_dir=&#34;$LOCAL_LIB/$pyver&#34;
+-         if [ -d &#34;$py_dir/site-packages&#34; ]; then
+-             size=$(du -sh &#34;$py_dir&#34; 2&gt;/dev/null | cut -f1)
+-             pkg_count=$(ls &#34;$py_dir/site-packages&#34; 2&gt;/dev/null | wc -l | tr -d &#39; &#39;)
+
+</code></pre>
+<h5 id="file-analysis-batch_content_analyzer-py">File: analysis/batch_content_analyzer.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: os, sys, csv, hashlib, ast, json, Path, defaultdict, Dict, List, Tuple, Set, difflib
+- classes: BatchContentAnalyzer
+- functions: main
+
+</code></pre>
+<h5 id="file-analysis-carbon_image_analyze_optimize-sh">File: analysis/carbon_image_analyze_optimize.sh</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- #!/bin/bash
+- # Carbon Images Analysis &amp; Optimization Script
+- # Intelligently analyzes and optimizes Carbon-generated code images
+- set -euo pipefail
+- # Colors for output
+- RED=&#39;\033[0;31m&#39;
+- GREEN=&#39;\033[0;32m&#39;
+- YELLOW=&#39;\033[1;33m&#39;
+- BLUE=&#39;\033[0;34m&#39;
+- PURPLE=&#39;\033[0;35m&#39;
+- CYAN=&#39;\033[0;36m&#39;
+- NC=&#39;\033[0m&#39; # No Color
+- # Directories
+- ANALYSIS_DIR=&#34;./analysis&#34;
+- OPTIMIZED_DIR=&#34;./optimized&#34;
+- REPORTS_DIR=&#34;./reports&#34;
+- # Create directories
+- mkdir -p &#34;$ANALYSIS_DIR&#34; &#34;$OPTIMIZED_DIR&#34; &#34;$REPORTS_DIR&#34;
+- LOG_FILE=&#34;$REPORTS_DIR/analysis_$(date +%Y%m%d_%H%M%S).log&#34;
+- # Function to log analysis
+- log_analysis() {
+-     echo -e &#34;$1&#34; | tee -a &#34;$LOG_FILE&#34;
+- }
+- humanize_bytes() {
+-     local bytes=$1
+-     awk -v bytes=&#34;$bytes&#34; &#39;function human(x){
+-         if (x &lt; 1024) return x &#34; B&#34;;
+-         if (x &lt; 1048576) return sprintf(&#34;%.2f KB&#34;, x/1024);
+-         if (x &lt; 1073741824) return sprintf(&#34;%.2f MB&#34;, x/1048576);
+-         return sprintf(&#34;%.2f GB&#34;, x/1073741824);
+-     } BEGIN { print human(bytes); }&#39;
+- }
+
+</code></pre>
+<h5 id="file-analysis-complete_handoff_document-md">File: analysis/COMPLETE_HANDOFF_DOCUMENT.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # 📋 Complete Handoff Document: Python Codebase Duplicate Analysis Project
+- ## 📊 Executive Summary
+- ### Project Overview
+- ### Key Achievements
+- ### Current Status
+- ## 🛠️ Tools and Scripts Created
+- ### Analysis Scripts
+- #### 1. `content_based_duplicate_analyzer.py`
+- #### 2. `enhanced_duplicate_finder.py`
+- #### 3. `duplicate_removal_analyzer.py`
+
+</code></pre>
+<h5 id="file-analysis-comprehensive_files_to_remove-csv">File: analysis/comprehensive_files_to_remove.csv</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- file_to_remove,keep_file,duplicate_type,confidence_score,confidence,reason,file_size
+- /Users/steven/pythons/riddle_1.py,/Users/steven/pythons/riddle.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,2743
+- /Users/steven/pythons/TRANSCRIBE_PYTHON_transcribe-mp3_1.py,/Users/steven/pythons/TRANSCRIBE_PYTHON_transcribe_mp3_1.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,1386
+- /Users/steven/pythons/song-process_1.py,/Users/steven/pythons/song-process.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,6953
+- /Users/steven/pythons/chat-base.py,/Users/steven/pythons/chat_base.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,552
+- /Users/steven/pythons/analyze-mp3-transcript-prompts (1).py,/Users/steven/pythons/analyze-mp3-transcript-prompts.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4830
+- /Users/steven/pythons/analyze-mp3-transcript-prompts_1.py,/Users/steven/pythons/analyze-mp3-transcript-prompts.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,5546
+- /Users/steven/pythons/analyze-mp3-transcript-prompts (1)_1.py,/Users/steven/pythons/analyze-mp3-transcript-prompts.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4830
+- /Users/steven/pythons/ask-reddit.py,/Users/steven/pythons/AskReddit.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,8727
+- /Users/steven/pythons/AskReddit_loop.py,/Users/steven/pythons/AskReddit.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4882
+- /Users/steven/pythons/askreddit-loop-1.py,/Users/steven/pythons/AskReddit.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,5409
+- /Users/steven/pythons/mp4-transcript.py,/Users/steven/pythons/mp4-trans.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,7080
+- /Users/steven/pythons/mp4-transcript2.py,/Users/steven/pythons/mp4-trans.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,6040
+- /Users/steven/pythons/mp3-4-transcribe.py,/Users/steven/pythons/mp4-trans.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,6645
+- /Users/steven/pythons/whisper-transcript.py,/Users/steven/pythons/mp4-trans.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,9095
+- /Users/steven/pythons/leonardo-convert-loop.py,/Users/steven/pythons/leonardo-convert.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,6933
+- /Users/steven/pythons/leonardo-convert-loop2.py,/Users/steven/pythons/leonardo-convert.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,7459
+- /Users/steven/pythons/resize-img.py,/Users/steven/pythons/resize.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,5901
+- /Users/steven/pythons/resize-img_1.py,/Users/steven/pythons/resize.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,5901
+- /Users/steven/pythons/suno-csv-card-html-seo1.py,/Users/steven/pythons/suno-csv-card-html-seo.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4274
+- /Users/steven/pythons/suno-csv-card-html-seo2.py,/Users/steven/pythons/suno-csv-card-html-seo.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4042
+- /Users/steven/pythons/suno-csv-card-html-seo 2.py,/Users/steven/pythons/suno-csv-card-html-seo.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4387
+- /Users/steven/pythons/suno-csv-card-html-seo1 2.py,/Users/steven/pythons/suno-csv-card-html-seo.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4262
+- /Users/steven/pythons/playlist_20221230180809.py,/Users/steven/pythons/playlist_1.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,6714
+- /Users/steven/pythons/custom-thumbnail.py,/Users/steven/pythons/custom_thumbnail.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,5668
+- /Users/steven/pythons/whispertext-combine.py,/Users/steven/pythons/whisper-combiner.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,2006
+- /Users/steven/pythons/whisper-combiner_1.py,/Users/steven/pythons/whisper-combiner.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,1944
+- /Users/steven/pythons/whispertext-combine_1.py,/Users/steven/pythons/whisper-combiner.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,1917
+- /Users/steven/pythons/fancyname_1.py,/Users/steven/pythons/fancyname.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,3341
+- /Users/steven/pythons/analyzer 1.py,/Users/steven/pythons/analyzer.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,32103
+- /Users/steven/pythons/file_analyzer.py,/Users/steven/pythons/analyzer.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,14347
+- /Users/steven/pythons/analyzer_1.py,/Users/steven/pythons/analyzer.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,31984
+- /Users/steven/pythons/main_20221230234008.py,/Users/steven/pythons/main_20221230233546.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,15833
+- /Users/steven/pythons/main_20221230223427.py,/Users/steven/pythons/main_20221230233546.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,3748
+- /Users/steven/pythons/rename_1.py,/Users/steven/pythons/rename.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,3896
+- /Users/steven/pythons/resize-skip-8below2.py,/Users/steven/pythons/resize-skip-8below.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4421
+- /Users/steven/pythons/resize-skip-8below_1.py,/Users/steven/pythons/resize-skip-8below.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4531
+- /Users/steven/pythons/sort2.py,/Users/steven/pythons/sort.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,3895
+- /Users/steven/pythons/upscale-dl 2.py,/Users/steven/pythons/upscale-dl.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,3857
+- /Users/steven/pythons/process_leonardo_20250102110258.py,/Users/steven/pythons/process_leonardo.py,same_dir_similar,1.100,High,Duplicate detected: same_dir_similar,4909
+
+</code></pre>
+<h5 id="file-analysis-content_based_duplicate_analyzer-py">File: analysis/content_based_duplicate_analyzer.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: os, sys, csv, hashlib, ast, Path, defaultdict, Dict, List, Tuple, Set, difflib
+- classes: ContentBasedDuplicateAnalyzer
+- functions: main
+
+</code></pre>
+<h5 id="file-analysis-content_based_duplicates_to_remove-csv">File: analysis/content_based_duplicates_to_remove.csv</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- file_to_remove,keep_file,similarity_score,confidence,reason,file_size,functions,classes
+- /Users/steven/pythons/resize-img_1.py,/Users/steven/pythons/resize-img.py,1.000,High,Duplicate of /Users/steven/pythons/resize-img.py,5831,11,0
+- /Users/steven/pythons/playlist_20221230180809.py,/Users/steven/pythons/playlist_1.py,1.000,High,Duplicate of /Users/steven/pythons/playlist_1.py,6714,10,0
+- /Users/steven/pythons/tools.py,/Users/steven/pythons/pythoncatorize.py,1.000,High,Duplicate of /Users/steven/pythons/pythoncatorize.py,3581,5,0
+- /Users/steven/pythons/main_20221230234008.py,/Users/steven/pythons/main_20221230233546.py,1.000,High,Duplicate of /Users/steven/pythons/main_20221230233546.py,15833,17,1
+- /Users/steven/pythons/resize-skip-8below2.py,/Users/steven/pythons/re-size_1.py,1.000,High,Duplicate of /Users/steven/pythons/re-size_1.py,4387,6,0
+- /Users/steven/pythons/transcribe.py,/Users/steven/pythons/transcribe 1.py,1.000,High,Duplicate of /Users/steven/pythons/transcribe 1.py,2526,5,0
+- /Users/steven/pythons/toc-merge.py,/Users/steven/pythons/TABLE_CONTENTS_toc-merge_1.py,1.000,High,Duplicate of /Users/steven/pythons/TABLE_CONTENTS_toc-merge_1.py,1856,3,0
+- /Users/steven/pythons/analyze-mp3-transcript-prompts (1)_1.py,/Users/steven/pythons/analyze-mp3-transcript-prompts (1).py,1.000,High,Duplicate of /Users/steven/pythons/analyze-mp3-transcript-prompts (1).py,4830,4,0
+- /Users/steven/pythons/model-evaluation-evaluate.py,/Users/steven/pythons/evaluate.py,0.999,High,Duplicate of /Users/steven/pythons/evaluate.py,10837,8,0
+- /Users/steven/pythons/analyze 1_1.py,/Users/steven/pythons/analyze 1.py,0.998,High,Duplicate of /Users/steven/pythons/analyze 1.py,9920,7,0
+- /Users/steven/pythons/analyze_user_dirs_parent_folders.py,/Users/steven/pythons/analyze_parent_folders.py,0.998,High,Duplicate of /Users/steven/pythons/analyze_parent_folders.py,1681,1,0
+- /Users/steven/pythons/quantum_media_processor_1.py,/Users/steven/pythons/quantum_media_processor.py,0.998,High,Duplicate of /Users/steven/pythons/quantum_media_processor.py,1409,3,1
+- /Users/steven/pythons/process_leonardo_20250102110258.py,/Users/steven/pythons/process_leonardo.py,0.997,High,Duplicate of /Users/steven/pythons/process_leonardo.py,4909,3,0
+- /Users/steven/pythons/analyzer.py,/Users/steven/pythons/analyzer 1.py,0.996,High,Duplicate of /Users/steven/pythons/analyzer 1.py,31968,30,3
+- /Users/steven/pythons/analyzer_1.py,/Users/steven/pythons/analyzer 1.py,0.996,High,Duplicate of /Users/steven/pythons/analyzer 1.py,31984,30,3
+- /Users/steven/pythons/removebg.py,/Users/steven/pythons/removebg copy.py,0.993,High,Duplicate of /Users/steven/pythons/removebg copy.py,2653,3,0
+- /Users/steven/pythons/python-namer.py,/Users/steven/pythons/batch-info.py,0.989,High,Duplicate of /Users/steven/pythons/batch-info.py,6419,4,0
+- /Users/steven/pythons/leonardo-upscaled.py,/Users/steven/pythons/leonardo-convert-json-writer.py,0.985,High,Duplicate of /Users/steven/pythons/leonardo-convert-json-writer.py,7744,8,0
+- /Users/steven/pythons/storykeytrans.py,/Users/steven/pythons/media-processing-audio.py,0.976,High,Duplicate of /Users/steven/pythons/media-processing-audio.py,8261,5,0
+- /Users/steven/pythons/create_pythons_csv.py,/Users/steven/pythons/create_csv.py,0.974,High,Duplicate of /Users/steven/pythons/create_csv.py,850,1,0
+- /Users/steven/pythons/openai-image-generater.py,/Users/steven/pythons/fancyimg.py,0.974,High,Duplicate of /Users/steven/pythons/fancyimg.py,4579,3,0
+- /Users/steven/pythons/create_user_dirs_csv.py,/Users/steven/pythons/create_csv.py,0.972,High,Duplicate of /Users/steven/pythons/create_csv.py,854,1,0
+- /Users/steven/pythons/analyze_user_dirs.py,/Users/steven/pythons/analyze_pythons.py,0.962,High,Duplicate of /Users/steven/pythons/analyze_pythons.py,1064,1,0
+- /Users/steven/pythons/generate_song_csv.py,/Users/steven/pythons/generate_song_csv (1).py,0.957,High,Duplicate of /Users/steven/pythons/generate_song_csv (1).py,2911,4,0
+- /Users/steven/pythons/cover_1.py,/Users/steven/pythons/cover2.py,0.943,Medium,Duplicate of /Users/steven/pythons/cover2.py,1566,3,0
+- /Users/steven/pythons/pexels-video-downloader.py,/Users/steven/pythons/main_20221230233546.py,0.942,Medium,Duplicate of /Users/steven/pythons/main_20221230233546.py,16755,17,1
+- /Users/steven/pythons/test_bot_get.py,/Users/steven/pythons/ig_downloader_from_api-development.py,0.940,Medium,Duplicate of /Users/steven/pythons/ig_downloader_from_api-development.py,36199,36,1
+- /Users/steven/pythons/pyttsx3-tts.py,/Users/steven/pythons/pyttsx.py,0.932,Medium,Duplicate of /Users/steven/pythons/pyttsx.py,1363,3,1
+- /Users/steven/pythons/fixed_chat_organizer.py,/Users/steven/pythons/comprehensive_chat_organizer.py,0.932,Medium,Duplicate of /Users/steven/pythons/comprehensive_chat_organizer.py,23593,22,1
+- /Users/steven/pythons/vids_1 2.py,/Users/steven/pythons/2025-vid.py,0.928,Medium,Duplicate of /Users/steven/pythons/2025-vid.py,7409,9,0
+- /Users/steven/pythons/vids_1.py,/Users/steven/pythons/2025-vid.py,0.928,Medium,Duplicate of /Users/steven/pythons/2025-vid.py,7409,9,0
+- /Users/steven/pythons/story-section-gpt.py,/Users/steven/pythons/media_processor.py,0.924,Medium,Duplicate of /Users/steven/pythons/media_processor.py,6100,4,0
+- /Users/steven/pythons/story-trans.py,/Users/steven/pythons/media-processing-audio.py,0.922,Medium,Duplicate of /Users/steven/pythons/media-processing-audio.py,8108,5,0
+- /Users/steven/pythons/sjisprober.py,/Users/steven/pythons/eucjpprober.py,0.912,Medium,Duplicate of /Users/steven/pythons/eucjpprober.py,4026,6,1
+- /Users/steven/pythons/parse-api.py,/Users/steven/pythons/analyze 1.py,0.907,Medium,Duplicate of /Users/steven/pythons/analyze 1.py,11567,8,0
+- /Users/steven/pythons/quiz-20.py,/Users/steven/pythons/Quiz22s.py,0.903,Medium,Duplicate of /Users/steven/pythons/Quiz22s.py,3613,3,0
+- /Users/steven/pythons/askreddit-loop-1.py,/Users/steven/pythons/AskReddit_loop.py,0.902,Medium,Duplicate of /Users/steven/pythons/AskReddit_loop.py,5409,4,0
+- /Users/steven/pythons/resize-skip-8below_1.py,/Users/steven/pythons/resize-skip-8below.py,0.894,Low,Duplicate of /Users/steven/pythons/resize-skip-8below.py,4492,5,0
+- /Users/steven/pythons/story-key-trans.py,/Users/steven/pythons/story-key-trans copy.py,0.885,Low,Duplicate of /Users/steven/pythons/story-key-trans copy.py,6556,4,0
+
+</code></pre>
+<h5 id="file-analysis-duplicate_removal_analyzer-py">File: analysis/duplicate_removal_analyzer.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: os, sys, csv, re, Path, defaultdict, Dict, List
+- classes: DuplicateRemovalAnalyzer
+- functions: main
+
+</code></pre>
+<h5 id="file-analysis-enhanced_duplicate_finder-py">File: analysis/enhanced_duplicate_finder.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: os, sys, csv, re, Path, defaultdict, Dict, List, Tuple, Set, SequenceMatcher
+- classes: EnhancedDuplicateFinder
+- functions: main
+
+</code></pre>
+<h5 id="file-analysis-generate_removal_scripts-py">File: analysis/generate_removal_scripts.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: csv, Path
+
+</code></pre>
+<h5 id="file-analysis-merge_analysis_results-py">File: analysis/merge_analysis_results.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- imports: csv, json, Path, defaultdict, Dict, List, Set
+- classes: AnalysisMerger
+- functions: main
+
+</code></pre>
+<h5 id="file-analysis-merged_analysis_summary-md">File: analysis/MERGED_ANALYSIS_SUMMARY.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # 🔄 Merged Analysis Results
+- ## Combined Enhanced Filename + Content-Based Analysis
+- ## 📊 Executive Summary
+- ### Unified Results
+- ### Method Agreement
+- ## ⭐ Top Priority: Very High Confidence (10 files)
+- ## 🎯 High Confidence Recommendations (91 files)
+- ### Both Methods Agree (12 additional files)
+- ### Filename-Only High Confidence (79 files)
+- ## 📋 Action Plan
+
+</code></pre>
+<h5 id="file-analysis-python_codebase_analysis_handoff-md">File: analysis/PYTHON_CODEBASE_ANALYSIS_HANDOFF.md</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- # 📋 Comprehensive Python Codebase Analysis - Detailed Handoff Document
+- ## 🎯 Project Overview
+- ## 📊 Current Project State
+- ### Files Analyzed
+- ### Codebase Characteristics
+- ## 🛠️ Tools &amp; Scripts Created
+- ### Analysis Scripts
+- ### Output Files
+- ## 🎯 Current Recommendations
+- ### Immediate Actions (High Priority)
+
+</code></pre>
+<h5 id="file-merge-init-py">File: merge/<strong>init</strong>.py</h5>
+<pre><code class="language-markdown lang-markdown no-auto-prettify">- (no symbols)
+
+</code></pre>
+<h4 id="spicy-review">Spicy Review</h4>
+<ul>
+<li>Spicy Level: 🌶  score=5/100</li>
+<li>Counts: {&#39;ok&#39;: 0, &#39;warn&#39;: 1, &#39;risk&#39;: 0, &#39;high&#39;: 0, &#39;critical&#39;: 0}
+| file | line | severity | category | message | suggestion |
+| ------ | ------ | ------ | ------ | ------ | ------ |
+| - | 0 | 🌶 warn | tracking | manifest disabled; provenance tracking reduced | enable --emit-manifest |</li>
+</ul>

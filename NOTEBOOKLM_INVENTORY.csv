@@ -1,0 +1,17 @@
+Dir,Path,Type,Files,Size_Bytes,Size_Human,Key_Items,Notes
+NOTEBOOKLM_ROOT,/Users/steven/NotebookLM,Repo,2157,1717986918,1.6 GB,"12 notebooks, metadata.json, .git",Git-tracked repository
+AEO SEO Revenue Flow,/Users/steven/NotebookLM/AEO SEO Revenue Flow,Notebook,347,134691911,128.5 MB,"Sources (314), Artifacts (12), Chat History, Notes, Discovered Sources, Intelligent Asset Structure slides (15)",314 source files (HTML+JSON pairs); The Digital Archaeologist.mp4 (52 MB)
+AVATARARTS Content-Awareness,/Users/steven/NotebookLM/AVATARARTS Content-Awareness Intelligence Product ,Notebook,358,6334061,6.0 MB,"Sources (356), Chat History, Discovered Sources",Highest file count; 30+ duplicate (n) suffix files; emoji-prefixed filenames
+AvatarArts Consolidation,/Users/steven/NotebookLM/AvatarArts Ecosystem Consolidation and Development,Notebook,157,10606961,10.1 MB,Sources (156),No .DS_Store; no Artifacts/Chat History; minimal consolidation docs only
+AVATARARTS Ecosystem Evolution,/Users/steven/NotebookLM/AVATARARTS Ecosystem Evolution and Revenue Dominat,Notebook,6,835025,0.8 MB,"Sources (2), Chat History, Notes",Nearly empty — 1 source document only
+Digital Empire Orchestration (DEO),/Users/steven/NotebookLM/Digital Empire Orchestration (DEO),Notebook,419,387739122,369.8 MB,"Sources (372), Artifacts (22), Notes (6), Discovered Sources (4)",3 WAV + 2 MP4 = 281 MB media; The Alchemist_s Atlas slides (12); Tech Trends Quiz (68 MB)
+Python Repository AEO/SEO,/Users/steven/NotebookLM/Python Repository AEO and SEO Optimization Strateg,Notebook,82,404851231,386.1 MB,"Sources (46), Artifacts (13), Discovered Sources (2)",LARGEST notebook; 149 MB WAV file; Cyber Alchemy slides (17); only .pptx file
+Quantum Technomancy,/Users/steven/NotebookLM/Quantum Technomancy_ 2025 AI Trends and Creative A,Notebook,3,281881,0.3 MB,Sources (2),SMALLEST notebook — stub only
+Steven's Automation Ecosystem,/Users/steven/NotebookLM/Steven's Automation Ecosystem_ Strategy and Optimi,Notebook,615,303700542,289.6 MB,"Sources (604), Artifacts, Chat History, Notes, Discovered Sources",HIGHEST file count (615); 2 WAV = 203 MB
+The AI Alchemist,/Users/steven/NotebookLM/The AI Alchemist_ A Cyberpunk Creative Brand Strat,Notebook,16,37802708,36.0 MB,"Sources (14), Artifacts (2)",Single WAV = 34 MB (94% of size); includes MP3 audio sources
+The AI Automation Alchemist,/Users/steven/NotebookLM/The AI Automation Alchemist Strategic Framework an,Notebook,105,349194380,333.0 MB,"Sources (36), Artifacts (many), Chat History",59 slide exports across 3 PDFs; 2 WAV + 1 MP4 = 175 MB; 2 .DS_Store
+Unifying Authority and Hardening AI,/Users/steven/NotebookLM/Unifying Authority and Hardening AI Systems,Notebook,16,78639059,75.0 MB,"Sources (4), Artifacts (8), Notes, Chat History",1 MP4 (43 MB) + 1 WAV (31 MB) = 99% of size
+upWork GumRoad WoRks,/Users/steven/NotebookLM/upWork GumRoad WoRks,Notebook,6,43272276,41.3 MB,"Sources (2), Artifacts (2)",Single WAV = 41 MB (99% of size); no Chat History/Notes
+.DS_Store (total),Various,Trash,17,174080,170 KB,All notebook root dirs + .git subdirs,macOS artifacts — should be gitignored and deleted
+Slide exports (no ext),Various,Artifact,104,293000000,~293 MB,"Intelligent Asset Structure (15), Alchemist_s Atlas (12), Cyber Alchemy (17), Universal Empire (17), MasterxEo (21), Arsenal (20)",PNG slides without .png extension — exported from PDFs
+Duplicate files (n suffix),Various,Duplicate,168,Varies,Varies,AVATARARTS Content-Awareness (30+), AI Automation Alchemist (20),Others,NotebookLM re-import artifacts — review for removal

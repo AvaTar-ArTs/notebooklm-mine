@@ -1,0 +1,336 @@
+<h3 id="home-directory-cleanup-plan">🧹 HOME DIRECTORY (~/) CLEANUP PLAN</h3>
+<p><strong>Date:</strong>  December 4, 2025
+<strong>Total Potential Savings:</strong>  ~7-10 GB</p>
+<hr>
+<h4 id="current-state">📊 CURRENT STATE</h4>
+<p><strong>Large Directories:</strong></p>
+<pre><code>Library:      26.7 GB (system, keep)
+Pictures:     26.0 GB (personal, keep)
+Movies:       22.3 GB (personal, keep)
+Downloads:     7.3 GB (review for cleanup)
+Music:         5.9 GB (personal, keep)
+Documents:     5.8 GB (personal, keep)
+GitHub:        1.6 GB (projects, keep)
+miniforge3:    816 MB (Python env, keep)
+pythons:       468 MB (just cleaned! keep)
+
+</code></pre>
+<p><strong>Large Dotfiles (Caches):</strong></p>
+<pre><code>.local:        4.5 GB (caches, partial cleanup)
+.npm:          1.7 GB (cache, full cleanup)
+.vscode:       1.6 GB (caches, partial cleanup)
+.nvm:          1.4 GB (old Node versions)
+.cursor:       1.1 GB (caches, partial cleanup)
+.config:       887 MB (configs, KEEP)
+.x-cmd.root:   858 MB (cache, full cleanup)
+
+</code></pre>
+<hr>
+<h4 id="cleanup-plan">🗑️ CLEANUP PLAN</h4>
+<h5 id="1-high-priority-cache-cleanup-5-6-gb"><strong>1️⃣ HIGH PRIORITY - Cache Cleanup (5-6 GB)</strong></h5>
+<h6 id="a-npm-cache-1-7-gb"><strong>A. npm Cache (1.7 GB)</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># npm cache - safe to delete, regenerates
+npm cache clean --force
+# OR manually:
+rm -rf ~/.npm
+# Savings: ~1.7 GB
+
+</code></pre>
+<h6 id="b-local-cache-2-3-gb"><strong>B. .local Cache (2-3 GB)</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Clean various caches in .local
+rm -rf ~/.local/share/Trash/*
+rm -rf ~/.local/share/virtualenvs/*/  # Old virtualenvs
+rm -rf ~/.local/share/jupyter/runtime/*
+du -sh ~/.local/share/* | sort -rh | head -20  # Review what&#39;s large
+# Savings: ~2-3 GB
+
+</code></pre>
+<h6 id="c-nvm-old-node-versions-500-mb-1-gb"><strong>C. .nvm Old Node Versions (500 MB - 1 GB)</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># List Node versions
+nvm list
+
+# Keep only current/LTS, remove old:
+# nvm uninstall &lt;version&gt;
+# Example:
+# nvm uninstall 14.0.0
+# nvm uninstall 16.0.0
+# Savings: ~500 MB - 1 GB
+
+</code></pre>
+<h6 id="d-x-cmd-root-cache-800-mb"><strong>D. .x-cmd.root Cache (800 MB)</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># x-cmd cache
+rm -rf ~/.x-cmd.root/cache
+rm -rf ~/.x-cmd.root/log
+# Savings: ~800 MB
+
+</code></pre>
+<p><strong>HIGH PRIORITY TOTAL: ~5-6 GB</strong></p>
+<hr>
+<h5 id="2-medium-priority-ai-session-data-temp-1-1-5-gb"><strong>2️⃣ MEDIUM PRIORITY - AI Session Data &amp; Temp (1-1.5 GB)</strong></h5>
+<h6 id="a-ai-caches"><strong>A. AI Caches</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Gemini AI cache
+rm -rf ~/.gemini/cache
+rm -rf ~/.gemini/history
+# Savings: ~300 MB
+
+# Qwen AI cache
+rm -rf ~/.qwen/cache
+# Savings: ~200 MB
+
+# Claude session data
+rm -rf ~/.claude/sessions
+rm -rf ~/.claude/cache
+# Savings: ~50 MB
+
+# Old Claude worktrees
+cd ~/.claude-worktrees
+# Review and delete old project folders
+# Savings: ~30 MB
+
+</code></pre>
+<h6 id="b-trash"><strong>B. Trash</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Empty all trash
+rm -rf ~/.Trash/*
+# Savings: ~260 MB
+
+</code></pre>
+<h6 id="c-vscode-caches"><strong>C. VSCode Caches</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># VSCode cache/logs (keep extensions!)
+rm -rf ~/.vscode/Cache/*
+rm -rf ~/.vscode/CachedData/*
+rm -rf ~/.vscode/logs/*
+# Savings: ~500 MB
+
+</code></pre>
+<h6 id="d-cursor-caches"><strong>D. Cursor Caches</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Cursor cache (keep workspaces!)
+rm -rf ~/.cursor/Cache/*
+rm -rf ~/.cursor/CachedData/*
+rm -rf ~/.cursor/logs/*
+# Savings: ~300 MB
+
+</code></pre>
+<h6 id="e-bun-cache"><strong>E. Bun Cache</strong></h6>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Bun runtime cache
+rm -rf ~/.bun/install/cache
+# Savings: ~100 MB
+
+</code></pre>
+<p><strong>MEDIUM PRIORITY TOTAL: ~1-1.5 GB</strong></p>
+<hr>
+<h5 id="3-low-priority-small-archives-backups-35-mb"><strong>3️⃣ LOW PRIORITY - Small Archives &amp; Backups (35 MB)</strong></h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Review and clean archives
+ls -lah ~/archive/
+ls -lah ~/backups/
+
+# If not needed:
+rm -rf ~/archive/cleanup-reports-20251204  # Old reports
+rm -rf ~/backups/pythons_cleanup_20251204  # Already cleaned!
+
+# Old package manager backups
+rm -rf ~/.package_manager_backup_20251106_070741  # 2 months old
+
+# Empty quicklook backup
+rm -rf ~/.quicklook_plugins_backup
+
+# Savings: ~35 MB
+
+</code></pre>
+<hr>
+<h5 id="4-downloads-folder-review"><strong>4️⃣ DOWNLOADS Folder Review</strong></h5>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Review Downloads (7.3 GB)
+cd ~/Downloads
+ls -lhSr  # Sort by size
+
+# Likely contains:
+# - Old installers (.dmg, .pkg)
+# - Duplicate downloads
+# - Temporary files
+
+# Manual review recommended
+# Potential savings: 2-5 GB
+
+</code></pre>
+<hr>
+<h4 id="safe-execution-script">🚀 SAFE EXECUTION SCRIPT</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">#!/bin/bash
+
+echo &#34;🧹 HOME DIRECTORY CLEANUP&#34;
+echo &#34;========================================&#34;
+echo &#34;&#34;
+
+# Function to show savings
+show_size() {
+    if [ -e &#34;$1&#34; ]; then
+        du -sh &#34;$1&#34; 2&gt;/dev/null | cut -f1
+    else
+        echo &#34;0&#34;
+    fi
+}
+
+cd ~
+
+echo &#34;📊 BEFORE SIZES:&#34;
+echo &#34;  .npm:          $(show_size ~/.npm)&#34;
+echo &#34;  .local:        $(show_size ~/.local)&#34;
+echo &#34;  .x-cmd.root:   $(show_size ~/.x-cmd.root)&#34;
+echo &#34;  .Trash:        $(show_size ~/.Trash)&#34;
+echo &#34;  .gemini:       $(show_size ~/.gemini)&#34;
+echo &#34;  .qwen:         $(show_size ~/.qwen)&#34;
+echo &#34;  .claude:       $(show_size ~/.claude)&#34;
+echo &#34;  .vscode:       $(show_size ~/.vscode)&#34;
+echo &#34;  .cursor:       $(show_size ~/.cursor)&#34;
+echo &#34;&#34;
+
+# 1. HIGH PRIORITY
+echo &#34;1️⃣  Cleaning HIGH PRIORITY caches...&#34;
+echo &#34;&#34;
+
+echo &#34;  Cleaning npm cache...&#34;
+npm cache clean --force 2&gt;/dev/null || rm -rf ~/.npm
+
+echo &#34;  Cleaning .local caches...&#34;
+rm -rf ~/.local/share/Trash/* 2&gt;/dev/null
+rm -rf ~/.local/share/virtualenvs/* 2&gt;/dev/null
+rm -rf ~/.local/share/jupyter/runtime/* 2&gt;/dev/null
+
+echo &#34;  Cleaning x-cmd cache...&#34;
+rm -rf ~/.x-cmd.root/cache 2&gt;/dev/null
+rm -rf ~/.x-cmd.root/log 2&gt;/dev/null
+
+# 2. MEDIUM PRIORITY
+echo &#34;&#34;
+echo &#34;2️⃣  Cleaning MEDIUM PRIORITY caches...&#34;
+echo &#34;&#34;
+
+echo &#34;  Cleaning AI caches...&#34;
+rm -rf ~/.gemini/cache 2&gt;/dev/null
+rm -rf ~/.gemini/history 2&gt;/dev/null
+rm -rf ~/.qwen/cache 2&gt;/dev/null
+rm -rf ~/.claude/sessions 2&gt;/dev/null
+rm -rf ~/.claude/cache 2&gt;/dev/null
+
+echo &#34;  Emptying Trash...&#34;
+rm -rf ~/.Trash/* 2&gt;/dev/null
+
+echo &#34;  Cleaning VSCode caches...&#34;
+rm -rf ~/.vscode/Cache/* 2&gt;/dev/null
+rm -rf ~/.vscode/CachedData/* 2&gt;/dev/null
+rm -rf ~/.vscode/logs/* 2&gt;/dev/null
+
+echo &#34;  Cleaning Cursor caches...&#34;
+rm -rf ~/.cursor/Cache/* 2&gt;/dev/null
+rm -rf ~/.cursor/CachedData/* 2&gt;/dev/null
+rm -rf ~/.cursor/logs/* 2&gt;/dev/null
+
+echo &#34;  Cleaning Bun cache...&#34;
+rm -rf ~/.bun/install/cache 2&gt;/dev/null
+
+# 3. LOW PRIORITY
+echo &#34;&#34;
+echo &#34;3️⃣  Cleaning LOW PRIORITY items...&#34;
+echo &#34;&#34;
+
+echo &#34;  Removing old backups...&#34;
+rm -rf ~/.package_manager_backup_20251106_070741 2&gt;/dev/null
+rm -rf ~/.quicklook_plugins_backup 2&gt;/dev/null
+
+echo &#34;&#34;
+echo &#34;✅ CLEANUP COMPLETE!&#34;
+echo &#34;&#34;
+
+echo &#34;📊 AFTER SIZES:&#34;
+echo &#34;  .npm:          $(show_size ~/.npm)&#34;
+echo &#34;  .local:        $(show_size ~/.local)&#34;
+echo &#34;  .x-cmd.root:   $(show_size ~/.x-cmd.root)&#34;
+echo &#34;  .Trash:        $(show_size ~/.Trash)&#34;
+echo &#34;  .gemini:       $(show_size ~/.gemini)&#34;
+echo &#34;  .qwen:         $(show_size ~/.qwen)&#34;
+echo &#34;  .claude:       $(show_size ~/.claude)&#34;
+echo &#34;  .vscode:       $(show_size ~/.vscode)&#34;
+echo &#34;  .cursor:       $(show_size ~/.cursor)&#34;
+echo &#34;&#34;
+
+echo &#34;💾 ESTIMATED SAVINGS: 6-8 GB&#34;
+echo &#34;&#34;
+echo &#34;⚠️  MANUAL TASKS:&#34;
+echo &#34;  1. Review ~/Downloads (7.3 GB) for old files&#34;
+echo &#34;  2. Run: nvm list  # Then uninstall old Node versions&#34;
+echo &#34;  3. Review ~/archive and ~/backups if needed&#34;
+
+</code></pre>
+<hr>
+<h4 id="important-notes">⚠️ IMPORTANT NOTES</h4>
+<h5 id="do-not-delete"><strong>DO NOT DELETE:</strong></h5>
+<ul>
+<li>.config - User application configs</li>
+<li>.env / .env.d - API keys and environment</li>
+<li>.ssh - SSH keys</li>
+<li>.gnupg - GPG keys</li>
+<li>.u2net - Background removal model (if using)</li>
+<li>.EasyOCR - OCR models (if using)</li>
+<li>.rustup - Rust toolchain (if using Rust)</li>
+</ul>
+<h5 id="safe-to-delete-regenerates"><strong>SAFE TO DELETE (Regenerates):</strong></h5>
+<ul>
+<li>.npm - npm cache</li>
+<li>.ruff_cache - Python linter cache</li>
+<li>.pytest_cache - Test cache</li>
+<li>.Trash - Deleted files</li>
+<li>All /cache/ subdirectories</li>
+<li>All /logs/ subdirectories</li>
+<li>All /CachedData/ subdirectories</li>
+</ul>
+<hr>
+<h4 id="summary">📊 SUMMARY</h4>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Category</th>
+<th>Savings</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIGH</td>
+<td>npm, .local, .x-cmd</td>
+<td>5-6 GB</td>
+<td>✅ Safe</td>
+</tr>
+<tr>
+<td>MEDIUM</td>
+<td>AI caches, IDE caches</td>
+<td>1-1.5 GB</td>
+<td>✅ Safe</td>
+</tr>
+<tr>
+<td>LOW</td>
+<td>Old backups</td>
+<td>35 MB</td>
+<td>✅ Safe</td>
+</tr>
+<tr>
+<td>MANUAL</td>
+<td>Downloads folder</td>
+<td>2-5 GB</td>
+<td>⚠️ Review first</td>
+</tr>
+<tr>
+<td>MANUAL</td>
+<td>Old Node versions</td>
+<td>0.5-1 GB</td>
+<td>⚠️ Keep LTS</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TOTAL POTENTIAL: 7-10 GB</strong></p>
+<hr>
+<h4 id="after-cleanup">✅ AFTER CLEANUP</h4>
+<pre><code>Before:  ~13 GB in caches/temp
+After:   ~1 GB essential caches
+Saved:   ~10+ GB disk space
+
+</code></pre>
+<p><strong>Your home directory will be clean and organized!</strong>  🚀</p>

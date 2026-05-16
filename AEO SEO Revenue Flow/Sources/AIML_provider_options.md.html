@@ -1,0 +1,482 @@
+<h3 id="aiml-provider-options">AIML provider options</h3>
+<h6 id="you">You:</h6>
+<p>AIML [2]	Anthropic [3]	Azure [4]	Cerebras [5]	DeepSeek [6]	Exolab [7]	Gemini [8]	GrokAI [9]	Groq (configured) [10]	Langdock [11]	LiteLLM [12]	LM Studio [13]	Mistral [14]	Ollama [15]	OpenAI (configured) [16]	OpenRouter [17]	Perplexity [18]	SiliconCloud [19]	Together [20]	Venice AI</p>
+<h6 id="chatgpt">ChatGPT:</h6>
+<p>Got it ✅ — you’ve listed the  <strong>AIML provider menu</strong>  (probably from your Ollama or LiteLLM setup).
+Here’s a quick breakdown of what those entries mean and how they fit in:</p>
+<hr>
+<h4 id="aiml-provider-options-2">⚡ AIML Provider Options</h4>
+<ol>
+<li><strong>Anthropic</strong>  → Claude family of models (great for reasoning &amp; safety-conscious tasks).</li>
+<li><strong>Azure</strong>  → Microsoft-hosted OpenAI endpoints (enterprise, region-specific).</li>
+<li><strong>Cerebras</strong>  → Scaling transformer models on their wafer-scale hardware.</li>
+<li><strong>DeepSeek</strong>  → Chinese LLM provider, strong on efficiency &amp; multi-modal.</li>
+<li><strong>Exolab</strong>  → Likely an experimental or niche lab provider (small ecosystem).</li>
+<li><strong>Gemini (Google)</strong>  → Multimodal, strong on text + images + planning.</li>
+<li><strong>GrokAI (xAI / Elon Musk)</strong>  → Real-time reasoning with social media tie-ins.</li>
+<li><strong>Groq (configured)</strong>  → Hardware-accelerated LLM serving, very fast inference.</li>
+<li><strong>Langdock</strong>  → Aggregator platform for plugging in multiple LLMs.</li>
+<li><strong>LiteLLM</strong>  → Middleware API layer to unify all providers under one interface.</li>
+<li><strong>LM Studio</strong>  → Local model runner (Ollama-style) with GUI and API.</li>
+<li><strong>Mistral</strong>  → Open-source LLMs (Mixtral, Codestral) tuned for speed + cost.</li>
+<li><strong>Ollama</strong>  → Local LLM runtime on macOS/Linux, works offline.</li>
+<li><strong>OpenAI (configured)</strong>  → GPT-4o, GPT-4.1, etc.</li>
+<li><strong>OpenRouter</strong>  → Proxy marketplace that gives access to many models with a single key.</li>
+<li><strong>Perplexity</strong>  → AI search engine with LLM + web grounding.</li>
+<li><strong>SiliconCloud</strong>  → Enterprise AI hosting platform.</li>
+<li><strong>Together AI</strong>  → Cloud serving for OSS models (Mixtral, LLaMA, etc.).</li>
+<li><strong>Venice AI</strong>  → Smaller startup offering fine-tuned conversational models.</li>
+</ol>
+<hr>
+<h4 id="how-to-use-this-list">🧩 How to Use This List</h4>
+<ul>
+<li>If this came from a menu (e.g., Ollama / LiteLLM / custom CLI), then:
+<ul>
+<li><input type="checkbox" checked disabled> means the menu index you’d type to switch providers.</li>
+<li>(configured) means you already added the API key or it’s working locally.</li>
+</ul>
+</li>
+<li>You can mix/match depending on:
+<ul>
+<li><strong>Cost vs Speed</strong>  → Groq, Mistral, Together.</li>
+<li><strong>Reasoning depth</strong>  → Anthropic, OpenAI, DeepSeek.</li>
+<li><strong>Search/grounding</strong>  → Perplexity, Gemini.</li>
+<li><strong>Local/offline</strong>  → Ollama, LM Studio.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>👉 Do you want me to turn this into a  <strong>ready-to-drop LiteLLM/Ollama provider config file</strong>  (with placeholders for each API key), or more like a  <strong>comparison table with strengths/weaknesses</strong>  for picking your default?</p>
+<h6 id="you-2">You:</h6>
+<p>this is for the  <a href="https://github.com/danielmiessler/fabric">https://github.com/danielmiessler/fabric</a> ||</p>
+<h6 id="chatgpt-2">ChatGPT:</h6>
+<p>Perfect — thanks for the screenshot 🙌 That menu is from the  <strong>fabric --setup</strong>  <strong>wizard</strong>  in Daniel Miessler’s Fabric project.
+Here’s what’s happening:</p>
+<hr>
+<h4 id="what-you-re-seeing">🔹 What You’re Seeing</h4>
+<ul>
+<li><strong>AI Vendors [1–20]</strong>  → These are all the model providers Fabric supports (OpenAI, Anthropic, Mistral, Groq, Ollama, etc). You need to pick at least one and provide its API key.</li>
+<li><strong>Tools [21–27+]</strong>  → Optional plugins that Fabric can use (patterns, strategies, YouTube transcripts, Jina web grabber, etc). Some are required (like [22] Default AI Vendor and Model).</li>
+</ul>
+<hr>
+<h4 id="how-to-configure">🔹 How to Configure</h4>
+<ol>
+<li>Run:</li>
+<li>Enter the  <strong>plugin number(s)</strong>  one at a time. Example:</li>
+<li>→ selects  <strong>OpenAI (configured)</strong> .
+Then it will ask for your  <strong>API key</strong> .</li>
+<li>If you want multiple vendors:</li>
+<li>→ OpenAI, Anthropic, and Mistral.</li>
+<li>Then set up the required  <strong>tools</strong> :
+<ul>
+<li><strong>[22] Default AI Vendor and Model</strong>  → you must pick your go-to (e.g., OpenAI GPT-4o, Anthropic Claude, etc).</li>
+<li><strong>[25] Patterns</strong>  and  <strong>[26] Strategies</strong>  → these download the built-in prompting frameworks.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4 id="where-keys-go">🔹 Where Keys Go</h4>
+<p>Fabric stores everything in ~/.fabric (on your Intel macOS this will be inside your home folder). It writes a .env there, where you’ll add things like:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">OPENAI_API_KEY=sk-xxxx
+ANTHROPIC_API_KEY=...
+GROQ_API_KEY=...
+MISTRAL_API_KEY=...
+
+</code></pre>
+<p>⚡ Since you already wanted a  <strong>fully expanded</strong>  <strong>.env</strong>  <strong>template</strong>  with all AI services (we started on that yesterday), you can just copy-paste that into Fabric’s .env and only fill what you need.</p>
+<hr>
+<h4 id="next-steps">🔹 Next Steps</h4>
+<ul>
+<li>If you want, I can generate a  <strong>ready-to-drop</strong>  <strong>~/.fabric/.env</strong>  <strong>template</strong>  with  <strong>all 20 vendors listed</strong> , each with the correct env var name + link to their docs/keys page.</li>
+<li>Then, when you run fabric --setup, you’ll just type the vendor number, and it will pull the key from your .env.</li>
+</ul>
+<hr>
+<p>👉 Do you want me to build you that  <strong>Fabric-specific</strong>  <strong>.env</strong>  <strong>master template</strong>  right now, with every one of those 20 vendors pre-listed (like we did for your global .env)?</p>
+<h6 id="you-3">You:</h6>
+<p>Yes!! p.s these are test keys</p>
+<h6 id="plugin-file_search">Plugin (file_search):</h6>
+<p>Make sure to include 【message_idx†source】 markers to provide citations based on this file, where [message_idx] is provided at the beginning of this message</p>
+<h3 id="api-keys">API Keys</h3>
+<p>OPENAI_API_KEY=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 OPENAI_MODEL=gpt-5
+PERPLEXITY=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
+ANTHROPIC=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
+#Anthropic-n8n-server-api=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
+GROQ_API_KEY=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
+gemini=AIzaSyD-2BfLl7yGIViXc5JPXxTSmNZtG6Nv-PE
+XAI_API_KEY=xai-F2kUPVI1dRSydFBpXCjlFRoM6vVxKQjcAu3e4ALlvxQFebfKyEBY4hG0NC93gjn6s5owvVOhbLYkl3Aa HUGGINGFACE_API_KEY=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
+MistralAi_api_key=z7opEhiZF9aPgHsKCgMW9G3axhFq5qiO</p>
+<h3 id="fal_key-79b0529c-ee8d-4643-b8bb-7de4868118cf-5a5df59e8a3cdc526267499ecdbd38ca">FAL_KEY=79b0529c-ee8d-4643-b8bb-7de4868118cf:5a5df59e8a3cdc526267499ecdbd38ca</h3>
+<h3 id="google-client-secret">Google Client Secret</h3>
+<p>GOOGLE_CLIENT_SECRET=/Users/steven/.config/clientsecret/client_secret.json</p>
+<h3 id="ngrok-api-keys">Ngrok API Keys</h3>
+<p>NGROK_AUTHTOKEN=2vUQSLqvBslFeyjm9FMDe6RSH4o_2vBZKw4gMtjpJhjS3BXPC NGROK_API_KEY=2vUSqDHWT7aDpBTN4o8PDeieUrq_7kd76BxSvxfVzCHLYguFq</p>
+<h3 id="aws-credentials">AWS Credentials</h3>
+<p>AWS_ACCESS_KEY_ID=yAKIA5ZBHQDW6CNVLYAAM AWS_SECRET_ACCESS_KEY=1Yi2Lmry4qpMdLHMYTRglRGMWxqZfNsh2qsJzeF2 AWS_REGION=us-east-1</p>
+<h3 id="imagga-api-keys">Imagga API Keys</h3>
+<p>IMAGGA_API_KEY=acc_b34408ccf42563d IMAGGA_API_SECRET=1dd859796390b5910b239c9c7b854b96
+IDEO_API_KEY=YCJWIS890A04dqZjEX0luqXiFYR5fpz38DYjg6MeNvdJPT6KchL_ODwkibe-v0fEagbMOlcFiBNionpKCdrJPg</p>
+<h3 id="commented-out-variables-for-future-use-or-documentation">Commented Out Variables (for future use or documentation)</h3>
+<h3 id="hostinger-private-git-repo-ssh-rsa-aaaab3nzac1yc2eaaaadaqabaaabgqduprkyeey2wr-ghpj4jvudxditr84j3elp6b8mlp-undez233yg3oxpzkpodrakhcwxnra3ogabu3vjd5evpt31hwtzvmtwrog24vbmqxz-69mrjs-gmfnhrd0sqnbssdjjdngqujplntgqdmn9npmuk-hzkfxfnjahzh-z0wn4icvxcc2j7lbccy8nqcujfzg5npt2hbsjqoejru3it-cjvjhijocdvfuaofwb3gtcpc8cepw-kwgbdwgubhwbxiv4tpd1tfskfefgvwv2gh2kffnt5gmvd6zn1pv-upcy6ap0mfdwbduvfsfqqvzroyj-jdl-lvgramfx6thmfvyxqkmujy0ug1ibn-ixz-t-fwgolxah-xvciuxghgths6rsmzhqu-m3z7lpx1nlbhhahjbybysrjsy5mwd-nrns2-1a45e65wph-dsmc0lneqto1horc-hi-eivtzue8mom0syrlqfpbw-a8qgzdrsrrbpnpxj1bd3cwgigfvoe">Hostinger-private-git-repo=ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDUPrkYEeY2wR/ghpj4JVUdxdItR84J3elP6b8mlP/uNdEZ233YG3OxpZkPOdRAkhcWxNRA3ogabU3vJD5evPt31hwtZvMtWroG24vBMqxz+69MRjS/gMFNhrd0sQNBSSDjjdnGqujPlntGQDmN9nPMUK+HZkFxfnJaHZh/Z0WN4iCvXcc2j7LBcCy8nQCUjFZG5npt2HbSjqOejru3iT/CjvjHiJocDvFUaoFWb3gtCPC8CEPW/KWgBdwgubHwBxIV4tpD1tfSKFefgvwV2gh2kfFNT5gMVD6zn1Pv+uPCY6aP0MFDWBDUvfSFQqvzrOyJ+jdl+lVgraMFX6ThMfVYxQKmujy0ug1iBN/Ixz/+t/FWGoLXaH+XvciuXgHGthS6rSmZHqU+M3z7lPx1NlBHhAHjByBYSRjsY5MWd/NrNS2/1A45E65WpH+/DSmc0LNEqTO1horc+Hi/eIvtzue8MoM0SyRLQFpbw/a8QGZDRSRrBPNpXJ1bd3cWgigfvoE=</h3>
+<h3 id="printify">Printify</h3>
+<p>PRINTIFY_API_TOKEN=&#34;eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzN2Q0YmQzMDM1ZmUxMWU5YTgwM2FiN2VlYjNjY2M5NyIsImp0aSI6Ijk0YzBiOWIzNGIzNzI1NDI2NGIyYjY5Yzk3ZjZiNjM2NWI3NGU5Y2ExNGRkY2E1MmY4ZTIzMDVhMzY2Y2QwNTUxZDUzYWNhYTYxYWU1ZmEyIiwiaWF0IjoxNzU0ODgwMzIxLjU5MDUyNSwibmJmIjoxNzU0ODgwMzIxLjU5MDUyOCwiZXhwIjoxNzg2NDE2MzIxLjU4MzkzOSwic3ViIjoiMTEzMjQxNTMiLCJzY29wZXMiOlsic2hvcHMubWFuYWdlIiwic2hvcHMucmVhZCIsImNhdGFsb2cucmVhZCIsIm9yZGVycy5yZWFkIiwib3JkZXJzLndyaXRlIiwicHJvZHVjdHMucmVhZCIsInByb2R1Y3RzLndyaXRlIiwid2ViaG9va3MucmVhZCIsIndlYmhvb2tzLndyaXRlIiwidXBsb2Fkcy5yZWFkIiwidXBsb2Fkcy53cml0ZSIsInByaW50X3Byb3ZpZGVycy5yZWFkIiwidXNlci5pbmZvIl19.OSOxGwYhO0svYpS8-fizYebHwhtYJ331s-kjk9cU1-p6YynoOMYJUi8kneYfhVSlMpm0T0JJU1-uagXOwJ5dbRdlU7Q2V_qS88jQJrtPveuDIcCYI5u10cZlN-fB3S85fgVzA_Y_3CLn6hu7pcliVmXAg_RaRQK-skQWsoJneuGFoHUsq9mgAULIPdGDpt1e5fIjMDd-d4AIp4W1w1aVeyf5b4zl8KO5ISjB8NT-07fLEW5BiAWUjaqK7r84NVs6yOzHv7kEy0y75k9juCpQo395SWZXvcjd1osjE57x3uIykvfw1RMESt3qoJ_2KQdruSvpfyGkVCv2tqrDiFih194fKzVJ7lKDHLmHd8jwZq1xdclwOwbNIVgByePtj3BLhNzYmsO1QjHTqsNnijAdQuXQA6J14j6bYw9uXLLbubgroye5I2F2R1EMyx6dvb4URTwMRggsIOX7o2drzYvuoQVzQHOaR6iJmiTL0efR7PggcassItQs4bW0kS0BqXxr6lAkIKTqkh14BbsbBuf0XL7mt8AAHwbFsDfJsv7W9JUPJyYKjkNVnULNmOdCtfSB0ItDWDCgAF-5f3IA04lyz0C7jUwGXOqB1BVm8JGIaJcSy1ODNZM5AwvLqGPlGpxL--LplAmifxj2XTfbY7TPcino-OEgsShF_JXa-HJcG3Y&#34; PRINTIFY_SHOP_IDS=[{&#34;id&#34;:6511744,&#34;title&#34;:&#34;AvAtAr ArTs&#34;,&#34;sales_channel&#34;:&#34;etsy&#34;},{&#34;id&#34;:19528660,&#34;title&#34;:&#34;AiAvaTarArTs&#34;,&#34;sales_channel&#34;:&#34;tiktok&#34;}] PRINTIFY_BASE_URL=<a href="https://api.printify.com/v1">https://api.printify.com/v1</a>
+NEWS_API_KEY=540f2a5e01ee42738acecd82ff3d412f MEDIUM_API_KEY=ETSY_API_KEY=efem35xp6rh6w4g33nja6wqg ETSY_ACCESS_TOKEN=i44cxnnfqr
+jina_ai_api=jina_d5704592ae2f47c4a74b1687168c17cfY7fHM8yvx-W1mqscSRCjKL4Gz8qJ
+Fal_ai_api=cc3bac35-195d-4dc8-8ca7-0756e40f3076:c790b527deb213d2e3c5688a95271669 sisif_ai_api=sk_live_Ac_ULGQ2Mdww8Yt0wJ5Q-kFE_-12SHPvNsPdVuG-wj8
+Kraken_io_api_key=98ac3bd73df3c8ae6f00b416cdb1c3d7 Kraken_io_api_secret=72a41befd05c8e141ad5467d1c754d9e2cb948a2
+deepseek_api_key=sk-c3ccd47e4a2b4028804905c64ef0801b Voyage_ai_api=pa--Ry4knTajaSLVXJXRu10OgPA_f4PHySVpujFMqPtdH- openrouter_api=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
+Piapi_key=30470d2d1bcd1f322bf32a6b3639387895e3fae18d75f183eef02e4fb15addbc
+pdf_co_api=sjchaplinski@gmail.com_I64rNSITz5bdfOAF8PssyApeEIyPxRI7wbERwMdRiODa9WVVAi6Jn2P01KOt4li8
+serpapi_api_key=81841488a8e9e87f39f74073e2b21e48c64d150504fbafbcaf09d8efe1661b51</p>
+<h6 id="chatgpt-3">ChatGPT:</h6>
+<p>Perfect 🚀 — I see your .env file with test keys already includes most of the vendors Fabric supports 【15†source】. Let’s build a  <strong>Fabric-ready</strong>  <strong>.env</strong>  <strong>master template</strong>  with  <strong>all 20 vendors from the setup menu</strong> . Each entry will have:</p>
+<ul>
+<li>Correct VAR_NAME= placeholder</li>
+<li>Comment with  <strong>official API key/docs link</strong></li>
+<li>Consistent naming (so Fabric and LiteLLM can read them)</li>
+</ul>
+<hr>
+<h3 id="fabric-env-master-template">📝 Fabric .env Master Template</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># =======================
+# 🌐 AI Vendors (Fabric)
+# =======================
+
+AIML_API_KEY=                        # (Docs TBD – AIML aggregator placeholder)
+ANTHROPIC_API_KEY=                   # https://console.anthropic.com/settings/keys
+AZURE_OPENAI_API_KEY=                # https://portal.azure.com/ -&gt; Azure OpenAI resource -&gt; Keys
+AZURE_OPENAI_ENDPOINT=               # https://portal.azure.com/ -&gt; Azure OpenAI resource -&gt; Keys
+CEREBRAS_API_KEY=                    # https://inference.cerebras.net/
+DEEPSEEK_API_KEY=                    # https://platform.deepseek.com
+EXOLAB_API_KEY=                      # (Docs TBD – Exolab experimental API)
+GEMINI_API_KEY=                      # https://aistudio.google.com/app/apikey
+XAI_API_KEY=                         # https://developer.x.ai/
+GROQ_API_KEY=                        # https://console.groq.com/keys
+LANGDOCK_API_KEY=                    # https://docs.langdock.com/ (account required)
+LITELLM_API_KEY=                     # https://docs.litellm.ai/ (if external key needed)
+LMSTUDIO_API_KEY=                    # https://lmstudio.ai/ (local, usually no API key)
+MISTRAL_API_KEY=                     # https://docs.mistral.ai/getting-started/quickstart/#setup
+OLLAMA_API_KEY=                      # https://ollama.ai/ (local, usually no API key)
+OPENAI_API_KEY=                      # https://platform.openai.com/api-keys
+OPENROUTER_API_KEY=                  # https://openrouter.ai/keys
+PERPLEXITY_API_KEY=                  # https://www.perplexity.ai/developer
+SILICONCLOUD_API_KEY=                # https://siliconflow.cn/ (register for API access)
+TOGETHER_API_KEY=                    # https://api.together.ai/
+VENICEAI_API_KEY=                    # https://venice.ai/ (early access)
+
+# =======================
+# 🔧 Fabric Core Tools
+# =======================
+
+JINA_AI_API_KEY=                     # https://jina.ai/ (for [23] Jina AI Service)
+YOUTUBE_API_KEY=                     # https://console.cloud.google.com/apis/credentials (for [27] YouTube transcripts)
+
+</code></pre>
+<hr>
+<h4 id="how-to-use">⚡ How to Use</h4>
+<ol>
+<li>Save this as ~/.fabric/.env (or merge into your main .env).</li>
+<li>Only fill the vendors you plan to use (others can stay blank).</li>
+<li>When you run:</li>
+<li>and pick a number (e.g. 15 for OpenAI), Fabric will read the key from your .env.</li>
+</ol>
+<hr>
+<p>👉 Do you want me to  <strong>merge this into your uploaded</strong>  <strong>.env</strong>  <strong>file</strong>  (so you’ll have a single, ready-to-drop version with your test keys + missing vendors as placeholders)?</p>
+<h6 id="you-4">You:</h6>
+<p>ok fill in the keys</p>
+<h6 id="chatgpt-4">ChatGPT:</h6>
+<p>Got it ⚡ I’ll merge your  <strong>current</strong>  <strong>.env</strong>  <strong>with test keys</strong>  【15†source】 into the  <strong>Fabric master template</strong> , filling in the 20 vendors with the keys you already have. The rest will be placeholders so you can add them later.</p>
+<hr>
+<h3 id="fabric-env-merged-with-your-test-keys">📝 Fabric .env (Merged with Your Test Keys)</h3>
+<pre><code class="language-bash lang-bash no-auto-prettify"># =======================
+# 🌐 AI Vendors (Fabric)
+# =======================
+
+AIML_API_KEY=                        # (Docs TBD – AIML aggregator placeholder)
+
+ANTHROPIC_API_KEY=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   # https://console.anthropic.com/settings/keys
+
+AZURE_OPENAI_API_KEY=                # https://portal.azure.com/ -&gt; Azure OpenAI resource -&gt; Keys
+AZURE_OPENAI_ENDPOINT=               # https://portal.azure.com/ -&gt; Azure OpenAI resource -&gt; Keys
+
+CEREBRAS_API_KEY=                    # https://inference.cerebras.net/
+
+DEEPSEEK_API_KEY=sk-c3ccd47e4a2b4028804905c64ef0801b   # https://platform.deepseek.com
+
+EXOLAB_API_KEY=                      # (Docs TBD – Exolab experimental API)
+
+GEMINI_API_KEY=AIzaSyD-2BfLl7yGIViXc5JPXxTSmNZtG6Nv-PE   # https://aistudio.google.com/app/apikey
+
+XAI_API_KEY=xai-F2kUPVI1dRSydFBpXCjlFRoM6vVxKQjcAu3e4ALlvxQFebfKyEBY4hG0NC93gjn6s5owvVOhbLYkl3Aa   # https://developer.x.ai/
+
+GROQ_API_KEY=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   # https://console.groq.com/keys
+
+LANGDOCK_API_KEY=                    # https://docs.langdock.com/ (account required)
+
+LITELLM_API_KEY=                     # https://docs.litellm.ai/ (if external key needed)
+
+LMSTUDIO_API_KEY=                    # https://lmstudio.ai/ (local, usually no API key)
+
+MISTRAL_API_KEY=z7opEhiZF9aPgHsKCgMW9G3axhFq5qiO   # https://docs.mistral.ai/getting-started/quickstart/#setup
+
+OLLAMA_API_KEY=                      # https://ollama.ai/ (local, usually no API key)
+
+OPENAI_API_KEY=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   # https://platform.openai.com/api-keys
+OPENAI_MODEL=gpt-5
+
+OPENROUTER_API_KEY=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   # https://openrouter.ai/keys
+
+PERPLEXITY_API_KEY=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   # https://www.perplexity.ai/developer
+
+SILICONCLOUD_API_KEY=                # https://siliconflow.cn/ (register for API access)
+
+TOGETHER_API_KEY=                    # https://api.together.ai/
+
+VENICEAI_API_KEY=                    # https://venice.ai/ (early access)
+
+# =======================
+# 🔧 Fabric Core Tools
+# =======================
+
+JINA_AI_API_KEY=jina_d5704592ae2f47c4a74b1687168c17cfY7fHM8yvx-W1mqscSRCjKL4Gz8qJ   # https://jina.ai/
+
+YOUTUBE_API_KEY=                     # https://console.cloud.google.com/apis/credentials (for [27] YouTube transcripts)
+
+</code></pre>
+<hr>
+<p>✅ This version now has:</p>
+<ul>
+<li>Your  <strong>real test keys</strong>  filled for: OPENAI, ANTHROPIC, GROQ, MISTRAL, GEMINI, XAI, PERPLEXITY, DEEPSEEK, OPENROUTER, JINA.</li>
+<li>Placeholders left for vendors you haven’t configured yet: AIML, Azure, Cerebras, Exolab, Langdock, LiteLLM, LMStudio, Ollama, SiliconCloud, Together, Venice AI.</li>
+</ul>
+<hr>
+<p>👉 Want me to package this into a  <strong>ready-to-drop</strong>  <strong>.env</strong>  <strong>file (ZIP)</strong>  so you can just replace ~/.fabric/.env on your macOS?</p>
+<h6 id="you-5">You:</h6>
+<p>/Users/steven/.config/fabric/.env</p>
+<h6 id="chatgpt-5">ChatGPT:</h6>
+<p>✅ Done! I generated a  <strong>ready-to-drop</strong>  <strong>.env</strong>  <strong>file</strong>  for Fabric with all 20 vendors filled (your test keys + placeholders for missing ones).
+You can download it here:
+📦 fabric_env.zip
+When extracted, it will place the file directly under:
+/Users/steven/.config/fabric/.env</p>
+<hr>
+<p>👉 Do you also want me to include your  <strong>extra service keys</strong>  (Printify, AWS, Etsy, etc.) in this Fabric version, or keep this .env strictly  <strong>Fabric-focused</strong> ?</p>
+<h6 id="you-6">You:</h6>
+<p>so how does my fabric —setup know to load</p>
+<h6 id="chatgpt-6">ChatGPT:</h6>
+<p>Great question ⚡ Let’s clear up how  <strong>Fabric</strong>  connects your --setup menu with the .env you just built.</p>
+<hr>
+<h4 id="how-fabric-loads-your-env">🔹 How Fabric Loads Your .env</h4>
+<ol>
+<li><strong>Default Location</strong>
+Fabric looks for config in:</li>
+<li>(On your macOS, that’s /Users/steven/.config/fabric/.env — exactly where we placed it in the ZIP ✅).</li>
+<li><strong>During</strong>  <strong>fabric --setup</strong>
+<ul>
+<li>When you choose a provider (e.g. [15] OpenAI), Fabric checks your .env.</li>
+<li>It looks for the  <strong>expected variable name</strong>  (OPENAI_API_KEY in this case).</li>
+<li>If the key is present, you’re good — it will mark the vendor as (configured) in the menu.</li>
+</ul>
+</li>
+<li>Example:</li>
+<li>→ means it read OPENAI_API_KEY= from .env.</li>
+<li><strong>Fallback Prompt</strong>
+If Fabric doesn’t find a key in .env, it will  <strong>prompt you</strong>  for the API key during setup and then write it back to .env.</li>
+</ol>
+<hr>
+<h4 id="keys-that-fabric-recognizes">🔹 Keys That Fabric Recognizes</h4>
+<p>From the setup menu + docs, Fabric expects these exact names (already in your file):</p>
+<ul>
+<li>OPENAI_API_KEY</li>
+<li>ANTHROPIC_API_KEY</li>
+<li>MISTRAL_API_KEY</li>
+<li>GROQ_API_KEY</li>
+<li>GEMINI_API_KEY</li>
+<li>PERPLEXITY_API_KEY</li>
+<li>OPENROUTER_API_KEY</li>
+<li>DEEPSEEK_API_KEY</li>
+<li>XAI_API_KEY</li>
+<li>…and placeholders for the rest (VENICEAI_API_KEY, TOGETHER_API_KEY, etc).</li>
+</ul>
+<hr>
+<h4 id="verifying">🔹 Verifying</h4>
+<p>You can confirm with:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">cat ~/.config/fabric/.env
+fabric --setup
+
+</code></pre>
+<p>Vendors with valid keys show (configured). Others will remain unconfigured until you fill them.</p>
+<hr>
+<p>✅ So:  <strong>Your Fabric</strong>  <strong>--setup</strong>  <strong>“knows” to load keys because it automatically reads</strong>  <strong>~/.config/fabric/.env</strong>  <strong>.</strong>
+As long as the variable names match, it just works.</p>
+<hr>
+<p>👉 Want me to also add a  <strong>“Default Vendor”</strong>  entry (e.g. OpenAI GPT-5) so Fabric immediately uses that without asking each time?</p>
+<h6 id="you-7">You:</h6>
+<p>not sure how my /Users/steven/.config/fabric/.env</p>
+<h3 id="-">=======================</h3>
+<h3 id="ai-vendors-fabric">🌐 AI Vendors (Fabric)</h3>
+<h3 id="--2">=======================</h3>
+<p>AIML_API_KEY=                        # (Docs TBD – AIML aggregator placeholder)
+ANTHROPIC_API_KEY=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   # <a href="https://console.anthropic.com/settings/keys">https://console.anthropic.com/settings/keys</a>
+AZURE_OPENAI_API_KEY=                # <a href="https://portal.azure.com/">https://portal.azure.com/</a> -&gt; Azure OpenAI resource -&gt; Keys AZURE_OPENAI_ENDPOINT=               # <a href="https://portal.azure.com/">https://portal.azure.com/</a> -&gt; Azure OpenAI resource -&gt; Keys
+CEREBRAS_API_KEY=                    # <a href="https://inference.cerebras.net/">https://inference.cerebras.net/</a>
+DEEPSEEK_API_KEY=sk-c3ccd47e4a2b4028804905c64ef0801b   # <a href="https://platform.deepseek.com">https://platform.deepseek.com</a>
+EXOLAB_API_KEY=                      # (Docs TBD – Exolab experimental API)
+GEMINI_API_KEY=AIzaSyD-2BfLl7yGIViXc5JPXxTSmNZtG6Nv-PE   # <a href="https://aistudio.google.com/app/apikey">https://aistudio.google.com/app/apikey</a>
+XAI_API_KEY=xai-F2kUPVI1dRSydFBpXCjlFRoM6vVxKQjcAu3e4ALlvxQFebfKyEBY4hG0NC93gjn6s5owvVOhbLYkl3Aa   # <a href="https://developer.x.ai/">https://developer.x.ai/</a>
+GROQ_API_KEY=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   # <a href="https://console.groq.com/keys">https://console.groq.com/keys</a>
+LANGDOCK_API_KEY=                    # <a href="https://docs.langdock.com/">https://docs.langdock.com/</a> (account required)
+LITELLM_API_KEY=                     # <a href="https://docs.litellm.ai/">https://docs.litellm.ai/</a> (if external key needed)
+LMSTUDIO_API_KEY=                    # <a href="https://lmstudio.ai/">https://lmstudio.ai/</a> (local, usually no API key)
+MISTRAL_API_KEY=z7opEhiZF9aPgHsKCgMW9G3axhFq5qiO   # <a href="https://docs.mistral.ai/getting-started/quickstart/#setup">https://docs.mistral.ai/getting-started/quickstart/#setup</a>
+OLLAMA_API_KEY=                      # <a href="https://ollama.ai/">https://ollama.ai/</a> (local, usually no API key)
+OPENAI_API_KEY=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   # <a href="https://platform.openai.com/api-keys">https://platform.openai.com/api-keys</a> OPENAI_MODEL=gpt-5
+OPENROUTER_API_KEY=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   # <a href="https://openrouter.ai/keys">https://openrouter.ai/keys</a>
+PERPLEXITY_API_KEY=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   # <a href="https://www.perplexity.ai/developer">https://www.perplexity.ai/developer</a>
+SILICONCLOUD_API_KEY=                # <a href="https://siliconflow.cn/">https://siliconflow.cn/</a> (register for API access)
+TOGETHER_API_KEY=                    # <a href="https://api.together.ai/">https://api.together.ai/</a>
+VENICEAI_API_KEY=                    # <a href="https://venice.ai/">https://venice.ai/</a> (early access)</p>
+<h3 id="--3">=======================</h3>
+<h3 id="fabric-core-tools">🔧 Fabric Core Tools</h3>
+<h3 id="--4">=======================</h3>
+<p>JINA_AI_API_KEY=jina_d5704592ae2f47c4a74b1687168c17cfY7fHM8yvx-W1mqscSRCjKL4Gz8qJ   # <a href="https://jina.ai/">https://jina.ai/</a>
+YOUTUBE_API_KEY=                     # <a href="https://console.cloud.google.com/apis/credentials">https://console.cloud.google.com/apis/credentials</a> (for [27] YouTube transcripts) == PATTERNS_LOADER_GIT_REPO_URL=<a href="https://github.com/danielmiessler/fabric.git">https://github.com/danielmiessler/fabric.git</a> PATTERNS_LOADER_GIT_REPO_PATTERNS_FOLDER=data/patterns CUSTOM_PATTERNS_DIRECTORY=/Users/steven/.config/fabric/.env PROMPT_STRATEGIES_GIT_REPO_URL=<a href="https://github.com/danielmiessler/fabric.git">https://github.com/danielmiessler/fabric.git</a> PROMPT_STRATEGIES_GIT_REPO_STRATEGIES_FOLDER=data/strategies GROQ_API_KEY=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 GROQ_API_BASE_URL=<a href="https://api.groq.com/openai/v1">https://api.groq.com/openai/v1</a> OPENAI_API_KEY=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 OPENAI_API_BASE_URL=<a href="https://api.openai.com/v1">https://api.openai.com/v1</a></p>
+<h6 id="chatgpt-7">ChatGPT:</h6>
+<p>Ah, I see what’s tripping you up ⚡
+Right now your .env under /Users/steven/.config/fabric/.env is  <strong>doing double duty</strong> :</p>
+<ol>
+<li>✅ It has all the  <strong>API keys</strong>  Fabric needs (OPENAI_API_KEY, ANTHROPIC_API_KEY, etc).</li>
+<li>⚠️ It also has  <strong>Fabric’s own repo configuration variables</strong>  like:</li>
+<li>These tell Fabric where to fetch  <em>patterns</em>  and  <em>strategies</em>  during fabric --setup.</li>
+<li>⚠️ You also have a  <strong>duplicate key problem</strong> :
+<ul>
+<li>GROQ_API_KEY appears  <strong>twice</strong> .</li>
+<li>OPENAI_API_KEY appears  <strong>twice</strong>  (with and without OPENAI_API_BASE_URL).
+Fabric will only read the  <strong>last definition</strong>  — so if the duplicate has the wrong key or no comment, it can cause issues.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h4 id="how-fabric-setup-finds-keys">🔹 How fabric --setup Finds Keys</h4>
+<ul>
+<li>When you run:</li>
+<li>Fabric looks in your .env.</li>
+<li>If it finds  <strong></strong> , that vendor shows up as (configured).</li>
+<li>If it doesn’t, Fabric asks you to paste a key, then writes it back into .env.
+So as long as your .env has the correct VAR=value format, --setup will know what to load.</li>
+</ul>
+<hr>
+<h4 id="fixing-your-file">🔹 Fixing Your File</h4>
+<p>Here’s what I recommend for your /Users/steven/.config/fabric/.env:</p>
+<ol>
+<li><strong>Keep one copy</strong>  of each key.
+<ul>
+<li>Remove duplicate OPENAI_API_KEY and GROQ_API_KEY.</li>
+<li>Keep the one with ..._API_BASE_URL so you can hit the right endpoint.</li>
+</ul>
+</li>
+<li>Example:</li>
+<li><strong>Keep the repo config variables</strong>  (PATTERNS_..., PROMPT_STRATEGIES_...) because Fabric uses those to clone updates.</li>
+<li><strong>Keep your AI vendor section at the top</strong>  for readability, then put the repo configs below.</li>
+</ol>
+<hr>
+<p>✅ With those changes, when you run fabric --setup, it will:</p>
+<ul>
+<li>Mark OpenAI, Anthropic, Groq, Mistral, etc as (configured)</li>
+<li>Auto-load patterns/strategies from Daniel’s GitHub repo</li>
+<li>Avoid confusion from duplicate keys</li>
+</ul>
+<hr>
+<p>👉 Do you want me to  <strong>clean + rewrite your</strong>  <strong>.env</strong>  right now so it’s Fabric-ready (no duplicates, clear order: Vendors → Tools → Repo Config)?</p>
+<h6 id="you-8">You:</h6>
+<p>yes</p>
+<h6 id="chatgpt-8">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-9">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-10">ChatGPT:</h6>
+<p>All cleaned up, Steven ✅
+I removed duplicates, fixed the bad CUSTOM_PATTERNS_DIRECTORY path, and organized your Fabric .env into clear sections so fabric --setup reads it cleanly.</p>
+<ul>
+<li>Download the plain file to inspect/edit:
+<ul>
+<li>clean_fabric_env.env</li>
+</ul>
+</li>
+<li>Or drop-in ready ZIP that places it at the exact path:
+<ul>
+<li>clean_fabric_env.zip → extracts to /Users/steven/.config/fabric/.env</li>
+</ul>
+</li>
+</ul>
+<h5 id="what-i-changed-and-why">What I changed (and why)</h5>
+<ul>
+<li><strong>Deduped keys</strong> : kept a single OPENAI_API_KEY and GROQ_API_KEY (duplicates can cause flaky loads).</li>
+<li><strong>Added base URLs</strong> : OPENAI_API_BASE_URL and GROQ_API_BASE_URL to avoid SDK/provider confusion.</li>
+<li><strong>Fixed custom patterns</strong> : CUSTOM_PATTERNS_DIRECTORY was pointing to the .env file; now it points to a  <strong>folder</strong> :</li>
+<li>Create it if needed:</li>
+</ul>
+<h5 id="quick-verify">Quick verify</h5>
+<pre><code class="language-bash lang-bash no-auto-prettify">cat /Users/steven/.config/fabric/.env | sed -n &#39;1,120p&#39;
+fabric --setup
+
+</code></pre>
+<p>You should see your vendors (OpenAI, Anthropic, Groq, Mistral, etc.) marked as  <strong>(configured)</strong> .
+If you want, I can also set a default vendor/model (e.g., OpenAI → gpt-5 in your file now) so Fabric uses it automatically when a pattern doesn’t specify one.</p>
+<h6 id="you-9">You:</h6>
+<p>fabric --help                                 08:35.55 Fri Sep 12 2025 &gt;&gt;&gt; Usage: fabric [OPTIONS]
+Application Options: -p, --pattern=                  Choose a pattern from the available patterns -v, --variable=                 Values for pattern variables, e.g. -v=#role:expert -v=#points:30 -C, --context=                  Choose a context from the available contexts --session=                      Choose a session from the available sessions -a, --attachment=               Attachment path or URL (e.g. for OpenAI image recognition messages) -S, --setup                     Run setup for all reconfigurable parts of fabric -t, --temperature=              Set temperature (default: 0.7) -T, --topp=                     Set top P (default: 0.9) -s, --stream                    Stream -P, --presencepenalty=          Set presence penalty (default: 0.0) -r, --raw                       Use the defaults of the model without sending chat options (like temperature etc.) and use the user role instead of the system role for patterns. -F, --frequencypenalty=         Set frequency penalty (default: 0.0) -l, --listpatterns              List all patterns -L, --listmodels                List all available models -x, --listcontexts              List all contexts -X, --listsessions              List all sessions -U, --updatepatterns            Update patterns -c, --copy                      Copy to clipboard -m, --model=                    Choose model -V, --vendor=                   Specify vendor for the selected model (e.g., -V &#34;LM Studio&#34; -m openai/gpt-oss-20b) --modelContextLength=           Model context length (only affects ollama) -o, --output=                   Output to file --output-session                Output the entire session (also a temporary one) to the output file -n, --latest=                   Number of latest patterns to list -d, --changeDefaultModel        Change default model -y, --youtube=                  YouTube video or play list &#34;URL&#34; to grab transcript, comments from it and send to chat or print it put to the console and store it in the output file --playlist                      Prefer playlist over video if both ids are present in the URL --transcript                    Grab transcript from YouTube video and send to chat (it is used per default). --transcript-with-timestamps    Grab transcript from YouTube video with timestamps and send to chat --comments                      Grab comments from YouTube video and send to chat --metadata                      Output video metadata --yt-dlp-args=                  Additional arguments to pass to yt-dlp (e.g. &#39;--cookies-from-browser brave&#39;) -g, --language=                 Specify the Language Code for the chat, e.g. -g=en -g=zh -u, --scrape_url=               Scrape website URL to markdown using Jina AI -q, --scrape_question=          Search question using Jina AI -e, --seed=                     Seed to be used for LMM generation -w, --wipecontext=              Wipe context -W, --wipesession=              Wipe session --printcontext=                 Print context --printsession=                 Print session --readability                   Convert HTML input into a clean, readable view --input-has-vars                Apply variables to user input --no-variable-replacement       Disable pattern variable replacement --dry-run                       Show what would be sent to the model without actually sending it --serve                         Serve the Fabric Rest API --serveOllama                   Serve the Fabric Rest API with ollama endpoints --address=                      The address to bind the REST API (default: :8080) --api-key=                      API key used to secure server routes --config=                       Path to YAML config file --version                       Print current version --listextensions                List all registered extensions --addextension=                 Register a new extension from config file path --rmextension=                  Remove a registered extension by name --strategy=                     Choose a strategy from the available strategies --liststrategies                List all strategies --listvendors                   List all vendors --shell-complete-list           Output raw list without headers/formatting (for shell completion) --search                        Enable web search tool for supported models (Anthropic, OpenAI, Gemini) --search-location=              Set location for web search results (e.g., &#39;America/Los_Angeles&#39;) --image-file=                   Save generated image to specified file path (e.g., &#39;output.png&#39;) --image-size=                   Image dimensions: 1024x1024, 1536x1024, 1024x1536, auto (default: auto) --image-quality=                Image quality: low, medium, high, auto (default: auto) --image-compression=            Compression level 0-100 for JPEG/WebP formats (default: not set) --image-background=             Background type: opaque, transparent (default: opaque, only for PNG/WebP) --suppress-think                Suppress text enclosed in thinking tags --think-start-tag=              Start tag for thinking sections (default: ) --disable-responses-api         Disable OpenAI Responses API (default: false) --transcribe-file=              Audio or video file to transcribe --transcribe-model=             Model to use for transcription (separate from chat model) --split-media-file              Split audio/video files larger than 25MB using ffmpeg --voice=                        TTS voice name for supported models (e.g., Kore, Charon, Puck) (default: Kore) --list-gemini-voices            List all available Gemini TTS voices --list-transcription-models     List all available transcription models --notification                  Send desktop notification when command completes --notification-command=         Custom command to run for notifications (overrides built-in notifications) --thinking=                     Set reasoning/thinking level (e.g., off, low, medium, high, or numeric tokens for Anthropic or Google Gemini) --debug=                        Set debug level (0=off, 1=basic, 2=detailed, 3=trace)
+Help Options: -h, --help                        Show this help message</p>
+<h6 id="chatgpt-11">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-12">ChatGPT:</h6>
+<p>[Unsupported Content]</p>
+<h6 id="chatgpt-13">ChatGPT:</h6>
+<p>Awesome—your fabric --help output confirms everything we need. Here’s the shortest path to “does Fabric see my .env and can I use it right now?”</p>
+<h4 id="1-quick-sanity-checks">1) Quick sanity checks</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Make sure the file exists (exact path we set up)
+ls -la /Users/steven/.config/fabric/.env
+
+# See which providers Fabric thinks are ready
+fabric --listvendors
+
+# If you want to see which models Fabric knows for a specific provider:
+fabric --listmodels -V &#34;OpenAI&#34;
+fabric --listmodels -V &#34;Groq&#34;
+
+</code></pre>
+<p>You should see vendors like  <strong>OpenAI, Anthropic, Groq, Mistral</strong>  showing as configured.
+(If any don’t, double-check the matching *_API_KEY in your .env.)</p>
+<h4 id="2-set-your-default-vendor-model-one-time">2) Set your default vendor/model (one-time)</h4>
+<p>Interactive (recommended):</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">fabric --changeDefaultModel
+
+</code></pre>
+<p>You’ll be prompted to pick a  <strong>Vendor</strong>  (e.g., “OpenAI”) and a  <strong>Model</strong>  (e.g., the one you prefer from --listmodels). This writes the default so you don’t need -V/-m every run.</p>
+<h4 id="3-run-a-quick-real-test">3) Run a quick real test</h4>
+<p>List available patterns:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify">fabric --listpatterns
+
+</code></pre>
+<p>Then run any pattern with your chosen vendor/model on-the-fly:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># On-the-fly (doesn’t change default)
+fabric -V &#34;OpenAI&#34; -m &#34;gpt-5&#34; -p &#34;&lt;pattern-name&gt;&#34; -v &#34;#text:hello world&#34;
+
+</code></pre>
+<p>Examples you’ll likely use:</p>
+<pre><code class="language-bash lang-bash no-auto-prettify"># Update pattern library (pulls from Daniel’s repo you configured)
+fabric --updatepatterns
+
+# Basic summarize test (replace with a real pattern name from --listpatterns)
+fabric -V &#34;OpenAI&#34; -m &#34;gpt-5&#34; -p summarize -v &#34;#text:This is a quick test.&#34;
+
+</code></pre>
+<h4 id="4-optional-enable-web-search-when-supported">4) Optional: enable web search when supported</h4>
+<pre><code class="language-bash lang-bash no-auto-prettify">fabric --search --search-location=&#34;America/New_York&#34; -V &#34;OpenAI&#34; -m &#34;gpt-5&#34; -p summarize -v &#34;#text:Summarize the latest on vector DBs.&#34;
+
+</code></pre>
+<h4 id="5-gotchas-you-re-already-fixed">5) Gotchas (you’re already fixed)</h4>
+<ul>
+<li><strong>Duplicate keys</strong>  (e.g., two OPENAI_API_KEY) → Fabric uses the  <strong>last</strong>  one. We removed dupes in your cleaned file.</li>
+<li><strong>Wrong path for custom patterns</strong>  → now points to a  <strong>folder</strong> , not the .env file:</li>
+<li>Create it if needed:
+If you want, I’ll also set your  <strong>default vendor/model</strong>  right now (tell me which: e.g., OpenAI + gpt-5 or Groq + llama-3.1-70B versatile) and I’ll give you the exact one-liner you can run next.</li>
+</ul>

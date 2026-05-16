@@ -1,0 +1,29 @@
+{
+  "title": "**Strategic Blueprint for a Scalable AI-Driven Digital Enterprise**",
+  "type": "ARTIFACT_TYPE_TAILORED_REPORT",
+  "sources": [{
+    "sourceId": {
+      "id": "5df275ef-5dc8-461c-9d44-c464cdbe526d"
+    }
+  }, {
+    "sourceId": {
+      "id": "3bb493c3-8463-4e12-a455-a307857f219b"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY",
+  "tailoredReport": {
+    "generationOptions": {
+      "type": "Create Your Own",
+      "description": "Craft reports your way by specifying structure, style, tone, and more",
+      "sourceIds": [{
+        "id": "5df275ef-5dc8-461c-9d44-c464cdbe526d"
+      }, {
+        "id": "3bb493c3-8463-4e12-a455-a307857f219b"
+      }],
+      "languageCode": "en",
+      "documentDirective": "| **Keyword (Cluster)**  |       **Monthly Search Volume** |  **SEO Difficulty** | **CTR (Est.)** | **Trend Momentum**             | **Use‑Case Category**            |\n| ---------------------- | ------------------------------: | ------------------: | -------------: | ------------------------------ | -------------------------------- |\n| **Print on Demand**    |                132,700 (global) |     High (\\~75/100) |          \\~30% | Steady ↑ (growing 26% CAGR)    | E-commerce (POD Merch)           |\n| **AI Tools**           |        *High* (Top 10 globally) |     High (\\~80/100) |          \\~25% | **Exploding** (massive surge)  | AI \u0026 Automation                  |\n| **YouTube Automation** |                697,000 (global) |   Moderate (75/100) |          \\~30% | **Exploding** (+400% in 5 yrs) | Content Creation (YouTube)       |\n| **Productivity Tools** |             \\~74,000 (global)\\* | Moderate (\\~60/100) |          \\~20% | Rising (remote work surge)     | Digital Productivity (Remote)    |\n| **Creator Tools**      | *Very High* (e.g. “Canva” 151M) |   Moderate (65/100) |          \\~30% | **Hot** (creator economy boom) | Creator Utilities (Design/Media) |\n",
+      "targetAudience": "TAILORED_REPORT_TARGET_AUDIENCE_PROFESSIONAL",
+      "enableU18Classifier": true
+    }
+  }
+}

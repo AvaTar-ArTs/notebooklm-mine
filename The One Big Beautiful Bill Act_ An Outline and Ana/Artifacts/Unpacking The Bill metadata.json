@@ -1,0 +1,10 @@
+{
+  "title": "Unpacking The Bill",
+  "type": "ARTIFACT_TYPE_EXPLAINER_VIDEO",
+  "sources": [{
+    "sourceId": {
+      "id": "6cf8642d-586e-4495-9c11-1372aad45395"
+    }
+  }],
+  "status": "ARTIFACT_STATUS_READY"
+}
